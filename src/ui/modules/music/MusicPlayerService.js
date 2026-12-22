@@ -39,6 +39,8 @@ const LOOP_ORDER = ['None', 'Playlist', 'Track'];
 const DEFAULT_TRACK_ID = '/org/mpris/MediaPlayer2/CurrentTrack';
 const SEEK_GUARD_MS = 3000;
 const POSITION_TOLERANCE_MS = 1500;
+const POSITION_POLL_MS = 250;
+const POSITION_QUERY_TIMEOUT_MS = 1000;
 
 function monotonicMs() {
     return GLib.get_monotonic_time() / 1000;
@@ -72,6 +74,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._tracker = new TimeoutTracker();
             this._cancellable = new Gio.Cancellable();
             this._posTrackerId = 0;
+            this._positionQueryBus = null;
             this._controlSyncId = 0;
             this._metaFetchId = 0;
             this._metaRetries = 0;
@@ -90,7 +93,6 @@ export const MusicPlayerService = GObject.registerClass({
             this._hasSeekedSignal = false;
 
             this._initDBus();
-            this._startPositionTracker();
         }
 
         _initDBus() {
@@ -232,6 +234,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._hasSeekedSignal = false;
             this._currentMeta = { ...EMPTY_META };
             this._resetPosition();
+            this._syncPositionTracker();
 
             if (entry) this._syncState(true);
             else this._emitChange();
@@ -263,11 +266,19 @@ export const MusicPlayerService = GObject.registerClass({
             this._chooseActive();
         }
 
-        _startPositionTracker() {
-            this._posTrackerId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, 250, () => {
-                if (this._isPlaying) this._queryPosition();
-                return GLib.SOURCE_CONTINUE;
-            });
+        // The position only moves while a player is playing, so the poll runs only then.
+        _syncPositionTracker() {
+            if (!this._tracker || this._isPlaying === Boolean(this._posTrackerId)) return;
+
+            if (this._isPlaying) {
+                this._posTrackerId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, POSITION_POLL_MS, () => {
+                    this._queryPosition();
+                    return GLib.SOURCE_CONTINUE;
+                });
+            } else {
+                this._tracker.remove(this._posTrackerId);
+                this._posTrackerId = 0;
+            }
         }
 
         _currentPositionMs() {
@@ -337,19 +348,24 @@ export const MusicPlayerService = GObject.registerClass({
             const positionMs = this._currentPositionMs();
             this._isPlaying = isPlaying;
             this._setPosition(positionMs);
+            this._syncPositionTracker();
         }
 
         _queryPosition() {
             if (!this._playerProxy || !this._cancellable) return;
+            // One call at a time: a player that answers slowly must not pile up requests.
+            if (this._positionQueryBus === this._activePlayerBus) return;
             if (Perf.enabled) Perf.count('music.position.calls');
             const busName = this._activePlayerBus;
+            this._positionQueryBus = busName;
             this._playerProxy.call(
                 'org.freedesktop.DBus.Properties.Get',
                 new GLib.Variant('(ss)', [MPRIS_INTERFACE, 'Position']),
                 Gio.DBusCallFlags.NONE,
-                -1,
+                POSITION_QUERY_TIMEOUT_MS,
                 this._cancellable,
                 (proxy, res) => {
+                    if (this._positionQueryBus === busName) this._positionQueryBus = null;
                     let value;
                     try {
                         [value] = proxy.call_finish(res).recursiveUnpack();

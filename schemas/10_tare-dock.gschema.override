@@ -21,6 +21,7 @@ click-effect='bounce'
 minimize-effect='magic-lamp'
 hide-mode='intelligent'
 show-apps-preview=true
+peek-effect=true
 grid-button-position='END'
 show-music-pill=true
 

@@ -73,6 +73,7 @@ export const presetList = (translate = s => s) => [
             'minimize-effect': 'magic-lamp',
             'hide-mode': 'intelligent',
             'show-apps-preview': true,
+            'peek-effect': true,
             'grid-button-position': 'END',
             'show-music-pill': true,
         },

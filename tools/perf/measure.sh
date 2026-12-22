@@ -43,6 +43,7 @@ SCENARIOS=(
 	"hover:Pointer sweeps along the dock 8 times: cost per zoom frame, settle animations"
 	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
+	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 )
 
 SHELL_PID=""
@@ -170,6 +171,16 @@ scenario_windows() {
 	done
 	close_windows
 	sleep 1
+}
+
+# Lyrics are off so the run stays offline; the stand-in player has no cover art.
+settings_music() {
+	ext_set music-pill-lyrics false
+}
+
+scenario_music() {
+	gjs -m "${HERE}/player.js" 20 20
+	sleep 20
 }
 
 settings_minimize_none() {
@@ -437,12 +448,15 @@ cmd_compare() {
             ($a[0] | flat) as $x | ($b[0] | flat) as $y
             | ($x | from_entries) as $before | ($y | from_entries) as $after
             | (($x + $y) | map(.key) | unique)[] as $key
+            # A counter that is missing was never hit, which is a count of zero.
+            | (if ($key | startswith("counters / ")) then 0 else "-" end) as $missing
+            | ($before[$key] // $missing) as $was | ($after[$key] // $missing) as $now
             | [
                 $key,
-                ($before[$key] // "-"),
-                ($after[$key] // "-"),
-                (if ($before[$key] // 0) != 0 and $after[$key] != null
-                 then "\((($after[$key] - $before[$key]) / $before[$key] * 1000 | round) / 10)%"
+                $was,
+                $now,
+                (if ($was | type) == "number" and ($now | type) == "number" and $was != 0
+                 then "\((($now - $was) / $was * 1000 | round) / 10)%"
                  else "" end)
               ] | @tsv'
 	} | print_table

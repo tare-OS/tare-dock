@@ -58,6 +58,7 @@ cost of the counters themselves and vary from run to run.
 | `hover` | pointer sweeps along the dock | `per_call / zoom.frame avg us`, `settings.reads per zoom.frame`, `uigroup.scans per zoom.frame`, `alive.checks per zoom.frame` |
 | `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
 | `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
+| `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved.
@@ -76,8 +77,8 @@ paths.
 
 - Memory (`pss_kb`) is still falling from start-up when a scenario begins, so
   it is not a usable before/after number yet.
-- The headless shell has one 1920x1080 monitor, no media player, no network
-  share and an empty home folder. Scenarios that need those do not exist yet.
+- The headless shell has one 1920x1080 monitor, no network share and an empty
+  home folder. Scenarios that need those do not exist yet.
 - The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
   When they are on, the extension answers requests written to
   `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written

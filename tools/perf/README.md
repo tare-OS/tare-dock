@@ -59,6 +59,7 @@ cost of the counters themselves and vary from run to run.
 | `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
 | `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
+| `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved.

@@ -33,6 +33,7 @@ import './Presets.test.js';
 import './Mounts.test.js';
 import './DriveActions.test.js';
 import './Perf.test.js';
+import './PlaybackTick.test.js';
 
 
 System.exit(runAll() > 0 ? 1 : 0);

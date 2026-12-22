@@ -44,6 +44,7 @@ SCENARIOS=(
 	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
+	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
 
 SHELL_PID=""
@@ -181,6 +182,23 @@ settings_music() {
 scenario_music() {
 	gjs -m "${HERE}/player.js" 20 20
 	sleep 20
+}
+
+# The lyrics come from a cache file written here, so nothing is fetched.
+settings_lyrics() {
+	local dir="${XDG_CACHE_HOME}/${UUID}"
+	mkdir -p "${dir}"
+	jq -n '{
+		"perf track::perf artist": {
+			synced: true,
+			offset: 0,
+			lines: [range(1; 20; 2) | { time: (. * 1000), text: "perf line \(.)" }]
+		}
+	}' >"${dir}/lyrics_cache.json"
+}
+
+scenario_lyrics() {
+	gjs -m "${HERE}/player.js" 20 5
 }
 
 settings_minimize_none() {

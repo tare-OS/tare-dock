@@ -39,6 +39,7 @@ import { extractColorsFromPixbuf } from './music/MusicColorExtractor.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Utils.js';
 import { Perf } from '../../core/Perf.js';
+import { nextPlaybackTickMs } from './music/PlaybackTick.js';
 
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
@@ -49,6 +50,7 @@ const MARQUEE_PAUSE_MS = 1200;
 const MARQUEE_MIN_DURATION_MS = 3500;
 const MARQUEE_MS_PER_PX = 42;
 const LYRICS_REVEAL_DELAY_MS = 1200;
+const PLAYBACK_RESYNC_MS = 50;
 const DOUBLE_CLICK_TIMEOUT_MS = 250;
 const SEEK_STEP_MS = 5000;
 const VOLUME_STEP = 0.05;
@@ -145,9 +147,11 @@ export const MusicPill = GObject.registerClass(
 
             this._service.connectObject('position-changed',
                 (_service, positionMs, monoMs) => {
+                    const isJump = Math.abs(positionMs - this._interpolatedPositionMs()) > PLAYBACK_RESYNC_MS;
                     this._lastBasePositionMs = positionMs;
                     this._lastPositionTimeMs = monoMs || (GLib.get_monotonic_time() / 1000);
                     this._updateSliderProgress(positionMs);
+                    if (isJump) this._resyncPlayback();
                 }, this);
 
             this.connectObject('notify::hover', () => {
@@ -382,31 +386,46 @@ export const MusicPill = GObject.registerClass(
         }
 
         _startLyricsSyncLoop() {
-            if (this._interpolatedTickId) {
-                this._tracker.remove(this._interpolatedTickId);
+            this._schedulePlaybackTick(PLAYBACK_RESYNC_MS);
+        }
+
+        // For when the position, the lyrics or the progress style changed under a running track.
+        _resyncPlayback() {
+            if (this._isPlaying) this._schedulePlaybackTick(PLAYBACK_RESYNC_MS);
+        }
+
+        _schedulePlaybackTick(delayMs) {
+            this._stopLyricsSyncLoop();
+            if (!this._cancellable) return;
+
+            this._interpolatedTickId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, delayMs, () => {
                 this._interpolatedTickId = 0;
-            }
-
-            this._interpolatedTickId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, 50, () => {
-                if (!this._cancellable || !isActorAlive(this)) {
-                    this._interpolatedTickId = 0;
-                    return GLib.SOURCE_REMOVE;
-                }
-
-                if (this._isPlaying) {
-                    const nowMono = GLib.get_monotonic_time() / 1000;
-                    const elapsed = Math.max(0, nowMono - this._lastPositionTimeMs);
-                    const accuratePositionMs = this._lastBasePositionMs + elapsed;
-
-                    this._updateSliderProgress(accuratePositionMs);
-
-                    if (this._lyricsSynced) {
-                        this._syncLyricsToPosition(accuratePositionMs - this._lyricsOffsetMs);
-                    }
-                }
-
-                return GLib.SOURCE_CONTINUE;
+                this._playbackTick();
+                return GLib.SOURCE_REMOVE;
             });
+        }
+
+        // Shows the current position, then sleeps until the progress or the lyrics next change.
+        _playbackTick() {
+            if (!this._cancellable || !isActorAlive(this) || !this._isPlaying) return;
+
+            const positionMs = this._interpolatedPositionMs();
+            const lyricPositionMs = positionMs - this._lyricsOffsetMs;
+            this._updateSliderProgress(positionMs);
+            if (this._lyricsSynced) this._syncLyricsToPosition(lyricPositionMs);
+
+            const delayMs = nextPlaybackTickMs({
+                durationMs: this._durationSec * 1000,
+                hasProgress: Settings.musicPillProgress !== 'none',
+                lyrics: this._lyricsSynced ? this._lyrics : [],
+                lyricPositionMs,
+            });
+            if (delayMs !== null) this._schedulePlaybackTick(delayMs);
+        }
+
+        _interpolatedPositionMs() {
+            if (!this._isPlaying) return this._lastBasePositionMs;
+            return this._lastBasePositionMs + Math.max(0, GLib.get_monotonic_time() / 1000 - this._lastPositionTimeMs);
         }
 
         _stopLyricsSyncLoop() {
@@ -428,6 +447,7 @@ export const MusicPill = GObject.registerClass(
             const style = Settings.musicPillProgress;
             this._slider.visible = style === 'pill';
             this._artRing.visible = style === 'art';
+            this._resyncPlayback();
         }
 
         _onScroll(event) {
@@ -546,6 +566,10 @@ export const MusicPill = GObject.registerClass(
                     lineDurationMs = Math.max(800, rawGap);
                 }
 
+                if (Perf.enabled) {
+                    Perf.count('lyrics.lines');
+                    Perf.count('lyrics.late.ms', Math.max(0, Math.round(positionMs - this._lyrics[activeIdx].time)));
+                }
                 if (isActorAlive(this._karaokeWidget)) {
                     this._karaokeWidget.setLyricLine(this._lyrics[activeIdx].text, lineDurationMs);
                 }
@@ -837,6 +861,7 @@ export const MusicPill = GObject.registerClass(
                     this._lyricsReadyForTrack = entry.synced;
                     this._lyricsVersion++;
                     if (entry.synced && this._isPlaying && !this._isLyricsVisible) this._scheduleLyricsReveal();
+                    this._resyncPlayback();
                 } else {
                     this._cancelModeTransition();
                     this._switchMode(false, 200);
@@ -880,6 +905,7 @@ export const MusicPill = GObject.registerClass(
             this._lyricsOffsetMs = Math.max(-LYRICS_OFFSET_LIMIT_MS, Math.min(LYRICS_OFFSET_LIMIT_MS, this._lyricsOffsetMs + deltaMs));
             this._lyricsClient.setOffset(this._activeTitle, this._activeArtist, this._lyricsOffsetMs);
             this._currentLyricIndex = -1;
+            this._resyncPlayback();
         }
 
         _switchMode(showLyrics, durationOverride = null) {

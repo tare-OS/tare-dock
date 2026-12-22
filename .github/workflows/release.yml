@@ -11,8 +11,47 @@ permissions:
   pull-requests: read
 
 jobs:
+  # Builds the zip without write access: the version comes from the release branch, not from the source tree.
+  build:
+    name: Build extension
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'dev/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gettext gjs zip
+      - name: Stamp the version of the release
+        env:
+          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: .github/scripts/stamp-version.sh "${RELEASE_BRANCH#dev/}"
+      - name: Run the tests and pack the extension
+        run: ./manage.sh pack
+      - name: Check the packed version
+        env:
+          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          packed=$(unzip -p tare-dock@tare-os.zip metadata.json | jq -r '."version-name"')
+          [[ "v$packed" == "${RELEASE_BRANCH#dev/}" ]]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension
+          path: tare-dock@tare-os.zip
+          if-no-files-found: error
+
   release:
     name: Publish release
+    needs: build
     # Only merged release PRs from this repository: forks cannot publish.
     if: >-
       github.event.pull_request.merged == true &&
@@ -29,6 +68,9 @@ jobs:
           checks=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json bucket,workflow)
           jq -e --arg self "$GITHUB_WORKFLOW" '[.[] | select(.workflow != $self)] |
             length > 0 and all(.[]; .bucket == "pass" or .bucket == "skipping")' <<< "$checks"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: extension
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,4 +85,4 @@ jobs:
           # The release PR body holds the grouped changelog written by open-pr.
           if [[ -n $PR_BODY ]]; then release_args+=(--notes "$PR_BODY"); else release_args+=(--generate-notes); fi
           # Without --title, a release with --notes has no name; name it after its tag.
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "$tag" --target "$MERGE_SHA" "${release_args[@]}"
+          gh release create "$tag" tare-dock@tare-os.zip --repo "$GITHUB_REPOSITORY" --title "$tag" --target "$MERGE_SHA" "${release_args[@]}"

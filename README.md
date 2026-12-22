@@ -329,24 +329,6 @@ Open a new terminal, and `./manage.sh re` + <kbd>Tab</kbd> completes to `./manag
 
 Dhruva is free and open source, and it's built and looked after by one person in their spare time. If it has made your desktop a nicer place, you can help keep it going:
 
-<p align="center">
-<a href="https://buymeacoffee.com/narkagni"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48"></a>
-</p>
-
-<details>
-<summary><b>Donate with crypto</b></summary>
-<br>
-
-| Coin | Address |
-| --- | --- |
-| Bitcoin (BTC) | `1GSHkxfhYjk1Qe4AQSHg3aRN2jg2GQWAcV` |
-| Ethereum (ETH) | `0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3` |
-| Tether (USDT, TRC20) | `THnqG9nchLgaf1LzGK3CqdmNpRxw59hs82` |
-
-</details>
-
-Not in a position to donate? That's completely fine. These help just as much:
-
 - Star the repository so more people find it.
 - Rate Dhruva on extensions.gnome.org.
 - <a href="https://github.com/narkagni/dhruva/issues">Report bugs</a> with clear steps, or suggest features.

@@ -19,7 +19,6 @@
 
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
-import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -34,7 +33,6 @@ export function buildAboutPage(prefs, window) {
     buildAboutHero(prefs, page);
     buildAboutLinks(page, window);
     buildAboutAuthor(prefs, page);
-    buildAboutDonations(page, window);
 }
 
 function buildAboutHero(prefs, page) {
@@ -123,62 +121,4 @@ function buildAboutAuthor(prefs, page) {
         subtitle: _('Dhruva Dock is an independent open-source project.'),
         icon_name: 'dialog-information-symbolic'
     }));
-}
-
-function buildAboutDonations(page, window) {
-    const group = new Adw.PreferencesGroup({
-        title: _('Support Development'),
-        description: _('If you enjoy Dhruva, consider buying me a coffee ☕ or sending crypto!')
-    });
-    page.add(group);
-
-    const coffeeRow = new Adw.ActionRow({
-        title: _('Buy Me a Coffee'),
-        subtitle: 'buymeacoffee.com/narkagni',
-        icon_name: 'emoji-food-symbolic',
-        activatable: true
-    });
-    coffeeRow.add_suffix(new Gtk.Image({
-        icon_name: 'adw-external-link-symbolic',
-        valign: Gtk.Align.CENTER,
-        css_classes: ['dim-label']
-    }));
-    coffeeRow.connect('activated', () => {
-        Gio.AppInfo.launch_default_for_uri('https://buymeacoffee.com/narkagni', window.get_display().get_app_launch_context());
-    });
-    group.add(coffeeRow);
-
-    const addCrypto = (coin, icon, address) => {
-        let shortAddress = address;
-        if (address.length > 24) {
-            shortAddress = address.substring(0, 12) + '…' + address.slice(-8);
-        }
-
-        const row = new Adw.ActionRow({
-            title: coin,
-            subtitle: shortAddress,
-            icon_name: icon
-        });
-        const copyBtn = new Gtk.Button({
-            icon_name: 'edit-copy-symbolic',
-            valign: Gtk.Align.CENTER,
-            css_classes: ['flat', 'circular'],
-            tooltip_text: `${_('Copy')} ${coin} ${_('address')}`
-        });
-
-        copyBtn.connect('clicked', () => {
-            window.get_display().get_clipboard().set_content(Gdk.ContentProvider.new_for_value(address));
-            window.add_toast(new Adw.Toast({
-                title: `${coin} ${_('address copied!')}`,
-                timeout: 2
-            }));
-        });
-
-        row.add_suffix(copyBtn);
-        group.add(row);
-    };
-
-    addCrypto('Bitcoin (BTC)', 'security-high-symbolic', '1GSHkxfhYjk1Qe4AQSHg3aRN2jg2GQWAcV');
-    addCrypto('Ethereum (ETH)', 'emblem-shared-symbolic', '0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3');
-    addCrypto('Tether (USDT - TRC20)', 'security-medium-symbolic', 'THnqG9nchLgaf1LzGK3CqdmNpRxw59hs82');
 }

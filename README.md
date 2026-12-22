@@ -216,8 +216,8 @@ Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as
 Use this to try the latest code from GitHub before it reaches extensions.gnome.org.
 
 ```bash
-git clone https://github.com/narkagni/dhruva.git
-cd dhruva
+git clone https://github.com/tare-OS/tare-dock.git
+cd tare-dock
 chmod +x manage.sh
 ./manage.sh install
 ```
@@ -230,7 +230,7 @@ Then restart GNOME Shell so it picks up the extension:
 And enable it:
 
 ```bash
-gnome-extensions enable dhruva@narkagni
+gnome-extensions enable tare-dock@tare-os
 ```
 
 <details>
@@ -238,7 +238,7 @@ gnome-extensions enable dhruva@narkagni
 <br>
 
 ```bash
-cd dhruva
+cd tare-dock
 git pull
 ./manage.sh install
 ```
@@ -252,7 +252,7 @@ Log out and back in afterwards so the new version loads.
 <br>
 
 ```bash
-gnome-extensions uninstall dhruva@narkagni
+gnome-extensions uninstall tare-dock@tare-os
 ```
 
 To also remove all of Dhruva's settings:

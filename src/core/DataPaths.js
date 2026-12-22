@@ -21,7 +21,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 
-const UUID = 'dhruva@narkagni';
+const UUID = 'tare-dock@tare-os';
 const USER_DIRS = ['icon', 'folder_icons', 'blur_bg'];
 const PATH_KEYS = ['custom-grid-icon', 'blur-custom-photo', 'custom-folders', 'app-folders'];
 const LEGACY_CACHE_NAME = 'dhruva-music-art';

@@ -27,6 +27,7 @@ import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
 import WorkspaceFilter from '../../core/WorkspaceFilter.js';
+import { getVisibleMounts } from '../../core/Mounts.js';
 import { applyDynamicStyles } from './DockThemeResolver.js';
 import { minimizeOrder } from '../effects/WindowEffects.js';
 import { setupMagnification } from '../magnifier/Magnifier.js';
@@ -341,7 +342,7 @@ function _computeDesiredState(dockUI) {
     }
 
     if (Settings.showMounts) {
-        const mounts = Gio.VolumeMonitor.get().get_mounts();
+        const mounts = getVisibleMounts(Gio.VolumeMonitor.get());
         for (let i = 0; i < mounts.length; i++) {
             const mount = mounts[i];
             endModuleKeys.push({

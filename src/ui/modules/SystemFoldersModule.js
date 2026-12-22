@@ -21,6 +21,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { getVisibleMounts } from '../../core/Mounts.js';
 import { Settings } from '../../core/SettingsManager.js';
 
 
@@ -56,8 +57,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
     addHomeFolder('show-music', 'folder-music', GLib.UserDirectory.DIRECTORY_MUSIC, _('Music'), 'Music');
 
     if (Settings.showMounts) {
-        const volumeMonitor = Gio.VolumeMonitor.get();
-        const mounts = volumeMonitor.get_mounts();
+        const mounts = getVisibleMounts(Gio.VolumeMonitor.get());
         mounts.forEach((mount, idx) => {
             const name = mount.get_name();
             const uri = mount.get_root().get_uri();

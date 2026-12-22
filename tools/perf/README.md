@@ -31,7 +31,8 @@ starts with the settings a fresh install has (the defaults in
 `schemas/10_tare-dock.gschema.override`), plus whatever the scenario sets.
 
 The scenario is then played with injected pointer and keyboard input
-(`driver.js`) and plain test windows (`window.js`).
+(`driver.js`) and plain test windows (`window.js`). The hot corner is off, so
+parking the pointer in the top-left corner does not open the overview.
 
 ## What the numbers are
 
@@ -61,6 +62,7 @@ cost of the counters themselves and vary from run to run.
 | `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
 | `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
+| `fullscreen-bypass` | two monitors; a fullscreen window on the first, then the pointer rests on that monitor's dock edge and leaves | `gauges / unredirect.blocks`: docks stopping the compositor from showing the window directly, also printed during the run. 0 is right at rest and at the end. With `PERF_SETTINGS="fullscreen-mode=show"` the dock comes up over the window and the middle reading must be 1 |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 

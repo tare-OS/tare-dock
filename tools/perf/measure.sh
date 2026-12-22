@@ -29,6 +29,8 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "${HERE}/../.." && pwd)
 RESULTS_DIR="${PERF_RESULTS_DIR:-${REPO}/perf-results}"
 MONITOR="1920x1080"
+# A scenario's settings_<name> may ask for more monitors, laid out side by side.
+MONITOR_COUNT=1
 WAYLAND_NAME="wl-tare-perf"
 SETTLE_SECONDS=5
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
@@ -48,6 +50,7 @@ SCENARIOS=(
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
+	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
@@ -104,8 +107,9 @@ ext_set() {
 	gsettings --schemadir "${EXT_DIR}/schemas" set "${SCHEMA_ID}" "$1" "$2"
 }
 
+# open_window <title> [fullscreen]
 open_window() {
-	gjs -m "${HERE}/window.js" "$1" >/dev/null 2>&1 &
+	gjs -m "${HERE}/window.js" "$@" >/dev/null 2>&1 &
 	WINDOW_PIDS+=("$!")
 }
 
@@ -284,6 +288,26 @@ scenario_module_launch() {
 	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
 }
 
+settings_fullscreen_bypass() {
+	MONITOR_COUNT=2
+}
+
+# How many docks are stopping the compositor from showing a fullscreen window directly.
+bypass_blocks() {
+	perf_request snapshot | jq '.gauges["unredirect.blocks"].current // 0'
+}
+
+scenario_fullscreen_bypass() {
+	drive home
+	open_window "perf fullscreen" fullscreen
+	sleep 3
+	echo "    docks blocking the bypass, fullscreen window at rest: $(bypass_blocks)"
+	# Rest the pointer on the bottom edge of the fullscreen monitor, where its dock would come up.
+	drive move:960,2000 sleep:2000
+	echo "    docks blocking the bypass, pointer on that monitor's dock edge: $(bypass_blocks)"
+	drive move:0,-600 sleep:2000
+}
+
 # ------------------------------------------------------------------------------
 # Sampling
 # ------------------------------------------------------------------------------
@@ -366,8 +390,11 @@ stop_shell() {
 }
 
 start_shell() {
-	local _
-	gnome-shell --headless --virtual-monitor "${MONITOR}" --wayland-display "${WAYLAND_NAME}" \
+	local _ count monitors=()
+	for ((count = 0; count < MONITOR_COUNT; count++)); do
+		monitors+=(--virtual-monitor "${MONITOR}")
+	done
+	gnome-shell --headless "${monitors[@]}" --wayland-display "${WAYLAND_NAME}" \
 		>"${PERF_WORK}/shell.log" 2>&1 &
 	SHELL_PID=$!
 
@@ -391,6 +418,8 @@ cmd_inside() {
 	gsettings set org.gnome.shell enabled-extensions "['${UUID}']"
 	gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
 	gsettings set org.gnome.desktop.session idle-delay 0
+	# The driver parks the pointer in the top-left corner, which would open the overview.
+	gsettings set org.gnome.desktop.interface enable-hot-corners false
 	if declare -F "settings_${fn}" >/dev/null; then
 		"settings_${fn}"
 	fi

@@ -66,6 +66,21 @@ function scheduleLaunchRenders(dockUI) {
     ));
 }
 
+// Finding the app for a folder asks the file system what the target is, which
+// can take seconds on a network mount or a disk that has to spin up. The
+// blocking call would freeze the whole shell for that long.
+function launchDefaultForUri(uri) {
+    const t0 = Perf.begin('launch.call');
+    Gio.AppInfo.launch_default_for_uri_async(uri, null, null, (_source, result) => {
+        try {
+            Gio.AppInfo.launch_default_for_uri_finish(result);
+        } catch (e) {
+            console.error(`[Dhruva] Could not open ${uri}: ${e.message}`);
+        }
+    });
+    Perf.end('launch.call', t0);
+}
+
 function isWindowForFolder(w, folderPath, folderName) {
     if (!w || w.is_skip_taskbar()) return false;
 
@@ -156,13 +171,7 @@ export function buildModules(dockUI, iconSize) {
                 Main.activateWindow(targetWin);
             }
         } else {
-            const t0 = Perf.begin('launch.sync');
-            try {
-                Gio.AppInfo.launch_default_for_uri(uri, null);
-            } finally {
-                Perf.end('launch.sync', t0);
-            }
-
+            launchDefaultForUri(uri);
             scheduleLaunchRenders(dockUI);
         }
     };

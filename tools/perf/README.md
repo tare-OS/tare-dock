@@ -60,6 +60,7 @@ cost of the counters themselves and vary from run to run.
 | `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
 | `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
+| `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 

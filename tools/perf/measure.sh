@@ -47,6 +47,7 @@ SCENARIOS=(
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
+	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
@@ -261,6 +262,26 @@ scenario_quick_launch() {
 	done
 	close_windows
 	sleep 1
+}
+
+# No pinned apps, so the Trash is the dock's first icon and Super+1 does what a
+# click on it does. Folders open with a stand-in that notes what it was asked to
+# open and exits, so no file manager starts.
+settings_module_launch() {
+	local handler="${XDG_DATA_HOME}/tare-perf-open.sh"
+	gsettings set org.gnome.shell favorite-apps "[]"
+	mkdir -p "${XDG_DATA_HOME}/applications"
+	# shellcheck disable=SC2016
+	printf '#!/bin/sh\necho "$1" >>"%s"\n' "${XDG_RUNTIME_DIR}/tare-perf-opened" >"${handler}"
+	chmod +x "${handler}"
+	printf '[Desktop Entry]\nType=Application\nName=Perf Folder Handler\nExec=%s %%u\nMimeType=inode/directory;\n' "${handler}" \
+		>"${XDG_DATA_HOME}/applications/tare-perf-folders.desktop"
+	printf '[Default Applications]\ninode/directory=tare-perf-folders.desktop\n' >"${XDG_CONFIG_HOME}/mimeapps.list"
+}
+
+scenario_module_launch() {
+	drive key:Super_L+1 sleep:3000
+	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
 }
 
 # ------------------------------------------------------------------------------

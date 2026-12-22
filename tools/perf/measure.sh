@@ -45,6 +45,7 @@ SCENARIOS=(
 	"hover:Pointer sweeps along the dock 8 times: cost per zoom frame, settle animations"
 	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
+	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
@@ -216,6 +217,33 @@ scenario_minimize_none() {
 	for i in {1..5}; do
 		drive key:Super_L+h sleep:800 key:Alt_L+Tab sleep:800
 	done
+	close_windows
+	sleep 1
+}
+
+# No pinned apps, so the first test window is the dock's first icon and Super+1
+# does what a click on that icon does. The shell binds Super+1 too, and which of
+# the two bindings wins differs from one session to the next, so the shell's is
+# switched off.
+settings_dock_toggle() {
+	gsettings set org.gnome.shell favorite-apps "[]"
+	gsettings set org.gnome.shell.keybindings switch-to-application-1 "[]"
+}
+
+scenario_dock_toggle() {
+	# The icon of a window that is open but not focused: raises it.
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	drive key:Super_L+1 sleep:2000
+	close_windows
+	sleep 1
+
+	# The icon of the focused window, then of the minimized one.
+	open_window "perf c"
+	sleep 1
+	drive key:Super_L+1 sleep:1500 key:Super_L+1 sleep:2000
 	close_windows
 	sleep 1
 }

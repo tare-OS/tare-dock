@@ -40,6 +40,7 @@ const UNMIN_EFFECT_NAME = 'we-unminimize-effect';
 const DEFAULT_EFFECT_DURATION_MS = 350;
 const LAUNCH_DURATION_RATIO = 0.4;
 const LAUNCH_MAX_DURATION_MS = 250;
+const PENDING_EXPIRY_MS = 1000;
 
 let _pendingActor = null;
 let _pendingButton = null;
@@ -53,6 +54,7 @@ const WM_SIGNAL_OWNER = {};
 const _animatingActors = [];
 let _effectTimers = null;
 let _effectIdleId = 0;
+let _pendingExpiryId = 0;
 
 let _origShouldAnimate = null;
 let _origCompletedMinimize = null;
@@ -194,6 +196,41 @@ function _clearEffectIdles() {
     }
 }
 
+// Marks the window a dock action is about to minimize or restore, so that its
+// 'minimize' or 'unminimize' signal is handled with that icon. The mark must
+// not outlive the request: while it is set, the shell animates nothing on the
+// window. It is dropped once the signal has been handled, or after
+// PENDING_EXPIRY_MS when no signal came.
+function _setPending(actor, button = null, dockPos = null, isFade = false) {
+    _clearPending();
+    _pendingActor = actor;
+    _pendingButton = button;
+    _pendingDockPos = dockPos;
+    global._dhruvaIsFade = isFade;
+
+    if (_effectTimers) {
+        _pendingExpiryId = _effectTimers.addTimeout(GLib.PRIORITY_DEFAULT, PENDING_EXPIRY_MS, () => {
+            _pendingExpiryId = 0;
+            _clearPending();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+}
+
+function _clearPending() {
+    if (_pendingExpiryId && _effectTimers) _effectTimers.remove(_pendingExpiryId);
+    _pendingExpiryId = 0;
+    _pendingActor = _pendingButton = _pendingDockPos = null;
+    global._dhruvaIsFade = false;
+}
+
+// The signal handlers still read the mark while they run, so they drop it on idle.
+function _releasePendingOnIdle(actor) {
+    _addEffectIdle(() => {
+        if (_pendingActor === actor) _clearPending();
+    });
+}
+
 function _syncActorToWindow(actor) {
     const rect = actor.meta_window.get_buffer_rect();
     if (rect.width <= 0 || rect.height <= 0) return;
@@ -244,14 +281,6 @@ function _resolveEffectTarget(actor) {
     const pendingButton = isPending ? _pendingButton : null;
     const dockPos = isPending ? _pendingDockPos : (_dockUI && _dockUI.dockPosition);
 
-    if (isPending) {
-        _addEffectIdle(() => {
-            if (_pendingActor === actor) {
-                _pendingActor = _pendingButton = _pendingDockPos = null;
-            }
-        });
-    }
-
     const thumbnail = win ? _findThumbnailButton(win) : null;
     const btn = thumbnail || pendingButton || (_dockUI && _dockUI.boxActor && win ? _findDockButtonForWindow(win) : null);
     if (!btn) return null;
@@ -295,7 +324,10 @@ function _patchWm() {
 
     _origShouldAnimate = getWindowAnimationFilter();
     setWindowAnimationFilter(function (actor, types) {
-        if (actor === _pendingActor || actor === _pendingLaunchActor || _animatingActors.includes(actor)) return false;
+        if (actor === _pendingActor || actor === _pendingLaunchActor || _animatingActors.includes(actor)) {
+            if (Perf.enabled) Perf.count('wm.animations.blocked');
+            return false;
+        }
 
         if (actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
             const identity = getWindowIdentity(actor.meta_window, Shell.WindowTracker.get_default());
@@ -368,16 +400,13 @@ export function setupWindowEffects(settings, dockUI) {
         'minimize', (_wm, actor) => {
             if (Perf.enabled) Perf.count('wm.minimize');
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
-            const isFade = actor === _pendingActor && global._dhruvaIsFade;
+            const isPending = actor === _pendingActor;
+            const isFade = isPending && global._dhruvaIsFade;
+            if (isPending) _releasePendingOnIdle(actor);
             _prepareThumbnail(actor, isFade || type !== 'none');
 
             if (isFade) {
                 global._dhruvaIsFade = false;
-
-                const capturedActor = _pendingActor;
-                _addEffectIdle(() => {
-                    if (_pendingActor === capturedActor) _pendingActor = null;
-                });
 
                 _addAnimatingActor(actor);
                 if (actor.remove_all_transitions) actor.remove_all_transitions();
@@ -429,16 +458,14 @@ export function setupWindowEffects(settings, dockUI) {
             if (Perf.enabled) Perf.count('wm.unminimize');
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
 
+            const isPending = actor === _pendingActor;
+            if (isPending) _releasePendingOnIdle(actor);
+
             if (actor.meta_window) _syncActorToWindow(actor);
 
-            if (actor === _pendingActor && global._dhruvaIsFade) {
+            if (isPending && global._dhruvaIsFade) {
                 global._dhruvaIsFade = false;
                 _dropThumbnail(actor);
-
-                const capturedActor = _pendingActor;
-                _addEffectIdle(() => {
-                    if (_pendingActor === capturedActor) _pendingActor = null;
-                });
 
                 _addAnimatingActor(actor);
                 if (actor.remove_all_transitions) actor.remove_all_transitions();
@@ -502,15 +529,13 @@ export function teardownWindowEffects(dockUI) {
         if (_dockUI === dockUI) _dockUI = _docks[0];
     } else {
         global.window_manager.disconnectObject(WM_SIGNAL_OWNER);
+        _clearPending();
         _clearEffectIdles();
 
         _animatingActors.length = 0;
         _hiddenThumbs.clear();
         _minimizeStamps = new WeakMap();
         _minimizeCounter = 0;
-        _pendingActor = null;
-        _pendingButton = null;
-        _pendingDockPos = null;
         _pendingLaunchActor = null;
         _settings = null;
         _dockUI = null;
@@ -519,28 +544,17 @@ export function teardownWindowEffects(dockUI) {
     }
 }
 
+// A window that is already minimized gets no 'minimize' signal, and one that is
+// not minimized gets no 'unminimize' signal, so those are not marked as pending.
 export function animateMinimize(win, btn, dockPosition) {
     const wa = win.get_compositor_private();
-    if (!wa) {
-        win.minimize();
-        return;
-    }
-    _pendingActor = wa;
-    _pendingButton = btn;
-    _pendingDockPos = dockPosition;
+    if (wa && !win.minimized) _setPending(wa, btn, dockPosition);
     win.minimize();
 }
 
 export function animateRestore(win, btn, dockPosition) {
     const wa = win.get_compositor_private();
-    if (!wa) {
-        win.unminimize();
-        win.activate(global.get_current_time());
-        return;
-    }
-    _pendingActor = wa;
-    _pendingButton = btn;
-    _pendingDockPos = dockPosition;
+    if (wa && win.minimized) _setPending(wa, btn, dockPosition);
     win.unminimize();
     win.activate(global.get_current_time());
 }
@@ -568,24 +582,13 @@ export function animateLaunch(win, btn, _dockPosition, iconRect = null) {
 
 export function fadeMinimize(win) {
     const wa = win.get_compositor_private();
-    if (!wa) {
-        win.minimize();
-        return;
-    }
-    _pendingActor = wa;
-    global._dhruvaIsFade = true;
+    if (wa && !win.minimized) _setPending(wa, null, null, true);
     win.minimize();
 }
 
 export function fadeRestore(win) {
     const wa = win.get_compositor_private();
-    if (!wa) {
-        win.unminimize();
-        win.activate(global.get_current_time());
-        return;
-    }
-    _pendingActor = wa;
-    global._dhruvaIsFade = true;
+    if (wa && win.minimized) _setPending(wa, null, null, true);
     win.unminimize();
     win.activate(global.get_current_time());
 }

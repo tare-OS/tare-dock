@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { Perf } from './Perf.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
 
 
@@ -74,6 +75,7 @@ export default class QuickLaunchManager {
         if (this._lastQlDigit === digit && now - this._lastQlTs < DUPLICATE_KEY_WINDOW_MS) return;
         this._lastQlTs = now;
         this._lastQlDigit = digit;
+        if (Perf.enabled) Perf.count('quicklaunch.keys');
 
         this.timers.remove(this._dispatchIdleId);
         this._dispatchIdleId = this.timers.addIdle(GLib.PRIORITY_DEFAULT, () => {
@@ -184,6 +186,7 @@ export default class QuickLaunchManager {
     }
 
     _launchTarget(dock, target) {
+        if (Perf.enabled) Perf.count('quicklaunch.activations');
         dock.actor._lastIconClickTime = Date.now();
         target._activateCallback(1, 0);
     }

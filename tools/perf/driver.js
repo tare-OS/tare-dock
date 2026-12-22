@@ -46,6 +46,7 @@ const KEYSYMS = {
     Tab: 0xff09,
     Escape: 0xff1b,
     h: 0x68,
+    1: 0x31,
 };
 
 const bus = Gio.DBus.session;

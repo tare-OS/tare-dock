@@ -58,6 +58,7 @@ cost of the counters themselves and vary from run to run.
 | `hover` | pointer sweeps along the dock | `per_call / zoom.frame avg us`, `settings.reads per zoom.frame`, `uigroup.scans per zoom.frame`, `alive.checks per zoom.frame` |
 | `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
 | `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
+| `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 

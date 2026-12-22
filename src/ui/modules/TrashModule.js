@@ -55,6 +55,7 @@ export function buildTrashModule(dockUI, createBtn, toggleAppWindow) {
     const btn = createBtn(iconName, _('Recycle Bin'), (button) => toggleAppWindow('trash:///', null, _('Recycle Bin'), button), null);
     btn._isTrash = true;
     btn._modType = 'trash';
+    btn._placeUri = 'trash:///';
     if (btn._delegate && btn._delegate.app) {
         btn._delegate.app.get_id = () => 'dhruva-sys-trash';
     }

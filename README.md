@@ -152,6 +152,7 @@ Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as
 <br>
 
 - App Grid button, clock, Recycle Bin, Show Desktop, Home and other folders, and mounted drives.
+- Right-click a drive to eject, unmount or format it, or the Recycle Bin to empty it or change its settings. Drives, folders and the Recycle Bin also have Properties.
 - <kbd>Super</kbd> + <kbd>1</kbd>–<kbd>9</kbd> opens the first nine apps on the dock.
 - Scroll on the dock to switch workspaces, or on an icon to cycle through its windows.
 - Open a new window with <kbd>Ctrl</kbd> + click or middle click.

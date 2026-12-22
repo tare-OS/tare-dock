@@ -33,6 +33,7 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { createThumbnailScroll } from './WindowThumbnailBuilder.js';
+import { attachPlaceActions, attachTrashSettings } from './PlaceActionsHandler.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { deleteCustomFolderIcon } from '../folder-menu/FolderIconFiles.js';
@@ -327,8 +328,10 @@ export default class AppContextMenu {
         const isTrashModule = (this.app.get_id ? this.app.get_id() : '') === 'dhruva-sys-trash' ||
             Boolean(this.buttonActor && this.buttonActor._isTrash === true);
         if (isTrashModule) {
+            attachTrashSettings(this);
             attachTrashActions(this);
         }
+        if (this.app.is_module) attachPlaceActions(this);
 
         const appInfo = this.app.get_app_info ? this.app.get_app_info() : null;
         const actions = appInfo ? appInfo.list_actions() : [];

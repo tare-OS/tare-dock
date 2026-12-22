@@ -1812,6 +1812,66 @@ msgstr ""
 msgid "Dhruva Settings"
 msgstr ""
 
+#: src/ui/context-menu/PlaceActionsHandler.js:36
+msgid "Eject"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:37
+msgid "Unmount"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:40
+msgid "Safely Remove Drive"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:41
+msgid "Disconnect Drive"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:42
+msgid "Stop Multi-disk Device"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:43
+msgid "Lock Device"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:44
+msgid "Stop"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:49
+#, javascript-format
+msgid "Unable to eject “%s”"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:50
+#, javascript-format
+msgid "Unable to unmount “%s”"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:51
+#, javascript-format
+msgid "Unable to stop “%s”"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+msgid "Unable to launch app"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:119
+msgid "Format…"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:125
+msgid "Trash Settings…"
+msgstr ""
+
+#: src/ui/context-menu/PlaceActionsHandler.js:134
+msgid "Properties"
+msgstr ""
+
 #: src/ui/context-menu/TrashActionsHandler.js:73
 msgid "Empty Trash?"
 msgstr ""

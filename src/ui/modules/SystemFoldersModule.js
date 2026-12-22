@@ -33,6 +33,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
         const homeDir = GLib.get_home_dir();
         const btn = createBtn('user-home', _('Home'), (b) => toggleAppWindow(`file://${homeDir}`, homeDir, _('Home'), b), homeDir);
         btn._modType = 'home';
+        btn._placeUri = Gio.File.new_for_path(homeDir).get_uri();
         if (btn._delegate && btn._delegate.app) btn._delegate.app.get_id = () => 'dhruva-sys-home';
         systemModules.push(btn);
     }
@@ -45,6 +46,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
             const uri = file.get_uri();
             const btn = createBtn(icon, localizedName, (b) => toggleAppWindow(uri, dirPath, localizedName, b), dirPath);
             btn._modType = modName;
+            btn._placeUri = uri;
             if (btn._delegate && btn._delegate.app) btn._delegate.app.get_id = () => `dhruva-sys-${modName}`;
             systemModules.push(btn);
         }
@@ -96,6 +98,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
         const btn = createBtn(fIcon, fName, (b) => toggleAppWindow(uri, fPath, fName, b), fPath);
         btn._customFolderIndex = idx;
         btn._modType = `custom-${idx}`;
+        btn._placeUri = uri;
 
         const cleanName = fName.toLowerCase().replace(/[^a-z0-9]/g, '-');
         const customAppId = `dhruva-sys-custom-${idx}-${cleanName}`;

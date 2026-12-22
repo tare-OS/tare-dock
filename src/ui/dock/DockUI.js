@@ -51,7 +51,7 @@ import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from '.
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
-import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged } from './DockRenderer.js';
+import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
 
 
 const RENDER_DEBOUNCE_MS = 5;
@@ -562,10 +562,13 @@ export default class DockUI {
     }
 
     _refreshForWindows(force) {
-        if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor) && isDockLayoutUnchanged(this)) {
-            this.actor._magTooltipAppId = null;
-            this.updateRunningStatesFast();
-            return;
+        if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor)) {
+            const model = computeDockModel(this);
+            if (isDockLayoutUnchanged(this, model)) {
+                this.actor._magTooltipAppId = null;
+                this.updateRunningStatesFast(model);
+                return;
+            }
         }
         this.queueRender('incremental', force);
     }
@@ -581,9 +584,10 @@ export default class DockUI {
         }));
     }
 
-    updateRunningStatesFast() {
+    // model: the dock model, when the caller has just computed it.
+    updateRunningStatesFast(model = null) {
         if (!isActorAlive(this.boxActor)) return;
-        syncRunningStates(this);
+        syncRunningStates(this, false, model);
         if (!this.actor._isZoomActive) return;
 
         for (const { actor } of this._actorRegistry.values()) {

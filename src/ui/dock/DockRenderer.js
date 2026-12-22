@@ -189,6 +189,13 @@ function extractActorId(c) {
     return null;
 }
 
+// The dock model: what the dock should show right now. Computing it asks every
+// app for its windows, so a caller that needs it for two things in a row
+// computes it once and hands it to both.
+export function computeDockModel(dockUI) {
+    return _computeDesiredState(dockUI);
+}
+
 function _computeDesiredState(dockUI) {
     if (!Perf.enabled) return _computeDesiredStateImpl(dockUI);
     const t0 = Perf.begin('model.compute');
@@ -624,10 +631,10 @@ function _syncOverflowMenu(dockUI, overflowItems) {
     dockUI._overflowKeys = menu.keys;
 }
 
-export function syncRunningStates(dockUI, force = false) {
+export function syncRunningStates(dockUI, force = false, model = null) {
     if (!isActorAlive(dockUI.boxActor)) return;
 
-    const desiredState = _computeDesiredState(dockUI);
+    const desiredState = model || _computeDesiredState(dockUI);
 
     for (let i = 0; i < desiredState.length; i++) {
         const item = desiredState[i];
@@ -646,8 +653,8 @@ export function syncRunningStates(dockUI, force = false) {
     }
 }
 
-export function isDockLayoutUnchanged(dockUI) {
-    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, _computeDesiredState(dockUI));
+export function isDockLayoutUnchanged(dockUI, model = null) {
+    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, model || _computeDesiredState(dockUI));
     return _keysOf(normalItems) === dockUI._currentOrder.join('|') &&
         _keysOf(overflowItems) === dockUI._overflowKeys;
 }
@@ -983,9 +990,10 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
 
     if (mode !== 'full' && dockUI.actor._lastIconClickTime) {
         const elapsed = Date.now() - dockUI.actor._lastIconClickTime;
-        if (elapsed < POST_CLICK_DELAY_MS && isDockLayoutUnchanged(dockUI)) {
+        const model = elapsed < POST_CLICK_DELAY_MS ? _computeDesiredState(dockUI) : null;
+        if (model && isDockLayoutUnchanged(dockUI, model)) {
             dockUI._pendingRender = false;
-            if (dockUI.updateRunningStatesFast) dockUI.updateRunningStatesFast();
+            if (dockUI.updateRunningStatesFast) dockUI.updateRunningStatesFast(model);
 
             if (dockUI._delayedRenderId) {
                 dockUI.registry.remove(dockUI._delayedRenderId);
@@ -1013,6 +1021,7 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
         dockUI._delayedRenderId = 0;
     }
 
+    const t0 = Perf.enabled ? Perf.begin('dock.render') : 0;
     const transition = mode === 'full' ? null : captureDockTransition(dockUI);
     _renderDockFull(dockUI, transition);
     if (transition) dockUI.actor._flipAnimating = true;
@@ -1026,6 +1035,7 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
     if (dockUI.dockManager) dockUI.dockManager.updatePosition();
     _syncMagnifierAndPivots(dockUI);
     if (transition) playDockTransition(dockUI, transition);
+    if (Perf.enabled) Perf.end('dock.render', t0);
 
     dockUI._initialLayoutDone = true;
     dockUI._isRendering = false;

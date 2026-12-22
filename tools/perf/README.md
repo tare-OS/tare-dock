@@ -56,7 +56,7 @@ cost of the counters themselves and vary from run to run.
 | `clock` | clock at the right end of a full-width dock; 10 windows opened and closed | `gauges / clock.live`, `gauges / sources.live` |
 | `pointer-away` | pointer moves far from the dock | `per_call / stage.motion avg us`, `settings.reads per stage.motion` |
 | `hover` | pointer sweeps along the dock | `per_call / zoom.frame avg us`, `settings.reads per zoom.frame`, `uigroup.scans per zoom.frame`, `alive.checks per zoom.frame`, `zoom.values.written` against `zoom.values.kept` |
-| `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
+| `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `timers / dock.render` (time of each full rebuild of the dock), `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
 | `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
 | `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |

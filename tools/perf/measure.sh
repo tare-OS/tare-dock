@@ -46,6 +46,7 @@ SCENARIOS=(
 	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
+	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
@@ -222,12 +223,9 @@ scenario_minimize_none() {
 }
 
 # No pinned apps, so the first test window is the dock's first icon and Super+1
-# does what a click on that icon does. The shell binds Super+1 too, and which of
-# the two bindings wins differs from one session to the next, so the shell's is
-# switched off.
+# does what a click on that icon does.
 settings_dock_toggle() {
 	gsettings set org.gnome.shell favorite-apps "[]"
-	gsettings set org.gnome.shell.keybindings switch-to-application-1 "[]"
 }
 
 scenario_dock_toggle() {
@@ -244,6 +242,23 @@ scenario_dock_toggle() {
 	open_window "perf c"
 	sleep 1
 	drive key:Super_L+1 sleep:1500 key:Super_L+1 sleep:2000
+	close_windows
+	sleep 1
+}
+
+# No pinned apps, so the test window is the dock's first icon and the shell's own
+# Super+1 has nothing to open.
+settings_quick_launch() {
+	gsettings set org.gnome.shell favorite-apps "[]"
+}
+
+scenario_quick_launch() {
+	local i
+	open_window "perf a"
+	sleep 1
+	for i in {1..3}; do
+		drive key:Super_L+1 sleep:1200 key:Super_L+1 sleep:1200
+	done
 	close_windows
 	sleep 1
 }
@@ -403,6 +418,7 @@ cmd_inside() {
 		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
 		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
 		--argjson criticals "$(($(log_count "${GJS_CRITICAL}") - criticals_before))" \
+		--argjson clashes "$(log_count 'Overwriting existing binding')" \
 		--argjson perf "${perf}" '
         def round2: (. * 100 | round) / 100;
         {
@@ -414,7 +430,10 @@ cmd_inside() {
                 pss_kb: $pss,
                 pss_growth_kb: ($pss - $pss_before)
             },
-            log: { js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings },
+            log: {
+                js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings,
+                keybinding_clashes: $clashes
+            },
             counters: $perf.counters,
             timers: $perf.timers,
             gauges: $perf.gauges,

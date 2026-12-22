@@ -17,12 +17,14 @@
 */
 
 
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { clashingBindings } from './KeybindingClash.js';
 import { Perf } from './Perf.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
 
@@ -34,6 +36,14 @@ const QUICK_LAUNCH_KEY_NAMES = [
 ];
 
 const QUICK_LAUNCH_ENABLED_KEY = 'quick-launch-enabled';
+
+// The shell's own shortcuts for its favourite apps, Super+1 to Super+9 by default.
+const SHELL_KEYBINDINGS_SCHEMA = 'org.gnome.shell.keybindings';
+const SHELL_APP_KEY_NAMES = [
+    'switch-to-application-1', 'switch-to-application-2', 'switch-to-application-3',
+    'switch-to-application-4', 'switch-to-application-5', 'switch-to-application-6',
+    'switch-to-application-7', 'switch-to-application-8', 'switch-to-application-9',
+];
 
 const DIGIT_KEYS = [
     Clutter.KEY_1, Clutter.KEY_2, Clutter.KEY_3,
@@ -57,6 +67,8 @@ export default class QuickLaunchManager {
         this._lastQlDigit = 0;
         this._activeBindings = new Set();
         this._superDigits = new Set();
+        this._shellKeys = new Gio.Settings({ schema_id: SHELL_KEYBINDINGS_SCHEMA });
+        this._removedShellBindings = new Set();
 
         this._bindIdleId = this.timers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
             this._bindIdleId = 0;
@@ -64,6 +76,9 @@ export default class QuickLaunchManager {
 
             for (const name of [QUICK_LAUNCH_ENABLED_KEY, ...QUICK_LAUNCH_KEY_NAMES]) {
                 this.settings.connectObject(`changed::${name}`, () => this._sync(), this);
+            }
+            for (const name of SHELL_APP_KEY_NAMES) {
+                this._shellKeys.connectObject(`changed::${name}`, () => this._sync(), this);
             }
             this._sync();
             return GLib.SOURCE_REMOVE;
@@ -126,6 +141,40 @@ export default class QuickLaunchManager {
         }
         this._activeBindings.clear();
         this._superDigits.clear();
+        this._restoreShellBindings();
+    }
+
+    // Only one binding can answer a key, and when two share one Mutter keeps
+    // whichever it happens to index last. So the shell's shortcuts that use our
+    // keys are taken off while ours are active, for this session only: the
+    // user's settings are not touched and _unbind() puts them back.
+    _removeClashingShellBindings(ownAccels) {
+        if (typeof Main.wm._switchToApplication !== 'function') return;
+
+        const shellAccels = {};
+        for (const name of SHELL_APP_KEY_NAMES) shellAccels[name] = this._shellKeys.get_strv(name);
+
+        for (const name of clashingBindings(ownAccels, shellAccels)) {
+            if (!global.display.remove_keybinding(name)) continue;
+            Main.wm.allowKeybinding(name, Shell.ActionMode.NONE);
+            this._removedShellBindings.add(name);
+            if (Perf.enabled) Perf.count('quicklaunch.shell.removed');
+        }
+    }
+
+    // Adds them back the way the shell's window manager added them.
+    _restoreShellBindings() {
+        if (this._removedShellBindings.size === 0) return;
+
+        const shellKeys = new Gio.Settings({ schema_id: SHELL_KEYBINDINGS_SCHEMA });
+        for (const name of this._removedShellBindings) {
+            const action = Main.wm.addKeybinding(name, shellKeys,
+                Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+                Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
+                Main.wm._switchToApplication.bind(Main.wm));
+            if (Perf.enabled && action !== Meta.KeyBindingAction.NONE) Perf.count('quicklaunch.shell.restored');
+        }
+        this._removedShellBindings.clear();
     }
 
     _sync() {
@@ -141,11 +190,14 @@ export default class QuickLaunchManager {
         let modes = Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW;
         if (Shell.ActionMode.POPUP) modes |= Shell.ActionMode.POPUP;
 
+        const accelsByName = QUICK_LAUNCH_KEY_NAMES.map(name => this.settings.get_strv(name));
+        this._removeClashingShellBindings(accelsByName.flat());
+
         for (let i = 0; i < 9; i++) {
             const name = QUICK_LAUNCH_KEY_NAMES[i];
             const digit = i + 1;
 
-            const accels = this.settings.get_strv(name);
+            const accels = accelsByName[i];
             if (accels.length === 0) continue;
 
             Main.wm.addKeybinding(name, this.settings, flags, modes, () => this._dispatchDigit(digit));
@@ -226,9 +278,11 @@ export default class QuickLaunchManager {
         this.timers.destroy();
 
         this.settings.disconnectObject(this);
+        this._shellKeys.disconnectObject(this);
         this._unbind();
 
         this.settings = null;
+        this._shellKeys = null;
         this.getTargetDock = null;
     }
 }

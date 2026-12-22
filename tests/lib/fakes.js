@@ -22,6 +22,7 @@ import GObject from 'gi://GObject';
 
 
 const SCHEMA_FILE = 'org.gnome.shell.extensions.tare-dock.gschema.xml';
+const OVERRIDE_FILE = '10_tare-dock.gschema.override';
 const TYPE_BY_METHOD = {
     boolean: 'b',
     int: 'i',
@@ -43,6 +44,34 @@ export function readSchemaKeys() {
     for (const match of xml.matchAll(/<key name="([^"]+)" type="([^"]+)"/g))
         keys.set(match[1], match[2]);
     return keys;
+}
+
+function parseValue(type, text) {
+    return GLib.Variant.parse(new GLib.VariantType(type), text.trim(), null, null).recursiveUnpack();
+}
+
+// The defaults a fresh install gets: the schema's own, then the override file on top.
+export function readShippedDefaults() {
+    const types = readSchemaKeys();
+    const read = name => new TextDecoder().decode(GLib.file_get_contents(projectPath('schemas', name))[1]);
+    const defaults = new Map();
+
+    for (const [, key, body] of read(SCHEMA_FILE).matchAll(/<key name="([^"]+)" type="[^"]+">([\s\S]*?)<\/key>/g)) {
+        const text = body.match(/<default>([\s\S]*?)<\/default>/)[1]
+            .replace(/^\s*<!\[CDATA\[([\s\S]*)\]\]>\s*$/, '$1')
+            .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+        defaults.set(key, parseValue(types.get(key), text));
+    }
+
+    const overridden = new Set();
+    for (const line of read(OVERRIDE_FILE).split('\n')) {
+        const match = line.match(/^([a-z0-9-]+)=(.*)$/);
+        if (!match) continue;
+        if (!types.has(match[1])) throw new Error(`${OVERRIDE_FILE}: key '${match[1]}' is not in the schema`);
+        defaults.set(match[1], parseValue(types.get(match[1]), match[2]));
+        overridden.add(match[1]);
+    }
+    return { defaults, overridden };
 }
 
 export function createFakeSettings(values = {}) {

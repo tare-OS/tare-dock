@@ -55,6 +55,29 @@ export const PRESET_BASE = {
 
 export const presetList = (translate = s => s) => [
     {
+        // The look a fresh install starts with: schemas/10_tare-dock.gschema.override sets the same values.
+        id: 'tare',
+        name: translate('Tare'),
+        description: translate('The tare-OS look: a blurred dock with a gentle zoom, window previews and the Music Pill'),
+        values: {
+            'dynamic-panel': true,
+            'icon-size': 46,
+            'dock-margin': 6,
+            'border-radius': 33,
+            'dock-theme': 'ash',
+            'blur-enabled': true,
+            'indicator-glow': true,
+            'hover-zoom': true,
+            'hover-zoom-factor': 1.4,
+            'click-effect': 'bounce',
+            'minimize-effect': 'magic-lamp',
+            'hide-mode': 'intelligent',
+            'show-apps-preview': true,
+            'grid-button-position': 'END',
+            'show-music-pill': true,
+        },
+    },
+    {
         id: 'fresh',
         name: translate('Fresh Start'),
         description: translate('A plain dock with only running dots. Set it up your own way'),

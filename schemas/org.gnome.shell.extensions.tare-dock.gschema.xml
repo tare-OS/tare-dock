@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.dhruva" path="/org/gnome/shell/extensions/dhruva/">
+  <schema id="org.gnome.shell.extensions.tare-dock" path="/org/gnome/shell/extensions/tare-dock/">
 
     <key name="settings-version" type="s">
       <default>''</default>

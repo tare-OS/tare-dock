@@ -258,7 +258,7 @@ gnome-extensions uninstall tare-dock@tare-os
 To also remove all of Dhruva's settings:
 
 ```bash
-dconf reset -f /org/gnome/shell/extensions/dhruva/
+dconf reset -f /org/gnome/shell/extensions/tare-dock/
 ```
 
 </details>

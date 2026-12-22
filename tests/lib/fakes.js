@@ -21,7 +21,7 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 
 
-const SCHEMA_FILE = 'org.gnome.shell.extensions.dhruva.gschema.xml';
+const SCHEMA_FILE = 'org.gnome.shell.extensions.tare-dock.gschema.xml';
 const TYPE_BY_METHOD = {
     boolean: 'b',
     int: 'i',

@@ -18,6 +18,7 @@
 
 
 import GObject from 'gi://GObject';
+import { Perf } from './Perf.js';
 
 
 let disposedActors = null;
@@ -39,6 +40,7 @@ export function isActorAlive(actor) {
     const disposed = getDisposedActors();
     if (!actor || disposed.has(actor)) return false;
 
+    if (Perf.enabled) Perf.count('alive.checks');
     const str = GObject.Object.prototype.toString.call(actor);
     if (!str || str.includes('DISPOSED') || str.includes('finalized') || str.includes('disposed')) {
         disposed.add(actor);

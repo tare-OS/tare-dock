@@ -22,6 +22,7 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import * as RemoteSearch from 'resource:///org/gnome/shell/ui/remoteSearch.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Perf } from '../../core/Perf.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_contents_async', 'load_contents_finish');
@@ -300,10 +301,12 @@ export class StartMenuData {
         const now = GLib.get_monotonic_time();
         if (!this._indexPromise || now - this._indexTime > INDEX_TTL_US) {
             this._indexTime = now;
+            if (Perf.enabled) Perf.count('startmenu.index.runs');
             const files = [];
             this._indexPromise = this._scan(Gio.File.new_for_path(GLib.get_home_dir()), INDEX_DEPTH, files)
                 .then(() => {
                     this._indexedFiles = files;
+                    if (Perf.enabled) Perf.count('startmenu.index.files', files.length);
                 })
                 .catch(() => { });
         }

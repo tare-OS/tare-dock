@@ -20,9 +20,11 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { resetMagnification } from './MagnifierReset.js';
+import { Perf } from '../../core/Perf.js';
 
 
 export function isContextMenuOpen() {
+    if (Perf.enabled) Perf.count('uigroup.scans');
     const children = Main.layoutManager.uiGroup.get_children();
     for (let i = 0; i < children.length; i++) {
         const child = children[i];
@@ -35,6 +37,7 @@ export function isContextMenuOpen() {
 }
 
 export function isStartMenuOpen() {
+    if (Perf.enabled) Perf.count('uigroup.scans');
     const children = Main.layoutManager.uiGroup.get_children();
     for (let i = 0; i < children.length; i++) {
         const child = children[i];

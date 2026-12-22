@@ -1,0 +1,84 @@
+# Measuring what the dock costs
+
+`measure.sh` runs one scenario at a time against the working tree and saves the
+numbers, so a change can be judged by a before and an after.
+
+```
+./manage.sh perf list
+./manage.sh perf run <scenario> [label]
+./manage.sh perf compare <scenario> <before-label> <after-label>
+```
+
+A typical round for one fix:
+
+```
+./manage.sh perf run idle baseline     # before the change
+# ...make the change...
+./manage.sh perf run idle fix          # after
+./manage.sh perf compare idle baseline fix
+```
+
+Results are written to `perf-results/<scenario>/<label>.json`, which git
+ignores. Without a label the short commit hash is used, with `-dirty` added
+when there are uncommitted changes.
+
+## How a run works
+
+`run` copies the working tree to a temporary folder and loads it in a headless
+GNOME Shell that has its own D-Bus session, settings, home and runtime folders.
+Your own session is not touched and you do not need to log out. The shell
+starts with the settings a fresh install has (the defaults in
+`schemas/10_tare-dock.gschema.override`), plus whatever the scenario sets.
+
+The scenario is then played with injected pointer and keyboard input
+(`driver.js`) and plain test windows (`window.js`).
+
+## What the numbers are
+
+| Group | Source | Notes |
+|---|---|---|
+| `process` | `/proc` of the shell | CPU time, main-thread wake-ups, memory. Depends on the machine and on what else is running. |
+| `log` | the shell's output | JavaScript errors and window-manager "accounting" warnings during the scenario. |
+| `counters`, `timers`, `gauges` | the extension itself (`src/core/Perf.js`) | Exact counts. The same code gives the same counts on any machine. |
+| `per_call` | derived | Average time of each timed section, and counts per call of that section. |
+
+A counter written as `zoom.frame>settings.reads` is the part of
+`settings.reads` that happened inside the timed section `zoom.frame`.
+
+Prefer the counts when judging a change. Times in microseconds include the
+cost of the counters themselves and vary from run to run.
+
+## Scenarios
+
+| Scenario | What it does | What to read |
+|---|---|---|
+| `idle` | nothing, for 60 seconds | `timeouts.fired`, `process / main_thread_wakeups`, `process / cpu_ms` |
+| `clock` | clock at the right end of a full-width dock; 10 windows opened and closed | `gauges / clock.live`, `gauges / sources.live` |
+| `pointer-away` | pointer moves far from the dock | `per_call / stage.motion avg us`, `settings.reads per stage.motion` |
+| `hover` | pointer sweeps along the dock | `per_call / zoom.frame avg us`, `settings.reads per zoom.frame`, `uigroup.scans per zoom.frame`, `alive.checks per zoom.frame` |
+| `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
+| `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
+
+`PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
+where results are saved.
+
+## Adding a scenario
+
+In `measure.sh`, add a line to `SCENARIOS` and a function `scenario_<name>`
+(dashes in the name become underscores). An optional `settings_<name>` runs
+before the shell starts and can change settings with `ext_set <key> <value>`.
+
+To count something new, call `Perf.count`, `Perf.gauge` or
+`Perf.begin`/`Perf.end` in the extension, guarded by `if (Perf.enabled)` on hot
+paths.
+
+## Limits
+
+- Memory (`pss_kb`) is still falling from start-up when a scenario begins, so
+  it is not a usable before/after number yet.
+- The headless shell has one 1920x1080 monitor, no media player, no network
+  share and an empty home folder. Scenarios that need those do not exist yet.
+- The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
+  When they are on, the extension answers requests written to
+  `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written
+  otherwise.

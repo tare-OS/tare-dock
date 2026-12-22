@@ -26,6 +26,7 @@ import { isDynamicPanelLayout, isFullBarLayout, isPanelOrFullWidth } from '../..
 import { isActorAlive, hexToRgba } from '../../core/Utils.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
 import { calculateScale, calculatePivot, calculateBackgroundBounds } from './DockGeometryCalculator.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const DEFAULT_BOX_SIZE = 10;
@@ -92,6 +93,7 @@ function _syncPanelSeparator(dockUI, isVertical, boxX, boxY, boxW, boxH) {
 }
 
 function _settleBackgroundAfterReset(dockUI, x, y, width, height) {
+    if (Perf.enabled) Perf.count('bg.settle.eases');
     const bg = dockUI.bgActor;
     const syncBlur = () => {
         if (dockUI._syncBlurGeometry) dockUI._syncBlurGeometry();

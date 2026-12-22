@@ -16,6 +16,8 @@
 * along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { Perf } from './Perf.js';
+
 
 const BOOLEAN = {
     read: (settings, key) => settings.get_boolean(key),
@@ -193,6 +195,7 @@ export const Settings = {
 for (const [name, [codec, key]] of Object.entries(KEYS)) {
     Object.defineProperty(Settings, name, {
         get() {
+            if (Perf.enabled) Perf.count('settings.reads');
             return this._settings ? codec.read(this._settings, key) : codec.empty();
         },
         set(value) {

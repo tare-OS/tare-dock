@@ -45,6 +45,7 @@ import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { getIndicatorProps, filterActiveWindows } from '../dock/DockRenderer.js';
 import { buildDesktopButtonModule, toggleDesktop } from './DesktopButtonModule.js';
 import { createIndicatorBox, attachHoverBackground, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const EMOJI_TEXTURE_SIZE = 128;
@@ -155,7 +156,12 @@ export function buildModules(dockUI, iconSize) {
                 Main.activateWindow(targetWin);
             }
         } else {
-            Gio.AppInfo.launch_default_for_uri(uri, null);
+            const t0 = Perf.begin('launch.sync');
+            try {
+                Gio.AppInfo.launch_default_for_uri(uri, null);
+            } finally {
+                Perf.end('launch.sync', t0);
+            }
 
             scheduleLaunchRenders(dockUI);
         }
@@ -230,6 +236,7 @@ export function buildModules(dockUI, iconSize) {
         appBox.set_pivot_point(0.5, 0.5);
 
         const getMatchingWindows = () => {
+            if (Perf.enabled) Perf.count('module.window.scans');
             let wins = [];
             const nWorkspaces = global.workspace_manager.get_n_workspaces();
 

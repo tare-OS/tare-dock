@@ -26,6 +26,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { Settings } from '../../core/SettingsManager.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const CLOCK_TICK_INTERVAL_MS = 1000;
@@ -126,6 +127,7 @@ export function buildClockModule(dockUI) {
         clockBtn._timeoutId = 0;
     }
     clockBtn._timeoutId = clockBtn.timers.addTimeout(GLib.PRIORITY_DEFAULT, CLOCK_TICK_INTERVAL_MS, updateClock);
+    if (Perf.enabled) Perf.gauge('clock.live', 1);
     
     clockBtn.connectObject('destroy', () => {
         if (clockBtn._timeoutId) {
@@ -133,6 +135,7 @@ export function buildClockModule(dockUI) {
             clockBtn._timeoutId = 0;
         }
         clockBtn.timers.destroy();
+        if (Perf.enabled) Perf.gauge('clock.live', -1);
     }, clockBtn);
 
     return clockBtn;

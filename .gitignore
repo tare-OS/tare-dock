@@ -26,3 +26,6 @@ __pycache__/
 *.bak
 *.swp
 *.swo
+
+# Performance measurements (tools/perf/measure.sh)
+perf-results/

@@ -22,6 +22,7 @@ import Clutter from 'gi://Clutter';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const DEFAULT_HOVER_DURATION_MS = 200;
@@ -322,6 +323,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
 
         if (isIndicatorActive) {
             const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
+            if (Perf.enabled) Perf.count('indicator.rebuilds');
             const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, compactExpanded, isFocused);
             appBox.add_child(dotBox);
             btn._indicatorActor = dotBox;

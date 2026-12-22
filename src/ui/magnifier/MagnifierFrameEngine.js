@@ -34,6 +34,7 @@ import { setEdgePivot, counterScaleIndicator, setCrispIconHiRes } from '../dock/
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
 import { getDockButtons, getFixedSlots, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
 import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const FLIP_DURATION = 300;
@@ -188,6 +189,19 @@ export function cancelMagnifierMotion(dockActor) {
 }
 
 export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now = null) {
+    if (!Perf.enabled) {
+        _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now);
+        return;
+    }
+    const t0 = Perf.begin('zoom.frame');
+    try {
+        _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now);
+    } finally {
+        Perf.end('zoom.frame', t0);
+    }
+}
+
+function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
     if (!isActorAlive(dockActor) || dockActor._isAutohiding || !dockActor.visible || dockActor._suppressZoom) {
         hideTooltip(dockActor);
         return;

@@ -38,6 +38,7 @@ import { KaraokeLyricsWidget } from './music/KaraokeLyricsWidget.js';
 import { extractColorsFromPixbuf } from './music/MusicColorExtractor.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Utils.js';
+import { Perf } from '../../core/Perf.js';
 
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
@@ -992,6 +993,7 @@ export const MusicPill = GObject.registerClass(
 
             if (await fileExists(file, this._cancellable)) return filePath;
 
+            if (Perf.enabled) Perf.count('art.http');
             const msg = Soup.Message.new('GET', url);
 
             try {

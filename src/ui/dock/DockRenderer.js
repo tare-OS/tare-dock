@@ -42,6 +42,7 @@ import { resetMagnification, teardownMagnification } from '../magnifier/Magnifie
 import { isActorAlive, markActorDisposed, extractIconDominantColor } from '../../core/Utils.js';
 import { captureDockTransition, releaseRemovedItems, playDockTransition } from './DockTransitions.js';
 import { createSeparator, separatorPrefix, buildAppButton, buildFolderButton } from './DockItemBuilder.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const POST_CLICK_DELAY_MS = 860;
@@ -189,6 +190,16 @@ function extractActorId(c) {
 }
 
 function _computeDesiredState(dockUI) {
+    if (!Perf.enabled) return _computeDesiredStateImpl(dockUI);
+    const t0 = Perf.begin('model.compute');
+    try {
+        return _computeDesiredStateImpl(dockUI);
+    } finally {
+        Perf.end('model.compute', t0);
+    }
+}
+
+function _computeDesiredStateImpl(dockUI) {
     const isPanelOrFull = isPanelOrFullWidth();
     const isVerticalDock = _isVerticalDock(dockUI);
     const showClock = Settings.showClock && !dockUI.isOverviewActive;
@@ -772,6 +783,7 @@ function _buildItemActor(dockUI, item, iconSize, isVerticalDock, modsContext) {
 }
 
 function _renderDockFull(dockUI, transition) {
+    if (Perf.enabled) Perf.count('dock.renders');
     const { normalItems, overflowItems } = _partitionForOverflow(dockUI, _computeDesiredState(dockUI));
     if (transition) releaseRemovedItems(dockUI, transition, new Set(normalItems.map(item => item.key)));
     dockUI._draggedOutKey = null;

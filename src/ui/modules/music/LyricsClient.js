@@ -22,6 +22,7 @@ import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 
 import { userCacheDir, lyricsCachePath } from '../../../core/DataPaths.js';
+import { Perf } from '../../../core/Perf.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_bytes_async', 'load_bytes_finish');
@@ -132,6 +133,7 @@ export class LyricsClient {
     }
 
     async _fetchJson(url) {
+        if (Perf.enabled) Perf.count('lyrics.http');
         const msg = Soup.Message.new('GET', url);
         const bytes = await this._httpSession.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
         if (!this._cancellable || msg.status_code !== 200) return null;

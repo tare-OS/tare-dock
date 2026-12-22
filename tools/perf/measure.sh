@@ -1,0 +1,467 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Measures what the dock costs, one scenario at a time.
+#
+#   tools/perf/measure.sh list
+#   tools/perf/measure.sh run <scenario> [label]
+#   tools/perf/measure.sh compare <scenario> <before-label> <after-label>
+#
+# "run" copies the working tree into a temporary folder and loads it in a
+# headless GNOME Shell with its own D-Bus session, settings, home and runtime
+# folders, so the desktop you are working in is never touched and no log-out is
+# needed. It plays the scenario with injected input, then writes
+#   perf-results/<scenario>/<label>.json
+# The label defaults to the short commit hash, plus "-dirty" when the working
+# tree has uncommitted changes.
+#
+# Each result holds three kinds of numbers:
+#   process   CPU time, main-thread wake-ups and memory of the shell, from /proc
+#   log       errors and window-manager warnings the shell printed
+#   counters, timers, gauges
+#             what the extension counted itself (src/core/Perf.js); these are
+#             exact and do not depend on how busy the machine is
+#
+# Needs: gnome-shell, dbus-run-session, gsettings, glib-compile-schemas, gjs, jq
+# ==============================================================================
+set -euo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "${HERE}/../.." && pwd)
+RESULTS_DIR="${PERF_RESULTS_DIR:-${REPO}/perf-results}"
+MONITOR="1920x1080"
+WAYLAND_NAME="wl-tare-perf"
+SETTLE_SECONDS=5
+IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
+
+# Top-level names that are not part of the running extension.
+NOT_STAGED=(tests docs po media tools perf-results node_modules "*.zip" "*.md" manage.sh LICENSE)
+
+SCENARIOS=(
+	"idle:Nothing happens for ${IDLE_SECONDS} seconds: timer wake-ups, CPU and memory at rest"
+	"clock:Clock at the right end of a full-width dock, 10 windows opened and closed: clock widgets and timers left alive"
+	"pointer-away:Pointer moves 1200 steps far from the dock: cost per motion event"
+	"hover:Pointer sweeps along the dock 8 times: cost per zoom frame, settle animations"
+	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
+	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
+)
+
+SHELL_PID=""
+WINDOW_PIDS=()
+
+die() {
+	echo "Error: $*" >&2
+	exit 1
+}
+
+scenario_names() {
+	local entry
+	for entry in "${SCENARIOS[@]}"; do
+		echo "${entry%%:*}"
+	done
+}
+
+is_scenario() {
+	local name
+	for name in $(scenario_names); do
+		[ "${name}" = "$1" ] && return 0
+	done
+	return 1
+}
+
+require_tools() {
+	local tool
+	for tool in gnome-shell dbus-run-session gsettings glib-compile-schemas gjs jq; do
+		command -v "${tool}" >/dev/null 2>&1 || die "${tool} is required."
+	done
+}
+
+default_label() {
+	local label
+	label=$(git -C "${REPO}" rev-parse --short HEAD 2>/dev/null || echo "worktree")
+	if [ -n "$(git -C "${REPO}" status --porcelain 2>/dev/null)" ]; then
+		label="${label}-dirty"
+	fi
+	echo "${label}"
+}
+
+# ------------------------------------------------------------------------------
+# Scenarios. Each one is a function named scenario_<name> (dashes as
+# underscores); an optional settings_<name> runs before the shell starts.
+# ------------------------------------------------------------------------------
+
+drive() {
+	gjs -m "${HERE}/driver.js" "$@"
+}
+
+ext_set() {
+	gsettings --schemadir "${EXT_DIR}/schemas" set "${SCHEMA_ID}" "$1" "$2"
+}
+
+open_window() {
+	gjs -m "${HERE}/window.js" "$1" >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+}
+
+close_windows() {
+	local pid
+	for pid in "${WINDOW_PIDS[@]}"; do
+		kill "${pid}" 2>/dev/null || true
+		wait "${pid}" 2>/dev/null || true
+	done
+	WINDOW_PIDS=()
+}
+
+scenario_idle() {
+	sleep "${IDLE_SECONDS}"
+}
+
+settings_clock() {
+	ext_set show-clock true
+	ext_set full-width true
+	ext_set clock-position RIGHT_END
+}
+
+scenario_clock() {
+	local i
+	for i in {1..10}; do
+		open_window "perf ${i}"
+		sleep 1
+		close_windows
+		sleep 1
+	done
+	sleep 10
+}
+
+scenario_pointer_away() {
+	local i
+	drive home move:300,200
+	for i in {1..10}; do
+		drive sweep:1200,0,60,8 sweep:-1200,0,60,8
+	done
+}
+
+scenario_hover() {
+	local i
+	drive home move:660,1045 sleep:300
+	for i in {1..4}; do
+		drive sweep:600,0,80,10 sweep:-600,0,80,10
+	done
+	drive move:0,-600 sleep:1500
+}
+
+scenario_windows() {
+	local i
+	for i in {1..10}; do
+		open_window "perf ${i}"
+		sleep 1
+		close_windows
+		sleep 1
+	done
+
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	for i in {1..10}; do
+		drive key:Alt_L+Tab sleep:400
+	done
+	for i in {1..5}; do
+		drive key:Super_L+h sleep:800 key:Alt_L+Tab sleep:800
+	done
+	close_windows
+	sleep 1
+}
+
+settings_minimize_none() {
+	ext_set minimize-effect none
+}
+
+scenario_minimize_none() {
+	local i
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	for i in {1..5}; do
+		drive key:Super_L+h sleep:800 key:Alt_L+Tab sleep:800
+	done
+	close_windows
+	sleep 1
+}
+
+# ------------------------------------------------------------------------------
+# Sampling
+# ------------------------------------------------------------------------------
+
+# Prints the value of "<key>: <value> ..." from a /proc file.
+proc_field() {
+	local key="$1" file="$2" name value _
+	while read -r name value _; do
+		if [ "${name}" = "${key}:" ]; then
+			echo "${value}"
+			return 0
+		fi
+	done <"${file}"
+	echo 0
+}
+
+# CPU time of the whole process in milliseconds.
+proc_cpu_ms() {
+	local stat fields
+	stat=$(<"/proc/${SHELL_PID}/stat")
+	read -r -a fields <<<"${stat##*) }"
+	echo $(((fields[11] + fields[12]) * 1000 / $(getconf CLK_TCK)))
+}
+
+# The JavaScript main loop runs on the main thread, so its voluntary context
+# switches are a count of how often the shell woke up.
+proc_wakeups() {
+	proc_field voluntary_ctxt_switches "/proc/${SHELL_PID}/status"
+}
+
+proc_pss_kb() {
+	proc_field Pss "/proc/${SHELL_PID}/smaps_rollup"
+}
+
+log_count() {
+	grep -c -E "$1" "${PERF_WORK}/shell.log" || true
+}
+
+# Asks the extension for its counters: "reset" starts a new window, "snapshot" reads it.
+perf_request() {
+	local command="$1" dir="${XDG_RUNTIME_DIR}/tare-dock-perf" id="$$-${RANDOM}${RANDOM}" _
+	printf '%s %s\n' "${id}" "${command}" >"${dir}/request"
+	for _ in {1..50}; do
+		if [ -f "${dir}/reply" ] && [ "$(jq -r '.id' "${dir}/reply" 2>/dev/null)" = "${id}" ]; then
+			cat "${dir}/reply"
+			return 0
+		fi
+		sleep 0.1
+	done
+	die "the extension did not answer; see ${PERF_WORK}/shell.log"
+}
+
+# ------------------------------------------------------------------------------
+# The isolated session
+# ------------------------------------------------------------------------------
+
+stage_extension() {
+	local target="$1" entry pattern skip
+	mkdir -p "${target}"
+	for entry in "${REPO}"/*; do
+		skip=0
+		for pattern in "${NOT_STAGED[@]}"; do
+			# shellcheck disable=SC2254
+			case "$(basename "${entry}")" in
+			${pattern}) skip=1 ;;
+			esac
+		done
+		[ "${skip}" -eq 1 ] || cp -R "${entry}" "${target}/"
+	done
+	glib-compile-schemas "${target}/schemas"
+}
+
+stop_shell() {
+	close_windows
+	if [ -n "${SHELL_PID}" ]; then
+		kill "${SHELL_PID}" 2>/dev/null || true
+		wait "${SHELL_PID}" 2>/dev/null || true
+		SHELL_PID=""
+	fi
+}
+
+start_shell() {
+	local _
+	gnome-shell --headless --virtual-monitor "${MONITOR}" --wayland-display "${WAYLAND_NAME}" \
+		>"${PERF_WORK}/shell.log" 2>&1 &
+	SHELL_PID=$!
+
+	for _ in {1..150}; do
+		kill -0 "${SHELL_PID}" 2>/dev/null || die "GNOME Shell exited; see ${PERF_WORK}/shell.log"
+		if grep -q 'GNOME Shell started' "${PERF_WORK}/shell.log" &&
+			[ -d "${XDG_RUNTIME_DIR}/tare-dock-perf" ]; then
+			return 0
+		fi
+		sleep 0.2
+	done
+	die "the extension did not start; see ${PERF_WORK}/shell.log"
+}
+
+# Runs inside the isolated D-Bus session that cmd_run sets up.
+cmd_inside() {
+	local scenario="$1" label="$2" out="$3"
+	local fn="${scenario//-/_}"
+
+	gsettings set org.gnome.shell disable-user-extensions false
+	gsettings set org.gnome.shell enabled-extensions "['${UUID}']"
+	gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
+	gsettings set org.gnome.desktop.session idle-delay 0
+	if declare -F "settings_${fn}" >/dev/null; then
+		"settings_${fn}"
+	fi
+
+	trap stop_shell EXIT
+	start_shell
+	export WAYLAND_DISPLAY="${WAYLAND_NAME}" GDK_BACKEND=wayland
+
+	# The shell starts in the overview; leave it and let the dock settle.
+	drive key:Escape
+	sleep "${SETTLE_SECONDS}"
+
+	local cpu_before wakeups_before pss_before errors_before warnings_before started
+	perf_request reset >/dev/null
+	cpu_before=$(proc_cpu_ms)
+	wakeups_before=$(proc_wakeups)
+	pss_before=$(proc_pss_kb)
+	errors_before=$(log_count 'JS ERROR')
+	warnings_before=$(log_count 'accounting')
+	started=${EPOCHREALTIME/,/.}
+
+	echo "--> Running scenario '${scenario}'..."
+	"scenario_${fn}"
+
+	local seconds perf
+	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
+	perf=$(perf_request snapshot)
+
+	jq -n \
+		--arg scenario "${scenario}" \
+		--arg label "${label}" \
+		--arg commit "$(git -C "${REPO}" rev-parse HEAD 2>/dev/null || true)" \
+		--arg shell "$(gnome-shell --version)" \
+		--arg date "$(date -Is)" \
+		--argjson seconds "${seconds}" \
+		--argjson cpu "$(($(proc_cpu_ms) - cpu_before))" \
+		--argjson wakeups "$(($(proc_wakeups) - wakeups_before))" \
+		--argjson pss "$(proc_pss_kb)" \
+		--argjson pss_before "${pss_before}" \
+		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
+		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
+		--argjson perf "${perf}" '
+        def round2: (. * 100 | round) / 100;
+        {
+            scenario: $scenario, label: $label, commit: $commit, shell: $shell, date: $date,
+            seconds: ($seconds | round2),
+            process: {
+                cpu_ms: $cpu,
+                main_thread_wakeups: $wakeups,
+                pss_kb: $pss,
+                pss_growth_kb: ($pss - $pss_before)
+            },
+            log: { js_errors: $errors, wm_accounting_warnings: $warnings },
+            counters: $perf.counters,
+            timers: $perf.timers,
+            gauges: $perf.gauges,
+            per_call: (
+                ($perf.timers | with_entries(
+                    .key += " avg us"
+                    | .value = (if .value.calls > 0 then (.value.totalUs / .value.calls | round2) else 0 end)))
+                + ($perf.counters | with_entries(
+                    select(.key | test("^[^>]+>[^>]+$"))
+                    | (.key | split(">")) as [$section, $name]
+                    | select(($perf.timers[$section].calls // 0) > 0)
+                    | .key = "\($name) per \($section)"
+                    | .value = (.value / $perf.timers[$section].calls | round2)))
+            )
+        }' >"${out}"
+}
+
+# ------------------------------------------------------------------------------
+# Commands
+# ------------------------------------------------------------------------------
+
+# shellcheck disable=SC2016
+FLATTEN='def flat: [paths(type == "number") as $p | { key: ($p | map(tostring) | join(" / ")), value: getpath($p) }];'
+
+print_table() {
+	if command -v column >/dev/null 2>&1; then
+		column -t -s $'\t'
+	else
+		cat
+	fi
+}
+
+cmd_list() {
+	local entry
+	for entry in "${SCENARIOS[@]}"; do
+		printf '%s\t%s\n' "${entry%%:*}" "${entry#*:}"
+	done | print_table
+}
+
+cmd_run() {
+	local scenario="${1:-}" label="${2:-}"
+	[ -n "${scenario}" ] || die "which scenario? Try: $0 list"
+	is_scenario "${scenario}" || die "unknown scenario '${scenario}'. Try: $0 list"
+	require_tools
+	[ -n "${label}" ] || label=$(default_label)
+
+	local work out
+	work=$(mktemp -d "${TMPDIR:-/tmp}/tare-dock-perf.XXXXXX")
+	# shellcheck disable=SC2064
+	trap "rm -rf '${work}'" EXIT
+	mkdir -p "${work}/home" "${work}/config" "${work}/cache" "${work}/run" "${RESULTS_DIR}/${scenario}"
+	chmod 700 "${work}/run"
+	out="${RESULTS_DIR}/${scenario}/${label}.json"
+
+	echo "--> Staging the working tree and starting an isolated headless GNOME Shell..."
+	stage_extension "${work}/data/gnome-shell/extensions/${UUID}"
+
+	if ! env -u WAYLAND_DISPLAY -u DISPLAY \
+		HOME="${work}/home" \
+		XDG_DATA_HOME="${work}/data" \
+		XDG_CONFIG_HOME="${work}/config" \
+		XDG_CACHE_HOME="${work}/cache" \
+		XDG_RUNTIME_DIR="${work}/run" \
+		TARE_DOCK_PERF=1 \
+		PERF_WORK="${work}" \
+		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
+		echo "--- last lines of the shell log ---" >&2
+		tail -n 20 "${work}/shell.log" >&2 || true
+		die "the scenario did not complete."
+	fi
+
+	echo "--> Saved ${out#"${REPO}"/}"
+	jq -r "${FLATTEN}"' flat[] | [.key, .value] | @tsv' "${out}" | print_table
+}
+
+cmd_compare() {
+	local scenario="${1:-}" before="${2:-}" after="${3:-}"
+	[ -n "${after}" ] || die "usage: $0 compare <scenario> <before-label> <after-label>"
+	local a="${RESULTS_DIR}/${scenario}/${before}.json" b="${RESULTS_DIR}/${scenario}/${after}.json"
+	[ -f "${a}" ] || die "no result at ${a}"
+	[ -f "${b}" ] || die "no result at ${b}"
+
+	{
+		printf 'metric\t%s\t%s\tchange\n' "${before}" "${after}"
+		jq -rn --slurpfile a "${a}" --slurpfile b "${b}" "${FLATTEN}"'
+            ($a[0] | flat) as $x | ($b[0] | flat) as $y
+            | ($x | from_entries) as $before | ($y | from_entries) as $after
+            | (($x + $y) | map(.key) | unique)[] as $key
+            | [
+                $key,
+                ($before[$key] // "-"),
+                ($after[$key] // "-"),
+                (if ($before[$key] // 0) != 0 and $after[$key] != null
+                 then "\((($after[$key] - $before[$key]) / $before[$key] * 1000 | round) / 10)%"
+                 else "" end)
+              ] | @tsv'
+	} | print_table
+}
+
+UUID=$(jq -r '.uuid' "${REPO}/metadata.json")
+SCHEMA_ID=$(jq -r '."settings-schema"' "${REPO}/metadata.json")
+EXT_DIR="${XDG_DATA_HOME:-}/gnome-shell/extensions/${UUID}"
+
+ACTION="${1:-}"
+shift || true
+
+case "${ACTION}" in
+list) cmd_list ;;
+run) cmd_run "$@" ;;
+compare) cmd_compare "$@" ;;
+__inside) cmd_inside "$@" ;;
+*)
+	echo "Usage: $0 list | run <scenario> [label] | compare <scenario> <before-label> <after-label>" >&2
+	exit 1
+	;;
+esac

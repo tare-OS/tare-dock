@@ -32,6 +32,7 @@ import { OrigamiMinimize, OrigamiRestore } from './OrigamiEffect.js';
 import { isActorAlive, captureActorRect } from '../../core/Utils.js';
 import { getWindowIdentity, hasPendingLaunchFor } from '../dock/LaunchMatcher.js';
 import { MagicLampMinimize, MagicLampRestore } from './GenieEffect.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const MIN_EFFECT_NAME = 'we-minimize-effect';
@@ -263,10 +264,12 @@ function _resolveEffectTarget(actor) {
 }
 
 function _completeMinimize(actor) {
+    if (Perf.enabled) Perf.count('wm.minimize.completed');
     if (_origCompletedMinimize) _origCompletedMinimize.call(global.window_manager, actor);
 }
 
 function _completeUnminimize(actor) {
+    if (Perf.enabled) Perf.count('wm.unminimize.completed');
     if (_origCompletedUnminimize) _origCompletedUnminimize.call(global.window_manager, actor);
 }
 
@@ -291,12 +294,14 @@ function _patchWm() {
     _origCompletedMinimize = shellwm.completed_minimize;
     shellwm.completed_minimize = function (actor) {
         if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (Perf.enabled) Perf.count('wm.minimize.completed');
         _origCompletedMinimize.call(this, actor);
     };
 
     _origCompletedUnminimize = shellwm.completed_unminimize;
     shellwm.completed_unminimize = function (actor) {
         if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (Perf.enabled) Perf.count('wm.unminimize.completed');
         _origCompletedUnminimize.call(this, actor);
     };
 }
@@ -345,6 +350,7 @@ export function setupWindowEffects(settings, dockUI) {
 
     global.window_manager.connectObject(
         'minimize', (_wm, actor) => {
+            if (Perf.enabled) Perf.count('wm.minimize');
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
             const isFade = actor === _pendingActor && global._dhruvaIsFade;
             _prepareThumbnail(actor, isFade || type !== 'none');
@@ -404,6 +410,7 @@ export function setupWindowEffects(settings, dockUI) {
             _startEffect(actor, MIN_EFFECT_NAME, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker);
         },
         'unminimize', (_wm, actor) => {
+            if (Perf.enabled) Perf.count('wm.unminimize');
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
 
             if (actor.meta_window) _syncActorToWindow(actor);

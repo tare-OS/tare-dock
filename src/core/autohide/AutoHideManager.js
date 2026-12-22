@@ -30,6 +30,7 @@ import { TimeoutTracker } from '../TimeoutTracker.js';
 import { getHideOffsets } from './AutoHideGeometry.js';
 import { animateShow, animateHide } from './AutoHideAnimations.js';
 import { WindowOverlapDetection, getVisibleMonitorWindows } from './WindowOverlapDetection.js';
+import { Perf } from '../Perf.js';
 
 
 const INIT_SYNC_DELAY_MS = 350;
@@ -340,6 +341,7 @@ export default class AutoHideManager {
     _setUnredirectBlocked(blocked) {
         if (this._isUnredirectBlocked === blocked) return;
         this._isUnredirectBlocked = blocked;
+        if (Perf.enabled) Perf.gauge('unredirect.blocks', blocked ? 1 : -1);
         setUnredirectEnabled(!blocked);
     }
 

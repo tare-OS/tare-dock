@@ -79,6 +79,8 @@ EXCLUDE_TOP=(
     "media"
     "media/*"
     "tests"
+    "tools"
+    "perf-results"
     "docs"
     "node_modules"
     "package.json"
@@ -113,6 +115,11 @@ COMMANDS
   test
       Runs the unit tests with "gjs -m tests/run.js". Exits with an error if any
       test fails. Skipped with a notice when tests/run.js does not exist.
+
+  perf list | run <scenario> [label] | compare <scenario> <before> <after>
+      Measures what the dock costs, one scenario at a time, in an isolated
+      headless GNOME Shell (your own session is not touched). Results go to
+      perf-results/<scenario>/<label>.json. See tools/perf/README.md.
 
   pack
       Builds a clean production zip named <uuid>.zip.
@@ -211,6 +218,7 @@ HELP_EOF
 COMMANDS=(
     "install:Compile schemas and translations, then install locally"
     "test:Run the unit tests with gjs"
+    "perf:Measure what the dock costs in an isolated headless shell"
     "pack:Run the tests and build the EGO zip"
     "release:Pack, commit, push, tag and publish a GitHub release"
     "uninstall:Remove the extension from GNOME Shell"
@@ -573,6 +581,9 @@ case "${ACTION}" in
         ;;
     test)
         run_tests
+        ;;
+    perf)
+        exec tools/perf/measure.sh "$@"
         ;;
     pack)
         pack_ext

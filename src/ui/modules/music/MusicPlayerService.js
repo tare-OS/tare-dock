@@ -24,6 +24,7 @@ import GObject from 'gi://GObject';
 
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { animateMinimize, animateRestore } from '../../effects/WindowEffects.js';
+import { Perf } from '../../../core/Perf.js';
 
 
 const MPRIS_PATH = '/org/mpris/MediaPlayer2';
@@ -67,6 +68,7 @@ export const MusicPlayerService = GObject.registerClass({
     class MusicPlayerService extends GObject.Object {
         _init() {
             super._init();
+            if (Perf.enabled) Perf.gauge('music.services', 1);
             this._tracker = new TimeoutTracker();
             this._cancellable = new Gio.Cancellable();
             this._posTrackerId = 0;
@@ -339,6 +341,7 @@ export const MusicPlayerService = GObject.registerClass({
 
         _queryPosition() {
             if (!this._playerProxy || !this._cancellable) return;
+            if (Perf.enabled) Perf.count('music.position.calls');
             const busName = this._activePlayerBus;
             this._playerProxy.call(
                 'org.freedesktop.DBus.Properties.Get',
@@ -653,6 +656,7 @@ export const MusicPlayerService = GObject.registerClass({
 
         destroy() {
             if (this._cancellable) {
+                if (Perf.enabled) Perf.gauge('music.services', -1);
                 this._cancellable.cancel();
                 this._cancellable = null;
             }

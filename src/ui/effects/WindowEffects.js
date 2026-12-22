@@ -273,6 +273,22 @@ function _completeUnminimize(actor) {
     if (_origCompletedUnminimize) _origCompletedUnminimize.call(global.window_manager, actor);
 }
 
+// True while the patched completed_minimize/completed_unminimize below swallow
+// the shell's own completion for this actor, which leaves it to this module.
+function _ownsCompletion(actor) {
+    return actor === _pendingActor || _animatingActors.includes(actor);
+}
+
+// For a minimize or unminimize that gets no effect. The shell handles the same
+// signal first and must be answered exactly once: if its completion was
+// swallowed, complete here; otherwise stopping its animation makes it complete
+// now, and if it did not animate it has completed already.
+function _completeWithoutEffect(actor, complete) {
+    if (!isActorAlive(actor)) return;
+    if (_ownsCompletion(actor)) complete(actor);
+    else if (actor.remove_all_transitions) actor.remove_all_transitions();
+}
+
 function _patchWm() {
     if (_origShouldAnimate) return;
     if (!getWindowAnimationFilter()) return;
@@ -293,14 +309,14 @@ function _patchWm() {
 
     _origCompletedMinimize = shellwm.completed_minimize;
     shellwm.completed_minimize = function (actor) {
-        if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (_ownsCompletion(actor)) return;
         if (Perf.enabled) Perf.count('wm.minimize.completed');
         _origCompletedMinimize.call(this, actor);
     };
 
     _origCompletedUnminimize = shellwm.completed_unminimize;
     shellwm.completed_unminimize = function (actor) {
-        if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (_ownsCompletion(actor)) return;
         if (Perf.enabled) Perf.count('wm.unminimize.completed');
         _origCompletedUnminimize.call(this, actor);
     };
@@ -390,14 +406,14 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             if (type === 'none') {
-                if (isActorAlive(actor)) _completeMinimize(actor);
+                _completeWithoutEffect(actor, _completeMinimize);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             if (!target) {
                 _revealThumbnail(actor);
-                if (isActorAlive(actor)) _completeMinimize(actor);
+                _completeWithoutEffect(actor, _completeMinimize);
                 return;
             }
 
@@ -454,14 +470,14 @@ export function setupWindowEffects(settings, dockUI) {
 
             if (type === 'none') {
                 _dropThumbnail(actor);
-                if (isActorAlive(actor)) _completeUnminimize(actor);
+                _completeWithoutEffect(actor, _completeUnminimize);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             _dropThumbnail(actor);
             if (!target) {
-                if (isActorAlive(actor)) _completeUnminimize(actor);
+                _completeWithoutEffect(actor, _completeUnminimize);
                 return;
             }
 

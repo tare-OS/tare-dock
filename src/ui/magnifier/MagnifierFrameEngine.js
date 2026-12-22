@@ -155,7 +155,7 @@ function updateArrowCenter(bg, value) {
 }
 
 function onMagnifierTick(dockActor) {
-    if (!isActorAlive(dockActor) || dockActor._isAutohiding || dockActor._isDragging) return false;
+    if (!isActorAlive(dockActor) || dockActor._isDragging) return false;
 
     const fromMotion = dockActor._magMotionPending;
     dockActor._magMotionPending = false;
@@ -202,7 +202,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 }
 
 function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
-    if (!isActorAlive(dockActor) || dockActor._isAutohiding || !dockActor.visible || dockActor._suppressZoom) {
+    if (!isActorAlive(dockActor) || !dockActor.visible || dockActor._suppressZoom) {
         hideTooltip(dockActor);
         return;
     }

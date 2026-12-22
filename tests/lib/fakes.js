@@ -92,6 +92,33 @@ export function createFakeSettings(values = {}) {
     return settings;
 }
 
+// Like createFakeSettings(), and it reports writes the way GSettings does: a
+// 'changed' signal with the key, sent to whoever is connected.
+export function createObservableSettings(values = {}) {
+    const settings = createFakeSettings(values);
+    const handlers = new Map();
+    let nextId = 1;
+
+    settings.handlers = handlers;
+    settings.connect = (signal, callback) => {
+        if (signal !== 'changed') throw new Error(`unexpected signal '${signal}'`);
+        handlers.set(nextId, callback);
+        return nextId++;
+    };
+    settings.disconnect = id => {
+        handlers.delete(id);
+    };
+
+    for (const method of Object.keys(TYPE_BY_METHOD)) {
+        settings[`set_${method}`] = (key, value) => {
+            values[key] = value;
+            for (const callback of [...handlers.values()]) callback(settings, key);
+        };
+    }
+
+    return settings;
+}
+
 export function createRecordingSettings() {
     const reads = [];
     const settings = { reads };

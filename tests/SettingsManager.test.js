@@ -19,7 +19,7 @@
 
 import { Settings } from '../src/core/SettingsManager.js';
 import { test, assertEqual, assertDeepEqual, assertTrue } from './lib/assert.js';
-import { createFakeSettings, createRecordingSettings, readSchemaKeys } from './lib/fakes.js';
+import { createFakeSettings, createObservableSettings, createRecordingSettings, readSchemaKeys } from './lib/fakes.js';
 
 
 function settingNames() {
@@ -104,6 +104,90 @@ test('Settings: JSON array setter stores a JSON string', () => {
     try {
         Settings.appFolders = [{ id: 'x' }];
         assertEqual(fake.values['app-folders'], '[{"id":"x"}]');
+    } finally {
+        Settings.destroy();
+    }
+});
+
+function readsOf(settings, key) {
+    return settings.reads.filter(read => read.key === key).length;
+}
+
+test('Settings: a value is read from GSettings once and then remembered', () => {
+    const settings = createObservableSettings({ 'icon-size': 48 });
+    Settings.init(settings);
+    try {
+        assertEqual(Settings.iconSize, 48);
+        assertEqual(Settings.iconSize, 48);
+        assertEqual(Settings.iconSize, 48);
+        assertEqual(readsOf(settings, 'icon-size'), 1);
+    } finally {
+        Settings.destroy();
+    }
+});
+
+test('Settings: a key that changed in GSettings is read again', () => {
+    const settings = createObservableSettings({ 'icon-size': 48, 'dock-position': 'BOTTOM' });
+    Settings.init(settings);
+    try {
+        assertEqual(Settings.iconSize, 48);
+        assertEqual(Settings.dockPosition, 'BOTTOM');
+
+        settings.set_int('icon-size', 64);
+
+        assertEqual(Settings.iconSize, 64);
+        assertEqual(Settings.dockPosition, 'BOTTOM');
+        assertEqual(readsOf(settings, 'icon-size'), 2);
+        assertEqual(readsOf(settings, 'dock-position'), 1, 'the key that did not change:');
+    } finally {
+        Settings.destroy();
+    }
+});
+
+test('Settings: a value written through the setter is what the next read returns', () => {
+    const settings = createObservableSettings({ 'independent-dock': false });
+    Settings.init(settings);
+    try {
+        assertEqual(Settings.independentDock, false);
+        Settings.independentDock = true;
+        assertEqual(Settings.independentDock, true);
+    } finally {
+        Settings.destroy();
+    }
+});
+
+test('Settings: destroy stops listening and forgets what it remembered', () => {
+    const first = createObservableSettings({ 'icon-size': 48 });
+    Settings.init(first);
+    assertEqual(Settings.iconSize, 48);
+    Settings.destroy();
+    assertEqual(first.handlers.size, 0, 'handlers left on the old settings:');
+
+    Settings.init(createObservableSettings({ 'icon-size': 32 }));
+    try {
+        assertEqual(Settings.iconSize, 32);
+    } finally {
+        Settings.destroy();
+    }
+});
+
+test('Settings: JSON arrays are parsed for each caller, so one caller cannot change what the next gets', () => {
+    Settings.init(createObservableSettings({ 'custom-folders': '[{"id":"a"}]' }));
+    try {
+        Settings.customFolders.push({ id: 'b' });
+        assertDeepEqual(Settings.customFolders, [{ id: 'a' }]);
+    } finally {
+        Settings.destroy();
+    }
+});
+
+test('Settings: settings that cannot report changes are read every time', () => {
+    const settings = createFakeSettings({ 'icon-size': 48 });
+    Settings.init(settings);
+    try {
+        assertEqual(Settings.iconSize, 48);
+        settings.values['icon-size'] = 64;
+        assertEqual(Settings.iconSize, 64);
     } finally {
         Settings.destroy();
     }

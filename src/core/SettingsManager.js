@@ -137,7 +137,6 @@ const KEYS = {
     hoverZoomCoverflowAngle: [INT, 'hover-zoom-coverflow-angle'],
     showAppsPreview: [BOOLEAN, 'show-apps-preview'],
     contextMenuSize: [INT, 'context-menu-size'],
-    bigPreviewSize: [INT, 'big-preview-size'],
     peekEffect: [BOOLEAN, 'peek-effect'],
     peekAnimationSpeed: [INT, 'peek-animation-speed'],
     showNotificationBadges: [BOOLEAN, 'show-notification-badges'],

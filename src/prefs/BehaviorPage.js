@@ -201,8 +201,6 @@ export function buildBehaviorPage(window, settings) {
     addSwitchRow(previewGroup, settings, 'click-window-picker', _('Pick Window on Click'),
         _('Clicking an app with several windows shows their previews to choose from'));
     addSliderRow(previewGroup, settings, 'context-menu-size', _('Thumbnail Width'), null, { lower: 100, upper: 500, step: 10 }, fmt.px);
-    addSliderRow(previewGroup, settings, 'big-preview-size', _('Large Preview'), _('Share of the screen for the big preview'),
-        { lower: 40, upper: 95, step: 5 }, fmt.percent);
     addSwitchRow(previewGroup, settings, 'peek-effect', _('Peek'), _('Fade other windows while hovering a thumbnail'));
     const peekSpeedRow = addSliderRow(previewGroup, settings, 'peek-animation-speed', _('Peek Fade'), null,
         { lower: 200, upper: 3000, step: 50 }, fmt.ms);

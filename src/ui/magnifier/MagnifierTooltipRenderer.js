@@ -32,7 +32,7 @@ import { FrameTicker } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
-import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
+import { animateMinimize, animateRestore, restoreInstantly } from '../effects/WindowEffects.js';
 import { isActorAlive, setBoxVertical, getBoxVertical, hexToRgba } from '../../core/Utils.js';
 import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
@@ -356,7 +356,8 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); transition-duration: 150ms; box-shadow: 0 4px 12px rgba(0,0,0,0.4);');
                 controlsBox.ease({ opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK });
                 winTitleLbl.ease({ opacity: 0, duration: 150 });
-                if (dockActor._magPeekManager) dockActor._magPeekManager.startPeek(win);
+                // A tooltip that is closing still gets enter events while it fades out.
+                if (dockActor._tooltipReady && dockActor._magPeekManager) dockActor._magPeekManager.startPeek(win);
                 return Clutter.EVENT_PROPAGATE;
             }, thumbContainer);
 
@@ -369,7 +370,12 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             }, thumbContainer);
 
             thumbBtn.connectObject('clicked', () => {
-                if (win.minimized) animateRestore(win, btn, Settings.dockPosition || 'BOTTOM');
+                const peekManager = dockActor._magPeekManager;
+                const hadPreview = Boolean(peekManager) && peekManager.handOff(win);
+                if (win.minimized) {
+                    if (hadPreview) restoreInstantly(win);
+                    else animateRestore(win, btn, Settings.dockPosition || 'BOTTOM');
+                }
                 Main.activateWindow(win);
                 hideTooltip(dockActor);
             }, thumbBtn);

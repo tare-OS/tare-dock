@@ -45,6 +45,7 @@ const PENDING_EXPIRY_MS = 1000;
 let _pendingActor = null;
 let _pendingButton = null;
 let _pendingDockPos = null;
+let _pendingIsInstant = false;
 let _pendingLaunchActor = null;
 let _settings = null;
 let _dockUI = null;
@@ -201,11 +202,12 @@ function _clearEffectIdles() {
 // not outlive the request: while it is set, the shell animates nothing on the
 // window. It is dropped once the signal has been handled, or after
 // PENDING_EXPIRY_MS when no signal came.
-function _setPending(actor, button = null, dockPos = null, isFade = false) {
+function _setPending(actor, button = null, dockPos = null, isFade = false, isInstant = false) {
     _clearPending();
     _pendingActor = actor;
     _pendingButton = button;
     _pendingDockPos = dockPos;
+    _pendingIsInstant = isInstant;
     global._dhruvaIsFade = isFade;
 
     if (_effectTimers) {
@@ -221,6 +223,7 @@ function _clearPending() {
     if (_pendingExpiryId && _effectTimers) _effectTimers.remove(_pendingExpiryId);
     _pendingExpiryId = 0;
     _pendingActor = _pendingButton = _pendingDockPos = null;
+    _pendingIsInstant = false;
     global._dhruvaIsFade = false;
 }
 
@@ -495,7 +498,7 @@ export function setupWindowEffects(settings, dockUI) {
                 return;
             }
 
-            if (type === 'none') {
+            if (type === 'none' || (isPending && _pendingIsInstant)) {
                 _dropThumbnail(actor);
                 _completeWithoutEffect(actor, _completeUnminimize);
                 return;
@@ -555,6 +558,15 @@ export function animateMinimize(win, btn, dockPosition) {
 export function animateRestore(win, btn, dockPosition) {
     const wa = win.get_compositor_private();
     if (wa && win.minimized) _setPending(wa, btn, dockPosition);
+    win.unminimize();
+    win.activate(global.get_current_time());
+}
+
+// Restores a window with no effect at all, for a caller that already shows the
+// window in place, as the large preview does.
+export function restoreInstantly(win) {
+    const wa = win.get_compositor_private();
+    if (wa && win.minimized) _setPending(wa, null, null, false, true);
     win.unminimize();
     win.activate(global.get_current_time());
 }

@@ -362,11 +362,6 @@
       <summary>Context Menu Thumbnail Size</summary>
     </key>
 
-    <key name="big-preview-size" type="i">
-      <default>95</default>
-      <summary>Big Hover Preview Size (%)</summary>
-    </key>
-
     <key name="peek-effect" type="b">
       <default>false</default>
       <summary>Aero Peek effect on context menu hover</summary>

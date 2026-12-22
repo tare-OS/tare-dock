@@ -28,6 +28,7 @@ import {
     getPanelSideActors,
     isPointerInIconCorridor,
     isPointerWithinDockBounds,
+    getZoomTextureSize,
 } from '../src/ui/magnifier/MagnifierMath.js';
 
 
@@ -159,3 +160,16 @@ test('isPointerInIconCorridor: children sticking out widen the corridor', () => 
     assertTrue(isPointerInIconCorridor(dock, 1194, 0, false));
     assertFalse(isPointerInIconCorridor(dock, 1195, 0, false));
 }));
+
+test('getZoomTextureSize: loads at twice the peak size while that is cheap', () => {
+    assertEqual(getZoomTextureSize(46, 1.8), 166, 'Tare default, 46 px at zoom 1.4');
+    assertEqual(getZoomTextureSize(32, 3.0), 192, 'schema default, 32 px at zoom 2.0');
+});
+
+test('getZoomTextureSize: stops the extra detail at 256 px', () => {
+    assertEqual(getZoomTextureSize(64, 3.0), 256, '64 px at zoom 2.0');
+});
+
+test('getZoomTextureSize: never loads below the peak size', () => {
+    assertEqual(getZoomTextureSize(128, 5.0), 640, '128 px at zoom 3.0');
+});

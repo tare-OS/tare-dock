@@ -26,6 +26,16 @@ const CORRIDOR_BOX_PAD = 15;
 const CORRIDOR_CLUSTER_PAD = 4;
 const STATIC_STYLE_CLASSES = ['dock-separator', 'clock-module', 'dock-drag-handle', 'dhruva-music-pill'];
 
+// Size to load an icon's zoomed copy at: twice its largest on-screen size, because a copy loaded
+// at just the on-screen size looks soft while it zooms. GNOME Shell keeps every copy for the whole
+// session, so doubling stops at this cap. Icons that zoom past the cap load at their peak size.
+const ZOOM_TEXTURE_CAP = 256;
+
+export function getZoomTextureSize(iconSize, maxZoom) {
+    const peakSize = Math.ceil(iconSize * maxZoom);
+    return Math.max(peakSize, Math.min(Math.ceil(iconSize * maxZoom * 2.0), ZOOM_TEXTURE_CAP));
+}
+
 export function easeOutCirc(t) {
     return Math.sqrt(1 - Math.pow(t - 1, 2));
 }

@@ -40,6 +40,7 @@ import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
 import { buildSystemFoldersModule } from './SystemFoldersModule.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
+import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { getIndicatorProps, filterActiveWindows } from '../dock/DockRenderer.js';
 import { buildDesktopButtonModule, toggleDesktop } from './DesktopButtonModule.js';
@@ -166,9 +167,7 @@ export function buildModules(dockUI, iconSize) {
         const isCustomFile = isString && !isEmoji && (iconOrName.startsWith('/') || iconOrName.startsWith('file://'));
 
         const modIconSize = (isString && iconOrName.startsWith('user-trash')) ? Math.floor(iconSize * 0.95) : iconSize;
-        // Twice the largest on-screen size, so the zoomed copy is always downscaled
-        // from a larger texture (see buildAppButton in DockItemBuilder.js).
-        const renderSize = Math.ceil(modIconSize * actualMaxZoom * 2.0);
+        const renderSize = getZoomTextureSize(modIconSize, actualMaxZoom);
 
         let iconActor;
 

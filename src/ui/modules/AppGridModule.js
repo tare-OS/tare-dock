@@ -28,6 +28,7 @@ import { applyIconFilter } from '../DragDrop.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { getOverviewStateAdjustment, resetOverviewSearch } from '../../core/Compat.js';
+import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
 import { getHoverBgRadius, hoverBgStyle, setHoverBgLength, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
@@ -57,9 +58,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     }
 
     const gridIconSize = Math.floor(iconSize * scaleMultiplier);
-    // Twice the largest on-screen size, so the zoomed copy is always downscaled
-    // from a larger texture (see buildAppButton in DockItemBuilder.js).
-    const gridRenderSize = Math.ceil(gridIconSize * actualMaxZoom * 2.0);
+    const gridRenderSize = getZoomTextureSize(gridIconSize, actualMaxZoom);
     const gridColor = Settings.gridIconColor || '#ffffff';
 
     let gridIcon;

@@ -31,6 +31,8 @@ RESULTS_DIR="${PERF_RESULTS_DIR:-${REPO}/perf-results}"
 MONITOR="1920x1080"
 WAYLAND_NAME="wl-tare-perf"
 SETTLE_SECONDS=5
+# Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
+GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # Top-level names that are not part of the running extension.
@@ -342,13 +344,14 @@ cmd_inside() {
 	drive key:Escape
 	sleep "${SETTLE_SECONDS}"
 
-	local cpu_before wakeups_before pss_before errors_before warnings_before started
+	local cpu_before wakeups_before pss_before errors_before warnings_before criticals_before started
 	perf_request reset >/dev/null
 	cpu_before=$(proc_cpu_ms)
 	wakeups_before=$(proc_wakeups)
 	pss_before=$(proc_pss_kb)
 	errors_before=$(log_count 'JS ERROR')
 	warnings_before=$(log_count 'accounting')
+	criticals_before=$(log_count "${GJS_CRITICAL}")
 	started=${EPOCHREALTIME/,/.}
 
 	echo "--> Running scenario '${scenario}'..."
@@ -371,6 +374,7 @@ cmd_inside() {
 		--argjson pss_before "${pss_before}" \
 		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
 		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
+		--argjson criticals "$(($(log_count "${GJS_CRITICAL}") - criticals_before))" \
 		--argjson perf "${perf}" '
         def round2: (. * 100 | round) / 100;
         {
@@ -382,7 +386,7 @@ cmd_inside() {
                 pss_kb: $pss,
                 pss_growth_kb: ($pss - $pss_before)
             },
-            log: { js_errors: $errors, wm_accounting_warnings: $warnings },
+            log: { js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings },
             counters: $perf.counters,
             timers: $perf.timers,
             gauges: $perf.gauges,

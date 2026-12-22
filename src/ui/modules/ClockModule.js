@@ -21,15 +21,13 @@ import St from 'gi://St';
 import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
+import GnomeDesktop from 'gi://GnomeDesktop';
 import PangoCairo from 'gi://PangoCairo';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { Settings } from '../../core/SettingsManager.js';
-import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { Perf } from '../../core/Perf.js';
 
-
-const CLOCK_TICK_INTERVAL_MS = 1000;
 
 export function buildClockModule(dockUI) {
     const isVertical = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
@@ -108,33 +106,27 @@ export function buildClockModule(dockUI) {
         }
     };
 
-    clockBtn.timers = new TimeoutTracker();
-    clockBtn._timeoutId = 0;
-
     const updateClock = () => {
         const fmt = Settings.use24hClock ? '%a %d | %H:%M' : '%a %d | %I:%M %p';
         const next = GLib.DateTime.new_now_local().format(fmt);
-        if (next === currentTimeString) return GLib.SOURCE_CONTINUE;
+        if (Perf.enabled) Perf.count('clock.ticks');
+        if (next === currentTimeString) return;
 
+        if (Perf.enabled) Perf.count('clock.repaints');
         currentTimeString = next;
         updateDimensions();
         clockLabel.queue_repaint();
-        return GLib.SOURCE_CONTINUE;
     };
-    
-    if (clockBtn._timeoutId) {
-        clockBtn.timers.remove(clockBtn._timeoutId);
-        clockBtn._timeoutId = 0;
-    }
-    clockBtn._timeoutId = clockBtn.timers.addTimeout(GLib.PRIORITY_DEFAULT, CLOCK_TICK_INTERVAL_MS, updateClock);
+
+    // The shell's wall clock wakes when the minute changes, and also after a
+    // suspend or when the time or the timezone is set, so no polling is needed.
+    const wallClock = new GnomeDesktop.WallClock();
+    wallClock.connectObject('notify::clock', updateClock, clockBtn);
     if (Perf.enabled) Perf.gauge('clock.live', 1);
-    
+
     clockBtn.connectObject('destroy', () => {
-        if (clockBtn._timeoutId) {
-            clockBtn.timers.remove(clockBtn._timeoutId);
-            clockBtn._timeoutId = 0;
-        }
-        clockBtn.timers.destroy();
+        wallClock.disconnectObject(clockBtn);
+        wallClock.run_dispose();
         if (Perf.enabled) Perf.gauge('clock.live', -1);
     }, clockBtn);
 

@@ -38,7 +38,7 @@ The scenario is then played with injected pointer and keyboard input
 | Group | Source | Notes |
 |---|---|---|
 | `process` | `/proc` of the shell | CPU time, main-thread wake-ups, memory. Depends on the machine and on what else is running. |
-| `log` | the shell's output | JavaScript errors and window-manager "accounting" warnings during the scenario. |
+| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. |
 | `counters`, `timers`, `gauges` | the extension itself (`src/core/Perf.js`) | Exact counts. The same code gives the same counts on any machine. |
 | `per_call` | derived | Average time of each timed section, and counts per call of that section. |
 

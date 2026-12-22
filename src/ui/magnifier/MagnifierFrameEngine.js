@@ -344,9 +344,18 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     clusterEnvelope = clusterEnvelope * clusterEnvelope * (3.0 - 2.0 * clusterEnvelope);
 
+    // Asked once per button and frame; the loops below need them several times.
+    const styleClasses = new Array(n);
+    const staticItems = new Array(n);
+    for (let i = 0; i < n; i++) {
+        const b = btns[i];
+        styleClasses[i] = (b.get_style_class_name ? b.get_style_class_name() : b.style_class) || '';
+        staticItems[i] = isStaticItem(b, styleClasses[i]);
+    }
+
     const pointerAxis = isVertical ? cy : cx;
-    const pointerOnClock = btns.some(b => {
-        if (!isActorAlive(b) || !b.visible || !(b.get_style_class_name() || '').includes('clock-module')) return false;
+    const pointerOnClock = btns.some((b, i) => {
+        if (!styleClasses[i].includes('clock-module') || !isActorAlive(b) || !b.visible) return false;
         const [spanStart, spanEnd] = axisSpan(b, isVertical);
         return pointerAxis >= spanStart && pointerAxis <= spanEnd;
     });
@@ -422,9 +431,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     for (let orderIndex = 0; orderIndex < n; orderIndex++) {
         const btnIndex = orderToBtn[orderIndex];
-        const b = btns[btnIndex];
 
-        if (!zoomEnabled || isStaticItem(b)) {
+        if (!zoomEnabled || staticItems[btnIndex]) {
             orderedScales[orderIndex] = 1.0;
             continue;
         }
@@ -450,8 +458,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         let prevExtra = (prevW * prevScale - prevW) / gapFactor;
         let currExtra = (currW * currScale - currW) / gapFactor;
 
-        const prevIsStatic = isStaticItem(prevBtn);
-        const currIsStatic = isStaticItem(currBtn);
+        const prevIsStatic = staticItems[orderToBtn[orderIndex - 1]];
+        const currIsStatic = staticItems[orderToBtn[orderIndex]];
 
         if (currIsStatic && prevScale > 1.0) currExtra += (prevW * (prevScale - 1.0)) * 0.25;
         if (prevIsStatic && currScale > 1.0) prevExtra += (currW * (currScale - 1.0)) * 0.25;
@@ -486,7 +494,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         anglesX[i] = 0;
         magOffsets[i] = 0;
 
-        if (zoomEnabled && !pointerOnClock && !isStaticItem(btns[i])) {
+        if (zoomEnabled && !pointerOnClock && !staticItems[i]) {
             const delta = effectiveCursor - orderedSlots[orderIndex];
             const dist = Math.abs(delta);
             const ratio = dist / RADIUS;
@@ -597,7 +605,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         let origMax = -Infinity;
 
         for (let i = 0; i < n; i++) {
-            const btnStyleClass = btns[i].get_style_class_name ? btns[i].get_style_class_name() : (btns[i].style_class || '');
+            const btnStyleClass = styleClasses[i];
             if (btns[i]._isMusicPill || btnStyleClass.includes('clock-module') || btnStyleClass.includes('dock-drag-handle') || btnStyleClass.includes('dhruva-music-pill')) continue;
             const c = scaledCenters[i] + zoomOffset;
             const half = (isVertical ? btns[i].height : btns[i].width) * scales[i] / 2;
@@ -651,8 +659,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     for (let i = 0; i < n; i++) {
         const b = btns[i];
-        const sClass = b.get_style_class_name ? b.get_style_class_name() : (b.style_class || '');
-        if (b._isPanelBox || sClass.includes('dhruva-hybrid-panel-box')) {
+        if (b._isPanelBox || styleClasses[i].includes('dhruva-hybrid-panel-box')) {
             b.scale_x = 1.0;
             b.scale_y = 1.0;
             b[lateralAxis] = 0;
@@ -690,13 +697,21 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         const targetAngleY = anglesY[i];
         const targetAngleX = anglesX[i];
 
-        const prevScaleX = Number.isFinite(b.scale_x) ? b.scale_x : 1.0;
-        const prevScaleY = Number.isFinite(b.scale_y) ? b.scale_y : 1.0;
-        const prevLateral = Number.isFinite(b[lateralAxis]) ? b[lateralAxis] : 0.0;
-        const prevRise = Number.isFinite(b[riseAxis]) ? b[riseAxis] : 0.0;
-        const prevAngleZ = Number.isFinite(b.rotation_angle_z) ? b.rotation_angle_z : 0.0;
-        const prevAngleY = Number.isFinite(b.rotation_angle_y) ? b.rotation_angle_y : 0.0;
-        const prevAngleX = Number.isFinite(b.rotation_angle_x) ? b.rotation_angle_x : 0.0;
+        const curScaleX = b.scale_x;
+        const curScaleY = b.scale_y;
+        const curLateral = b[lateralAxis];
+        const curRise = b[riseAxis];
+        const curAngleZ = b.rotation_angle_z;
+        const curAngleY = b.rotation_angle_y;
+        const curAngleX = b.rotation_angle_x;
+
+        const prevScaleX = Number.isFinite(curScaleX) ? curScaleX : 1.0;
+        const prevScaleY = Number.isFinite(curScaleY) ? curScaleY : 1.0;
+        const prevLateral = Number.isFinite(curLateral) ? curLateral : 0.0;
+        const prevRise = Number.isFinite(curRise) ? curRise : 0.0;
+        const prevAngleZ = Number.isFinite(curAngleZ) ? curAngleZ : 0.0;
+        const prevAngleY = Number.isFinite(curAngleY) ? curAngleY : 0.0;
+        const prevAngleX = Number.isFinite(curAngleX) ? curAngleX : 0.0;
 
         const smoothScaleX = approach(prevScaleX, targetScaleX, SMOOTH_FACTOR);
         const smoothScaleY = approach(prevScaleY, targetScaleY, SMOOTH_FACTOR);
@@ -713,24 +728,32 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
             needsMoreFrames = true;
         }
 
+        // Most buttons keep most of their values from one frame to the next, and
+        // a value the button already has is not written again. The translations
+        // are stored as floats, so those are compared as floats.
+        let written = 0;
         if (zoomEnabled) {
-            b.scale_x = smoothScaleX;
-            b.scale_y = smoothScaleY;
-            b.rotation_angle_z = smoothAngleZ;
-            b.rotation_angle_y = smoothAngleY;
-            b.rotation_angle_x = smoothAngleX;
+            if (smoothScaleX !== curScaleX) { b.scale_x = smoothScaleX; written++; }
+            if (smoothScaleY !== curScaleY) { b.scale_y = smoothScaleY; written++; }
+            if (smoothAngleZ !== curAngleZ) { b.rotation_angle_z = smoothAngleZ; written++; }
+            if (smoothAngleY !== curAngleY) { b.rotation_angle_y = smoothAngleY; written++; }
+            if (smoothAngleX !== curAngleX) { b.rotation_angle_x = smoothAngleX; written++; }
             setCrispIconHiRes(b, smoothScaleX > CRISP_HIRES_SCALE || smoothScaleY > CRISP_HIRES_SCALE);
         }
 
-        b[lateralAxis] = smoothLateral;
-        b[riseAxis] = smoothRise;
+        if (Math.fround(smoothLateral) !== curLateral) { b[lateralAxis] = smoothLateral; written++; }
+        if (Math.fround(smoothRise) !== curRise) { b[riseAxis] = smoothRise; written++; }
+        if (Perf.enabled) {
+            Perf.count('zoom.values.written', written);
+            Perf.count('zoom.values.kept', (zoomEnabled ? 7 : 2) - written);
+        }
 
         const appBox = b.get_child ? b.get_child() : null;
         if (appBox && appBox.get_children) {
             const boxKids = appBox.get_children();
             for (let k = 0; k < boxKids.length; k++) {
                 const c = boxKids[k];
-                if (!isActorAlive(c) || c._isHoverBg) continue;
+                if (c._isHoverBg || !isActorAlive(c)) continue;
 
                 if (c._isIndicator) {
                     c.remove_transition('scale-x');

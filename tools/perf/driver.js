@@ -27,6 +27,7 @@
  *   move:DX,DY               move the pointer by DX,DY pixels
  *   sweep:DX,DY,STEPS,MS     move by DX,DY in STEPS steps, MS apart
  *   key:NAME[+NAME...]       press the keys in order, release them in reverse
+ *   click:left|right         press and release a pointer button
  *   sleep:MS                 wait
  */
 
@@ -49,6 +50,9 @@ const KEYSYMS = {
     1: 0x31,
 };
 
+// Linux input event codes.
+const BUTTONS = { left: 0x110, right: 0x111 };
+
 const bus = Gio.DBus.session;
 
 function call(path, iface, method, params = null) {
@@ -70,6 +74,7 @@ const [sessionPath] = call(MANAGER_PATH, BUS_NAME, 'CreateSession').deepUnpack()
 const session = (method, params = null) => call(sessionPath, SESSION_IFACE, method, params);
 const moveBy = (dx, dy) => session('NotifyPointerMotionRelative', new GLib.Variant('(dd)', [dx, dy]));
 const key = (keysym, isPressed) => session('NotifyKeyboardKeysym', new GLib.Variant('(ub)', [keysym, isPressed]));
+const button = (code, isPressed) => session('NotifyPointerButton', new GLib.Variant('(ib)', [code, isPressed]));
 
 let exitCode = 0;
 session('Start');
@@ -95,6 +100,11 @@ try {
             for (const keysym of keysyms) key(keysym, true);
             sleepMs(30);
             for (const keysym of keysyms.reverse()) key(keysym, false);
+        } else if (name === 'click') {
+            if (!(args in BUTTONS)) throw new Error(`unknown button in "${action}"`);
+            button(BUTTONS[args], true);
+            sleepMs(30);
+            button(BUTTONS[args], false);
         } else if (name === 'sleep') {
             sleepMs(numbers(args, 1, action)[0]);
         } else {

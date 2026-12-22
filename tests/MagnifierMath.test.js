@@ -71,6 +71,12 @@ test('isStaticItem: separators, clocks and pills do not magnify', () => {
     assertTrue(isStaticItem(new FakeActor({ _isStatic: true })));
 });
 
+test('isStaticItem: a style class handed in is used instead of asking the actor again', () => {
+    assertTrue(isStaticItem(new FakeActor({ styleClass: 'dock-app-button' }), 'dock-separator'));
+    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-separator' }), ''));
+    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-app-button', _isOverflowBtn: true }), 'dock-separator'));
+});
+
 test('isStaticItem: app buttons and the overflow button do magnify', () => {
     assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-app-button' })));
     assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-separator', _isOverflowBtn: true })));

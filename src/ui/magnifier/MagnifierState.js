@@ -23,29 +23,64 @@ import { resetMagnification } from './MagnifierReset.js';
 import { Perf } from '../../core/Perf.js';
 
 
-export function isContextMenuOpen() {
+const OVERLAY_SIGNAL_OWNER = {};
+let _overlayGroup = null;
+let _contextMenuOverlays = null;
+let _startMenuOverlays = null;
+
+function _dropOverlays() {
+    _contextMenuOverlays = null;
+    _startMenuOverlays = null;
+}
+
+// Menus put an overlay into the UI group while they are open, and the zoom
+// asks about them on every frame. An overlay has its style class from the
+// moment it is created, so one scan finds them all and stays right until the
+// group gains or loses a child. Whether an overlay is showing is still asked
+// each time.
+function _findOverlays() {
+    const group = Main.layoutManager.uiGroup;
+    if (_overlayGroup !== group) {
+        resetMagnifierState();
+        _overlayGroup = group;
+        group.connectObject('child-added', _dropOverlays, 'child-removed', _dropOverlays, OVERLAY_SIGNAL_OWNER);
+    }
+    if (_contextMenuOverlays) return;
+
     if (Perf.enabled) Perf.count('uigroup.scans');
-    const children = Main.layoutManager.uiGroup.get_children();
+    _contextMenuOverlays = [];
+    _startMenuOverlays = [];
+    const children = group.get_children();
     for (let i = 0; i < children.length; i++) {
         const child = children[i];
-        if (!child.mapped) continue;
-        if (child.style_class && child.style_class.includes('context-menu-overlay') && child.visible) {
-            return true;
-        }
+        const styleClass = child.style_class;
+        if (!styleClass) continue;
+        if (styleClass.includes('context-menu-overlay')) _contextMenuOverlays.push(child);
+        if (styleClass.includes('dhruva-start-overlay')) _startMenuOverlays.push(child);
+    }
+}
+
+export function isContextMenuOpen() {
+    _findOverlays();
+    for (let i = 0; i < _contextMenuOverlays.length; i++) {
+        const overlay = _contextMenuOverlays[i];
+        if (overlay.mapped && overlay.visible) return true;
     }
     return false;
 }
 
 export function isStartMenuOpen() {
-    if (Perf.enabled) Perf.count('uigroup.scans');
-    const children = Main.layoutManager.uiGroup.get_children();
-    for (let i = 0; i < children.length; i++) {
-        const child = children[i];
-        if (child.style_class && child.style_class.includes('dhruva-start-overlay') && child.visible) {
-            return true;
-        }
+    _findOverlays();
+    for (let i = 0; i < _startMenuOverlays.length; i++) {
+        if (_startMenuOverlays[i].visible) return true;
     }
     return false;
+}
+
+export function resetMagnifierState() {
+    if (_overlayGroup) _overlayGroup.disconnectObject(OVERLAY_SIGNAL_OWNER);
+    _overlayGroup = null;
+    _dropOverlays();
 }
 
 export function setMagnifierPauseState(dockActor, reason, isPaused) {

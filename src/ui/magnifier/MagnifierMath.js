@@ -76,10 +76,13 @@ export function getDockButtons(dockActor) {
     return buttons;
 }
 
-export function isStaticItem(actor) {
+// styleClass is for a caller that already has the actor's style class.
+export function isStaticItem(actor, styleClass = null) {
     if (actor._isOverflowBtn) return false;
     if (actor._isStatic) return true;
-    const sClass = actor.get_style_class_name ? (actor.get_style_class_name() || '') : (actor.style_class || '');
+    const sClass = styleClass !== null
+        ? styleClass
+        : (actor.get_style_class_name ? (actor.get_style_class_name() || '') : (actor.style_class || ''));
     return STATIC_STYLE_CLASSES.some(name => sClass.includes(name));
 }
 

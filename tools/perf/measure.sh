@@ -328,6 +328,11 @@ cmd_inside() {
 	if declare -F "settings_${fn}" >/dev/null; then
 		"settings_${fn}"
 	fi
+	# Extra settings for a one-off variant of a scenario, as "key=value key=value".
+	local pair
+	for pair in ${PERF_SETTINGS:-}; do
+		ext_set "${pair%%=*}" "${pair#*=}"
+	done
 
 	trap stop_shell EXIT
 	start_shell

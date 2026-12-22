@@ -896,6 +896,13 @@ function _renderDockFull(dockUI, transition) {
         });
     }
 
+    // The clock is built before the layout is known. One that got no slot has no
+    // parent to destroy it, and its timer would keep it alive and ticking forever.
+    if (clockModule && !clockModule.get_parent()) {
+        markActorDisposed(clockModule);
+        clockModule.destroy();
+    }
+
     dockUI._currentOrder = normalItems.map(i => i.key);
     _cacheItemSpans(dockUI);
 

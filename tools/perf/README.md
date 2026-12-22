@@ -64,6 +64,13 @@ cost of the counters themselves and vary from run to run.
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved.
 
+`PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
+the scenario's own, for a one-off variant. Give such a run its own label:
+
+```
+PERF_SETTINGS="clock-position=END full-width=false" ./manage.sh perf run clock clock-at-end
+```
+
 ## Adding a scenario
 
 In `measure.sh`, add a line to `SCENARIOS` and a function `scenario_<name>`

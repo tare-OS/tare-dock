@@ -41,11 +41,11 @@ import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Util
 import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
 import { artCacheFileName } from './music/ArtCacheName.js';
+import { writeArtFile } from './music/ArtCacheWrite.js';
 
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
-Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_contents_finish');
 
 const MARQUEE_PAUSE_MS = 1200;
 const MARQUEE_MIN_DURATION_MS = 3500;
@@ -1058,7 +1058,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 if (!this._cancellable) return null;
 
                 if (msg.status_code === 200 && bytes) {
-                    await file.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, this._cancellable);
+                    await writeArtFile(file, bytes, this._cancellable);
                     return filePath;
                 }
             } catch (_e) {

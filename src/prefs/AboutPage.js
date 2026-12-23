@@ -52,7 +52,7 @@ function buildAboutHero(prefs, page) {
     heroBox.append(logo);
 
     heroBox.append(new Gtk.Label({
-        label: '<span size="xx-large" weight="bold">Dhruva Dock</span>',
+        label: '<span size="xx-large" weight="bold">Tare Dock</span>',
         use_markup: true,
         margin_top: 8
     }));
@@ -98,7 +98,8 @@ function buildAboutLinks(page, window) {
         group.add(row);
     };
 
-    addLink(_('GitHub Repository'), 'github.com/narkagni/dhruva', 'system-software-install-symbolic', 'https://github.com/narkagni/dhruva');
+    addLink(_('GitHub Repository'), 'github.com/tare-OS/tare-dock', 'system-software-install-symbolic', 'https://github.com/tare-OS/tare-dock');
+    addLink(_('Based on Dhruva'), 'github.com/narkagni/dhruva', 'emblem-shared-symbolic', 'https://github.com/narkagni/dhruva');
 }
 
 function buildAboutAuthor(prefs, page) {
@@ -108,7 +109,7 @@ function buildAboutAuthor(prefs, page) {
     page.add(group);
     group.add(new Adw.ActionRow({
         title: 'Narkagni',
-        subtitle: _('Author &amp; Maintainer'),
+        subtitle: _('Author of Dhruva, the dock this one is built on'),
         icon_name: 'avatar-default-symbolic'
     }));
 
@@ -120,7 +121,7 @@ function buildAboutAuthor(prefs, page) {
 
     group.add(new Adw.ActionRow({
         title: _('Disclaimer'),
-        subtitle: _('Dhruva Dock is an independent open-source project.'),
+        subtitle: _('Tare Dock is an independent open-source project.'),
         icon_name: 'dialog-information-symbolic'
     }));
 }

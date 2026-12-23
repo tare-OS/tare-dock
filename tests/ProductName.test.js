@@ -20,7 +20,8 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-import { test, assertDeepEqual } from './lib/assert.js';
+import { test, assertDeepEqual, assertEqual } from './lib/assert.js';
+import { USER_AGENT } from '../src/ui/modules/music/LyricsClient.js';
 
 
 // This dock is a fork of Dhruva with a name of its own. Text a person reads (menus, settings,
@@ -32,8 +33,8 @@ const OLD_NAME_IN_TEXT = /(['"`])(?:(?!\1).)*\bDhruva\b/;
 // Places where the old name stays: [file, text on the line, why].
 const KEPT = [
     ['src/ui/dock/DockUI.js', "name: 'Dhruva'", 'actor name the stylesheet styles, not text'],
-    ['src/ui/modules/music/LyricsClient.js', 'USER_AGENT', 'name sent to the lyrics and cover servers: not decided yet'],
-    ['src/prefs/AboutPage.js', '', 'About page (title, credits, links): not decided yet'],
+    ['src/prefs/AboutPage.js', 'Based on Dhruva', 'link to the project this dock is forked from'],
+    ['src/prefs/AboutPage.js', 'Author of Dhruva', 'credit for the author of that project'],
 ];
 
 const repo = GLib.path_get_dirname(GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url)[0]));
@@ -74,4 +75,11 @@ function oldNameLines() {
 
 test('Product name: no text or log line names the upstream project', () => {
     assertDeepEqual(oldNameLines(), []);
+});
+
+// Lyrics and cover servers ask a program to say who it is and where it lives, so they can reach
+// the right project about its requests.
+test('Product name: the name sent to lyrics and cover servers is this dock and its own address', () => {
+    const metadata = JSON.parse(new TextDecoder().decode(GLib.file_get_contents(`${repo}/metadata.json`)[1]));
+    assertEqual(USER_AGENT, `TareDock (${metadata.url})`);
 });

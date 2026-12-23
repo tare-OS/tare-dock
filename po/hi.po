@@ -69,8 +69,8 @@ msgid "Disclaimer"
 msgstr "अस्वीकरण"
 
 #: src/prefs/AboutPage.js:123
-msgid "Dhruva Dock is an independent open-source project."
-msgstr "ध्रुव डॉक एक स्वतंत्र ओपन-सोर्स प्रोजेक्ट है।"
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock एक स्वतंत्र ओपन-सोर्स प्रोजेक्ट है।"
 
 #: src/prefs/AboutPage.js:130
 msgid "Support Development"

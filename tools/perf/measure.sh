@@ -51,6 +51,7 @@ SCENARIOS=(
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
+	"panel-hover:Top-bar items on a dock that is not full width, icons hovered and left 6 times with 6 layout requests after each leave: starts of the background's settle animation"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
@@ -288,6 +289,28 @@ settings_module_launch() {
 scenario_module_launch() {
 	drive key:Super_L+1 sleep:3000
 	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
+}
+
+settings_panel_hover() {
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+}
+
+scenario_panel_hover() {
+	local count nudge
+	drive home sleep:500
+	shot 1-at-rest
+	for ((count = 0; count < 6; count++)); do
+		drive home move:700,1045 sleep:300 sweep:160,0,16,10 sleep:400
+		[ "${count}" -ne 0 ] || shot 2-hovered
+		drive move:0,-600
+		# A style setting that leaves the dock's size alone stands in for a
+		# top-bar item asking for a new layout while the background settles.
+		for nudge in 91 92 91 92 91 92; do
+			ext_set context-menu-opacity "${nudge}"
+		done
+		sleep 1.2
+	done
 }
 
 scenario_preview_toggle() {

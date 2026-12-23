@@ -25,6 +25,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurEffect } from './BlurEffect.js';
+import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { getBackgroundGroup } from '../../core/Compat.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -406,7 +407,9 @@ export class BlurPanel {
         if (!this.blurActor || this.blurActor.visible || this._showLaterId) return;
         this._showLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
             this._showLaterId = 0;
-            if (this._lastKey && this._isShowable()) this.blurActor.show();
+            if (!this._lastKey || !this._isShowable()) return GLib.SOURCE_REMOVE;
+            if (Perf.enabled) Perf.count('blur.shows');
+            this.blurActor.show();
             return GLib.SOURCE_REMOVE;
         });
     }

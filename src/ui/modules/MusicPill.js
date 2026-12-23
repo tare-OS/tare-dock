@@ -19,7 +19,6 @@
 
 import St from 'gi://St';
 import Gio from 'gi://Gio';
-import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
@@ -32,7 +31,7 @@ import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { acquireMusicService, releaseMusicService } from './music/MusicPlayerService.js';
-import { acquireLyricsClient, releaseLyricsClient, USER_AGENT } from './music/LyricsClient.js';
+import { acquireLyricsClient, releaseLyricsClient } from './music/LyricsClient.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { KaraokeLyricsWidget } from './music/KaraokeLyricsWidget.js';
 import { extractColorsFromPixbuf } from './music/MusicColorExtractor.js';
@@ -40,12 +39,9 @@ import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Utils.js';
 import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
-import { artCacheFileName } from './music/ArtCacheName.js';
-import { writeArtFile } from './music/ArtCacheWrite.js';
-import { FailedCovers } from './music/FailedCovers.js';
+import { acquireCoverDownloader, releaseCoverDownloader } from './music/CoverDownloader.js';
 
 
-Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
 
 const MARQUEE_PAUSE_MS = 1200;
@@ -57,7 +53,6 @@ const DOUBLE_CLICK_TIMEOUT_MS = 250;
 const SEEK_STEP_MS = 5000;
 const VOLUME_STEP = 0.05;
 const TRACK_SCROLL_COOLDOWN_MS = 400;
-const ART_DOWNLOAD_TIMEOUT_S = 4;
 const COLOR_SAMPLE_PX = 64;
 const MAX_ART_CACHE_FILES = 100;
 const LYRICS_OFFSET_LIMIT_MS = 10000;
@@ -123,13 +118,8 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._hasServiceState = false;
 
             this._cacheDir = userCacheDir('music-art');
-            this._failedCovers = new FailedCovers();
-            GLib.mkdir_with_parents(this._cacheDir, 0o755);
+            this._covers = acquireCoverDownloader();
             this._pruneArtCache();
-
-            this._httpSession = new Soup.Session();
-            this._httpSession.timeout = ART_DOWNLOAD_TIMEOUT_S;
-            this._httpSession.user_agent = USER_AGENT;
 
             this._service = acquireMusicService();
             this._lyricsClient = acquireLyricsClient();
@@ -1045,31 +1035,8 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
         }
 
         async _downloadImage(url) {
-            if (!this._cancellable) return null;
-
-            const filePath = GLib.build_filenamev([this._cacheDir, artCacheFileName(url)]);
-            const file = Gio.File.new_for_path(filePath);
-
-            if (await fileExists(file, this._cancellable)) return filePath;
-            if (!this._cancellable || !this._failedCovers.canTry(url, GLib.get_monotonic_time() / 1000)) return null;
-
-            if (Perf.enabled) Perf.count('art.http');
-            const msg = Soup.Message.new('GET', url);
-
-            try {
-                const bytes = await this._httpSession.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
-                if (!this._cancellable) return null;
-
-                if (msg.status_code === 200 && bytes) {
-                    await writeArtFile(file, bytes, this._cancellable);
-                    this._failedCovers.noteSuccess(url);
-                    return filePath;
-                }
-            } catch (_e) {
-                // Counted as a failure below, unless the pill itself is going away.
-            }
-            if (this._cancellable) this._failedCovers.noteFailure(url, GLib.get_monotonic_time() / 1000);
-            return null;
+            if (!this._cancellable || !this._covers) return null;
+            return this._covers.getCover(url);
         }
 
         _updatePillBgAppearance() {
@@ -1261,9 +1228,9 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 this._tracker = null;
             }
 
-            if (this._httpSession) {
-                this._httpSession.abort();
-                this._httpSession = null;
+            if (this._covers) {
+                this._covers = null;
+                releaseCoverDownloader();
             }
 
             if (this._lyricsClient) {

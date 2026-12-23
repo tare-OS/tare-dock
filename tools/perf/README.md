@@ -106,6 +106,11 @@ paths.
   it is not a usable before/after number yet.
 - The headless shell has one 1920x1080 monitor, no network share and an empty
   home folder. Scenarios that need those do not exist yet.
+- The shell log of most runs holds five GLib critical lines, starting with
+  `g_settings_get_value: assertion 'G_IS_SETTINGS (settings)' failed`. They
+  come from GNOME Shell itself, when the driver's first key press arrives: a
+  headless shell with no extension at all prints them too, and it prints none
+  when no key is sent. They are not counted in `log / gjs_criticals`.
 - The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
   When they are on, the extension answers requests written to
   `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written

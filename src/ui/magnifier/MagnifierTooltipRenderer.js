@@ -26,6 +26,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
+import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
 import WorkspaceFilter from '../../core/WorkspaceFilter.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
@@ -161,6 +162,7 @@ function applyTooltipCairoDrawing(tooltipBg, settings) {
 }
 
 export function populateTooltipContent(dockActor, btn, appName, settings) {
+    if (Perf.enabled) Perf.count('tooltip.populated');
     dockActor._magTooltipBox.destroy_all_children();
 
     const isBlur = Settings.blurEnabled;
@@ -175,6 +177,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         const insets = { top: basePad, bottom: basePad, left: basePad, right: basePad };
 
         if (!dockActor._magTooltipBlur) {
+            if (Perf.enabled) Perf.gauge('tooltip.blurs', 1);
             dockActor._magTooltipBlur = new BlurPanel(
                 dockActor._magTooltip,
                 settings,
@@ -190,6 +193,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             dockActor._magTooltipBlur.setCustomInsets(insets);
         }
     } else if (dockActor._magTooltipBlur) {
+        if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
         dockActor._magTooltipBlur.destroy();
         dockActor._magTooltipBlur = null;
     }
@@ -446,6 +450,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 dockActor._tooltipTicker = null;
             }
             if (dockActor._magTooltipBlur) {
+                if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
                 dockActor._magTooltipBlur.destroy();
                 dockActor._magTooltipBlur = null;
             }

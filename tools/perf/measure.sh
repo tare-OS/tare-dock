@@ -50,6 +50,7 @@ SCENARIOS=(
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
+	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
@@ -288,6 +289,16 @@ scenario_module_launch() {
 	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
 }
 
+scenario_preview_toggle() {
+	drive home move:900,1045 sleep:1500
+	ext_set hover-zoom false
+	ext_set show-apps-preview false
+	sleep 2
+	ext_set show-apps-preview true
+	sleep 2
+	drive move:0,-400 sleep:500 move:0,400 sleep:1500 move:120,0 sleep:1500 move:0,-400 sleep:1000
+}
+
 settings_fullscreen_bypass() {
 	MONITOR_COUNT=2
 }
@@ -449,6 +460,11 @@ cmd_inside() {
 
 	echo "--> Running scenario '${scenario}'..."
 	"scenario_${fn}"
+
+	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
+	if [ -n "${PERF_KEEP_LOG:-}" ]; then
+		cp "${PERF_WORK}/shell.log" "${PERF_KEEP_LOG}"
+	fi
 
 	local seconds perf
 	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')

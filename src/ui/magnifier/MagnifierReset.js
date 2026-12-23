@@ -238,6 +238,13 @@ export function teardownMagnification(dockActor) {
             dockActor.bgActor.disconnectObject(dockActor);
         }
 
+        // The blur belongs to this tooltip; a new tooltip must not find it.
+        if (dockActor._magTooltipBlur) {
+            if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
+            dockActor._magTooltipBlur.destroy();
+            dockActor._magTooltipBlur = null;
+        }
+
         if (isActorAlive(dockActor._magTooltip)) dockActor._magTooltip.destroy();
         dockActor._magTooltip = null;
         dockActor._magTooltipBg = null;

@@ -62,12 +62,14 @@ cost of the counters themselves and vary from run to run.
 | `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
 | `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
+| `preview-toggle` | a preview shown, hover zoom and previews switched off, previews switched back on, two icons hovered | `log / js_errors` must be 0; `tooltip.populated` must be 3, one preview before the switches and two after; `gauges / tooltip.blurs` peak must stay 1 |
 | `fullscreen-bypass` | two monitors; a fullscreen window on the first, then the pointer rests on that monitor's dock edge and leaves | `gauges / unredirect.blocks`: docks stopping the compositor from showing the window directly, also printed during the run. 0 is right at rest and at the end. With `PERF_SETTINGS="fullscreen-mode=show"` the dock comes up over the window and the middle reading must be 1 |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
-where results are saved.
+where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
+log, which is otherwise deleted with the session.
 
 `PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
 the scenario's own, for a one-off variant. Give such a run its own label:

@@ -1786,12 +1786,12 @@ msgid "New Window"
 msgstr "नई विंडो"
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Unpin from Dhruva"
-msgstr "ध्रुव से अनपिन करें"
+msgid "Unpin from Tare Dock"
+msgstr "Tare Dock से अनपिन करें"
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Pin to Dhruva"
-msgstr "ध्रुव में पिन करें"
+msgid "Pin to Tare Dock"
+msgstr "Tare Dock में पिन करें"
 
 #: src/ui/context-menu/AppContextMenu.js:316
 msgid "Stack"
@@ -1815,8 +1815,8 @@ msgid "Quit"
 msgstr "बंद करें"
 
 #: src/ui/context-menu/AppContextMenu.js:373
-msgid "Dhruva Settings"
-msgstr "ध्रुव सेटिंग्स"
+msgid "Tare Dock Settings"
+msgstr "Tare Dock सेटिंग्स"
 
 #: src/ui/context-menu/TrashActionsHandler.js:73
 msgid "Empty Trash?"

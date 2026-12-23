@@ -72,7 +72,7 @@ function rewriteFileAsync(file, replacements, cancellable) {
                         writeObj.replace_contents_finish(writeRes);
                     } catch (e) {
                         if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                            console.error(`[Dhruva] Failed to write migrated config: ${e.message}`);
+                            console.error(`[Tare Dock] Failed to write migrated config: ${e.message}`);
                         }
                     }
                 }
@@ -80,7 +80,7 @@ function rewriteFileAsync(file, replacements, cancellable) {
         } catch (e) {
             if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) &&
                 !e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                console.error(`[Dhruva] Failed to read config for migration: ${e.message}`);
+                console.error(`[Tare Dock] Failed to read config for migration: ${e.message}`);
             }
         }
     });
@@ -101,7 +101,7 @@ function rewriteConfigFiles(configDir, replacements, cancellable = null) {
             } catch (e) {
                 if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) &&
                     !e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                    console.error(`[Dhruva] Failed to enumerate config dir: ${e.message}`);
+                    console.error(`[Tare Dock] Failed to enumerate config dir: ${e.message}`);
                 }
                 return;
             }

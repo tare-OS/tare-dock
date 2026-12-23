@@ -1780,11 +1780,11 @@ msgid "New Window"
 msgstr ""
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Unpin from Dhruva"
+msgid "Unpin from Tare Dock"
 msgstr ""
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Pin to Dhruva"
+msgid "Pin to Tare Dock"
 msgstr ""
 
 #: src/ui/context-menu/AppContextMenu.js:316
@@ -1809,7 +1809,7 @@ msgid "Quit"
 msgstr ""
 
 #: src/ui/context-menu/AppContextMenu.js:373
-msgid "Dhruva Settings"
+msgid "Tare Dock Settings"
 msgstr ""
 
 #: src/ui/context-menu/PlaceActionsHandler.js:36

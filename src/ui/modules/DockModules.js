@@ -75,7 +75,7 @@ function launchDefaultForUri(uri) {
         try {
             Gio.AppInfo.launch_default_for_uri_finish(result);
         } catch (e) {
-            console.error(`[Dhruva] Could not open ${uri}: ${e.message}`);
+            console.error(`[Tare Dock] Could not open ${uri}: ${e.message}`);
         }
     });
     Perf.end('launch.call', t0);

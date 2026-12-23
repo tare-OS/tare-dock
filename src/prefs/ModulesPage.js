@@ -154,7 +154,7 @@ export function buildModulesPage(prefs, window, settings) {
     const scaleRow = addSliderRow(gridGroup, settings, 'custom-grid-icon-scale', _('Icon Size'), null,
         { lower: 50, upper: 300, step: 5 }, fmt.percent);
     const oldIconRow = addSwitchRow(gridGroup, settings, 'use-old-grid-icon', _('Classic Grid Icon'),
-        _('Dotted grid instead of the Dhruva logo'));
+        _('Dotted grid instead of the dock logo'));
     const gridColorRow = addColorRow(gridGroup, settings, 'grid-icon-color', _('Grid Icon Colour'));
     showWhen(scaleRow, settings, ['show-grid-button', 'custom-grid-icon'], () => showGrid() && hasCustomIcon());
     showWhen(oldIconRow, settings, ['show-grid-button', 'custom-grid-icon'], () => showGrid() && !hasCustomIcon());
@@ -376,7 +376,7 @@ export function buildModulesPage(prefs, window, settings) {
                         customPickedImagePath = destPath;
                         customImgLabel.set_text(file.get_basename());
                     } catch (err) {
-                        console.error(`[Dhruva] Failed to copy folder icon: ${err.message}`);
+                        console.error(`[Tare Dock] Failed to copy folder icon: ${err.message}`);
                     }
                 }
             });
@@ -657,7 +657,7 @@ export function buildModulesPage(prefs, window, settings) {
     const resetGroup = addGroup(page, null);
     const resetRow = new Adw.ActionRow({
         title: _('Start Over'),
-        subtitle: _('Put every Dhruva setting back to its default'),
+        subtitle: _('Put every Tare Dock setting back to its default'),
     });
     const resetBtn = new Gtk.Button({ label: _('Reset All…'), valign: Gtk.Align.CENTER, css_classes: ['destructive-action'] });
     resetBtn.connect('clicked', () => confirmResetAll(window, settings));
@@ -670,7 +670,7 @@ export function buildModulesPage(prefs, window, settings) {
 
 function exportConfig(window, settings, uuid, cancellable = null) {
     if (cancellable && cancellable.is_cancelled()) return;
-    const dialog = new Gtk.FileDialog({ title: _('Export Dhruva Settings'), initial_name: 'dhruva_config.json' });
+    const dialog = new Gtk.FileDialog({ title: _('Export Tare Dock Settings'), initial_name: 'tare-dock_config.json' });
     dialog.save(window, cancellable, (dlg, res) => {
         let file;
         try {
@@ -713,12 +713,12 @@ function exportConfig(window, settings, uuid, cancellable = null) {
 function importConfig(window, settings, uuid, cancellable = null) {
     if (cancellable && cancellable.is_cancelled()) return;
     const filter = new Gtk.FileFilter();
-    filter.set_name(_('Dhruva settings (JSON)'));
+    filter.set_name(_('Tare Dock settings (JSON)'));
     filter.add_mime_type('application/json');
     const filters = Gio.ListStore.new(Gtk.FileFilter);
     filters.append(filter);
 
-    new Gtk.FileDialog({ title: _('Import Dhruva Settings'), filters }).open(window, cancellable, (dlg, res) => {
+    new Gtk.FileDialog({ title: _('Import Tare Dock Settings'), filters }).open(window, cancellable, (dlg, res) => {
         let file;
         try {
             file = dlg.open_finish(res);
@@ -762,7 +762,7 @@ function importConfig(window, settings, uuid, cancellable = null) {
 function confirmResetAll(window, settings) {
     const isGnome45 = !Adw.AlertDialog;
     const heading = _('Reset Every Setting?');
-    const body = _('Dhruva goes back to how it looked on day one. This cannot be undone.');
+    const body = _('Tare Dock goes back to how it looked on day one. This cannot be undone.');
     const dialog = isGnome45
         ? new Adw.MessageDialog({ heading, body, transient_for: window, modal: true })
         : new Adw.AlertDialog({ heading, body });

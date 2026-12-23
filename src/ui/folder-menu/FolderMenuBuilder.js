@@ -494,14 +494,14 @@ export class FolderMenuBuilder {
 
         this.folderMenu.hide();
         if (!GLib.find_program_in_path('zenity')) {
-            Main.notifyError('Dhruva', _('zenity is required for file selection dialogs.'));
+            Main.notifyError('Tare Dock', _('zenity is required for file selection dialogs.'));
             return;
         }
 
         // Hiding the menu destroys this builder, so the answer must not come back to it.
         pickIconImage(_('Select Custom Folder Icon'), pickedPath => {
             useImageAsFolderIcon(dockUI, folderId, pickedPath)
-                .catch(e => console.error('[Dhruva] Folder icon copy failed:', e));
+                .catch(e => console.error('[Tare Dock] Folder icon copy failed:', e));
         });
     }
 

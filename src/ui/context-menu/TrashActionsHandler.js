@@ -55,7 +55,7 @@ function emptyTrashAsync(cancellable = null) {
             };
             deleteNext();
         } catch (err) {
-            console.error('[Dhruva] Failed to enumerate trash:', err);
+            console.error('[Tare Dock] Failed to enumerate trash:', err);
         }
     });
 }

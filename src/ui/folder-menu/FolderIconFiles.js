@@ -93,7 +93,7 @@ export function pickIconImage(title, onPicked) {
         try {
             [, stdout] = p.communicate_utf8_finish(res);
         } catch (e) {
-            if (!cancellable.is_cancelled()) console.error('[Dhruva] Folder icon picker failed:', e);
+            if (!cancellable.is_cancelled()) console.error('[Tare Dock] Folder icon picker failed:', e);
             return;
         }
 

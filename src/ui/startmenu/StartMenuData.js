@@ -387,7 +387,7 @@ export class StartMenuData {
                 this._providers = RemoteSearch.loadRemoteSearchProviders(new Gio.Settings({ schema_id: SEARCH_PROVIDERS_SCHEMA }))
                     .filter(provider => !SKIPPED_PROVIDERS.includes(provider.appInfo.get_id()));
             } catch (e) {
-                console.error('[Dhruva] Could not load search providers:', e.message);
+                console.error('[Tare Dock] Could not load search providers:', e.message);
                 this._providers = [];
             }
         }

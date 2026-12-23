@@ -46,6 +46,7 @@ import './FailedCovers.test.js';
 import './CoverDownloader.test.js';
 import './FolderIconFiles.test.js';
 import './GTypeNames.test.js';
+import './ProductName.test.js';
 
 
 System.exit(await runAll() > 0 ? 1 : 0);

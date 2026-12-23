@@ -792,7 +792,7 @@ export class StartMenu {
             app.launch(0, -1, gpu);
             Main.overview.hide();
         } catch (e) {
-            console.warn('[Dhruva] GPU launch failed:', e.message);
+            console.warn('[Tare Dock] GPU launch failed:', e.message);
             Main.notifyError(_('Unable to launch app'), e.message);
         }
     }
@@ -812,7 +812,7 @@ export class StartMenu {
         try {
             info.launch([], global.create_app_launch_context(0, -1));
         } catch (e) {
-            console.error('[Dhruva] Could not open settings panel:', e.message);
+            console.error('[Tare Dock] Could not open settings panel:', e.message);
         }
     }
 
@@ -826,7 +826,7 @@ export class StartMenu {
             try {
                 Gio.AppInfo.launch_default_for_uri_finish(res);
             } catch (e) {
-                console.error('[Dhruva] Could not open link:', e.message);
+                console.error('[Tare Dock] Could not open link:', e.message);
             }
         });
     }

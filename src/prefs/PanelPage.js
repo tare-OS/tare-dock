@@ -500,7 +500,7 @@ export function buildPanelPage(window, settings) {
     showWhen(alignmentRow, settings, ['dynamic-panel'], () => !settings.get_boolean('dynamic-panel'));
 
     const startGroup = addGroup(page, _('Start Menu'), _('Opens from the App Grid button in Panel mode and always in Independent mode'));
-    const startMenuRow = addSwitchRow(startGroup, settings, 'start-menu', _('Dhruva Start Menu'),
+    const startMenuRow = addSwitchRow(startGroup, settings, 'start-menu', _('Tare Dock Start Menu'),
         _('Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead'));
     const isIndependent = () => settings.get_boolean('independent-dock');
     const isStartMenu = () => isIndependent() || settings.get_boolean('start-menu');

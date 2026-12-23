@@ -23,7 +23,8 @@
  *
  *   gjs -m driver.js <action>...
  *
- *   home                     park the pointer in the top-left corner
+ *   home                     park the pointer in the top-left corner of the
+ *                            first monitor, from any monitor
  *   move:DX,DY               move the pointer by DX,DY pixels
  *   sweep:DX,DY,STEPS,MS     move by DX,DY in STEPS steps, MS apart
  *   key:NAME[+NAME...]       press the keys in order, release them in reverse
@@ -39,7 +40,10 @@ import System from 'system';
 const BUS_NAME = 'org.gnome.Mutter.RemoteDesktop';
 const MANAGER_PATH = '/org/gnome/Mutter/RemoteDesktop';
 const SESSION_IFACE = 'org.gnome.Mutter.RemoteDesktop.Session';
-const FAR_PX = 100000;
+// One far jump stops at the edge of the monitor the pointer is on, so the way
+// home is walked in steps shorter than a monitor, one direction at a time.
+const HOME_STEP_PX = 1000;
+const HOME_STEPS = 12;
 
 const KEYSYMS = {
     Super_L: 0xffeb,
@@ -82,7 +86,10 @@ try {
     for (const action of ARGV) {
         const [name, args = ''] = action.split(':');
         if (name === 'home') {
-            moveBy(-FAR_PX, -FAR_PX);
+            for (let i = 0; i < HOME_STEPS; i++) {
+                moveBy(-HOME_STEP_PX, 0);
+                moveBy(0, -HOME_STEP_PX);
+            }
         } else if (name === 'move') {
             const [dx, dy] = numbers(args, 2, action);
             moveBy(dx, dy);

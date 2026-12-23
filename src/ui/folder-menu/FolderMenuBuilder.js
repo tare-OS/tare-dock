@@ -37,7 +37,7 @@ import { CrispLabel } from '../modules/music/CrispLabel.js';
 import { createIndicatorBox } from '../dock/DockButtonBase.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
-import { iconConfigDir, deleteCustomFolderIcon, pickIconImage, cancelIconPicker } from './FolderIconFiles.js';
+import { iconConfigDir, deleteCustomFolderIcon, pickIconImage, useImageAsFolderIcon } from './FolderIconFiles.js';
 
 
 const APPS_PER_ROW = 5;
@@ -489,30 +489,19 @@ export class FolderMenuBuilder {
     }
 
     _pickImageIcon() {
+        const { dockUI } = this;
+        const folderId = this.folderData.id;
+
         this.folderMenu.hide();
         if (!GLib.find_program_in_path('zenity')) {
             Main.notifyError('Dhruva', _('zenity is required for file selection dialogs.'));
             return;
         }
 
+        // Hiding the menu destroys this builder, so the answer must not come back to it.
         pickIconImage(_('Select Custom Folder Icon'), pickedPath => {
-            if (!this._cancellable) return;
-            const ext = pickedPath.split('.').pop().toLowerCase();
-            const destPath = GLib.build_filenamev([iconConfigDir(this.dockUI), `folder_icon_${this.folderData.id}_${Date.now()}.${ext}`]);
-
-            Gio.File.new_for_path(pickedPath).copy_async(Gio.File.new_for_path(destPath), Gio.FileCopyFlags.OVERWRITE, GLib.PRIORITY_DEFAULT, this._cancellable, null, (f, copyRes) => {
-                try {
-                    f.copy_finish(copyRes);
-                } catch (err) {
-                    console.error('[Dhruva] Folder icon copy failed:', err);
-                    return;
-                }
-                if (!this.dockUI.folderManager) {
-                    Gio.File.new_for_path(destPath).delete_async(GLib.PRIORITY_DEFAULT, this._cancellable, () => {});
-                    return;
-                }
-                this._setFolderIcon(destPath);
-            });
+            useImageAsFolderIcon(dockUI, folderId, pickedPath)
+                .catch(e => console.error('[Dhruva] Folder icon copy failed:', e));
         });
     }
 
@@ -987,7 +976,6 @@ export class FolderMenuBuilder {
 
     destroy() {
         this._stopFolderDragMonitor();
-        cancelIconPicker();
 
         if (this._cancellable) {
             this._cancellable.cancel();

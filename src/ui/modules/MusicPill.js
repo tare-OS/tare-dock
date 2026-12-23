@@ -40,6 +40,7 @@ import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Utils.js';
 import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
+import { artCacheFileName } from './music/ArtCacheName.js';
 
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
@@ -1032,11 +1033,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
         async _downloadImage(url) {
             if (!this._cancellable) return null;
 
-            const urlParts = url.split('/');
-            let uniqueID = urlParts[urlParts.length - 1].split('?')[0].replace(/[^a-z0-9]/gi, '_');
-            if (!uniqueID || uniqueID.length < 2) uniqueID = 'img_' + Math.floor(Math.random() * 10000);
-
-            const filePath = GLib.build_filenamev([this._cacheDir, uniqueID + '.jpg']);
+            const filePath = GLib.build_filenamev([this._cacheDir, artCacheFileName(url)]);
             const file = Gio.File.new_for_path(filePath);
 
             if (await fileExists(file, this._cancellable)) return filePath;

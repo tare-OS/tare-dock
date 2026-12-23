@@ -21,7 +21,7 @@ import Meta from 'gi://Meta';
 
 import { isActorAlive } from '../Utils.js';
 import { isWindowHidden } from '../Compat.js';
-import { rectsIntersect } from './AutoHideGeometry.js';
+import { rectCovers, rectsIntersect } from './AutoHideGeometry.js';
 
 
 const DODGEABLE_WINDOW_TYPES = new Set([
@@ -82,6 +82,23 @@ export class WindowOverlapDetection {
                 win.get_monitor() === monitorIndex &&
                 rectsIntersect(this.dockUI.dockPosition, dockRect, win.get_frame_rect(), 0);
         });
+    }
+
+    /**
+     * True when a window on screen covers the dock's whole monitor. The
+     * compositor may show such a window directly, without drawing the dock.
+     */
+    isMonitorCovered() {
+        return global.get_window_actors().some(windowActor => this.isMonitorCoveredBy(windowActor.get_meta_window()));
+    }
+
+    /** True when this one window is on screen and covers the dock's whole monitor. */
+    isMonitorCoveredBy(win) {
+        const monitorResult = this.dockUI.monitorManager.getCurrentMonitor();
+        if (!monitorResult?.monitor) return true;
+
+        const windowActor = win ? win.get_compositor_private() : null;
+        return Boolean(windowActor) && windowActor.visible && rectCovers(win.get_buffer_rect(), monitorResult.monitor);
     }
 
     shouldHide(mode) {

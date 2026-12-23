@@ -97,3 +97,11 @@ export function rectsIntersect(pos, r1, r2, tolerance = DEFAULT_INTERSECT_TOLERA
         (r2.y + r2.height) <= top
     );
 }
+
+/** True when `outer` leaves no part of `inner` free. */
+export function rectCovers(outer, inner) {
+    return outer.x <= inner.x &&
+        outer.y <= inner.y &&
+        outer.x + outer.width >= inner.x + inner.width &&
+        outer.y + outer.height >= inner.y + inner.height;
+}

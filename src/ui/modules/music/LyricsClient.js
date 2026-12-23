@@ -21,7 +21,7 @@ import Gio from 'gi://Gio';
 import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 
-import { userCacheDir, lyricsCachePath } from '../../../core/DataPaths.js';
+import { lyricsCachePath } from '../../../core/DataPaths.js';
 import { Perf } from '../../../core/Perf.js';
 import { PendingCalls } from '../../../core/PendingCalls.js';
 import { SharedInstance } from '../../../core/SharedInstance.js';
@@ -88,17 +88,18 @@ function entryFrom(data) {
 
 
 export class LyricsClient {
-    constructor() {
+    constructor(cacheFilePath = lyricsCachePath()) {
         this._cancellable = new Gio.Cancellable();
         this._httpSession = new Soup.Session();
         this._httpSession.timeout = 6;
         this._httpSession.user_agent = USER_AGENT;
 
-        GLib.mkdir_with_parents(userCacheDir(), 0o755);
-        this._cacheFilePath = lyricsCachePath();
+        GLib.mkdir_with_parents(GLib.path_get_dirname(cacheFilePath), 0o755);
+        this._cacheFilePath = cacheFilePath;
 
         this._cache = new Map();
         this._downloads = new PendingCalls();
+        this._offsetListeners = new Set();
         this._loadDiskCache().catch(() => { });
     }
 
@@ -180,14 +181,23 @@ export class LyricsClient {
         return entry;
     }
 
+    // Calls the listener with (title, artist, offsetMs) when a song's offset changes; returns the way to leave.
+    onOffsetChanged(listener) {
+        this._offsetListeners.add(listener);
+        return () => this._offsetListeners.delete(listener);
+    }
+
     setOffset(title, artist, offsetMs) {
         const entry = this._cache.get(cacheKey(title, artist));
-        if (!entry) return;
+        if (!entry || entry.offset === offsetMs) return;
         entry.offset = offsetMs;
         this._saveDiskCache();
+        // Every dock shows the same song, so each of them has to hear of it.
+        for (const listener of [...this._offsetListeners]) listener(title, artist, offsetMs);
     }
 
     destroy() {
+        this._offsetListeners.clear();
         if (this._cancellable) {
             this._cancellable.cancel();
             this._cancellable = null;

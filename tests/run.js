@@ -38,6 +38,7 @@ import './Perf.test.js';
 import './PlaybackTick.test.js';
 import './SharedInstance.test.js';
 import './PendingCalls.test.js';
+import './LyricsClient.test.js';
 import './ArtCacheName.test.js';
 import './FolderIconFiles.test.js';
 import './GTypeNames.test.js';

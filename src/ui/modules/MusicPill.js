@@ -131,6 +131,8 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
 
             this._service = acquireMusicService();
             this._lyricsClient = acquireLyricsClient();
+            this._stopOffsetWatch = this._lyricsClient.onOffsetChanged(
+                (title, artist, offsetMs) => this._onLyricsOffsetChanged(title, artist, offsetMs));
             this.connectObject('destroy', () => this._onDestroy(), this);
             this.connectObject('notify::allocation', () => {
                 if (this._cancellable && this._dockUI && this._dockUI.syncPanelSpace) {
@@ -931,6 +933,16 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._resyncPlayback();
         }
 
+        // The offset was changed on another dock's pill.
+        _onLyricsOffsetChanged(title, artist, offsetMs) {
+            if (!this._cancellable || !this._lyricsSynced) return;
+            if (title !== this._activeTitle || artist !== this._activeArtist) return;
+            if (offsetMs === this._lyricsOffsetMs) return;
+            this._lyricsOffsetMs = offsetMs;
+            this._currentLyricIndex = -1;
+            this._resyncPlayback();
+        }
+
         _switchMode(showLyrics, durationOverride = null) {
             if (!this._cancellable || !isActorAlive(this)) return;
 
@@ -1250,6 +1262,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             }
 
             if (this._lyricsClient) {
+                this._stopOffsetWatch();
                 this._lyricsClient = null;
                 releaseLyricsClient();
             }

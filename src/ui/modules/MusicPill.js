@@ -42,6 +42,7 @@ import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
 import { artCacheFileName } from './music/ArtCacheName.js';
 import { writeArtFile } from './music/ArtCacheWrite.js';
+import { FailedCovers } from './music/FailedCovers.js';
 
 
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
@@ -122,6 +123,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._hasServiceState = false;
 
             this._cacheDir = userCacheDir('music-art');
+            this._failedCovers = new FailedCovers();
             GLib.mkdir_with_parents(this._cacheDir, 0o755);
             this._pruneArtCache();
 
@@ -1049,6 +1051,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             const file = Gio.File.new_for_path(filePath);
 
             if (await fileExists(file, this._cancellable)) return filePath;
+            if (!this._cancellable || !this._failedCovers.canTry(url, GLib.get_monotonic_time() / 1000)) return null;
 
             if (Perf.enabled) Perf.count('art.http');
             const msg = Soup.Message.new('GET', url);
@@ -1059,11 +1062,13 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
 
                 if (msg.status_code === 200 && bytes) {
                     await writeArtFile(file, bytes, this._cancellable);
+                    this._failedCovers.noteSuccess(url);
                     return filePath;
                 }
             } catch (_e) {
-                return null;
+                // Counted as a failure below, unless the pill itself is going away.
             }
+            if (this._cancellable) this._failedCovers.noteFailure(url, GLib.get_monotonic_time() / 1000);
             return null;
         }
 

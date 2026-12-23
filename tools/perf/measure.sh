@@ -52,6 +52,7 @@ SCENARIOS=(
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
 	"panel-hover:Top-bar items on a dock that is not full width, icons hovered and left 6 times with 6 layout requests after each leave: starts of the background's settle animation"
+	"preview-close:A preview shown and left 5 times: starts of its fade-out"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
@@ -310,6 +311,13 @@ scenario_panel_hover() {
 			ext_set context-menu-opacity "${nudge}"
 		done
 		sleep 1.2
+	done
+}
+
+scenario_preview_close() {
+	local count
+	for ((count = 0; count < 5; count++)); do
+		drive home move:900,1045 sleep:1500 move:0,-500 sleep:1200
 	done
 }
 

@@ -20,6 +20,8 @@
 import Clutter from 'gi://Clutter';
 
 import { Settings } from '../../core/SettingsManager.js';
+import { Perf } from '../../core/Perf.js';
+import { fadeOutOnce } from './TooltipFade.js';
 
 
 const HIDE_ANIMATION_MS = 180;
@@ -53,17 +55,16 @@ export function hideTooltip(dockActor) {
 
     // The blur follows the tooltip's opacity and goes when the fade ends.
     if (dockActor._magTooltip && dockActor._magTooltip.visible) {
-        dockActor._magTooltip.remove_all_transitions();
-        dockActor._magTooltip.ease({
-            opacity: 0,
+        const started = fadeOutOnce(dockActor._magTooltip, {
             duration: HIDE_ANIMATION_MS,
             mode: Clutter.AnimationMode.EASE_IN_QUAD,
-            onComplete: () => {
+            onDone: () => {
                 if (dockActor._magTooltip) dockActor._magTooltip.hide();
                 const dockUI = dockActor._dockUI;
                 if (dockUI && dockUI.autoHideManager) dockUI.autoHideManager.scheduleCheck(0);
-            }
+            },
         });
+        if (started && Perf.enabled) Perf.count('tooltip.fade.starts');
     }
 }
 

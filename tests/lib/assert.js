@@ -50,11 +50,11 @@ export function assertFalse(value, label = '') {
     if (value !== false) throw new Error(`${label} expected false, got ${format(value)}`);
 }
 
-export function runAll() {
+export async function runAll() {
     let failed = 0;
     for (const { name, fn } of tests) {
         try {
-            fn();
+            await fn();
             print(`  ok    ${name}`);
         } catch (e) {
             failed++;

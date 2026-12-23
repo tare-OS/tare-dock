@@ -25,6 +25,7 @@ import GObject from 'gi://GObject';
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { animateMinimize, animateRestore } from '../../effects/WindowEffects.js';
 import { Perf } from '../../../core/Perf.js';
+import { SharedInstance } from '../../../core/SharedInstance.js';
 
 
 const MPRIS_PATH = '/org/mpris/MediaPlayer2';
@@ -544,6 +545,21 @@ export const MusicPlayerService = GObject.registerClass({
             });
         }
 
+        // What the signals have reported so far, for a listener that connects later.
+        get state() {
+            const meta = this._currentMeta;
+            return {
+                isPlaying: this._isPlaying,
+                title: meta.title,
+                artist: meta.artist,
+                artUrl: meta.artUrl,
+                duration: meta.duration,
+                hasPlayer: this._hasPlayer,
+                positionMs: Math.floor(this._positionMs),
+                positionMono: this._positionMono,
+            };
+        }
+
         get album() {
             return this._currentMeta.album;
         }
@@ -691,3 +707,14 @@ export const MusicPlayerService = GObject.registerClass({
             this._playerProxy = null;
         }
     });
+
+// Every dock shows the same players, so they all listen to one service.
+const sharedService = new SharedInstance(() => new MusicPlayerService(), service => service.destroy());
+
+export function acquireMusicService() {
+    return sharedService.acquire();
+}
+
+export function releaseMusicService() {
+    sharedService.release();
+}

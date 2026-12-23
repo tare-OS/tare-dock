@@ -35,6 +35,8 @@ import './DriveActions.test.js';
 import './KeybindingClash.test.js';
 import './Perf.test.js';
 import './PlaybackTick.test.js';
+import './SharedInstance.test.js';
+import './PendingCalls.test.js';
 
 
-System.exit(runAll() > 0 ? 1 : 0);
+System.exit(await runAll() > 0 ? 1 : 0);

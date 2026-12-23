@@ -31,8 +31,8 @@ import { FrameTicker } from '../../core/FrameTicker.js';
 import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
-import { MusicPlayerService } from './music/MusicPlayerService.js';
-import { LyricsClient, USER_AGENT } from './music/LyricsClient.js';
+import { acquireMusicService, releaseMusicService } from './music/MusicPlayerService.js';
+import { acquireLyricsClient, releaseLyricsClient, USER_AGENT } from './music/LyricsClient.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { KaraokeLyricsWidget } from './music/KaraokeLyricsWidget.js';
 import { extractColorsFromPixbuf } from './music/MusicColorExtractor.js';
@@ -118,6 +118,7 @@ export const MusicPill = GObject.registerClass(
             this._modeTransitionTimeoutId = 0;
             this._lyricsApplyIdleId = 0;
             this._lyricsReadyForTrack = false;
+            this._hasServiceState = false;
 
             this._cacheDir = userCacheDir('music-art');
             GLib.mkdir_with_parents(this._cacheDir, 0o755);
@@ -127,8 +128,8 @@ export const MusicPill = GObject.registerClass(
             this._httpSession.timeout = ART_DOWNLOAD_TIMEOUT_S;
             this._httpSession.user_agent = USER_AGENT;
 
-            this._service = new MusicPlayerService();
-            this._lyricsClient = new LyricsClient();
+            this._service = acquireMusicService();
+            this._lyricsClient = acquireLyricsClient();
             this.connectObject('destroy', () => this._onDestroy(), this);
             this.connectObject('notify::allocation', () => {
                 if (this._cancellable && this._dockUI && this._dockUI.syncPanelSpace) {
@@ -138,21 +139,11 @@ export const MusicPill = GObject.registerClass(
 
             this._buildUI();
 
-            this._service.connectObject('playback-state-changed',
-                (_service, isPlaying, title, artist, artUrl, duration, hasPlayer) => {
-                    this._hasDuration = duration > 0;
-                    this._durationSec = this._hasDuration ? duration : 1;
-                    this._handlePlaybackEvent(isPlaying, title, artist, artUrl, duration, hasPlayer);
-                }, this);
-
-            this._service.connectObject('position-changed',
-                (_service, positionMs, monoMs) => {
-                    const isJump = Math.abs(positionMs - this._interpolatedPositionMs()) > PLAYBACK_RESYNC_MS;
-                    this._lastBasePositionMs = positionMs;
-                    this._lastPositionTimeMs = monoMs || (GLib.get_monotonic_time() / 1000);
-                    this._updateSliderProgress(positionMs);
-                    if (isJump) this._resyncPlayback();
-                }, this);
+            this._service.connectObject(
+                'playback-state-changed', (_service, ...state) => this._onPlaybackState(...state),
+                'position-changed', (_service, positionMs, monoMs) => this._onPosition(positionMs, monoMs),
+                this
+            );
 
             this.connectObject('notify::hover', () => {
                 if (!this._cancellable) return;
@@ -192,6 +183,37 @@ export const MusicPill = GObject.registerClass(
             }
 
             this.hide();
+            this._adoptServiceState();
+        }
+
+        _onPlaybackState(isPlaying, title, artist, artUrl, duration, hasPlayer) {
+            this._hasServiceState = true;
+            this._hasDuration = duration > 0;
+            this._durationSec = this._hasDuration ? duration : 1;
+            this._handlePlaybackEvent(isPlaying, title, artist, artUrl, duration, hasPlayer);
+        }
+
+        _onPosition(positionMs, monoMs) {
+            const isJump = Math.abs(positionMs - this._interpolatedPositionMs()) > PLAYBACK_RESYNC_MS;
+            this._lastBasePositionMs = positionMs;
+            this._lastPositionTimeMs = monoMs || (GLib.get_monotonic_time() / 1000);
+            this._updateSliderProgress(positionMs);
+            if (isJump) this._resyncPlayback();
+        }
+
+        // The service is shared: when another dock started it, it has already reported
+        // the track that is playing and will not say it again for this pill.
+        _adoptServiceState() {
+            this._tracker.addIdle(GLib.PRIORITY_DEFAULT, () => {
+                if (!this._cancellable || !this._service || this._hasServiceState) return GLib.SOURCE_REMOVE;
+
+                const state = this._service.state;
+                if (state.hasPlayer) {
+                    this._onPlaybackState(state.isPlaying, state.title, state.artist, state.artUrl, state.duration, state.hasPlayer);
+                    this._onPosition(state.positionMs, state.positionMono);
+                }
+                return GLib.SOURCE_REMOVE;
+            });
         }
 
         _buildUI() {
@@ -1231,13 +1253,13 @@ export const MusicPill = GObject.registerClass(
             }
 
             if (this._lyricsClient) {
-                this._lyricsClient.destroy();
                 this._lyricsClient = null;
+                releaseLyricsClient();
             }
 
             if (this._service) {
-                this._service.destroy();
                 this._service = null;
+                releaseMusicService();
             }
         }
     }

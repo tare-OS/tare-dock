@@ -23,6 +23,8 @@ import GLib from 'gi://GLib';
 
 import { userCacheDir, lyricsCachePath } from '../../../core/DataPaths.js';
 import { Perf } from '../../../core/Perf.js';
+import { PendingCalls } from '../../../core/PendingCalls.js';
+import { SharedInstance } from '../../../core/SharedInstance.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_bytes_async', 'load_bytes_finish');
@@ -96,6 +98,7 @@ export class LyricsClient {
         this._cacheFilePath = lyricsCachePath();
 
         this._cache = new Map();
+        this._downloads = new PendingCalls();
         this._loadDiskCache().catch(() => { });
     }
 
@@ -146,6 +149,11 @@ export class LyricsClient {
         const key = cacheKey(title, artist);
         if (this._cache.has(key)) return this._cache.get(key);
 
+        // Every dock asks for the same track at the same moment.
+        return this._downloads.run(key, () => this._download(key, title, artist, durationSec, album));
+    }
+
+    async _download(key, title, artist, durationSec, album) {
         const trackTitle = cleanTitle(title);
         const trackArtist = cleanArtist(artist);
 
@@ -189,4 +197,15 @@ export class LyricsClient {
             this._httpSession = null;
         }
     }
+}
+
+// One client for every dock: they share the downloads and the cache file.
+const sharedClient = new SharedInstance(() => new LyricsClient(), client => client.destroy());
+
+export function acquireLyricsClient() {
+    return sharedClient.acquire();
+}
+
+export function releaseLyricsClient() {
+    sharedClient.release();
 }

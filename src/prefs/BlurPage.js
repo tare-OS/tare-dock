@@ -408,14 +408,21 @@ export function buildBlurPage(window, settings) {
     const materialGroup = addGroup(page, _('Glass'), _('Start from a look, then fine-tune'));
     addGroupReset(materialGroup, settings, MATERIAL_KEYS);
 
-    const looksBox = new Gtk.Box({
-        spacing: 8,
+    // Wraps onto more lines in a narrow window: side by side in one fixed
+    // line, the looks made every page wider than the window.
+    const looksBox = new Gtk.FlowBox({
+        selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
+        min_children_per_line: 2,
+        max_children_per_line: 5,
+        column_spacing: 8,
+        row_spacing: 8,
         margin_top: 10,
         margin_bottom: 10,
         margin_start: 10,
         margin_end: 10,
     });
+    const addLook = button => looksBox.append(new Gtk.FlowBoxChild({ child: button, focusable: false }));
 
     const looks = LOOKS();
     const lookButtons = [];
@@ -427,7 +434,7 @@ export function buildBlurPage(window, settings) {
                 settings.set_double(key, value);
             }
         });
-        looksBox.append(button);
+        addLook(button);
         lookButtons.push({ button, values });
     }
 
@@ -435,7 +442,7 @@ export function buildBlurPage(window, settings) {
         label: _('Custom'),
         css_classes: ['pill'],
     });
-    looksBox.append(customLookBtn);
+    addLook(customLookBtn);
 
     const setLookActive = (btn, active) => {
         if (active) btn.add_css_class('suggested-action');

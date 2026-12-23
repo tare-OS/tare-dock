@@ -58,6 +58,8 @@ function buildAboutHero(prefs, page) {
     }));
     heroBox.append(new Gtk.Label({
         label: _('A beautifully crafted, highly customisable dock for GNOME Shell'),
+        wrap: true,
+        justify: Gtk.Justification.CENTER,
         css_classes: ['dim-label'],
         margin_bottom: 4
     }));

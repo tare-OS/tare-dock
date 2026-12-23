@@ -26,7 +26,7 @@ const WAVE_INTENSITY = 0.25;
 
 class SnakeBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockSnakeBase' }, this);
     }
 
     _getDuration() {
@@ -102,13 +102,13 @@ class SnakeBase extends BaseDeformEffect {
 
 export class SnakeMinimize extends SnakeBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockSnakeMinimize' }, this);
     }
 }
 
 export class SnakeRestore extends SnakeBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockSnakeRestore' }, this);
     }
 
     _init(iconScreenPos, dockPos) {

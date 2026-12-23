@@ -42,7 +42,7 @@ const INACTIVE_COLOR = { r: 1, g: 1, b: 1, a: 0.25 };
 const PLAIN_COLOR = { r: 1, g: 1, b: 1, a: 0.85 };
 
 export const PopupLyricsWidget = GObject.registerClass({
-    GTypeName: 'DhruvaPopupLyricsWidget',
+    GTypeName: 'TareDockPopupLyricsWidget',
     Signals: {
         'line-activated': { param_types: [GObject.TYPE_INT] },
     },

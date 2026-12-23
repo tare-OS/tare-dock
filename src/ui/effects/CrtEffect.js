@@ -24,7 +24,7 @@ import { BaseDeformEffect } from './BaseDeformEffect.js';
 
 class CRTBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockCRTBase' }, this);
     }
 
     _getDuration() {
@@ -71,13 +71,13 @@ class CRTBase extends BaseDeformEffect {
 
 export class CRTMinimize extends CRTBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockCRTMinimize' }, this);
     }
 }
 
 export class CRTRestore extends CRTBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockCRTRestore' }, this);
     }
 
     _init(iconPos, dockPos) {

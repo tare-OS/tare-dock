@@ -21,7 +21,7 @@ import St from 'gi://St';
 import GObject from 'gi://GObject';
 
 
-export const MusicPillSlider = GObject.registerClass(
+export const MusicPillSlider = GObject.registerClass({ GTypeName: 'TareDockMusicPillSlider' },
     class MusicPillSlider extends St.DrawingArea {
         _init(isCircle = false) {
             super._init({

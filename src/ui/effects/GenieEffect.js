@@ -37,7 +37,7 @@ const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 
 class MagicLampBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockMagicLampBase' }, this);
     }
 
     _isVertical() {
@@ -111,13 +111,13 @@ class MagicLampBase extends BaseDeformEffect {
 
 export class MagicLampMinimize extends MagicLampBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockMagicLampMinimize' }, this);
     }
 }
 
 export class MagicLampRestore extends MagicLampBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockMagicLampRestore' }, this);
     }
 
     _init(iconPos, dockPos) {

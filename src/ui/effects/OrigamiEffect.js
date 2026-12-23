@@ -24,7 +24,7 @@ import { BaseDeformEffect } from './BaseDeformEffect.js';
 
 class OrigamiBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockOrigamiBase' }, this);
     }
 
     _getDuration() {
@@ -96,13 +96,13 @@ class OrigamiBase extends BaseDeformEffect {
 
 export class OrigamiMinimize extends OrigamiBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockOrigamiMinimize' }, this);
     }
 }
 
 export class OrigamiRestore extends OrigamiBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockOrigamiRestore' }, this);
     }
 
     _init(iconPos, dockPos) {

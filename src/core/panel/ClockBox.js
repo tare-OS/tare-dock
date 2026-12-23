@@ -36,7 +36,7 @@ const DATE_FORMAT_KEY = 'panel-date-format';
 const DEFAULT_DATE_FORMAT = '%d/%m/%Y';
 
 
-const RotatedClock = GObject.registerClass(
+const RotatedClock = GObject.registerClass({ GTypeName: 'TareDockRotatedClock' },
 class DhruvaRotatedClock extends St.DrawingArea {
     _init() {
         super._init({

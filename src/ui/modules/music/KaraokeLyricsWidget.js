@@ -32,7 +32,7 @@ const CAP_HEIGHT_RATIO = 0.72;
 const FALLBACK_FONT = 'Sans Bold 17px';
 
 export const KaraokeLyricsWidget = GObject.registerClass({
-    GTypeName: 'DhruvaKaraokeLyricsWidget',
+    GTypeName: 'TareDockKaraokeLyricsWidget',
 }, class KaraokeLyricsWidget extends St.DrawingArea {
     _init(width, height) {
         super._init({

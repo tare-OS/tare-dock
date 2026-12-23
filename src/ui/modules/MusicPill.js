@@ -70,7 +70,7 @@ async function fileExists(file, cancellable) {
     }
 }
 
-export const MusicPill = GObject.registerClass(
+export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' },
     class MusicPill extends St.Widget {
         _init(dockUI, settings) {
             super._init({

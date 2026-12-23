@@ -29,7 +29,7 @@ const DEFAULT_TARGET_OFFSET = 0.20;
 
 export class BaseDeformEffect extends Clutter.DeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockBaseDeformEffect' }, this);
     }
 
     _init(iconScreenPos, dockPos, isRestore = false) {

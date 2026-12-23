@@ -24,7 +24,7 @@ import { BaseDeformEffect } from './BaseDeformEffect.js';
 
 class VortexBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockVortexBase' }, this);
     }
 
     _getDuration() {
@@ -68,13 +68,13 @@ class VortexBase extends BaseDeformEffect {
 
 export class VortexMinimize extends VortexBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockVortexMinimize' }, this);
     }
 }
 
 export class VortexRestore extends VortexBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockVortexRestore' }, this);
     }
 
     _init(iconPos, dockPos) {

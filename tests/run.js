@@ -37,6 +37,7 @@ import './Perf.test.js';
 import './PlaybackTick.test.js';
 import './SharedInstance.test.js';
 import './PendingCalls.test.js';
+import './GTypeNames.test.js';
 
 
 System.exit(await runAll() > 0 ? 1 : 0);

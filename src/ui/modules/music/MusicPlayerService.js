@@ -48,6 +48,7 @@ function monotonicMs() {
 }
 
 export const MusicPlayerService = GObject.registerClass({
+    GTypeName: 'TareDockMusicPlayerService',
     Signals: {
         'playback-state-changed': {
             param_types: [

@@ -18,6 +18,7 @@
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Shell from 'gi://Shell';
 
 import { Perf, answerPerfRequest } from './Perf.js';
 
@@ -26,6 +27,7 @@ const ENV_SWITCH = 'TARE_DOCK_PERF';
 const DIR_NAME = 'tare-dock-perf';
 const REQUEST_FILE = 'request';
 const REPLY_FILE = 'reply';
+const SCREENSHOT_REQUEST = /^(\S+) screenshot (\/\S+\.png)\s*$/;
 
 let monitor = null;
 
@@ -34,8 +36,9 @@ let monitor = null;
  *
  * tools/perf/measure.sh then asks for the numbers by writing "<id> snapshot"
  * or "<id> reset" to $XDG_RUNTIME_DIR/tare-dock-perf/request; the answer lands
- * in the file "reply" next to it. The directory is only readable by the user,
- * and nothing is watched or written unless the switch is set.
+ * in the file "reply" next to it. "<id> screenshot <file.png>" saves a picture
+ * of the whole screen, so a scenario can be looked at. The directory is only
+ * readable by the user, and nothing is watched or written unless the switch is set.
  */
 export function startPerfDump() {
     if (GLib.getenv(ENV_SWITCH) !== '1' || monitor) return;
@@ -52,12 +55,36 @@ export function startPerfDump() {
         if (eventType !== Gio.FileMonitorEvent.CHANGES_DONE_HINT) return;
         try {
             const [, bytes] = request.load_contents(null);
-            const answer = answerPerfRequest(new TextDecoder().decode(bytes));
-            if (answer !== null)
-                reply.replace_contents(answer, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+            const text = new TextDecoder().decode(bytes);
+            const shot = SCREENSHOT_REQUEST.exec(text);
+            if (shot) {
+                saveScreenshot(shot[2], isSaved => writeReply(reply, JSON.stringify({ id: shot[1], screenshot: isSaved })));
+                return;
+            }
+
+            const answer = answerPerfRequest(text);
+            if (answer !== null) writeReply(reply, answer);
         } catch (e) {
             console.warn(`tare-dock perf: could not answer a request: ${e.message}`);
         }
+    });
+}
+
+function writeReply(reply, answer) {
+    reply.replace_contents(answer, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+}
+
+function saveScreenshot(path, done) {
+    const stream = Gio.File.new_for_path(path).replace(null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+    new Shell.Screenshot().screenshot(false, stream, (screenshot, result) => {
+        let isSaved = false;
+        try {
+            [isSaved] = screenshot.screenshot_finish(result);
+            stream.close(null);
+        } catch (e) {
+            console.warn(`tare-dock perf: could not save a screenshot: ${e.message}`);
+        }
+        done(isSaved);
     });
 }
 

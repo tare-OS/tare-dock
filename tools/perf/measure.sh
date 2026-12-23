@@ -29,8 +29,9 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "${HERE}/../.." && pwd)
 RESULTS_DIR="${PERF_RESULTS_DIR:-${REPO}/perf-results}"
 MONITOR="1920x1080"
-# A scenario's settings_<name> may ask for more monitors, laid out side by side.
-MONITOR_COUNT=1
+# Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
+# may ask for more; PERF_MONITORS sets it for any scenario.
+MONITOR_COUNT="${PERF_MONITORS:-1}"
 WAYLAND_NAME="wl-tare-perf"
 SETTLE_SECONDS=5
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
@@ -108,7 +109,7 @@ ext_set() {
 	gsettings --schemadir "${EXT_DIR}/schemas" set "${SCHEMA_ID}" "$1" "$2"
 }
 
-# open_window <title> [fullscreen]
+# open_window <title> [fullscreen|maximized]
 open_window() {
 	gjs -m "${HERE}/window.js" "$@" >/dev/null 2>&1 &
 	WINDOW_PIDS+=("$!")
@@ -312,10 +313,21 @@ scenario_fullscreen_bypass() {
 	drive home
 	open_window "perf fullscreen" fullscreen
 	sleep 3
+	shot 1-fullscreen-at-rest
 	echo "    docks blocking the bypass, fullscreen window at rest: $(bypass_blocks)"
 	# Rest the pointer on the bottom edge of the fullscreen monitor, where its dock would come up.
 	drive move:960,2000 sleep:2000
+	shot 2-pointer-on-fullscreen-edge
 	echo "    docks blocking the bypass, pointer on that monitor's dock edge: $(bypass_blocks)"
+	# A maximized window on the second monitor, which has no top bar, then its dock called up over it.
+	drive move:1920,-600 sleep:500
+	open_window "perf maximized" maximized
+	sleep 3
+	shot 3-maximized-on-second-monitor
+	echo "    docks blocking the bypass, maximized window on the second monitor: $(bypass_blocks)"
+	drive move:0,2000 sleep:2000
+	shot 4-pointer-on-second-edge
+	echo "    docks blocking the bypass, pointer on the second monitor's dock edge: $(bypass_blocks)"
 	drive move:0,-600 sleep:2000
 }
 
@@ -355,6 +367,14 @@ proc_pss_kb() {
 
 log_count() {
 	grep -c -E "$1" "${PERF_WORK}/shell.log" || true
+}
+
+# Saves a picture of the screen as <name>.png in the folder PERF_SHOTS names; does nothing without it.
+shot() {
+	[ -n "${PERF_SHOTS:-}" ] || return 0
+	mkdir -p "${PERF_SHOTS}"
+	[ "$(perf_request "screenshot ${PERF_SHOTS}/$1.png" | jq '.screenshot')" = "true" ] ||
+		echo "    no picture saved for '$1'" >&2
 }
 
 # Asks the extension for its counters: "reset" starts a new window, "snapshot" reads it.
@@ -461,6 +481,7 @@ cmd_inside() {
 	echo "--> Running scenario '${scenario}'..."
 	"scenario_${fn}"
 
+	shot end
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then
 		cp "${PERF_WORK}/shell.log" "${PERF_KEEP_LOG}"

@@ -63,13 +63,23 @@ cost of the counters themselves and vary from run to run.
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
 | `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
 | `preview-toggle` | a preview shown, hover zoom and previews switched off, previews switched back on, two icons hovered | `log / js_errors` must be 0; `tooltip.populated` must be 3, one preview before the switches and two after; `gauges / tooltip.blurs` peak must stay 1 |
-| `fullscreen-bypass` | two monitors; a fullscreen window on the first, then the pointer rests on that monitor's dock edge and leaves | `gauges / unredirect.blocks`: docks stopping the compositor from showing the window directly, also printed during the run. 0 is right at rest and at the end. With `PERF_SETTINGS="fullscreen-mode=show"` the dock comes up over the window and the middle reading must be 1 |
+| `fullscreen-bypass` | two monitors; a fullscreen window on the first and the pointer on that monitor's dock edge, then a maximized window on the second and the pointer on its dock edge | `gauges / unredirect.blocks`: docks stopping the compositor from showing a window directly, also printed at each step. 0 is right whenever no dock is drawn over a window that fills its monitor, 1 when one is (the last step; with `PERF_SETTINGS="fullscreen-mode=show"` also the second). `unredirect.unprotected.frames` must be 0: frames in which a dock was painted over such a window with nothing blocking |
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
 log, which is otherwise deleted with the session.
+
+`PERF_SHOTS=<folder>` saves a picture of the screen as `end.png` when the
+scenario is over, so the result can be looked at and not only counted. Inside
+a scenario, `shot <name>` saves one at that moment as `<name>.png`; without
+`PERF_SHOTS` it does nothing.
+
+`PERF_MONITORS=2` runs a scenario with two monitors, each with its own dock:
+`PERF_MONITORS=2 ./manage.sh perf run music two-docks`. Compare it with a
+one-monitor run to see what a second dock adds; `gauges / music.services` must
+stay 1.
 
 `PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
 the scenario's own, for a one-off variant. Give such a run its own label:

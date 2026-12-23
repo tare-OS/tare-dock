@@ -20,7 +20,7 @@
  * A plain window for the measuring scenarios to open, focus, minimize and
  * close. It stays open until the process is stopped.
  *
- *   gjs -m window.js [title] [fullscreen]
+ *   gjs -m window.js [title] [fullscreen|maximized]
  */
 
 import Gtk from 'gi://Gtk?version=4.0';
@@ -33,5 +33,6 @@ const window = new Gtk.Window({ title: ARGV[0] || 'perf window', default_width: 
 const loop = new GLib.MainLoop(null, false);
 window.connect('close-request', () => loop.quit());
 if (ARGV[1] === 'fullscreen') window.fullscreen();
+if (ARGV[1] === 'maximized') window.maximize();
 window.present();
 loop.run();

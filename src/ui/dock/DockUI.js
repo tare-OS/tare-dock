@@ -376,7 +376,7 @@ export default class DockUI {
             this.registry.remove(this._isolateMonitorRenderDelayId);
             this._isolateMonitorRenderDelayId = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, ISOLATE_MONITOR_RENDER_DELAY_MS, () => {
                 this._isolateMonitorRenderDelayId = 0;
-                this.queueRender('incremental');
+                this._refreshForWindows(false);
                 return GLib.SOURCE_REMOVE;
             });
         }
@@ -404,8 +404,10 @@ export default class DockUI {
     }
 
     _bindDisplayEvents() {
-        const renderIfIsolated = () => {
-            if (!this.isWindowGrabbed && Settings.isolateMonitors) this.queueRender('incremental');
+        // A window that changes monitor or workspace changes which windows count for this dock.
+        // Most of the time the same icons stay and only their dots change, which needs no rebuild.
+        const refreshIfIsolated = () => {
+            if (!this.isWindowGrabbed && Settings.isolateMonitors) this._refreshForWindows(false);
         };
 
         global.display.connectObject(
@@ -413,15 +415,15 @@ export default class DockUI {
             'grab-op-begin', (_display, window) => this._grabController.onGrabBegin(window),
             'grab-op-end', () => this._grabController.onGrabEnd(),
             'notify::focus-window', () => this._onFocusWindowChanged(),
-            'window-entered-monitor', renderIfIsolated,
-            'window-left-monitor', renderIfIsolated,
+            'window-entered-monitor', refreshIfIsolated,
+            'window-left-monitor', refreshIfIsolated,
             this
         );
 
         global.workspace_manager.connectObject('active-workspace-changed', () => {
             if (!Settings.isolateWorkspaces) return;
             this.actor._lastIconClickTime = 0;
-            this.queueRender('incremental');
+            this._refreshForWindows(false);
         }, this);
     }
 

@@ -25,6 +25,9 @@ The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performanc
 * **Super + 1–9:** The shortcuts now work in every session. GNOME's own shortcuts on the same keys sometimes took them over.
 * **Opening Folders:** Opening a folder, a drive or the Recycle Bin from the dock no longer freezes the desktop while a slow disk or network drive answers.
 * **Minimize and Close Animations:** Windows no longer lose their close or maximize animation after you click their dock icon.
+* **Several Monitors:** Minimizing or restoring a window now plays toward the dock on its own monitor. From Dhruva #134 by shaegon.
+* **Apps per Monitor and This Workspace Only:** An unpinned app no longer shows on docks where it has no windows. Based on Dhruva #162 by alyyasser.
+* **Pinned Tray Icons:** Icons you moved to the panel stay there after their app restarts. Based on Dhruva #157 by vybie.
 * **Dock Background Jumping:** In panel mode, the background no longer jumps while it settles after a hover. Based on Dhruva #138 by Alejandro Aguilar.
 * **Empty Trash:** The Recycle Bin's right-click menu shows Empty Trash again. From Dhruva #140 by Alejandro Aguilar.
 * **Duplicate Drives:** A drive that the system reports twice now shows one icon.
@@ -33,6 +36,7 @@ The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performanc
 * **Music Volume:** Scrolling on the Music Pill changes the volume correctly in players like Firefox.
 * **Lyrics Timing:** Moving the lyrics on one dock now moves them on every dock.
 * **Lyrics Cut Off:** Lyrics under a Japanese, Chinese or Korean title are no longer cut off at the bottom. From Dhruva #130 by KoukeNeko.
+* **Lyrics for Videos:** A video titled "Artist - Song" now shows the lyrics of that song instead of another one by the same artist. From Dhruva #129 by KoukeNeko.
 * **Settings Window:** The right side of the window is no longer cut off.
 
 ### From Dhruva Since 5.2.2

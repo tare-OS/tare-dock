@@ -42,6 +42,7 @@ import './PendingCalls.test.js';
 import './LyricsClient.test.js';
 import './ArtCacheName.test.js';
 import './ArtCacheWrite.test.js';
+import './ArtCopies.test.js';
 import './FailedCovers.test.js';
 import './CoverDownloader.test.js';
 import './FolderIconFiles.test.js';

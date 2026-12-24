@@ -19,17 +19,21 @@
 /**
  * A stand-in media player for the measuring scenarios. It appears on the
  * session bus as an MPRIS player, plays for a while, pauses for a while, then
- * leaves. It has no cover art, so nothing is fetched from the network.
+ * leaves. It has no cover art unless a folder for covers is given: then every
+ * second brings a new song with a cover of its own, 640 px like the ones the
+ * streaming services send. Nothing is fetched from the network.
  *
- *   gjs -m player.js <playing-seconds> <paused-seconds> [title]
+ *   gjs -m player.js <playing-seconds> <paused-seconds> [title] [cover-folder]
  */
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GdkPixbuf from 'gi://GdkPixbuf';
 
 
 const BUS_NAME = 'org.mpris.MediaPlayer2.tareperf';
 const OBJECT_PATH = '/org/mpris/MediaPlayer2';
+const COVER_PX = 640;
 const TRACK_LENGTH_US = 240 * 1000 * 1000;
 
 const ROOT_XML = `<node><interface name="org.mpris.MediaPlayer2">
@@ -64,15 +68,29 @@ const PLAYER_XML = `<node><interface name="org.mpris.MediaPlayer2.Player">
 
 const [playingSeconds, pausedSeconds] = ARGV.slice(0, 2).map(Number);
 const title = ARGV[2] || 'Perf Track';
+const coverDir = ARGV[3] || '';
 if (!(playingSeconds >= 0) || !(pausedSeconds >= 0)) {
-    printerr('usage: gjs -m player.js <playing-seconds> <paused-seconds> [title]');
+    printerr('usage: gjs -m player.js <playing-seconds> <paused-seconds> [title] [cover-folder]');
     imports.system.exit(1);
 }
 
 const loop = new GLib.MainLoop(null, false);
 let status = 'Playing';
+let song = 1;
 let positionUs = 0;
 let positionAt = GLib.get_monotonic_time();
+
+// The cover of the current song; it is made the first time, unless the folder already has it.
+function coverFields() {
+    if (!coverDir) return {};
+    const path = GLib.build_filenamev([coverDir, `${song}.png`]);
+    if (!GLib.file_test(path, GLib.FileTest.EXISTS)) {
+        const cover = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, false, 8, COVER_PX, COVER_PX);
+        cover.fill(((song * 0x3b5d79) % 0x1000000) * 0x100 + 0xff);
+        cover.savev(path, 'png', [], []);
+    }
+    return { 'mpris:artUrl': new GLib.Variant('s', Gio.File.new_for_path(path).get_uri()) };
+}
 
 const root = {
     Raise() { },
@@ -98,7 +116,8 @@ const player = {
         return {
             'mpris:trackid': new GLib.Variant('o', '/org/mpris/MediaPlayer2/Track/1'),
             'mpris:length': new GLib.Variant('x', TRACK_LENGTH_US),
-            'xesam:title': new GLib.Variant('s', title),
+            'xesam:title': new GLib.Variant('s', coverDir ? `${title} ${song}` : title),
+            ...coverFields(),
             'xesam:artist': new GLib.Variant('as', ['Perf Artist']),
             'xesam:album': new GLib.Variant('s', 'Perf Album'),
         };
@@ -125,6 +144,15 @@ Gio.bus_own_name(Gio.BusType.SESSION, BUS_NAME, Gio.BusNameOwnerFlags.NONE,
     },
     null,
     () => loop.quit());
+
+if (coverDir) {
+    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
+        if (status !== 'Playing') return GLib.SOURCE_REMOVE;
+        song++;
+        playerExport.emit_property_changed('Metadata', new GLib.Variant('a{sv}', player.Metadata));
+        return GLib.SOURCE_CONTINUE;
+    });
+}
 
 GLib.timeout_add(GLib.PRIORITY_DEFAULT, playingSeconds * 1000, () => {
     positionUs = player.Position;

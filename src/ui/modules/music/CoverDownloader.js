@@ -27,6 +27,7 @@ import { PendingCalls } from '../../../core/PendingCalls.js';
 import { SharedInstance } from '../../../core/SharedInstance.js';
 import { artCacheFileName } from './ArtCacheName.js';
 import { writeArtFile } from './ArtCacheWrite.js';
+import { ArtCopies } from './ArtCopies.js';
 import { FailedCovers } from './FailedCovers.js';
 import { USER_AGENT } from './LyricsClient.js';
 
@@ -54,6 +55,12 @@ export class CoverDownloader {
 
         this._failed = new FailedCovers();
         this._downloads = new PendingCalls();
+        this._copies = new ArtCopies(cacheDir, this._cancellable);
+    }
+
+    // The small copies of a cover on disk that the pill and its popup show.
+    getCopies(path) {
+        return this._copies.get(path);
     }
 
     // The path of the cover on disk, or null when it cannot be had.

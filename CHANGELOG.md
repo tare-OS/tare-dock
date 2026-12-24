@@ -14,6 +14,7 @@ The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performanc
 * **Lighter Notifications:** A notification now changes only its badge instead of rebuilding every icon. It also no longer interrupts the preview of the icon you are pointing at.
 * **Quieter When Idle:** The clock updates once a minute instead of checking every second, and the Music Pill sleeps until the next lyric line or progress step. Long titles and lyrics stop scrolling while the dock is hidden.
 * **Lighter Window Handling:** The dock does less work when windows open, close or move, and when auto-hide decides whether to show it.
+* **Less Memory for Album Art:** The dock used to keep every album cover it showed in memory at full size until you logged out. It now shows small copies that look just as sharp.
 * **Several Monitors:** Docks now share one music service, lyrics, album art downloads and file list instead of each having their own.
 * **Start Menu File Search:** Your home folder is listed when you first search, not at every login.
 * **Large Window Preview:** The large preview now appears where the window is, at its real size, so switching to it no longer looks like a resize. The setting for its size is gone.
@@ -31,6 +32,7 @@ The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performanc
 * **Album Art:** YouTube videos no longer all show the same cover, and a cover that fails to load is not requested again and again.
 * **Music Volume:** Scrolling on the Music Pill changes the volume correctly in players like Firefox.
 * **Lyrics Timing:** Moving the lyrics on one dock now moves them on every dock.
+* **Lyrics Cut Off:** Lyrics under a Japanese, Chinese or Korean title are no longer cut off at the bottom. From Dhruva #130 by KoukeNeko.
 * **Settings Window:** The right side of the window is no longer cut off.
 
 ### From Dhruva Since 5.2.2

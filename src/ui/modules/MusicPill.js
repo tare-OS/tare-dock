@@ -40,6 +40,7 @@ import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Util
 import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
 import { acquireCoverDownloader, releaseCoverDownloader } from './music/CoverDownloader.js';
+import { artFilesToPrune } from './music/ArtCopies.js';
 
 
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
@@ -89,6 +90,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._isHovered = false;
             this._lastArtUrl = null;
             this._artPath = null;
+            this._popupArtPath = null;
             this._lastExtractedColors = null;
             this._hasValidTrack = false;
             this._isPlaying = false;
@@ -1055,13 +1057,15 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             }
 
             const exists = localPath ? await fileExists(Gio.File.new_for_path(localPath), this._cancellable) : false;
+            const copies = exists && this._covers ? await this._covers.getCopies(localPath) : null;
             if (!this._cancellable || !isActorAlive(this) || this._pendingArtUrl !== artUrl) return;
             this._pendingArtUrl = null;
 
-            if (exists) {
+            if (copies) {
                 this._lastArtUrl = artUrl;
                 this._artPath = localPath;
-                this._applyArtStyle(localPath);
+                this._popupArtPath = copies.popup;
+                this._applyArtStyle(localPath, copies.pill);
             } else {
                 this._resetArt();
             }
@@ -1099,10 +1103,10 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._pillBg.style = `background-color: ${colors.background}; border: 1px solid ${borderRgba};`;
         }
 
-        async _applyArtStyle(filePath) {
+        async _applyArtStyle(filePath, shownPath) {
             if (!this._cancellable || !isActorAlive(this) || !isActorAlive(this._artBin)) return;
 
-            const fileUri = Gio.File.new_for_path(filePath).get_uri();
+            const fileUri = Gio.File.new_for_path(shownPath).get_uri();
             this._artBin.style = 'background-image: url("' + fileUri + '"); background-size: cover; background-position: center; border-radius: 999px;';
             if (isActorAlive(this._artFallbackIcon)) this._artFallbackIcon.visible = false;
 
@@ -1160,6 +1164,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             if (!this._cancellable || !isActorAlive(this)) return;
             this._lastArtUrl = null;
             this._artPath = null;
+            this._popupArtPath = null;
             this._lastExtractedColors = null;
             if (isActorAlive(this._artBin)) this._artBin.style = '';
             if (isActorAlive(this._artFallbackIcon)) this._artFallbackIcon.visible = true;
@@ -1203,15 +1208,14 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                             for (const info of infos) {
                                 const name = info.get_name();
                                 const modified = info.get_modification_date_time();
-                                if (name.endsWith('.jpg') && modified) files.push({ name, time: modified.to_unix() });
+                                if (modified) files.push({ name, time: modified.to_unix() });
                             }
                             readMore();
                             return;
                         }
 
                         enumerator.close_async(GLib.PRIORITY_LOW, this._cancellable, () => {});
-                        files.sort((a, b) => b.time - a.time);
-                        for (const { name } of files.slice(MAX_ART_CACHE_FILES))
+                        for (const name of artFilesToPrune(files, MAX_ART_CACHE_FILES))
                             d.get_child(name).delete_async(GLib.PRIORITY_LOW, this._cancellable, () => {});
                     });
                 };

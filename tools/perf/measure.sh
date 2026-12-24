@@ -68,6 +68,7 @@ SCENARIOS=(
 	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"music-hidden:A track with a title too long for the pill plays while a maximized window keeps the dock hidden: frames spent scrolling a title nobody sees"
+	"covers:40 songs with a cover each, one a second: memory the shell keeps for the covers"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
 
@@ -232,6 +233,32 @@ scenario_music_hidden() {
 	sleep 1
 	shot 3-back
 	echo "    frames scrolled, dock back for 6 seconds: $(marquee_frames)"
+	wait "${player}"
+}
+
+# Drawn in software, so the pictures the shell keeps count as its own memory and not as the graphics card's.
+settings_covers() {
+	settings_music
+	export LIBGL_ALWAYS_SOFTWARE=1
+}
+
+proc_anon_mb() {
+	echo $(($(proc_field Anonymous "/proc/${SHELL_PID}/smaps_rollup") / 1024))
+}
+
+# COVER_DIR=<folder> uses the covers in that folder, 1.png and up, instead of plain ones.
+scenario_covers() {
+	local covers="${COVER_DIR:-${PERF_WORK}/covers}" i
+	mkdir -p "${covers}"
+	echo "    memory before the first song: $(proc_anon_mb) MB"
+	gjs -m "${HERE}/player.js" 41 4 "Song" "${covers}" &
+	local player=$!
+	for i in 20 40; do
+		sleep 20
+		echo "    memory after ${i} songs with a cover each: $(proc_anon_mb) MB"
+	done
+	sleep 3
+	shot 1-paused
 	wait "${player}"
 }
 

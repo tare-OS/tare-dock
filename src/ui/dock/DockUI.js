@@ -575,6 +575,17 @@ export default class DockUI {
         this.queueRender('incremental', force);
     }
 
+    /** Notifications change nothing on the dock but the badges, so no icon is rebuilt for them. */
+    refreshBadges() {
+        if (!this._initialLayoutDone || this._isRendering || !isActorAlive(this.actor)) {
+            this.queueRender();
+            return;
+        }
+        for (const { actor, type } of this._actorRegistry.values()) {
+            if (type === 'app' && isActorAlive(actor)) actor._syncBadge();
+        }
+    }
+
     ignoreAppBriefly(appId) {
         this.ignoredAppIds.add(appId);
         this.registry.remove(this._ignoreTimers.get(appId));

@@ -37,6 +37,9 @@ MONITOR_COUNT="${PERF_MONITORS:-1}"
 COUNT_FROM_START=0
 WAYLAND_NAME="wl-tare-perf"
 SETTLE_SECONDS=5
+# The two apps the notifications scenario puts on the dock.
+COUNTING_APP="org.gnome.Calculator.desktop"
+NOTIFYING_APP="org.gnome.TextEditor.desktop"
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
 GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
@@ -57,6 +60,7 @@ SCENARIOS=(
 	"panel-hover:Top-bar items on a dock that is not full width, icons hovered and left 6 times with 6 layout requests after each leave: starts of the background's settle animation"
 	"preview-close:A preview shown and left 5 times: starts of its fade-out"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
+	"notifications:Unread counts and notifications arrive for apps on and off the dock: dock rebuilds against badge changes"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
@@ -371,6 +375,24 @@ scenario_start_search() {
 	shot 1-results
 	echo "    \"zz\" typed: $(index_counts)"
 	drive key:Escape
+	sleep 1
+}
+
+settings_notifications() {
+	gsettings set org.gnome.shell favorite-apps "['${COUNTING_APP}', '${NOTIFYING_APP}']"
+}
+
+# 26 updates, one every 300 ms. The counts disappear with their sender, so it is stopped last.
+scenario_notifications() {
+	drive home
+	gjs -m "${HERE}/notifier.js" "${COUNTING_APP}" "${NOTIFYING_APP}" &
+	local notifier=$!
+	sleep 6
+	shot 1-counts
+	sleep 4
+	shot 2-notified
+	kill "${notifier}" 2>/dev/null || true
+	wait "${notifier}" 2>/dev/null || true
 	sleep 1
 }
 

@@ -26,6 +26,7 @@ The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performanc
 * **Opening Folders:** Opening a folder, a drive or the Recycle Bin from the dock no longer freezes the desktop while a slow disk or network drive answers.
 * **Minimize and Close Animations:** Windows no longer lose their close or maximize animation after you click their dock icon.
 * **Several Monitors:** Minimizing or restoring a window now plays toward the dock on its own monitor. From Dhruva #134 by shaegon.
+* **Rounded Window Corners:** Minimize and restore animations now reach the dock when that extension is on. Based on Dhruva #127 by KoukeNeko.
 * **Apps per Monitor and This Workspace Only:** An unpinned app no longer shows on docks where it has no windows. Based on Dhruva #162 by alyyasser.
 * **Pinned Tray Icons:** Icons you moved to the panel stay there after their app restarts. Based on Dhruva #157 by vybie.
 * **Dock Background Jumping:** In panel mode, the background no longer jumps while it settles after a hover. Based on Dhruva #138 by Alejandro Aguilar.

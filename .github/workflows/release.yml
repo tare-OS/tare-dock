@@ -28,9 +28,7 @@ jobs:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
       - name: Install build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends gettext gjs zip
+        run: .github/scripts/install-build-tools.sh
       - name: Stamp the version of the release
         env:
           RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}

@@ -22,9 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends gettext gjs libglib2.0-bin zip
+        run: .github/scripts/install-build-tools.sh
       - name: Check the settings schema
         run: glib-compile-schemas --strict --dry-run schemas
       # A release PR is built the way the release workflow builds it, so a broken stamp shows before the merge.

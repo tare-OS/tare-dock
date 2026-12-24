@@ -1,5 +1,5 @@
 # Tests, installs and packs Tare Dock. Run "make" to list the targets.
-# Needs: gjs (test), msgfmt (install, pack), glib-compile-schemas (install), zip (pack)
+# Needs: gjs (lint, test), msgfmt (install, pack), glib-compile-schemas (install), zip (pack)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -15,10 +15,13 @@ ZIP := build/$(UUID).zip
 SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons LICENSE
 
 .DEFAULT_GOAL := help
-.PHONY: help test install uninstall pack clean stage
+.PHONY: help lint test install uninstall pack clean stage
 
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+
+lint: ## Check that the build runner has every library the tests load
+	gjs -m tests/lint-libraries.js
 
 test: ## Run the unit tests
 	gjs -m tests/run.js
@@ -34,7 +37,7 @@ uninstall: ## Remove the local install
 	$(RM) -r "$(INSTALL_DIR)"
 
 # The schemas are not compiled here: "gnome-extensions install" does that.
-pack: test stage ## Run the tests, then build the extension zip in build/
+pack: lint test stage ## Run lint and the tests, then build the extension zip in build/
 	$(RM) $(ZIP)
 	cd $(STAGE) && zip -qr ../$(UUID).zip .
 	@echo "Packed $(ZIP)"

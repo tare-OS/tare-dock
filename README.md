@@ -253,8 +253,9 @@ Everything is done with `make` from the project folder:
 | Command | What it does |
 | --- | --- |
 | `make install` | Install your local copy into GNOME Shell |
+| `make lint` | Check that the build runner has every library the tests load |
 | `make test` | Run the unit tests |
-| `make pack` | Run the tests, then build the extension zip in `build/` |
+| `make pack` | Run lint and the tests, then build the extension zip in `build/` |
 | `make uninstall` | Remove the local install |
 | `make clean` | Remove build files |
 | `make help` | List these commands |
@@ -273,9 +274,9 @@ The tests live in `tests/` and run with `gjs`, which comes with GNOME. No GNOME 
 make test
 ```
 
-`pack` runs them first and stops if any test fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
+`pack` runs `make lint` and the tests first, and stops if either fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
 
-To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`.
+To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`. If a test loads a new library, add its `gir1.2-` package to `.github/scripts/install-build-tools.sh`. `make lint` tells you when one is missing.
 
 </details>
 <br>

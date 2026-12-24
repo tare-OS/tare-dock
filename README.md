@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="media/tare-logo.svg" alt="Tare logo" width="160">
+
 <h1>Tare Dock</h1>
 
 <p>A dock for GNOME Shell, made to fit tare-OS.<br>
@@ -12,10 +14,11 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 <p>
 <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
 <a href="#what-is-different-from-dhruva"><b>What is different</b></a> &nbsp;·&nbsp;
-<a href="#gallery"><b>Gallery</b></a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;·&nbsp;
 <a href="#credits"><b>Credits</b></a>
 </p>
+
+<img src="media/tare-dock.png" alt="Tare Dock with five apps, zoomed under the pointer, the Recycle Bin and the App Grid button" width="558">
 
 </div>
 
@@ -23,11 +26,13 @@ Tare Dock can be a floating dock, stretch edge to edge, or become a full panel t
 
 ## What is different from Dhruva
 
-Most of what this dock can do was built for Dhruva. Tare Dock keeps those features and changes two things to fit tare-OS:
+Most of what this dock can do was built for Dhruva. Tare Dock keeps those features and changes three things to fit tare-OS:
 
 - **Look:** a new install starts with the Tare preset: a blurred Dynamic Panel with a gentle hover zoom, window previews and the Music Pill. Icons stay sharp while they zoom, and a Menu Background slider keeps menus readable when blur is on. Dhruva's other presets are still there.
 - **Performance:** the dock does less work while icons zoom, when windows open and close, and when notifications arrive. It wakes up less often when nothing is happening, and docks on several monitors share their music and file search work.
-- **Settings:** Tare Dock has its own extension ID and settings.  The <a href="CHANGELOG.md">changelog</a> lists every notable change.
+- **Settings:** Tare Dock has its own extension ID and settings, so it neither changes nor carries over your Dhruva settings.
+
+The <a href="CHANGELOG.md">changelog</a> lists every notable change.
 <br>
 
 ## Features
@@ -233,7 +238,7 @@ dconf reset -f /org/gnome/shell/extensions/tare-dock/
 
 - Turn off other dock extensions, like Dhruva, Ubuntu Dock or Dash to Dock. Two docks fight over the same space.
 - Extensions that change the top bar clock or date can show a second clock in Panel mode.
-- When you report an issue, include your GNOME Shell version (`gnome-shell --version`) and the log from the moment it happened:
+- To see what went wrong, follow the log while you make it happen again:
 
 ```bash
 journalctl -f -o cat /usr/bin/gnome-shell
@@ -251,10 +256,11 @@ Everything is done through `manage.sh` from the project folder:
 | `./manage.sh install` | Install your local copy into GNOME Shell |
 | `./manage.sh test` | Run the unit tests |
 | `./manage.sh pack` | Run the tests, then build the extension zip |
-| `./manage.sh release` | Pack, commit, tag and publish a GitHub release |
 | `./manage.sh uninstall` | Remove the local install |
 | `./manage.sh clean` | Remove build files |
 | `./manage.sh help` | Show every option in detail |
+
+Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 
 <details>
 <summary><b>Unit tests</b></summary>
@@ -266,7 +272,7 @@ The tests live in `tests/` and run with `gjs`, which comes with GNOME. No GNOME 
 ./manage.sh test
 ```
 
-`pack` and `release` run them first and stop if any test fails, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
+`pack` runs them first and stops if any test fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
 
 To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`.
 
@@ -282,16 +288,16 @@ Add this line to the end of your `~/.zshrc` (or `~/.bashrc`, with `bash` instead
 eval "$(/path/to/tare-dock/manage.sh completion zsh)"
 ```
 
-Open a new terminal, and `./manage.sh re` + <kbd>Tab</kbd> completes to `./manage.sh release`.
+Open a new terminal, and `./manage.sh ins` + <kbd>Tab</kbd> completes to `./manage.sh install`.
 
 </details>
 <br>
 
 ## Credits
 
-Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors.</a>.
+Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors.
 
-Tare Dock is maintained separately and built specificaly for Tare-OS, and is not meant to be released as its own separate extension.
+Tare Dock is maintained separately and built specifically for tare-OS, so it is not published on extensions.gnome.org.
 
 <div align="center">
 <sub>Released under the <a href="LICENSE">GPL-3.0 license</a></sub>

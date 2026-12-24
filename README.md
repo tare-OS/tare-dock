@@ -261,6 +261,8 @@ Everything is done with `make` from the project folder:
 | `make clean` | Remove build files |
 | `make help` | List these commands |
 
+Each command prints a `✓` or `✗` for every step it runs. To also see the commands behind the steps, add `V=1`, as in `make V=1 build`.
+
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 
 To measure what a change costs in CPU, memory and redraws, see [tools](tools/README.md).

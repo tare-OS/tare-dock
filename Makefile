@@ -17,42 +17,73 @@ SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons LICENSE
 .DEFAULT_GOAL := help
 .PHONY: help lint test install uninstall pack clean build
 
+# Quiet by default: a target prints what it is doing and a ✓ or ✗ for each step.
+# "make V=1 <target>" also shows every command.
+ifndef V
+.SILENT:
+endif
+
+# Colours only when the output is a terminal, and never when NO_COLOR is set.
+ifdef MAKE_TERMOUT
+ifndef NO_COLOR
+CYAN := \033[1;36m
+GREEN := \033[1;32m
+RED := \033[1;31m
+RESET := \033[0m
+endif
+endif
+
+SAY := printf '%b\n'
+
+# $(call step,<label>,<command>) runs the command, then prints the label with a ✓, or with a ✗ if it failed.
+# The command runs in a subshell so that a failure anywhere in it counts, also inside a loop or an "a && b" list.
+# The label cannot hold a comma or a single quote, and the command cannot hold a comma.
+step = trap 'printf "%b\n" "   $(RED)✗$(RESET) $(1)" >&2' ERR; \
+	( $(2) ); \
+	$(SAY) "   $(GREEN)✓$(RESET) $(1)"
+
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 lint: ## Check that the build runner has every library the tests load
-	gjs -m tests/lint-libraries.js
+	@$(SAY) "$(CYAN)🔎 Checking the libraries the tests load...$(RESET)"
+	$(call step,Library check,gjs -m tests/lint-libraries.js)
 
 test: ## Run the unit tests
-	gjs -m tests/run.js
+	@$(SAY) "$(CYAN)🧪 Running the unit tests...$(RESET)"
+	$(call step,Unit tests,gjs -m tests/run.js)
 
 install: build ## Install your local copy into GNOME Shell
-	glib-compile-schemas $(STAGE)/schemas
-	$(RM) -r "$(INSTALL_DIR)"
-	mkdir -p "$(INSTALL_DIR)"
-	cp -R $(STAGE)/. "$(INSTALL_DIR)/"
-	@echo "Installed to $(INSTALL_DIR). Log out and back in to load it."
+	@$(SAY) "$(CYAN)🚀 Installing to $(INSTALL_DIR)...$(RESET)"
+	$(call step,Compile the schemas,glib-compile-schemas $(STAGE)/schemas)
+	$(call step,Remove the previous install,$(RM) -r "$(INSTALL_DIR)")
+	$(call step,Copy the build,mkdir -p "$(INSTALL_DIR)" && cp -R $(STAGE)/. "$(INSTALL_DIR)/")
+	@$(SAY) "$(GREEN)✅ Installed. Log out and back in to load it.$(RESET)"
 
 uninstall: ## Remove the local install
-	$(RM) -r "$(INSTALL_DIR)"
+	@$(SAY) "$(CYAN)🧹 Uninstalling...$(RESET)"
+	$(call step,Remove $(INSTALL_DIR),$(RM) -r "$(INSTALL_DIR)")
 
 # The schemas are not compiled here: "gnome-extensions install" does that.
 pack: lint test build ## Run lint and the tests, then build the extension zip in build/
-	$(RM) $(ZIP)
-	cd $(STAGE) && zip -qr ../$(UUID).zip .
-	@echo "Packed $(ZIP)"
+	@$(SAY) "$(CYAN)📦 Packing $(ZIP)...$(RESET)"
+	$(call step,Remove the previous zip,$(RM) $(ZIP))
+	$(call step,Zip the build,cd $(STAGE) && zip -qr ../$(UUID).zip .)
+	@$(SAY) "$(GREEN)✅ Packed $(ZIP)$(RESET)"
 
 clean: ## Remove build files
-	$(RM) -r build
+	@$(SAY) "$(CYAN)🧹 Cleaning...$(RESET)"
+	$(call step,Remove build,$(RM) -r build)
 
 # install and pack both start from this. "build" is also a folder, so it must stay in .PHONY.
 build: ## Collect the files that ship in build/ and compile the translations
-	$(RM) -r $(STAGE)
-	mkdir -p $(STAGE)/schemas
-	cp -R $(SHIPPED) $(STAGE)/
-	cp schemas/*.gschema.xml schemas/*.gschema.override $(STAGE)/schemas/
-	for po in po/*.po; do \
+	@$(SAY) "$(CYAN)📦 Building $(STAGE)...$(RESET)"
+	$(call step,Empty the build folder,$(RM) -r $(STAGE) && mkdir -p $(STAGE)/schemas)
+	$(call step,Copy the extension files,cp -R $(SHIPPED) $(STAGE)/)
+	$(call step,Copy the schemas,cp schemas/*.gschema.xml schemas/*.gschema.override $(STAGE)/schemas/)
+	$(call step,Compile the translations,for po in po/*.po; do \
 		dir=$(STAGE)/locale/$$(basename "$$po" .po)/LC_MESSAGES; \
 		mkdir -p "$$dir"; \
 		msgfmt "$$po" -o "$$dir/$(UUID).mo"; \
-	done
+	done)
+	@$(SAY) "$(GREEN)✅ Built $(STAGE)$(RESET)"

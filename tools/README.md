@@ -74,6 +74,7 @@ cost of the counters themselves and vary from run to run.
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `music-hidden` | a track with a title too long for the pill plays while a maximized window keeps the dock hidden for 12 seconds; then the window closes and the dock comes back | the frames printed at each step: 0 while hidden, and more than 0 once the dock is back, when the title scrolls again |
 | `covers` | a player changes song every second for 40 seconds, each with a 640 px cover of its own; the shell draws in software, so the covers it keeps count as its memory | the memory printed before, after 20 and after 40 songs: it must stay about level. At full size every cover adds 1.6 MB |
+| `overview` | the overview opened and closed on an empty desktop, then again with a maximized window | the pictures `PERF_SHOTS` saves: the dock must be the same glass in `desktop`, `overview`, `after` and `overview-window`, never a black pill; `log / js_errors` must be 0 |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes

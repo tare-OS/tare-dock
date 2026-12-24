@@ -25,9 +25,10 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurEffect } from './BlurEffect.js';
+import { liveGlassSources } from './GlassSources.js';
+import { acquireGlassWallpaper, releaseGlassWallpaper } from './GlassWallpaper.js';
 import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
-import { getBackgroundGroup } from '../../core/Compat.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isActorAlive, markActorDisposed } from '../../core/Utils.js';
 
@@ -97,6 +98,7 @@ export class BlurPanel {
         this._initialSyncId = 0;
         this._unlockDelayId = 0;
         this._showLaterId = 0;
+        this._wallpaper = null;
         this._timeouts = new TimeoutTracker();
 
         this._effect = new BlurEffect();
@@ -129,9 +131,14 @@ export class BlurPanel {
 
     _syncCloneSources() {
         if (!this.blurActor) return;
-        const isLive = this.blurActor.visible && !this._isStaticMode() && global.window_group.visible;
-        this._bgClone.source = isLive ? getBackgroundGroup() : null;
-        this._winClone.source = isLive ? global.window_group : null;
+        const { hasWallpaper, hasWindows } = liveGlassSources({
+            isShown: this.blurActor.visible,
+            isStatic: this._isStaticMode(),
+            areWindowsShown: global.window_group.visible,
+        });
+        if (hasWallpaper && !this._wallpaper) this._wallpaper = acquireGlassWallpaper();
+        this._bgClone.source = hasWallpaper ? this._wallpaper : null;
+        this._winClone.source = hasWindows ? global.window_group : null;
     }
 
     _isStaticMode() {
@@ -522,6 +529,11 @@ export class BlurPanel {
                 blur.remove_effect(this._effect);
                 blur.destroy();
                 markActorDisposed(blur);
+            }
+
+            if (this._wallpaper) {
+                this._wallpaper = null;
+                releaseGlassWallpaper();
             }
 
             this._effect = null;

@@ -48,6 +48,7 @@ import './CoverDownloader.test.js';
 import './FolderIconFiles.test.js';
 import './GTypeNames.test.js';
 import './ProductName.test.js';
+import './GlassSources.test.js';
 import './MenuGlass.test.js';
 import './FileIndex.test.js';
 import './LyricsQuery.test.js';

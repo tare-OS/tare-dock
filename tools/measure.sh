@@ -69,6 +69,7 @@ SCENARIOS=(
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"music-hidden:A track with a title too long for the pill plays while a maximized window keeps the dock hidden: frames spent scrolling a title nobody sees"
 	"covers:40 songs with a cover each, one a second: memory the shell keeps for the covers"
+	"overview:The overview opened and closed, empty and with a maximized window: the dock's glass in the overview"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
 
@@ -276,6 +277,20 @@ settings_lyrics() {
 
 scenario_lyrics() {
 	gjs -m "${HERE}/player.js" 20 5
+}
+
+scenario_overview() {
+	shot desktop
+	drive key:Super_L sleep:1500
+	shot overview
+	drive key:Super_L sleep:1500
+	shot after
+	# A window behind the dock leaves the glass with the other windows when the overview opens.
+	open_window overview-window maximized
+	sleep 2
+	drive key:Super_L sleep:1500
+	shot overview-window
+	drive key:Super_L sleep:1500
 }
 
 settings_minimize_none() {

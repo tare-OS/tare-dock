@@ -108,3 +108,31 @@ test('LyricsClient: the same offset again is told to no one', async () => {
         assertEqual(heard.length, 0, 'calls');
     });
 });
+
+// A server that knows two songs of one artist and, like the real one, finds both in a search for the artist.
+class TwoSongsClient extends LyricsClient {
+    async _fetchJson(url) {
+        const songs = ['Another Song', 'Wanted Song'].map(trackName => ({ trackName, duration: 200, syncedLyrics: `[00:01.00] ${trackName}` }));
+        if (url.includes('/search?')) return songs;
+        const wanted = decodeURIComponent(/track_name=([^&]*)/.exec(url)[1]);
+        return songs.find(song => song.trackName === wanted) || null;
+    }
+}
+
+async function firstLineFor(title, artist) {
+    const client = new TwoSongsClient('/nonexistent/lyrics_cache.json');
+    try {
+        const entry = await client.getLyrics(title, artist, 200);
+        return entry && entry.lines[0].text;
+    } finally {
+        client.destroy();
+    }
+}
+
+test('LyricsClient: a video titled "Artist - Song" gets the lyrics of that song', async () => {
+    assertEqual(await firstLineFor('Singer - Wanted Song (Official Video)', 'Singer'), 'Wanted Song');
+});
+
+test('LyricsClient: a song the server does not know gets no lyrics, not those of another song', async () => {
+    assertEqual(await firstLineFor('Singer - Unknown Tune (Official Video)', 'Singer'), null);
+});

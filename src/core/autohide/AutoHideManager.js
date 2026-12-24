@@ -30,7 +30,7 @@ import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { getHideOffsets } from './AutoHideGeometry.js';
 import { animateShow, animateHide } from './AutoHideAnimations.js';
-import { WindowOverlapDetection, getVisibleMonitorWindows } from './WindowOverlapDetection.js';
+import { WindowOverlapDetection } from './WindowOverlapDetection.js';
 import { Perf } from '../Perf.js';
 
 
@@ -324,9 +324,18 @@ export default class AutoHideManager {
         this.timers.remove(this._checkDebounceId);
         this._checkDebounceId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, delayMs, () => {
             this._checkDebounceId = 0;
-            if (this._isDockAlive()) this.checkVisibility();
+            if (this._isDockAlive()) this._timedCheck();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    _timedCheck() {
+        const t0 = Perf.enabled ? Perf.begin('autohide.check') : 0;
+        try {
+            this.overlapDetection.withSnapshot(() => this.checkVisibility());
+        } finally {
+            if (Perf.enabled) Perf.end('autohide.check', t0);
+        }
     }
 
     _syncPointerCapture() {
@@ -417,7 +426,7 @@ export default class AutoHideManager {
 
     _isCurrentMonitorFullscreen() {
         if (this._isOverviewOpen()) return false;
-        return getVisibleMonitorWindows(this.dockUI).some(win => win.is_fullscreen());
+        return this.overlapDetection.getVisibleWindows().some(win => win.is_fullscreen());
     }
 
     _isFullscreenBlocked() {
@@ -444,6 +453,7 @@ export default class AutoHideManager {
         if (this._wasFullscreen) return;
         this._wasFullscreen = true;
         this.dockUI.updateStruts();
+        this.overlapDetection.refreshSnapshot();
         this._applyHiddenPosition();
     }
 
@@ -451,6 +461,7 @@ export default class AutoHideManager {
         if (!this._wasFullscreen) return;
         this._wasFullscreen = false;
         this.dockUI.updateStruts();
+        this.overlapDetection.refreshSnapshot();
         this.dockUI.queueRender('incremental');
         this._applyHiddenPosition();
     }

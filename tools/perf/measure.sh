@@ -61,6 +61,7 @@ SCENARIOS=(
 	"preview-close:A preview shown and left 5 times: starts of its fade-out"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"peek:A window preview hovered until the window itself shows, then left, 3 times: window clones left attached"
+	"window-move:12 windows open and one of them moved with the keyboard across the dock and back: cost of each auto-hide check"
 	"notifications:Unread counts and notifications arrive for apps on and off the dock: dock rebuilds against badge changes"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
@@ -421,6 +422,27 @@ scenario_peek() {
 		drive move:0,-600 sleep:1500
 	done
 	shot left
+	close_windows
+	sleep 1
+}
+
+# Alt+F8 starts a keyboard move of the focused window; the arrows then move it 10 pixels each.
+scenario_window_move() {
+	local number step down=() up=()
+	for ((number = 1; number <= 12; number++)); do
+		open_window "perf ${number}"
+		# One at a time, so that the same window is on top in every run.
+		sleep 0.5
+	done
+	sleep 1
+	for ((step = 0; step < 40; step++)); do
+		down+=(key:Down sleep:20)
+		up+=(key:Up sleep:20)
+	done
+	drive home key:Alt_L+F8 sleep:300 "${down[@]}" sleep:600
+	shot 1-over-the-dock
+	drive "${up[@]}" key:Return sleep:600
+	shot 2-back
 	close_windows
 	sleep 1
 }

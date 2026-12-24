@@ -21,7 +21,7 @@
  * session bus as an MPRIS player, plays for a while, pauses for a while, then
  * leaves. It has no cover art, so nothing is fetched from the network.
  *
- *   gjs -m player.js <playing-seconds> <paused-seconds>
+ *   gjs -m player.js <playing-seconds> <paused-seconds> [title]
  */
 
 import Gio from 'gi://Gio';
@@ -62,9 +62,10 @@ const PLAYER_XML = `<node><interface name="org.mpris.MediaPlayer2.Player">
   <property name="CanControl" type="b" access="read"/>
 </interface></node>`;
 
-const [playingSeconds, pausedSeconds] = ARGV.map(Number);
+const [playingSeconds, pausedSeconds] = ARGV.slice(0, 2).map(Number);
+const title = ARGV[2] || 'Perf Track';
 if (!(playingSeconds >= 0) || !(pausedSeconds >= 0)) {
-    printerr('usage: gjs -m player.js <playing-seconds> <paused-seconds>');
+    printerr('usage: gjs -m player.js <playing-seconds> <paused-seconds> [title]');
     imports.system.exit(1);
 }
 
@@ -97,7 +98,7 @@ const player = {
         return {
             'mpris:trackid': new GLib.Variant('o', '/org/mpris/MediaPlayer2/Track/1'),
             'mpris:length': new GLib.Variant('x', TRACK_LENGTH_US),
-            'xesam:title': new GLib.Variant('s', 'Perf Track'),
+            'xesam:title': new GLib.Variant('s', title),
             'xesam:artist': new GLib.Variant('as', ['Perf Artist']),
             'xesam:album': new GLib.Variant('s', 'Perf Album'),
         };

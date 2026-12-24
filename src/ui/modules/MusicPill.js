@@ -116,6 +116,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._lyricsApplyIdleId = 0;
             this._lyricsReadyForTrack = false;
             this._hasServiceState = false;
+            this._isOnScreen = true;
 
             this._cacheDir = userCacheDir('music-art');
             this._covers = acquireCoverDownloader();
@@ -177,7 +178,12 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 );
             }
 
+            // A dock that auto-hides fades out but stays mapped.
+            this.connectObject('notify::mapped', () => this._syncOnScreen(), this);
+            this._dockUI.actor.connectObject('notify::opacity', () => this._syncOnScreen(), this);
+
             this.hide();
+            this._syncOnScreen();
             this._adoptServiceState();
         }
 
@@ -593,6 +599,20 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             }
         }
 
+        // Text that nobody can see does not scroll. It goes on from where it was when the dock is back.
+        _syncOnScreen() {
+            if (!this._cancellable) return;
+            const isOnScreen = this.mapped && this.get_paint_opacity() > 0;
+            if (this._isOnScreen === isOnScreen) return;
+            this._isOnScreen = isOnScreen;
+
+            if (isActorAlive(this._karaokeWidget)) this._karaokeWidget.setOnScreen(isOnScreen);
+            if (!isOnScreen) return;
+            for (const scrollBin of [this._titleScroll, this._artistScroll, this._miniScroll]) {
+                if (scrollBin && scrollBin._marqueeState) scrollBin._marqueeState.resume();
+            }
+        }
+
         _scheduleMarquee(scrollBin, viewport, label) {
             if (!this._cancellable) return;
             if (!isActorAlive(scrollBin) || !isActorAlive(viewport) || !isActorAlive(label)) return;
@@ -625,6 +645,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                     phaseStart: 0,
                     pauseId: 0,
                     ticker: null,
+                    heldMs: null,
                 };
                 scrollBin._marqueeState = state;
 
@@ -635,17 +656,29 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                     state.pauseId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, MARQUEE_PAUSE_MS, () => {
                         state.pauseId = 0;
                         if (isLive()) {
-                            state.phaseStart = GLib.get_monotonic_time() / 1000;
-                            state.ticker.start();
+                            state.heldMs = 0;
+                            state.resume();
                         }
                         return GLib.SOURCE_REMOVE;
                     });
                 };
 
+                state.resume = () => {
+                    if (state.heldMs === null || !this._isOnScreen || !isLive()) return;
+                    state.phaseStart = GLib.get_monotonic_time() / 1000 - state.heldMs;
+                    state.heldMs = null;
+                    state.ticker.start();
+                };
+
                 state.ticker = new FrameTicker(scrollBin, () => {
                     if (!isLive()) return false;
+                    if (Perf.enabled) Perf.count('marquee.frames');
 
                     const elapsed = GLib.get_monotonic_time() / 1000 - state.phaseStart;
+                    if (!this._isOnScreen) {
+                        state.heldMs = elapsed;
+                        return false;
+                    }
                     const t = Math.min(1, elapsed / scrollDuration);
                     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
                     scrollBin.translation_x = -overflow * (state.forward ? e : 1 - e);

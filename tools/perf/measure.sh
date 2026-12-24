@@ -65,6 +65,7 @@ SCENARIOS=(
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
 	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
+	"music-hidden:A track with a title too long for the pill plays while a maximized window keeps the dock hidden: frames spent scrolling a title nobody sees"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
 
@@ -207,6 +208,31 @@ scenario_music() {
 }
 
 # The lyrics come from a cache file written here, so nothing is fetched.
+settings_music_hidden() {
+	settings_music
+}
+
+marquee_frames() {
+	perf_request snapshot | jq '.counters["marquee.frames"] // 0'
+}
+
+scenario_music_hidden() {
+	open_window "perf" maximized
+	sleep 2
+	gjs -m "${HERE}/player.js" 22 1 "A track title that is much too long to fit in the music pill of the dock" &
+	local player=$!
+	sleep 12
+	shot 1-hidden
+	echo "    frames scrolled, dock hidden for 12 seconds: $(marquee_frames)"
+	close_windows
+	sleep 5
+	shot 2-back
+	sleep 1
+	shot 3-back
+	echo "    frames scrolled, dock back for 6 seconds: $(marquee_frames)"
+	wait "${player}"
+}
+
 settings_lyrics() {
 	local dir="${XDG_CACHE_HOME}/${UUID}"
 	mkdir -p "${dir}"

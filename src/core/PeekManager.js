@@ -25,6 +25,7 @@ import Clutter from 'gi://Clutter';
 import { isActorAlive } from './Utils.js';
 import { Settings } from './SettingsManager.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
+import { Perf } from './Perf.js';
 
 
 const DEFAULT_PEEK_SPEED = 1000;
@@ -223,6 +224,10 @@ export default class PeekManager {
             container.destroy_all_children();
             container.add_child(clone);
             this._shownTarget = win;
+            if (Perf.enabled) {
+                Perf.gauge('peek.clones', 1);
+                clone.connect('destroy', () => Perf.gauge('peek.clones', -1));
+            }
             container.set_position(rect.x, rect.y);
             container.set_size(rect.width, rect.height);
             container.ease({
@@ -263,7 +268,13 @@ export default class PeekManager {
         this.bigPreviewContainer.ease({
             opacity: 0,
             duration: this._getPeekSpeed() * 0.38,
-            mode: Clutter.AnimationMode.EASE_IN_QUINT
+            mode: Clutter.AnimationMode.EASE_IN_QUINT,
+            // An attached clone keeps its window drawing at full rate, even when other windows cover it.
+            onComplete: () => {
+                if (!isActorAlive(this.bigPreviewContainer)) return;
+                this.bigPreviewContainer.destroy_all_children();
+                this._shownTarget = null;
+            }
         });
     }
 

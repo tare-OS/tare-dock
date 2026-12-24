@@ -56,4 +56,4 @@ import './HeldEffects.test.js';
 import './TrayIndicatorId.test.js';
 
 
-System.exit(await runAll() > 0 ? 1 : 0);
+System.exit(await runAll({ verbose: System.programArgs.includes('--verbose') }) > 0 ? 1 : 0);

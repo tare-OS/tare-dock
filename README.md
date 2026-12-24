@@ -261,7 +261,7 @@ Everything is done with `make` from the project folder:
 | `make clean` | Remove build files |
 | `make help` | List these commands |
 
-Each command prints a `✓` or `✗` for every step it runs. To also see the commands behind the steps, add `V=1`, as in `make V=1 build`.
+Each command prints a `✓` or `✗` for every step it runs. The tests name only the ones that fail. To also see the commands behind the steps and the name of every test, add `V=1`, as in `make V=1 test`.
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 

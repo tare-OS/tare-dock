@@ -50,17 +50,19 @@ export function assertFalse(value, label = '') {
     if (value !== false) throw new Error(`${label} expected false, got ${format(value)}`);
 }
 
-export async function runAll() {
+// Passing tests are named only when verbose, so that a failure is not lost in a list of everything that works.
+export async function runAll({ verbose = false } = {}) {
     let failed = 0;
     for (const { name, fn } of tests) {
         try {
             await fn();
-            print(`  ok    ${name}`);
+            if (verbose) print(`  ok    ${name}`);
         } catch (e) {
             failed++;
             print(`  FAIL  ${name}\n        ${e.message}`);
         }
     }
-    print(`\n${tests.length - failed} passed, ${failed} failed, ${tests.length} total`);
+    if (verbose || failed > 0) print('');
+    print(`${tests.length - failed} passed, ${failed} failed, ${tests.length} total`);
     return failed;
 }

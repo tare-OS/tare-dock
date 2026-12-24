@@ -18,7 +18,7 @@ SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons LICENSE
 .PHONY: help lint test install uninstall pack clean build
 
 # Quiet by default: a target prints what it is doing and a ✓ or ✗ for each step.
-# "make V=1 <target>" also shows every command.
+# "make V=1 <target>" also shows every command, and "make V=1 test" names every test.
 ifndef V
 .SILENT:
 endif
@@ -42,18 +42,27 @@ step = trap 'printf "%b\n" "   $(RED)✗$(RESET) $(1)" >&2' ERR; \
 	( $(2) ); \
 	$(SAY) "   $(GREEN)✓$(RESET) $(1)"
 
+# The package that has a tool, where the two are not named alike.
+package_msgfmt := gettext
+package_glib-compile-schemas := libglib2.0-bin
+
+# need-<tool> stops with the package to install when the tool is missing.
+# A target lists these first, so that a missing tool is reported before any work is done.
+need-%:
+	command -v $* >/dev/null || { $(SAY) "$(RED)❌ $* is not installed: sudo apt install $(or $(package_$*),$*)$(RESET)" >&2; exit 1; }
+
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-lint: ## Check that the build runner has every library the tests load
+lint: need-gjs ## Check that the build runner has every library the tests load
 	@$(SAY) "$(CYAN)🔎 Checking the libraries the tests load...$(RESET)"
 	$(call step,Library check,gjs -m tests/lint-libraries.js)
 
-test: ## Run the unit tests
+test: need-gjs ## Run the unit tests
 	@$(SAY) "$(CYAN)🧪 Running the unit tests...$(RESET)"
-	$(call step,Unit tests,gjs -m tests/run.js)
+	$(call step,Unit tests,gjs -m tests/run.js $(if $(V),--verbose))
 
-install: build ## Install your local copy into GNOME Shell
+install: need-glib-compile-schemas need-msgfmt build ## Install your local copy into GNOME Shell
 	@$(SAY) "$(CYAN)🚀 Installing to $(INSTALL_DIR)...$(RESET)"
 	$(call step,Compile the schemas,glib-compile-schemas $(STAGE)/schemas)
 	$(call step,Remove the previous install,$(RM) -r "$(INSTALL_DIR)")
@@ -65,7 +74,7 @@ uninstall: ## Remove the local install
 	$(call step,Remove $(INSTALL_DIR),$(RM) -r "$(INSTALL_DIR)")
 
 # The schemas are not compiled here: "gnome-extensions install" does that.
-pack: lint test build ## Run lint and the tests, then build the extension zip in build/
+pack: need-zip need-gjs need-msgfmt lint test build ## Run lint and the tests, then build the extension zip in build/
 	@$(SAY) "$(CYAN)📦 Packing $(ZIP)...$(RESET)"
 	$(call step,Remove the previous zip,$(RM) $(ZIP))
 	$(call step,Zip the build,cd $(STAGE) && zip -qr ../$(UUID).zip .)
@@ -76,7 +85,7 @@ clean: ## Remove build files
 	$(call step,Remove build,$(RM) -r build)
 
 # install and pack both start from this. "build" is also a folder, so it must stay in .PHONY.
-build: ## Collect the files that ship in build/ and compile the translations
+build: need-msgfmt ## Collect the files that ship in build/ and compile the translations
 	@$(SAY) "$(CYAN)📦 Building $(STAGE)...$(RESET)"
 	$(call step,Empty the build folder,$(RM) -r $(STAGE) && mkdir -p $(STAGE)/schemas)
 	$(call step,Copy the extension files,cp -R $(SHIPPED) $(STAGE)/)

@@ -252,6 +252,7 @@ Everything is done with `make` from the project folder:
 
 | Command | What it does |
 | --- | --- |
+| `make build` | Collect the files that ship in `build/` and compile the translations |
 | `make install` | Install your local copy into GNOME Shell |
 | `make lint` | Check that the build runner has every library the tests load |
 | `make test` | Run the unit tests |

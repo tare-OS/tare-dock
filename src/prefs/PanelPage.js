@@ -26,7 +26,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 
 import { onSettingChanged } from './SettingsSignals.js';
 import {
-    fmt, addGroup, showWhen, addSwitchRow, addSliderRow, addSegmentedRow, roundedRect, paintBackdrop, MOCK_ICON_COLORS,
+    fmt, addGroup, showWhen, addSwitchRow, addSliderRow, addComboRow, addSegmentedRow, roundedRect, paintBackdrop, MOCK_ICON_COLORS,
 } from './PrefsWidgets.js';
 
 
@@ -39,6 +39,12 @@ const DYN_PAD = 12;
 const DATE_FORMAT_KEY = 'panel-date-format';
 const DEFAULT_DATE_FORMAT = '%d/%m/%Y';
 const WEB_SEARCH_URL_KEY = 'start-menu-web-search-url';
+
+const FILE_INDEX_TIMES = () => [
+    { name: _('On First Search'), value: 'search' },
+    { name: _('When the Menu Opens'), value: 'open' },
+    { name: _('At Login'), value: 'login' },
+];
 
 const WEB_SEARCH_PROVIDERS = () => [
     { name: 'Google', url: 'https://www.google.com/search?q=%s' },
@@ -513,6 +519,15 @@ export function buildPanelPage(window, settings) {
         _('How many files Continue where you left off shows'), { lower: 1, upper: 50, step: 1 }, value => `${Math.round(value)}`);
     const providersRow = addSwitchRow(startGroup, settings, 'start-menu-search-providers', _('Search Providers'),
         _('Results from apps like Characters, Calendar and Calculator'));
+    const filesRow = addSwitchRow(startGroup, settings, 'start-menu-file-search', _('Search Files'),
+        _('Find files and folders in your home folder by name'));
+    const fileIndexRow = addComboRow(startGroup, settings, 'start-menu-file-index', _('Look for Files'),
+        _('When the list of your files is made'), FILE_INDEX_TIMES());
+    const otherDrivesRow = addSwitchRow(startGroup, settings, 'start-menu-file-other-drives', _('Include Other Drives'),
+        _('Also look in folders of your home that are on a network share or another disk'));
+    const fileTypesRow = addSwitchRow(startGroup, settings, 'start-menu-file-content-types', _('Read File Types'),
+        _('Open the files shown to tell what they are. When off, the name alone decides'));
+    const isFileSearch = () => isStartMenu() && settings.get_boolean('start-menu-file-search');
     const webRow = addSwitchRow(startGroup, settings, 'start-menu-web-search', _('Web Search'),
         _('Offer to search the web for what you type'));
     const webProviderRow = addWebSearchRows(startGroup, settings);
@@ -521,6 +536,9 @@ export function buildPanelPage(window, settings) {
     showWhen(continueRow, settings, START_KEYS, isStartMenu);
     showWhen(recentRow, settings, [...START_KEYS, 'start-menu-continue'], () => isStartMenu() && settings.get_boolean('start-menu-continue'));
     showWhen(providersRow, settings, START_KEYS, isStartMenu);
+    showWhen(filesRow, settings, START_KEYS, isStartMenu);
+    for (const row of [fileIndexRow, otherDrivesRow, fileTypesRow])
+        showWhen(row, settings, [...START_KEYS, 'start-menu-file-search'], isFileSearch);
     showWhen(webRow, settings, START_KEYS, isStartMenu);
     showWhen(webProviderRow, settings, [...START_KEYS, 'start-menu-web-search'], () => isStartMenu() && settings.get_boolean('start-menu-web-search'));
     showWhen(startGroup, settings, ['hybrid-panel-mode', 'independent-dock'], () => isPanel() || isIndependent());

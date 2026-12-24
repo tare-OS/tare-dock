@@ -48,6 +48,7 @@ import './FolderIconFiles.test.js';
 import './GTypeNames.test.js';
 import './ProductName.test.js';
 import './MenuGlass.test.js';
+import './FileIndex.test.js';
 
 
 System.exit(await runAll() > 0 ? 1 : 0);

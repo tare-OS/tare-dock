@@ -32,6 +32,9 @@ MONITOR="1920x1080"
 # Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
 # may ask for more; PERF_MONITORS sets it for any scenario.
 MONITOR_COUNT="${PERF_MONITORS:-1}"
+# A scenario's settings_<name> sets this to 1 to keep what was counted while the shell
+# started, for work the dock does at login.
+COUNT_FROM_START=0
 WAYLAND_NAME="wl-tare-perf"
 SETTLE_SECONDS=5
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
@@ -55,6 +58,7 @@ SCENARIOS=(
 	"preview-close:A preview shown and left 5 times: starts of its fade-out"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
+	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
 	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
@@ -331,6 +335,45 @@ scenario_preview_toggle() {
 	drive move:0,-400 sleep:500 move:0,400 sleep:1500 move:120,0 sleep:1500 move:0,-400 sleep:1000
 }
 
+# 6000 files in 60 folders. Four names in ten have no ending that tells the type, so only
+# reading the file would tell it. Every name starts with "zz", which the scenario types
+# and which no app is called.
+settings_start_search() {
+	MONITOR_COUNT=2
+	COUNT_FROM_START=1
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	local folder file dir
+	local endings=(.txt .pdf .png .md "" "" .odt .jpg .dat .log)
+	for folder in {1..60}; do
+		dir="${HOME}/perf-files/area$((folder % 6))/project${folder}"
+		mkdir -p "${dir}"
+		for file in {1..100}; do
+			printf 'plain words in a file\n' >"${dir}/zz-notes${file}${endings[file % 10]}"
+		done
+	done
+}
+
+# Walks of the home folder and the entries they collected, since the shell started.
+index_counts() {
+	perf_request snapshot | jq -r '.counters | "walks \(.["startmenu.index.runs"] // 0), entries collected \(.["startmenu.index.files"] // 0), detail lookups \(.["startmenu.details.lookups"] // 0)"'
+}
+
+scenario_start_search() {
+	sleep 3
+	echo "    after login, menu never opened: $(index_counts)"
+	drive home move:1064,1040 sleep:400
+	drive click:left
+	sleep 2
+	echo "    menu open, nothing typed: $(index_counts)"
+	drive key:z key:z
+	sleep 3
+	shot 1-results
+	echo "    \"zz\" typed: $(index_counts)"
+	drive key:Escape
+	sleep 1
+}
+
 settings_fullscreen_bypass() {
 	MONITOR_COUNT=2
 }
@@ -500,7 +543,7 @@ cmd_inside() {
 	sleep "${SETTLE_SECONDS}"
 
 	local cpu_before wakeups_before pss_before errors_before warnings_before criticals_before started
-	perf_request reset >/dev/null
+	[ "${COUNT_FROM_START}" = 1 ] || perf_request reset >/dev/null
 	cpu_before=$(proc_cpu_ms)
 	wakeups_before=$(proc_wakeups)
 	pss_before=$(proc_pss_kb)

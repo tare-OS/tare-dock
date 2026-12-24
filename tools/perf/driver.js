@@ -51,6 +51,7 @@ const KEYSYMS = {
     Tab: 0xff09,
     Escape: 0xff1b,
     h: 0x68,
+    z: 0x7a,
     1: 0x31,
 };
 

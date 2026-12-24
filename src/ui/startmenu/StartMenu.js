@@ -138,7 +138,7 @@ export class StartMenu {
 
         this.data = new StartMenuData(dockUI.settings, dockUI.appManager);
         this._preloadRecent();
-        this.data.ensureIndex();
+        this.data.ensureIndex('login');
 
         this._overlay = new St.Widget({ style_class: 'dhruva-start-overlay', reactive: true, visible: false });
         this._box = new St.Bin({ style_class: 'dhruva-start-menu-box', reactive: true });
@@ -657,7 +657,7 @@ export class StartMenu {
         this._grab = Main.pushModal(this._overlay, { actionMode: Shell.ActionMode.POPUP });
         this._isOpen = true;
 
-        this.data.ensureIndex().then(() => this.refreshSearch());
+        this.data.ensureIndex('open').then(() => this.refreshSearch());
         this._applyTheme();
         this._syncBlur();
         this._entry.text = '';

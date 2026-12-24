@@ -27,8 +27,7 @@ Most of what this dock can do was built for Dhruva. Tare Dock keeps those featur
 
 - **Look:** a new install starts with the Tare preset: a blurred Dynamic Panel with a gentle hover zoom, window previews and the Music Pill. Icons stay sharp while they zoom, and a Menu Background slider keeps menus readable when blur is on. Dhruva's other presets are still there.
 - **Performance:** the dock does less work while icons zoom, when windows open and close, and when notifications arrive. It wakes up less often when nothing is happening, and docks on several monitors share their music and file search work.
-
-Tare Dock has its own extension ID and settings, so your Dhruva settings are neither changed nor carried over. The <a href="CHANGELOG.md">changelog</a> lists every notable change.
+- **Settings:** Tare Dock has its own extension ID and settings.  The <a href="CHANGELOG.md">changelog</a> lists every notable change.
 <br>
 
 ## Features
@@ -241,7 +240,6 @@ journalctl -f -o cat /usr/bin/gnome-shell
 ```
 
 </details>
-
 <br>
 
 ## Development
@@ -287,17 +285,14 @@ eval "$(/path/to/tare-dock/manage.sh completion zsh)"
 Open a new terminal, and `./manage.sh re` + <kbd>Tab</kbd> completes to `./manage.sh release`.
 
 </details>
-
 <br>
 
 ## Credits
 
-Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors. If you like this dock, star Dhruva or rate it on <a href="https://extensions.gnome.org/extension/9495/dhruva/">extensions.gnome.org</a>.
+Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors.</a>.
 
-Tare Dock is maintained separately, so please don't report its problems to Dhruva unless they also happen there.
-
-<br>
+Tare Dock is maintained separately and built specificaly for Tare-OS, and is not meant to be released as its own separate extension.
 
 <div align="center">
-<sub>Based on <a href="https://github.com/narkagni/dhruva">Dhruva</a> by NarkAgni · Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
+<sub>Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
 </div>

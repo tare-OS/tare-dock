@@ -14,7 +14,7 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 <p>
 <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
 <a href="#what-is-different-from-dhruva"><b>What is different</b></a> &nbsp;·&nbsp;
-<a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/tare-OS/tare-dock/releases"><b>Releases</b></a> &nbsp;·&nbsp;
 <a href="#credits"><b>Credits</b></a>
 </p>
 
@@ -32,7 +32,7 @@ Most of what this dock can do was built for Dhruva. Tare Dock keeps those featur
 - **Performance:** the dock does less work while icons zoom, when windows open and close, and when notifications arrive. It wakes up less often when nothing is happening, and docks on several monitors share their music and file search work.
 - **Settings:** Tare Dock has its own extension ID and settings, so it neither changes nor carries over your Dhruva settings.
 
-The <a href="CHANGELOG.md">changelog</a> lists every notable change.
+The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> lists what changed in each version.
 <br>
 
 ## Features

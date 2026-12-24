@@ -22,6 +22,7 @@ import Clutter from 'gi://Clutter';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const DEFAULT_HOVER_DURATION_MS = 200;
@@ -135,6 +136,14 @@ const EDGE_PIVOTS = {
 export function setEdgePivot(actor, dockPosition) {
     const [px, py] = EDGE_PIVOTS[dockPosition] || EDGE_PIVOTS.BOTTOM;
     actor.set_pivot_point(px, py);
+    actor._edgePivot = dockPosition;
+}
+
+// Runs for every icon on every zoom frame. Writing a value costs several times as much
+// as reading it, and most values are already right.
+export function setActorTranslation(actor, x, y) {
+    if (actor.translation_x !== Math.fround(x)) actor.translation_x = x;
+    if (actor.translation_y !== Math.fround(y)) actor.translation_y = y;
 }
 
 export function counterScaleIndicator(indicator, dockPosition, scaleX, scaleY) {
@@ -143,11 +152,13 @@ export function counterScaleIndicator(indicator, dockPosition, scaleX, scaleY) {
     const baseX = indicator._baseScaleX !== undefined ? indicator._baseScaleX : 1.0;
     const baseY = indicator._baseScaleY !== undefined ? indicator._baseScaleY : 1.0;
 
-    setEdgePivot(indicator, dockPosition);
-    indicator.scale_x = baseX * antiX;
-    indicator.scale_y = baseY * antiY;
-    indicator.translation_x = (indicator._baseTx || 0) * antiX;
-    indicator.translation_y = (indicator._baseTy || 0) * antiY;
+    const targetX = baseX * antiX;
+    const targetY = baseY * antiY;
+
+    if (indicator._edgePivot !== dockPosition) setEdgePivot(indicator, dockPosition);
+    if (indicator.scale_x !== targetX) indicator.scale_x = targetX;
+    if (indicator.scale_y !== targetY) indicator.scale_y = targetY;
+    setActorTranslation(indicator, (indicator._baseTx || 0) * antiX, (indicator._baseTy || 0) * antiY);
 }
 
 export function counterScaleButtonIndicators(btn, dockPosition) {
@@ -322,6 +333,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
 
         if (isIndicatorActive) {
             const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
+            if (Perf.enabled) Perf.count('indicator.rebuilds');
             const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, compactExpanded, isFocused);
             appBox.add_child(dotBox);
             btn._indicatorActor = dotBox;

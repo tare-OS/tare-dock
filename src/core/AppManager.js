@@ -184,7 +184,7 @@ export default class AppManager {
             } catch (e) {
                 if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) &&
                     !e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                    console.error(`[Dhruva] Failed to read dock order JSON: ${e.message}`);
+                    console.error(`[Tare Dock] Failed to read dock order JSON: ${e.message}`);
                 }
             }
         });
@@ -206,7 +206,7 @@ export default class AppManager {
                     obj.replace_contents_finish(res);
                 } catch (e) {
                     if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                        console.error(`[Dhruva] Failed to write ${path}: ${e.message}`);
+                        console.error(`[Tare Dock] Failed to write ${path}: ${e.message}`);
                     }
                 }
             }
@@ -247,7 +247,7 @@ export default class AppManager {
             } catch (e) {
                 if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
                 if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
-                    console.error(`[Dhruva] Failed to read dock state JSON: ${e.message}`);
+                    console.error(`[Tare Dock] Failed to read dock state JSON: ${e.message}`);
                 }
             }
 

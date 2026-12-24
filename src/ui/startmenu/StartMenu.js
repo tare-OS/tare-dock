@@ -138,7 +138,7 @@ export class StartMenu {
 
         this.data = new StartMenuData(dockUI.settings, dockUI.appManager);
         this._preloadRecent();
-        this.data.ensureIndex();
+        this.data.ensureIndex('login');
 
         this._overlay = new St.Widget({ style_class: 'dhruva-start-overlay', reactive: true, visible: false });
         this._box = new St.Bin({ style_class: 'dhruva-start-menu-box', reactive: true });
@@ -287,13 +287,18 @@ export class StartMenu {
     _applyTheme() {
         const colors = resolvePopupBubbleColors(this._dockUI);
         const strokeWidth = Math.max(1, colors.strokeWidth);
-        const background = this._dockUI.settings.get_boolean('blur-enabled') ? '' : `background-color: ${colors.fill};`;
-        this._box.set_style(`${background} border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
+        // With blur on, the fill is the dark layer over the glass. The menu draws it once; the search
+        // box inside must not add a second one, and the folder and right-click popups, which have no
+        // glass of their own, keep the solid colour the stylesheet gives them.
+        const isGlass = this._dockUI.settings.get_boolean('blur-enabled');
+        const entryFill = isGlass ? 'transparent' : colors.fill;
+        const popupFill = isGlass ? '' : `background-color: ${colors.fill};`;
+        this._box.set_style(`background-color: ${colors.fill}; border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
             `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
-        this._entry.set_style(`background-color: ${colors.fill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
+        this._entry.set_style(`background-color: ${entryFill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
-        this._folderBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
-        this._contextBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke};`);
+        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
+        this._contextBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke};`);
     }
 
     _syncBlur() {
@@ -652,7 +657,7 @@ export class StartMenu {
         this._grab = Main.pushModal(this._overlay, { actionMode: Shell.ActionMode.POPUP });
         this._isOpen = true;
 
-        this.data.ensureIndex().then(() => this.refreshSearch());
+        this.data.ensureIndex('open').then(() => this.refreshSearch());
         this._applyTheme();
         this._syncBlur();
         this._entry.text = '';
@@ -792,7 +797,7 @@ export class StartMenu {
             app.launch(0, -1, gpu);
             Main.overview.hide();
         } catch (e) {
-            console.warn('[Dhruva] GPU launch failed:', e.message);
+            console.warn('[Tare Dock] GPU launch failed:', e.message);
             Main.notifyError(_('Unable to launch app'), e.message);
         }
     }
@@ -812,7 +817,7 @@ export class StartMenu {
         try {
             info.launch([], global.create_app_launch_context(0, -1));
         } catch (e) {
-            console.error('[Dhruva] Could not open settings panel:', e.message);
+            console.error('[Tare Dock] Could not open settings panel:', e.message);
         }
     }
 
@@ -826,7 +831,7 @@ export class StartMenu {
             try {
                 Gio.AppInfo.launch_default_for_uri_finish(res);
             } catch (e) {
-                console.error('[Dhruva] Could not open link:', e.message);
+                console.error('[Tare Dock] Could not open link:', e.message);
             }
         });
     }

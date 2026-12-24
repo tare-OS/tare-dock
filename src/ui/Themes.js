@@ -277,7 +277,7 @@ function _loadWallpaperSample(imagePath, cancellable, done) {
 export function extractWallpaperDominantColor(cancellable, callback) {
     const finish = (pixbuf, error) => {
         if (cancellable.is_cancelled()) return;
-        if (error) console.warn(`[Dhruva] Could not read wallpaper colour: ${error.message}`);
+        if (error) console.warn(`[Tare Dock] Could not read wallpaper colour: ${error.message}`);
         callback(pixbuf ? _dominantColorOf(pixbuf) : null);
     };
 

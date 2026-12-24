@@ -80,10 +80,22 @@ export class SearchView {
         this._queueRemote();
 
         if (this._isCommand()) return;
+        this._listFiles(text);
         this._menu.data.searchIndexedFiles(text).then(hits => {
             if (this._query !== text || !isActorAlive(this.actor) || hits.length === 0) return;
             this._indexedHits = hits;
             this._render();
+        });
+    }
+
+    // The list of home-folder files may only be made now, by this search, or be due for a new
+    // walk. Results are drawn again when a new list is in.
+    _listFiles(text) {
+        if (!text) return;
+        const data = this._menu.data;
+        const listed = data.indexVersion;
+        data.ensureIndex('search').then(() => {
+            if (isActorAlive(this.actor) && this._query === text && data.indexVersion !== listed) this._render();
         });
     }
 
@@ -168,6 +180,9 @@ export class SearchView {
         const data = this._menu.data;
         const apps = data.searchApps(query);
         const files = data.searchFiles(text, this._indexedHits);
+        data.loadDetails(files).then(changed => {
+            if (changed && this._query === text && isActorAlive(this.actor)) this._render();
+        });
         const panels = data.searchSettings(query);
 
         if (this._calcResult !== null) this._results.add_child(this._calculatorCard(this._calcResult));

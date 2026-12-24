@@ -1,0 +1,47 @@
+# Tare Dock defaults: the look a fresh install starts with.
+#
+# The schema file next to this one keeps upstream's keys and defaults as upstream wrote them,
+# so merges from upstream do not conflict here; it only gains keys for settings this dock
+# adds (blur-menu-background, start-menu-file-*). The preset settings below must match the 'tare' preset in
+# src/prefs/PresetData.js; tests/Presets.test.js checks that.
+
+[org.gnome.shell.extensions.tare-dock]
+active-preset='tare'
+
+# Preset settings
+icon-size=46
+dock-margin=6
+border-radius=33
+dock-theme='ash'
+dynamic-panel=true
+blur-enabled=true
+indicator-glow=true
+hover-zoom=true
+hover-zoom-factor=1.4
+click-effect='bounce'
+minimize-effect='magic-lamp'
+hide-mode='intelligent'
+show-apps-preview=true
+peek-effect=true
+grid-button-position='END'
+show-music-pill=true
+
+# Blur tuning
+blur-intensity=9.0
+blur-brightness=0.26
+blur-vibrancy=1.6
+blur-tint-opacity=0.2
+blur-highlight-angle=310.0
+
+# Modules and behaviour
+show-trash=true
+show-mounts=true
+show-app-separator=true
+show-notification-badges=true
+show-on-all-monitors=true
+scroll-action-app=true
+scroll-action-dock=true
+use-24h-clock=true
+clock-font-size=14
+use-old-grid-icon=true
+grid-icon-color='#77767b'

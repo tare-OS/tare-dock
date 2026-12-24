@@ -26,7 +26,7 @@ import { isActorAlive } from '../../../core/Utils.js';
 
 
 export const CrispLabel = GObject.registerClass({
-    GTypeName: 'DhruvaCrispLabel',
+    GTypeName: 'TareDockCrispLabel',
     Properties: {
         'text': GObject.ParamSpec.string(
             'text', 'text', 'text',

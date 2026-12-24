@@ -20,7 +20,7 @@
 import { Settings } from '../src/core/SettingsManager.js';
 import { createFakeSettings } from './lib/fakes.js';
 import { test, assertDeepEqual, assertTrue, assertFalse } from './lib/assert.js';
-import { getHideOffsets, clampSpan, getTriggerRect, rectsIntersect } from '../src/core/autohide/AutoHideGeometry.js';
+import { getHideOffsets, clampSpan, getTriggerRect, rectsIntersect, rectCovers } from '../src/core/autohide/AutoHideGeometry.js';
 
 
 const MONITOR = { x: 0, y: 0, width: 1920, height: 1080 };
@@ -106,4 +106,30 @@ test('rectsIntersect: tolerance extends only toward the screen center', () => {
 test('rectsIntersect: custom tolerance', () => {
     const dock = { x: 600, y: 1000, width: 720, height: 80 };
     assertFalse(rectsIntersect('BOTTOM', dock, { x: 0, y: 0, width: 1920, height: 990 }, 0));
+});
+
+test('rectCovers: a window the size of the monitor covers it', () => {
+    assertTrue(rectCovers({ x: 0, y: 0, width: 1920, height: 1080 }, MONITOR));
+});
+
+test('rectCovers: a larger window, such as one with shadows around it, covers it', () => {
+    assertTrue(rectCovers({ x: -20, y: -20, width: 1960, height: 1120 }, MONITOR));
+});
+
+test('rectCovers: a window that leaves any edge of the monitor free does not', () => {
+    assertFalse(rectCovers({ x: 0, y: 32, width: 1920, height: 1048 }, MONITOR));
+    assertFalse(rectCovers({ x: 0, y: 0, width: 1920, height: 1079 }, MONITOR));
+    assertFalse(rectCovers({ x: 1, y: 0, width: 1920, height: 1080 }, MONITOR));
+    assertFalse(rectCovers({ x: 0, y: 0, width: 1919, height: 1080 }, MONITOR));
+});
+
+test('rectCovers: a fullscreen window on the next monitor does not cover this one', () => {
+    assertFalse(rectCovers({ x: 1920, y: 0, width: 1920, height: 1080 }, MONITOR));
+    assertTrue(rectCovers({ x: 1920, y: 0, width: 1920, height: 1080 }, { x: 1920, y: 0, width: 1920, height: 1080 }));
+});
+
+test('rectCovers: a window stretched over two monitors covers both', () => {
+    const spanning = { x: 0, y: 0, width: 3840, height: 1080 };
+    assertTrue(rectCovers(spanning, MONITOR));
+    assertTrue(rectCovers(spanning, { x: 1920, y: 0, width: 1920, height: 1080 }));
 });

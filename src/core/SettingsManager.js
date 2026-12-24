@@ -16,6 +16,8 @@
 * along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { Perf } from './Perf.js';
+
 
 const BOOLEAN = {
     read: (settings, key) => settings.get_boolean(key),
@@ -52,6 +54,8 @@ const JSON_ARRAY = {
     },
     write: (settings, key, value) => settings.set_string(key, JSON.stringify(value)),
     empty: () => [],
+    // Callers change the array they get, so each one gets its own.
+    fresh: true,
 };
 
 const KEYS = {
@@ -135,7 +139,6 @@ const KEYS = {
     hoverZoomCoverflowAngle: [INT, 'hover-zoom-coverflow-angle'],
     showAppsPreview: [BOOLEAN, 'show-apps-preview'],
     contextMenuSize: [INT, 'context-menu-size'],
-    bigPreviewSize: [INT, 'big-preview-size'],
     peekEffect: [BOOLEAN, 'peek-effect'],
     peekAnimationSpeed: [INT, 'peek-animation-speed'],
     showNotificationBadges: [BOOLEAN, 'show-notification-badges'],
@@ -176,27 +179,52 @@ const KEYS = {
     blurHighlightAngle: [DOUBLE, 'blur-highlight-angle'],
     blurTintColor: [STRING, 'blur-tint-color'],
     blurTintOpacity: [DOUBLE, 'blur-tint-opacity'],
+    blurMenuBackground: [DOUBLE, 'blur-menu-background'],
 };
 
+// Values are remembered after the first read: the getters are called many times
+// per frame and per window event, and each GSettings read costs far more than a
+// lookup here. GSettings reports every change, from this process or another,
+// with 'changed', which drops the remembered value.
 export const Settings = {
     _settings: null,
+    _cache: new Map(),
+    _changedId: 0,
 
     init(settings) {
+        this.destroy();
         this._settings = settings;
+        if (settings.connect) {
+            this._changedId = settings.connect('changed', (_settings, key) => this._cache.delete(key));
+        }
     },
 
     destroy() {
+        if (this._settings && this._changedId) this._settings.disconnect(this._changedId);
+        this._changedId = 0;
         this._settings = null;
+        this._cache.clear();
     },
 };
 
 for (const [name, [codec, key]] of Object.entries(KEYS)) {
     Object.defineProperty(Settings, name, {
         get() {
-            return this._settings ? codec.read(this._settings, key) : codec.empty();
+            if (!this._settings) return codec.empty();
+
+            // Without 'changed' there is no telling when a value is stale.
+            const remember = this._changedId !== 0 && !codec.fresh;
+            if (remember && this._cache.has(key)) return this._cache.get(key);
+
+            if (Perf.enabled) Perf.count('settings.reads');
+            const value = codec.read(this._settings, key);
+            if (remember) this._cache.set(key, value);
+            return value;
         },
         set(value) {
-            if (this._settings) codec.write(this._settings, key, value);
+            if (!this._settings) return;
+            codec.write(this._settings, key, value);
+            this._cache.delete(key);
         },
         enumerable: true,
     });

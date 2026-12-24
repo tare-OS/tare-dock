@@ -22,12 +22,12 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import * as RemoteSearch from 'resource:///org/gnome/shell/ui/remoteSearch.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Perf } from '../../core/Perf.js';
+import { acquireFileIndex, releaseFileIndex, describeAttributes, typeAndIcon, fillNameDetails, prepare, walksOn } from './FileIndex.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_contents_async', 'load_contents_finish');
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
-Gio._promisify(Gio.File.prototype, 'enumerate_children_async', 'enumerate_children_finish');
-Gio._promisify(Gio.FileEnumerator.prototype, 'next_files_async', 'next_files_finish');
 
 const PINNED_KEY = 'start-menu-pinned';
 const FOLDER_PREFIX = 'folder:';
@@ -38,8 +38,10 @@ const RECENT_FILES_LIMIT = 60;
 const RECENT_APPS_KEY = 'start-menu-recent-app-ids';
 const RECENT_APPS_LIMIT = 20;
 const SEARCH_LIMIT = 20;
-const INDEX_LIMIT = 20000;
-const INDEX_DEPTH = 8;
+const FILE_SEARCH_KEY = 'start-menu-file-search';
+const INDEX_TIMING_KEY = 'start-menu-file-index';
+const OTHER_DRIVES_KEY = 'start-menu-file-other-drives';
+const CONTENT_TYPES_KEY = 'start-menu-file-content-types';
 const TRACKER_LIMIT = 40;
 const TRACKER_BUS = 'org.freedesktop.Tracker3.Miner.Files';
 const TRACKER_LIBRARIES = ['gi://Tsparql', 'gi://Tracker?version=3.0'];
@@ -55,11 +57,7 @@ const PROXIMITY_STEP = 1000;
 const PROXIMITY_DEPTH = 10;
 const DAY_S = 86400;
 const RECENCY_BONUS = [[1, 100], [7, 70], [14, 50], [30, 30], [90, 10]];
-const INDEX_BATCH = 200;
-const INDEX_TTL_US = 10 * 60 * 1000000;
 const SETTINGS_PANEL_KEY = 'X-GNOME-Settings-Panel';
-const FILE_ATTRIBUTES = 'standard::name,standard::display-name,standard::content-type,standard::icon,standard::type,standard::is-symlink,thumbnail::path,time::modified,time::access';
-const SKIPPED_DIRS = ['node_modules', '__pycache__', 'snap', 'venv', 'build', 'dist', 'target'];
 const XML_ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': '\'' };
 const SEARCH_PROVIDERS_SCHEMA = 'org.gnome.desktop.search-providers';
 const SKIPPED_PROVIDERS = ['org.gnome.Nautilus.desktop', 'org.gnome.Settings.desktop'];
@@ -93,7 +91,7 @@ function isoToUnix(value) {
     return date ? date.to_unix() : 0;
 }
 
-function entryFromInfo(file, info, time) {
+function entryFromInfo(file, info, time, fromContent) {
     const parent = file.get_parent();
     const home = GLib.get_home_dir();
     const path = file.get_path();
@@ -103,8 +101,7 @@ function entryFromInfo(file, info, time) {
         uri: file.get_uri(),
         name: info.get_display_name(),
         preparedName: prepare(info.get_display_name()),
-        gicon: info.get_icon(),
-        contentType: info.get_content_type() || '',
+        ...typeAndIcon(info, fromContent),
         thumbnail: info.get_attribute_byte_string('thumbnail::path'),
         isDirectory: info.get_file_type() === Gio.FileType.DIRECTORY,
         location: parent ? parent.get_path() : '',
@@ -112,10 +109,6 @@ function entryFromInfo(file, info, time) {
         lastUse: Math.max(lastUse, time),
         time: time || info.get_attribute_uint64('time::modified'),
     };
-}
-
-function prepare(text) {
-    return text.normalize('NFD').toLowerCase();
 }
 
 function splitTerms(query) {
@@ -168,9 +161,7 @@ export class StartMenuData {
         this._appSystem = Shell.AppSystem.get_default();
         this._cancellable = new Gio.Cancellable();
         this._recentFiles = [];
-        this._indexedFiles = [];
-        this._indexPromise = null;
-        this._indexTime = 0;
+        this._index = acquireFileIndex();
         this._settingsPanels = null;
         this._trackerPromise = null;
         this._trackerStatement = null;
@@ -186,6 +177,18 @@ export class StartMenuData {
         }, this);
 
         this._appSystem.connectObject('app-state-changed', (_system, app) => this._onAppStateChanged(app), this);
+
+        this._settings.connectObject(
+            `changed::${FILE_SEARCH_KEY}`, () => {
+                if (!this._settings.get_boolean(FILE_SEARCH_KEY)) this._index.clear();
+            },
+            // What is known about each file was found the other way: find it again.
+            `changed::${CONTENT_TYPES_KEY}`, () => {
+                this._index.clear();
+                this._recentFiles = [];
+                this._isRecentDirty = true;
+            },
+            this);
 
         this._checkHibernate();
     }
@@ -213,8 +216,9 @@ export class StartMenuData {
 
     async _describe(file, time) {
         try {
-            const info = await file.query_info_async(FILE_ATTRIBUTES, Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_LOW, this._cancellable);
-            return info.get_file_type() === Gio.FileType.SYMBOLIC_LINK ? null : entryFromInfo(file, info, time);
+            const fromContent = this._settings.get_boolean(CONTENT_TYPES_KEY);
+            const info = await file.query_info_async(describeAttributes(fromContent), Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_LOW, this._cancellable);
+            return info.get_file_type() === Gio.FileType.SYMBOLIC_LINK ? null : entryFromInfo(file, info, time, fromContent);
         } catch (_e) {
             return null;
         }
@@ -260,54 +264,48 @@ export class StartMenuData {
         return this._recentFiles;
     }
 
-    async _scan(dir, depth, out) {
-        let enumerator;
-        try {
-            enumerator = await dir.enumerate_children_async(FILE_ATTRIBUTES, Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_LOW, this._cancellable);
-        } catch (_e) {
-            return;
-        }
-
-        const subdirs = [];
-        while (out.length < INDEX_LIMIT) {
-            let infos;
-            try {
-                infos = await enumerator.next_files_async(INDEX_BATCH, GLib.PRIORITY_LOW, this._cancellable);
-            } catch (_e) {
-                break;
-            }
-            if (infos.length === 0) break;
-
-            for (const info of infos) {
-                const name = info.get_name();
-                if (name.startsWith('.') || SKIPPED_DIRS.includes(name)) continue;
-                if (info.get_file_type() === Gio.FileType.SYMBOLIC_LINK) continue;
-                const child = dir.get_child(name);
-                const entry = entryFromInfo(child, info, 0);
-                out.push(entry);
-                if (entry.isDirectory && depth > 0 && !info.get_is_symlink()) subdirs.push(child);
-            }
-        }
-        enumerator.close_async(GLib.PRIORITY_LOW, null, () => { });
-
-        for (const subdir of subdirs) {
-            if (out.length >= INDEX_LIMIT || this._cancellable.is_cancelled()) break;
-            await this._scan(subdir, depth - 1, out);
-        }
+    /** Changes whenever a new list of home-folder files is in. */
+    get indexVersion() {
+        return this._index.version;
     }
 
-    ensureIndex() {
-        const now = GLib.get_monotonic_time();
-        if (!this._indexPromise || now - this._indexTime > INDEX_TTL_US) {
-            this._indexTime = now;
-            const files = [];
-            this._indexPromise = this._scan(Gio.File.new_for_path(GLib.get_home_dir()), INDEX_DEPTH, files)
-                .then(() => {
-                    this._indexedFiles = files;
-                })
-                .catch(() => { });
-        }
-        return this._indexPromise;
+    /**
+     * Makes the list of home-folder files, if `trigger` may: 'login', 'open' (the menu opens) or
+     * 'search'. The "Look for Files" setting names the earliest of them that may, and with file
+     * search off none does. All docks share the one list.
+     */
+    ensureIndex(trigger) {
+        if (!this._settings.get_boolean(FILE_SEARCH_KEY)) return Promise.resolve();
+        if (!walksOn(trigger, this._settings.get_string(INDEX_TIMING_KEY))) return Promise.resolve();
+        return this._index.ensure({ otherDrives: this._settings.get_boolean(OTHER_DRIVES_KEY) });
+    }
+
+    /**
+     * Finds what the walk left out, for results that are about to be shown: the thumbnail, and
+     * with "Read File Types" on the type and icon the file's content gives. Resolves to true
+     * when an entry changed, so the caller knows to draw again.
+     */
+    async loadDetails(entries) {
+        const pending = entries.filter(entry => entry.thumbnail === undefined);
+        if (pending.length === 0) return false;
+
+        const fromContent = this._settings.get_boolean(CONTENT_TYPES_KEY);
+        if (Perf.enabled) Perf.count('startmenu.details.lookups', pending.length);
+        const changes = await Promise.all(pending.map(async entry => {
+            entry.thumbnail = null;
+            try {
+                const info = await Gio.File.new_for_uri(entry.uri).query_info_async(describeAttributes(fromContent),
+                    Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_LOW, this._cancellable);
+                const details = typeAndIcon(info, fromContent);
+                const thumbnail = info.get_attribute_byte_string('thumbnail::path');
+                const isChanged = Boolean(thumbnail) || details.contentType !== entry.contentType;
+                Object.assign(entry, details, { thumbnail });
+                return isChanged;
+            } catch (_e) {
+                return false;
+            }
+        }));
+        return changes.includes(true);
     }
 
     _tracker() {
@@ -327,6 +325,7 @@ export class StartMenuData {
     }
 
     async searchIndexedFiles(query) {
+        if (!this._settings.get_boolean(FILE_SEARCH_KEY)) return [];
         const connection = await this._tracker();
         if (!connection || !this._trackerStatement) return [];
 
@@ -348,13 +347,14 @@ export class StartMenuData {
     }
 
     searchFiles(query, indexedHits = []) {
+        if (!this._settings.get_boolean(FILE_SEARCH_KEY)) return [];
         const words = splitTerms(query);
         const recentTimes = new Map(this._recentFiles.map(entry => [entry.uri, entry.time]));
         const trackerRanks = new Map(indexedHits.map(hit => [hit.entry.uri, hit.trackerRank]));
         const seen = new Set();
         const scored = [];
 
-        for (const entry of [...this._recentFiles, ...indexedHits.map(hit => hit.entry), ...this._indexedFiles]) {
+        for (const entry of [...this._recentFiles, ...indexedHits.map(hit => hit.entry), ...this._index.files]) {
             if (seen.has(entry.uri)) continue;
             seen.add(entry.uri);
 
@@ -368,7 +368,7 @@ export class StartMenuData {
         return scored
             .sort((a, b) => b.score - a.score)
             .slice(0, SEARCH_LIMIT)
-            .map(item => item.entry);
+            .map(item => fillNameDetails(item.entry));
     }
 
     searchApps(query) {
@@ -384,7 +384,7 @@ export class StartMenuData {
                 this._providers = RemoteSearch.loadRemoteSearchProviders(new Gio.Settings({ schema_id: SEARCH_PROVIDERS_SCHEMA }))
                     .filter(provider => !SKIPPED_PROVIDERS.includes(provider.appInfo.get_id()));
             } catch (e) {
-                console.error('[Dhruva] Could not load search providers:', e.message);
+                console.error('[Tare Dock] Could not load search providers:', e.message);
                 this._providers = [];
             }
         }
@@ -601,13 +601,13 @@ export class StartMenuData {
 
     destroy() {
         this._appSystem.disconnectObject(this);
+        this._settings.disconnectObject(this);
         this._recentMonitor.disconnectObject(this);
         this._recentMonitor.cancel();
         this._recentMonitor = null;
         this._cancellable.cancel();
         this._recentFiles = [];
-        this._indexedFiles = [];
-        this._indexPromise = null;
+        releaseFileIndex();
         this._settingsPanels = null;
         this._trackerPromise = null;
         this._trackerStatement = null;

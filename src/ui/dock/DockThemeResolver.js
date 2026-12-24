@@ -22,6 +22,7 @@ import Gio from 'gi://Gio';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout } from '../../core/LayoutMode.js';
 import { hexToRgba, isActorAlive } from '../../core/Utils.js';
+import { menuGlassFill } from '../shared/MenuGlass.js';
 import { DockThemes, applyDockTheme, extractWallpaperDominantColor, getChameleonAccentColor } from '../Themes.js';
 
 
@@ -94,7 +95,7 @@ export function resolvePopupBubbleColors(dockUI) {
     const fallbackAlpha = Math.min(1.0, Math.max(0.0, popupOpacityPct / 100.0));
 
     const fill = Settings.blurEnabled
-        ? TRANSPARENT_FILL
+        ? menuGlassFill()
         : (_firstThemeColor(resolveTooltipColors(dockUI, Settings.dockTheme, popupOpacityPct).css) ||
            `rgba(24, 24, 31, ${fallbackAlpha})`);
 

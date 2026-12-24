@@ -21,7 +21,8 @@ import Meta from 'gi://Meta';
 
 import { isActorAlive } from '../Utils.js';
 import { isWindowHidden } from '../Compat.js';
-import { rectsIntersect } from './AutoHideGeometry.js';
+import { rectCovers, rectsIntersect } from './AutoHideGeometry.js';
+import { Perf } from '../Perf.js';
 
 
 const DODGEABLE_WINDOW_TYPES = new Set([
@@ -45,7 +46,8 @@ function getDockMonitorIndex(dockUI) {
     return monitorResult ? monitorResult.index : 0;
 }
 
-export function getVisibleMonitorWindows(dockUI) {
+function getVisibleMonitorWindows(dockUI) {
+    if (Perf.enabled) Perf.count('autohide.window.scans');
     const activeWs = global.workspace_manager.get_active_workspace();
     if (!activeWs) return [];
 
@@ -61,6 +63,35 @@ export function getVisibleMonitorWindows(dockUI) {
 export class WindowOverlapDetection {
     constructor(dockUI) {
         this.dockUI = dockUI;
+        this._snapshot = null;
+    }
+
+    /**
+     * Runs one visibility check, which asks about the same windows several times.
+     * Nothing moves or closes them meanwhile, so each list is read only once.
+     */
+    withSnapshot(check) {
+        this._snapshot = {};
+        try {
+            check();
+        } finally {
+            this._snapshot = null;
+        }
+    }
+
+    /** For a check that has just changed the space windows may use. */
+    refreshSnapshot() {
+        if (this._snapshot) this._snapshot = {};
+    }
+
+    _remember(key, read) {
+        if (!this._snapshot) return read();
+        if (!(key in this._snapshot)) this._snapshot[key] = read();
+        return this._snapshot[key];
+    }
+
+    getVisibleWindows() {
+        return this._remember('visible', () => getVisibleMonitorWindows(this.dockUI));
     }
 
     getDockRect() {
@@ -75,6 +106,7 @@ export class WindowOverlapDetection {
         if (!dockRect) return false;
 
         const monitorIndex = getDockMonitorIndex(this.dockUI);
+        if (Perf.enabled) Perf.count('autohide.window.scans');
 
         return global.get_window_actors().some(windowActor => {
             const win = windowActor.get_meta_window();
@@ -82,6 +114,34 @@ export class WindowOverlapDetection {
                 win.get_monitor() === monitorIndex &&
                 rectsIntersect(this.dockUI.dockPosition, dockRect, win.get_frame_rect(), 0);
         });
+    }
+
+    /**
+     * True when a window on screen covers the dock's whole monitor. The
+     * compositor may show such a window directly, without drawing the dock.
+     */
+    isMonitorCovered() {
+        return this._remember('covered', () => {
+            if (Perf.enabled) Perf.count('autohide.window.scans');
+            const monitor = this._getMonitor();
+            return global.get_window_actors().some(windowActor => this._covers(windowActor.get_meta_window(), monitor));
+        });
+    }
+
+    /** True when this one window is on screen and covers the dock's whole monitor. */
+    isMonitorCoveredBy(win) {
+        return this._covers(win, this._getMonitor());
+    }
+
+    _getMonitor() {
+        return this.dockUI.monitorManager.getCurrentMonitor()?.monitor;
+    }
+
+    _covers(win, monitor) {
+        if (!monitor) return true;
+
+        const windowActor = win ? win.get_compositor_private() : null;
+        return Boolean(windowActor) && windowActor.visible && rectCovers(win.get_buffer_rect(), monitor);
     }
 
     shouldHide(mode) {
@@ -93,7 +153,7 @@ export class WindowOverlapDetection {
 
         const focusWindow = global.display.get_focus_window();
 
-        return getVisibleMonitorWindows(this.dockUI).some(win => {
+        return this.getVisibleWindows().some(win => {
             if (!DODGEABLE_WINDOW_TYPES.has(win.get_window_type())) return false;
 
             const isMaximized = isWindowMaximized(win);

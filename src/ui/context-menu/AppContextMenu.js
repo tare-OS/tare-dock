@@ -33,6 +33,7 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { createThumbnailScroll } from './WindowThumbnailBuilder.js';
+import { attachPlaceActions, attachTrashSettings } from './PlaceActionsHandler.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { deleteCustomFolderIcon } from '../folder-menu/FolderIconFiles.js';
@@ -324,9 +325,13 @@ export default class AppContextMenu {
             addSeparator(this.panel);
         }
 
-        if ((this.app.get_id ? this.app.get_id() : '') === 'dhruva-module-recycle-bin') {
+        const isTrashModule = (this.app.get_id ? this.app.get_id() : '') === 'dhruva-sys-trash' ||
+            Boolean(this.buttonActor && this.buttonActor._isTrash === true);
+        if (isTrashModule) {
+            attachTrashSettings(this);
             attachTrashActions(this);
         }
+        if (this.app.is_module) attachPlaceActions(this);
 
         const appInfo = this.app.get_app_info ? this.app.get_app_info() : null;
         const actions = appInfo ? appInfo.list_actions() : [];
@@ -357,7 +362,7 @@ export default class AppContextMenu {
 
         if (!this.app.is_module && this.app.get_id && (!this.buttonActor || !this.buttonActor._inFolder)) {
             const isPinned = this.appManager.hasApp(this.app);
-            this.panel.add_child(createMenuItem(isPinned ? _('Unpin from Dhruva') : _('Pin to Dhruva'), () => {
+            this.panel.add_child(createMenuItem(isPinned ? _('Unpin from Tare Dock') : _('Pin to Tare Dock'), () => {
                 if (isPinned) this.appManager.removeApp(this.app);
                 else this.appManager.addApp(this.app);
                 this.dockUI.queueRender('incremental');
@@ -421,11 +426,11 @@ export default class AppContextMenu {
 
         if (shouldShowSettings) {
             if (!isAppGrid) addSeparator(this.panel);
-            this.panel.add_child(createMenuItem(_('Dhruva Settings'), () => {
+            this.panel.add_child(createMenuItem(_('Tare Dock Settings'), () => {
                 this.hide();
                 const res = this.openPrefsCallback();
                 if (res && res.catch) {
-                    res.catch(e => console.warn('[Dhruva]', e.message));
+                    res.catch(e => console.warn('[Tare Dock]', e.message));
                 }
             }, false, this));
         }
@@ -443,7 +448,7 @@ export default class AppContextMenu {
                 this.app.launch(0, -1, gpu);
                 Main.overview.hide();
             } catch (e) {
-                console.warn('[Dhruva] GPU launch failed:', e.message);
+                console.warn('[Tare Dock] GPU launch failed:', e.message);
                 Main.notifyError(_('Unable to launch app'), e.message);
             }
         }, false, this);

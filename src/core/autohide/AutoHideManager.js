@@ -18,6 +18,7 @@
 
 
 import Meta from 'gi://Meta';
+import Mtk from 'gi://Mtk';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -29,7 +30,8 @@ import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { getHideOffsets } from './AutoHideGeometry.js';
 import { animateShow, animateHide } from './AutoHideAnimations.js';
-import { WindowOverlapDetection, getVisibleMonitorWindows } from './WindowOverlapDetection.js';
+import { WindowOverlapDetection } from './WindowOverlapDetection.js';
+import { Perf } from '../Perf.js';
 
 
 const INIT_SYNC_DELAY_MS = 350;
@@ -44,6 +46,9 @@ const SHARED_EDGE_MAX_DWELL_MS = 100;
 const POINTER_BUTTONS_MASK = Clutter.ModifierType.BUTTON1_MASK |
     Clutter.ModifierType.BUTTON2_MASK |
     Clutter.ModifierType.BUTTON3_MASK;
+
+// Docks that are stopping the compositor from showing a window directly.
+let unredirectBlockers = 0;
 
 export default class AutoHideManager {
     constructor(dockUI, settings) {
@@ -79,6 +84,7 @@ export default class AutoHideManager {
 
         this._bindEvents();
         this.updateTriggerGeometry();
+        if (Perf.enabled) this._watchUnprotectedFrames();
 
         this.settings.connectObject(
             'changed::hide-mode', () => this.syncMode(),
@@ -96,6 +102,24 @@ export default class AutoHideManager {
             if (this._isDockAlive()) this.syncMode();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    // Measuring only: counts the frames in which this dock was painted on a monitor that a
+    // window covers while nothing stopped the compositor from leaving the dock out.
+    _watchUnprotectedFrames() {
+        global.stage.connectObject('after-paint', (_stage, view) => {
+            if (unredirectBlockers > 0 || !this._isDockAlive()) return;
+
+            const actor = this.dockUI.actor;
+            if (!actor.mapped || actor.get_paint_opacity() === 0) return;
+
+            const monitor = this.dockUI.monitorManager.getCurrentMonitor()?.monitor;
+            const painted = new Mtk.Rectangle();
+            view.get_layout(painted);
+            if (!monitor || painted.x !== monitor.x || painted.y !== monitor.y) return;
+
+            if (this.overlapDetection.isMonitorCovered()) Perf.count('unredirect.unprotected.frames');
+        }, this);
     }
 
     _isDockAlive() {
@@ -153,15 +177,23 @@ export default class AutoHideManager {
             this
         );
 
+        const onWindowShown = (_wm, windowActor) => {
+            this._blockIfCovering(windowActor.get_meta_window());
+            this.scheduleCheck(WINDOW_EVENT_CHECK_MS);
+        };
         global.window_manager.connectObject(
-            'size-change', () => this.scheduleCheck(WINDOW_EVENT_CHECK_MS),
-            'map', () => this.scheduleCheck(WINDOW_EVENT_CHECK_MS),
+            'size-change', onWindowShown,
+            'map', onWindowShown,
+            'unminimize', onWindowShown,
             'destroy', () => this.scheduleCheck(WINDOW_EVENT_CHECK_MS),
             this
         );
 
         global.workspace_manager.connectObject(
-            'active-workspace-changed', () => this.scheduleCheck(WINDOW_EVENT_CHECK_MS),
+            'active-workspace-changed', () => {
+                this._syncUnredirect();
+                this.scheduleCheck(WINDOW_EVENT_CHECK_MS);
+            },
             this
         );
 
@@ -184,8 +216,8 @@ export default class AutoHideManager {
         this._trackedWindows.add(win);
 
         win.connectObject(
-            'position-changed', () => this._scheduleWindowGeometryCheck(),
-            'size-changed', () => this._scheduleWindowGeometryCheck(),
+            'position-changed', () => this._onWindowGeometryChanged(win),
+            'size-changed', () => this._onWindowGeometryChanged(win),
             'raised', () => this.scheduleCheck(WINDOW_RAISE_CHECK_MS),
             'notify::fullscreen', () => this.scheduleCheck(FAST_CHECK_MS),
             'unmanaged', () => {
@@ -270,6 +302,20 @@ export default class AutoHideManager {
         this._checkDebounceId = 0;
     }
 
+    _onWindowGeometryChanged(win) {
+        this._blockIfCovering(win);
+        this._scheduleWindowGeometryCheck();
+    }
+
+    // The scheduled check comes a frame or two late for a window that has just come to
+    // cover the monitor under a dock that is on screen, so that case blocks at once.
+    _blockIfCovering(win) {
+        if (this._isUnredirectBlocked || !this._isDockAlive()) return;
+
+        const isOnScreen = !this.isHidden || this.isAnimating || this._getHidePeek() > 0 || this._isHiddenForMenu;
+        if (isOnScreen && this.overlapDetection.isMonitorCoveredBy(win)) this._setUnredirectBlocked(true);
+    }
+
     _scheduleWindowGeometryCheck() {
         if (!this._checkDebounceId) this.scheduleCheck(WINDOW_GEOMETRY_CHECK_MS);
     }
@@ -278,9 +324,18 @@ export default class AutoHideManager {
         this.timers.remove(this._checkDebounceId);
         this._checkDebounceId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, delayMs, () => {
             this._checkDebounceId = 0;
-            if (this._isDockAlive()) this.checkVisibility();
+            if (this._isDockAlive()) this._timedCheck();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    _timedCheck() {
+        const t0 = Perf.enabled ? Perf.begin('autohide.check') : 0;
+        try {
+            this.overlapDetection.withSnapshot(() => this.checkVisibility());
+        } finally {
+            if (Perf.enabled) Perf.end('autohide.check', t0);
+        }
     }
 
     _syncPointerCapture() {
@@ -319,8 +374,14 @@ export default class AutoHideManager {
         if (!this._isGrabPassThrough && this.dockUI.isOnSharedMonitorEdge()) this.dockUI.actor.hide();
     }
 
+    // The compositor shows a window that covers a whole monitor directly, leaving out
+    // everything above it. Only a dock drawn on such a monitor has to stop that.
     _syncUnredirect() {
-        this._setUnredirectBlocked(!this.isHidden || this._getHidePeek() > 0 || this._isHiddenForMenu);
+        const isDrawn = !this.isHidden || this._getHidePeek() > 0 || this._isHiddenForMenu;
+        const blocked = isDrawn && this.overlapDetection.isMonitorCovered();
+        // A dock that is sliding away is still on screen; the end of the slide comes back here.
+        if (!blocked && this.isAnimating) return;
+        this._setUnredirectBlocked(blocked);
     }
 
     _hideForMenu() {
@@ -340,6 +401,8 @@ export default class AutoHideManager {
     _setUnredirectBlocked(blocked) {
         if (this._isUnredirectBlocked === blocked) return;
         this._isUnredirectBlocked = blocked;
+        unredirectBlockers += blocked ? 1 : -1;
+        if (Perf.enabled) Perf.gauge('unredirect.blocks', blocked ? 1 : -1);
         setUnredirectEnabled(!blocked);
     }
 
@@ -363,7 +426,7 @@ export default class AutoHideManager {
 
     _isCurrentMonitorFullscreen() {
         if (this._isOverviewOpen()) return false;
-        return getVisibleMonitorWindows(this.dockUI).some(win => win.is_fullscreen());
+        return this.overlapDetection.getVisibleWindows().some(win => win.is_fullscreen());
     }
 
     _isFullscreenBlocked() {
@@ -390,6 +453,7 @@ export default class AutoHideManager {
         if (this._wasFullscreen) return;
         this._wasFullscreen = true;
         this.dockUI.updateStruts();
+        this.overlapDetection.refreshSnapshot();
         this._applyHiddenPosition();
     }
 
@@ -397,6 +461,7 @@ export default class AutoHideManager {
         if (!this._wasFullscreen) return;
         this._wasFullscreen = false;
         this.dockUI.updateStruts();
+        this.overlapDetection.refreshSnapshot();
         this.dockUI.queueRender('incremental');
         this._applyHiddenPosition();
     }
@@ -405,6 +470,7 @@ export default class AutoHideManager {
         if (!this._isDockAlive() || !isActorAlive(this.dockUI.boxActor) || this._isGrabPassThrough) return;
 
         this._cancelHide();
+        this._syncUnredirect();
 
         if (this._isOverviewOpen()) {
             this._reveal();
@@ -519,7 +585,7 @@ export default class AutoHideManager {
         this._cancelShow();
 
         if (!this._isDockAlive()) return;
-        this._setUnredirectBlocked(true);
+        this._setUnredirectBlocked(this.overlapDetection.isMonitorCovered());
 
         const actor = this.dockUI.actor;
         const isFullyShown = !this.isHidden && !this.isAnimating &&
@@ -530,6 +596,7 @@ export default class AutoHideManager {
         this.isAnimating = true;
         animateShow(this.dockUI, () => {
             this.isAnimating = false;
+            if (this._isDockAlive()) this._syncUnredirect();
         });
     }
 
@@ -560,6 +627,7 @@ export default class AutoHideManager {
         this._setUnredirectBlocked(false);
 
         this.settings.disconnectObject(this);
+        global.stage.disconnectObject(this);
         this._cursorTracker.disconnectObject(this);
         global.display.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);

@@ -362,11 +362,6 @@
       <summary>Context Menu Thumbnail Size</summary>
     </key>
 
-    <key name="big-preview-size" type="i">
-      <default>95</default>
-      <summary>Big Hover Preview Size (%)</summary>
-    </key>
-
     <key name="peek-effect" type="b">
       <default>false</default>
       <summary>Aero Peek effect on context menu hover</summary>
@@ -792,6 +787,35 @@
       <description>Include results from GNOME search providers, like Characters and Calendar, in start menu search.</description>
     </key>
 
+    <key name="start-menu-file-search" type="b">
+      <default>true</default>
+      <summary>Start menu file search</summary>
+      <description>Find files and folders of the home folder by name in start menu search. When off, the home folder is never walked.</description>
+    </key>
+
+    <key name="start-menu-file-index" type="s">
+      <choices>
+        <choice value='search'/>
+        <choice value='open'/>
+        <choice value='login'/>
+      </choices>
+      <default>'search'</default>
+      <summary>When the start menu lists the home folder</summary>
+      <description>When the list of files for start menu search is made: on the first search, whenever the menu opens, or at login. The list is made again when it is older than ten minutes.</description>
+    </key>
+
+    <key name="start-menu-file-other-drives" type="b">
+      <default>false</default>
+      <summary>Start menu file search on other drives</summary>
+      <description>Also list folders inside the home folder that are on another drive, such as a network share or a second disk.</description>
+    </key>
+
+    <key name="start-menu-file-content-types" type="b">
+      <default>false</default>
+      <summary>Read file types for start menu results</summary>
+      <description>Open the files the start menu shows to tell their type when the name does not. When off, the name alone decides and no file is opened for it.</description>
+    </key>
+
     <key name="start-menu-web-search" type="b">
       <default>true</default>
       <summary>Start menu web search</summary>
@@ -904,6 +928,13 @@
     <key name="blur-tint-opacity" type="d">
       <default>0.25</default>
       <summary>Tint color blend opacity</summary>
+    </key>
+
+    <key name="blur-menu-background" type="d">
+      <default>0.75</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Menu background strength over the blur</summary>
+      <description>How strong the dark layer is that the start menu, right-click menus and popups draw over their blurred background when blur is on. 0 is bare glass, 1 hides what is behind the menu.</description>
     </key>
 
     <key name="blur-mode" type="s">

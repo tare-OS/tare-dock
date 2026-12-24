@@ -30,6 +30,8 @@ import { TimeoutTracker } from './src/core/TimeoutTracker.js';
 import { migrateSettings } from './src/core/SettingsMigration.js';
 import QuickLaunchManager from './src/core/QuickLaunchManager.js';
 import MultiMonitorController from './src/core/MultiMonitorController.js';
+import { startPerfDump, stopPerfDump } from './src/core/PerfDump.js';
+import { resetMagnifierState } from './src/ui/magnifier/MagnifierState.js';
 
 
 const SHORTCUT_KEY = 'toggle-independent-dock-shortcut';
@@ -39,6 +41,7 @@ const RELOAD_KEYS = ['dock-position', 'independent-dock', 'full-width', 'hybrid-
 
 export default class DhruvaExtension extends Extension {
     enable() {
+        startPerfDump();
         this._settings = this.getSettings();
         migrateLegacyPaths(this._settings);
         migrateSettings(this._settings, this.metadata['version-name']);
@@ -99,8 +102,10 @@ export default class DhruvaExtension extends Extension {
         this._monitorController.destroy();
         this._monitorController = null;
 
+        resetMagnifierState();
         destroyUtils();
         Settings.destroy();
         this._settings = null;
+        stopPerfDump();
     }
 }

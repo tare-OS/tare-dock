@@ -51,7 +51,7 @@ import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from '.
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
-import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged } from './DockRenderer.js';
+import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
 
 
 const RENDER_DEBOUNCE_MS = 5;
@@ -84,7 +84,7 @@ const WATCHED_SETTINGS = [
     'icon-size', 'show-running-indicators', 'hover-zoom', 'hover-zoom-factor',
     'lock-icons', 'show-apps-preview', 'click-effect', 'show-clock', 'use-24h-clock',
     'clock-position', 'clock-font-size', 'show-desktop-button', 'context-menu-size',
-    'big-preview-size', 'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
+    'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
     'indicator-size', 'indicator-glow', 'isolate-workspaces',
     'isolate-monitors', 'show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color', 'show-app-separator', 'separator-width',
     'show-module-separator', 'separator-height', 'dock-padding', 'dock-height', 'tooltip-opacity',
@@ -376,7 +376,7 @@ export default class DockUI {
             this.registry.remove(this._isolateMonitorRenderDelayId);
             this._isolateMonitorRenderDelayId = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, ISOLATE_MONITOR_RENDER_DELAY_MS, () => {
                 this._isolateMonitorRenderDelayId = 0;
-                this.queueRender('incremental');
+                this._refreshForWindows(false);
                 return GLib.SOURCE_REMOVE;
             });
         }
@@ -404,8 +404,10 @@ export default class DockUI {
     }
 
     _bindDisplayEvents() {
-        const renderIfIsolated = () => {
-            if (!this.isWindowGrabbed && Settings.isolateMonitors) this.queueRender('incremental');
+        // A window that changes monitor or workspace changes which windows count for this dock.
+        // Most of the time the same icons stay and only their dots change, which needs no rebuild.
+        const refreshIfIsolated = () => {
+            if (!this.isWindowGrabbed && Settings.isolateMonitors) this._refreshForWindows(false);
         };
 
         global.display.connectObject(
@@ -413,15 +415,15 @@ export default class DockUI {
             'grab-op-begin', (_display, window) => this._grabController.onGrabBegin(window),
             'grab-op-end', () => this._grabController.onGrabEnd(),
             'notify::focus-window', () => this._onFocusWindowChanged(),
-            'window-entered-monitor', renderIfIsolated,
-            'window-left-monitor', renderIfIsolated,
+            'window-entered-monitor', refreshIfIsolated,
+            'window-left-monitor', refreshIfIsolated,
             this
         );
 
         global.workspace_manager.connectObject('active-workspace-changed', () => {
             if (!Settings.isolateWorkspaces) return;
             this.actor._lastIconClickTime = 0;
-            this.queueRender('incremental');
+            this._refreshForWindows(false);
         }, this);
     }
 
@@ -562,12 +564,26 @@ export default class DockUI {
     }
 
     _refreshForWindows(force) {
-        if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor) && isDockLayoutUnchanged(this)) {
-            this.actor._magTooltipAppId = null;
-            this.updateRunningStatesFast();
-            return;
+        if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor)) {
+            const model = computeDockModel(this);
+            if (isDockLayoutUnchanged(this, model)) {
+                this.actor._magTooltipAppId = null;
+                this.updateRunningStatesFast(model);
+                return;
+            }
         }
         this.queueRender('incremental', force);
+    }
+
+    /** Notifications change nothing on the dock but the badges, so no icon is rebuilt for them. */
+    refreshBadges() {
+        if (!this._initialLayoutDone || this._isRendering || !isActorAlive(this.actor)) {
+            this.queueRender();
+            return;
+        }
+        for (const { actor, type } of this._actorRegistry.values()) {
+            if (type === 'app' && isActorAlive(actor)) actor._syncBadge();
+        }
     }
 
     ignoreAppBriefly(appId) {
@@ -581,9 +597,10 @@ export default class DockUI {
         }));
     }
 
-    updateRunningStatesFast() {
+    // model: the dock model, when the caller has just computed it.
+    updateRunningStatesFast(model = null) {
         if (!isActorAlive(this.boxActor)) return;
-        syncRunningStates(this);
+        syncRunningStates(this, false, model);
         if (!this.actor._isZoomActive) return;
 
         for (const { actor } of this._actorRegistry.values()) {

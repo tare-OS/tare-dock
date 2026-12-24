@@ -48,7 +48,7 @@ function getStaticBlurSnippet() {
 }
 
 const BlurShaderBase = USE_STATIC_SNIPPET
-    ? GObject.registerClass(
+    ? GObject.registerClass({ GTypeName: 'TareDockBlurShaderBase' },
         class BlurShaderBase extends Clutter.ShaderEffect {
             vfunc_get_static_snippet() {
                 return getStaticBlurSnippet();
@@ -56,7 +56,7 @@ const BlurShaderBase = USE_STATIC_SNIPPET
         })
     : Clutter.ShaderEffect;
 
-export const BlurEffect = GObject.registerClass(
+export const BlurEffect = GObject.registerClass({ GTypeName: 'TareDockBlurEffect' },
 class BlurEffect extends BlurShaderBase {
     _init(params = {}) {
         super._init();

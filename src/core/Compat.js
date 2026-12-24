@@ -82,10 +82,6 @@ export function queueLayoutRegionsUpdate() {
     Main.layoutManager._queueUpdateRegions();
 }
 
-export function getBackgroundGroup() {
-    return Main.layoutManager._backgroundGroup;
-}
-
 export function getPanelLeftBox() {
     return Main.panel._leftBox;
 }

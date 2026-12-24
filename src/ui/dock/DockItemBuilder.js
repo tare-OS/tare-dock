@@ -31,8 +31,10 @@ import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
 import { setupDragAndDrop, applyIconFilter } from '../DragDrop.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
+import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import { getIndicatorProps, filterActiveWindows } from './DockRenderer.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
+import { Perf } from '../../core/Perf.js';
 import { hexToRgba, isActorAlive, setBoxVertical, captureActorRect } from '../../core/Utils.js';
 import {
     createBaseButtonContainer, createIndicatorBox, attachHoverBackground, stripIndicatorSize, syncDynamicIndicator, attachCrispIcon,
@@ -188,7 +190,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     appBox.set_pivot_point(0.5, 0.5);
 
     const actualMaxZoom = hoverZoom ? (1.0 + (zoomFactor - 1.0) * 2.0) : 1.0;
-    const renderSize = Math.ceil(iconSize * actualMaxZoom);
+    const renderSize = getZoomTextureSize(iconSize, actualMaxZoom);
     const icon = app.create_icon_texture(iconSize);
     icon.set_size(iconSize, iconSize);
 
@@ -220,14 +222,6 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     iconWrapper._baseTy = indProps.iconTy;
     iconWrapper.add_child(iconBin);
 
-    if (Settings.showNotificationBadges) {
-        const count = dockUI.notificationManager.getUnreadCount(app);
-        if (count > 0) {
-            const badge = dockUI.notificationManager.createBadgeActor(count, iconSize);
-            if (badge) iconWrapper.add_child(badge);
-        }
-    }
-
     const dockHeightPad = Settings.dockHeight || 6;
     const pad = Math.max(dockHeightPad, 4);
     const expandedDim = iconSize + pad * 2;
@@ -252,6 +246,24 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     btn._indicatorActor = dotBox;
     btn._hasRunningIndicator = isIndicatorActive;
     attachCrispIcon(btn, icon, iconSize, renderSize);
+    btn._badgeKey = '';
+    btn._syncBadge = () => {
+        const badgeKey = dockUI.notificationManager.getBadgeKey(app);
+        if (badgeKey === btn._badgeKey) return;
+        btn._badgeKey = badgeKey;
+
+        if (btn._badgeActor) btn._badgeActor.destroy();
+        btn._badgeActor = badgeKey
+            ? dockUI.notificationManager.createBadgeActor(dockUI.notificationManager.getUnreadCount(app), iconSize)
+            : null;
+        if (btn._badgeActor) {
+            iconWrapper.add_child(btn._badgeActor);
+            // The filter that keeps a shrunk picture smooth went over the button before this badge.
+            if (hoverZoom) applyIconFilter(btn._badgeActor);
+        }
+        if (Perf.enabled) Perf.count('badge.updates');
+    };
+    btn._syncBadge();
 
     const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock };
     btn._dims = dims;

@@ -21,6 +21,7 @@ import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { holdEffects, releaseEffects } from './HeldEffects.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { finishMinimizeEffect, finishRestoreEffect } from './WindowEffects.js';
 
@@ -29,7 +30,7 @@ const DEFAULT_TARGET_OFFSET = 0.20;
 
 export class BaseDeformEffect extends Clutter.DeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockBaseDeformEffect' }, this);
     }
 
     _init(iconScreenPos, dockPos, isRestore = false) {
@@ -41,6 +42,7 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
         this._ready = false;
         this._finished = false;
         this._iconTracker = null;
+        this._heldEffects = [];
     }
 
     setIconTracker(tracker) {
@@ -88,6 +90,12 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
         };
 
         this._applyIconRect(this._iconScreenPos);
+
+        // An offscreen effect added before this one paints around it and keeps only what
+        // falls inside the window's own box, so the window would vanish at its edge
+        // instead of reaching the dock (Rounded Window Corners adds such an effect).
+        this._heldEffects = holdEffects(actor.get_effects().filter(effect =>
+            effect !== this && effect instanceof Clutter.OffscreenEffect));
 
         const [tilesX, tilesY] = this._getTiles();
         this.set_n_tiles(tilesX, tilesY);
@@ -148,6 +156,9 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
                 this._timeline.disconnectObject(this);
                 this._timeline = null;
             }
+
+            releaseEffects(this._heldEffects);
+            this._heldEffects = [];
 
             const actor = this.get_actor();
             if (actor) {

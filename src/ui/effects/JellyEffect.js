@@ -24,7 +24,7 @@ import { BaseDeformEffect } from './BaseDeformEffect.js';
 
 class JellyBase extends BaseDeformEffect {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockJellyBase' }, this);
     }
 
     _getDuration() {
@@ -78,13 +78,13 @@ class JellyBase extends BaseDeformEffect {
 
 export class JellyMinimize extends JellyBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockJellyMinimize' }, this);
     }
 }
 
 export class JellyRestore extends JellyBase {
     static {
-        GObject.registerClass(this);
+        GObject.registerClass({ GTypeName: 'TareDockJellyRestore' }, this);
     }
 
     _init(iconPos, dockPos) {

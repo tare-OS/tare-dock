@@ -21,36 +21,25 @@ import Gio from 'gi://Gio';
 import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 
-import { userCacheDir, lyricsCachePath } from '../../../core/DataPaths.js';
+import { lyricsCachePath } from '../../../core/DataPaths.js';
+import { Perf } from '../../../core/Perf.js';
+import { lyricsQueries, titlesMatch, cacheKey } from './LyricsQuery.js';
+import { PendingCalls } from '../../../core/PendingCalls.js';
+import { SharedInstance } from '../../../core/SharedInstance.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_bytes_async', 'load_bytes_finish');
 Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
 Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_contents_finish');
 
-export const USER_AGENT = 'Dhruva (https://github.com/NarkAgni/dhruva)';
+export const USER_AGENT = 'TareDock (https://github.com/tare-OS/tare-dock)';
 
 const MAX_CACHED_SONGS = 300;
 const DURATION_TOLERANCE_S = 3;
 const API_URL = 'https://lrclib.net/api';
 
-const PARENS_RE = /\s*\(.*?\)\s*/g;
-const BRACKETS_RE = /\s*\[.*?\]\s*/g;
-const TITLE_SUFFIX_RE = /\s+-\s+.*$/;
 const LRC_LINE_RE = /\[(\d{2}):(\d{2})(?:[.:](\d{2,3}))?\](.*)/;
 
-
-function cleanTitle(title) {
-    return title.replace(PARENS_RE, ' ').replace(BRACKETS_RE, ' ').replace(TITLE_SUFFIX_RE, '').trim();
-}
-
-function cleanArtist(artist) {
-    return (artist || '').split(',')[0].replace(PARENS_RE, ' ').trim();
-}
-
-function cacheKey(title, artist) {
-    return `${cleanTitle(title).toLowerCase()}::${cleanArtist(artist).toLowerCase()}`;
-}
 
 function parseSynced(lrcText) {
     const lines = [];
@@ -85,16 +74,18 @@ function entryFrom(data) {
 
 
 export class LyricsClient {
-    constructor() {
+    constructor(cacheFilePath = lyricsCachePath()) {
         this._cancellable = new Gio.Cancellable();
         this._httpSession = new Soup.Session();
         this._httpSession.timeout = 6;
         this._httpSession.user_agent = USER_AGENT;
 
-        GLib.mkdir_with_parents(userCacheDir(), 0o755);
-        this._cacheFilePath = lyricsCachePath();
+        GLib.mkdir_with_parents(GLib.path_get_dirname(cacheFilePath), 0o755);
+        this._cacheFilePath = cacheFilePath;
 
         this._cache = new Map();
+        this._downloads = new PendingCalls();
+        this._offsetListeners = new Set();
         this._loadDiskCache().catch(() => { });
     }
 
@@ -132,6 +123,7 @@ export class LyricsClient {
     }
 
     async _fetchJson(url) {
+        if (Perf.enabled) Perf.count('lyrics.http');
         const msg = Soup.Message.new('GET', url);
         const bytes = await this._httpSession.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
         if (!this._cancellable || msg.status_code !== 200) return null;
@@ -144,25 +136,15 @@ export class LyricsClient {
         const key = cacheKey(title, artist);
         if (this._cache.has(key)) return this._cache.get(key);
 
-        const trackTitle = cleanTitle(title);
-        const trackArtist = cleanArtist(artist);
+        // Every dock asks for the same track at the same moment.
+        return this._downloads.run(key, () => this._download(key, title, artist, durationSec, album));
+    }
 
-        let query = `track_name=${encodeURIComponent(trackTitle)}`;
-        if (trackArtist) query += `&artist_name=${encodeURIComponent(trackArtist)}`;
-        if (album) query += `&album_name=${encodeURIComponent(album)}`;
-        if (durationSec > 0) query += `&duration=${Math.round(durationSec)}`;
-
-        let entry = entryFrom(await this._fetchJson(`${API_URL}/get?${query}`));
-        if (!entry && this._cancellable) {
-            const list = await this._fetchJson(`${API_URL}/search?q=${encodeURIComponent(`${trackArtist} ${trackTitle}`.trim())}`);
-            if (Array.isArray(list)) {
-                const isSameLength = item => durationSec <= 0 || Math.abs(item.duration - durationSec) < DURATION_TOLERANCE_S;
-                const match = list.find(item => item.syncedLyrics && isSameLength(item)) ||
-                    list.find(item => item.syncedLyrics) ||
-                    list.find(item => item.plainLyrics && isSameLength(item)) ||
-                    list.find(item => item.plainLyrics);
-                entry = entryFrom(match);
-            }
+    async _download(key, title, artist, durationSec, album) {
+        let entry = null;
+        for (const query of lyricsQueries(title, artist)) {
+            entry = await this._lookUp(query, durationSec, album);
+            if (entry || !this._cancellable) break;
         }
 
         if (!this._cancellable || !entry) return null;
@@ -170,14 +152,45 @@ export class LyricsClient {
         return entry;
     }
 
+    async _lookUp({ title, artist }, durationSec, album) {
+        let query = `track_name=${encodeURIComponent(title)}`;
+        if (artist) query += `&artist_name=${encodeURIComponent(artist)}`;
+        if (album) query += `&album_name=${encodeURIComponent(album)}`;
+        if (durationSec > 0) query += `&duration=${Math.round(durationSec)}`;
+
+        const entry = entryFrom(await this._fetchJson(`${API_URL}/get?${query}`));
+        if (entry || !this._cancellable) return entry;
+
+        const list = await this._fetchJson(`${API_URL}/search?q=${encodeURIComponent(`${artist} ${title}`.trim())}`);
+        if (!Array.isArray(list)) return null;
+
+        // A search also returns the artist's other songs; their lyrics would be shown out of time.
+        const sameTrack = list.filter(item => titlesMatch(item.trackName, title));
+        const isSameLength = item => durationSec <= 0 || Math.abs(item.duration - durationSec) < DURATION_TOLERANCE_S;
+        return entryFrom(
+            sameTrack.find(item => item.syncedLyrics && isSameLength(item)) ||
+            sameTrack.find(item => item.syncedLyrics) ||
+            sameTrack.find(item => item.plainLyrics && isSameLength(item)) ||
+            sameTrack.find(item => item.plainLyrics));
+    }
+
+    // Calls the listener with (title, artist, offsetMs) when a song's offset changes; returns the way to leave.
+    onOffsetChanged(listener) {
+        this._offsetListeners.add(listener);
+        return () => this._offsetListeners.delete(listener);
+    }
+
     setOffset(title, artist, offsetMs) {
         const entry = this._cache.get(cacheKey(title, artist));
-        if (!entry) return;
+        if (!entry || entry.offset === offsetMs) return;
         entry.offset = offsetMs;
         this._saveDiskCache();
+        // Every dock shows the same song, so each of them has to hear of it.
+        for (const listener of [...this._offsetListeners]) listener(title, artist, offsetMs);
     }
 
     destroy() {
+        this._offsetListeners.clear();
         if (this._cancellable) {
             this._cancellable.cancel();
             this._cancellable = null;
@@ -187,4 +200,15 @@ export class LyricsClient {
             this._httpSession = null;
         }
     }
+}
+
+// One client for every dock: they share the downloads and the cache file.
+const sharedClient = new SharedInstance(() => new LyricsClient(), client => client.destroy());
+
+export function acquireLyricsClient() {
+    return sharedClient.acquire();
+}
+
+export function releaseLyricsClient() {
+    sharedClient.release();
 }

@@ -740,7 +740,7 @@ export class MusicPillPopup {
 
         this._durationSec = this._pill._durationSec > 0 ? this._pill._durationSec : 1;
 
-        const localArtPath = this._pill._artPath;
+        const localArtPath = this._pill._popupArtPath;
         if (localArtPath && localArtPath !== this._cachedArtPath) {
             let fileUri = localArtPath;
             let cleanPath = localArtPath;

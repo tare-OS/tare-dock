@@ -40,10 +40,12 @@ import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
 import { buildSystemFoldersModule } from './SystemFoldersModule.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
+import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { getIndicatorProps, filterActiveWindows } from '../dock/DockRenderer.js';
 import { buildDesktopButtonModule, toggleDesktop } from './DesktopButtonModule.js';
 import { createIndicatorBox, attachHoverBackground, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const EMOJI_TEXTURE_SIZE = 128;
@@ -62,6 +64,21 @@ function scheduleLaunchRenders(dockUI) {
             return GLib.SOURCE_REMOVE;
         })
     ));
+}
+
+// Finding the app for a folder asks the file system what the target is, which
+// can take seconds on a network mount or a disk that has to spin up. The
+// blocking call would freeze the whole shell for that long.
+function launchDefaultForUri(uri) {
+    const t0 = Perf.begin('launch.call');
+    Gio.AppInfo.launch_default_for_uri_async(uri, null, null, (_source, result) => {
+        try {
+            Gio.AppInfo.launch_default_for_uri_finish(result);
+        } catch (e) {
+            console.error(`[Tare Dock] Could not open ${uri}: ${e.message}`);
+        }
+    });
+    Perf.end('launch.call', t0);
 }
 
 function isWindowForFolder(w, folderPath, folderName) {
@@ -154,8 +171,7 @@ export function buildModules(dockUI, iconSize) {
                 Main.activateWindow(targetWin);
             }
         } else {
-            Gio.AppInfo.launch_default_for_uri(uri, null);
-
+            launchDefaultForUri(uri);
             scheduleLaunchRenders(dockUI);
         }
     };
@@ -166,7 +182,7 @@ export function buildModules(dockUI, iconSize) {
         const isCustomFile = isString && !isEmoji && (iconOrName.startsWith('/') || iconOrName.startsWith('file://'));
 
         const modIconSize = (isString && iconOrName.startsWith('user-trash')) ? Math.floor(iconSize * 0.95) : iconSize;
-        const renderSize = Math.ceil(modIconSize * actualMaxZoom);
+        const renderSize = getZoomTextureSize(modIconSize, actualMaxZoom);
 
         let iconActor;
 
@@ -229,6 +245,7 @@ export function buildModules(dockUI, iconSize) {
         appBox.set_pivot_point(0.5, 0.5);
 
         const getMatchingWindows = () => {
+            if (Perf.enabled) Perf.count('module.window.scans');
             let wins = [];
             const nWorkspaces = global.workspace_manager.get_n_workspaces();
 

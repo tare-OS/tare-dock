@@ -29,7 +29,7 @@ import { Settings } from './SettingsManager.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
 
 
-const RENDER_DEBOUNCE_INTERVAL_MS = 60;
+const REFRESH_DEBOUNCE_INTERVAL_MS = 60;
 const BADGE_OVERSAMPLE = 3;
 const BADGE_RISE = 0.25;
 const GENERIC_POLICY_ID = 'generic';
@@ -55,6 +55,10 @@ function hexToChannels(hex) {
         : DEFAULT_BADGE_COLOR;
 }
 
+function badgeText(count) {
+    return count > 99 ? '99+' : count.toString();
+}
+
 function createAccentSettings() {
     const schema = Gio.SettingsSchemaSource.get_default().lookup(INTERFACE_SCHEMA, true);
     return schema && schema.has_key(ACCENT_COLOR_KEY) ? new Gio.Settings({ schema_id: INTERFACE_SCHEMA }) : null;
@@ -64,14 +68,14 @@ export default class NotificationManager {
     constructor(dockUI) {
         this.dockUI = dockUI;
         this.timers = new TimeoutTracker();
-        this._renderDebounceId = 0;
+        this._refreshDebounceId = 0;
         this._launcherEntries = new Map();
         this._trackedSources = new Set();
         this._trackedNotifications = new Set();
         this._accentSettings = createAccentSettings();
 
         if (this._accentSettings) {
-            this._accentSettings.connectObject(`changed::${ACCENT_COLOR_KEY}`, () => this._requestRender(), this);
+            this._accentSettings.connectObject(`changed::${ACCENT_COLOR_KEY}`, () => this._requestRefresh(), this);
         }
 
         this._launcherSignalId = Gio.DBus.session.signal_subscribe(
@@ -103,17 +107,17 @@ export default class NotificationManager {
         Main.messageTray.getSources().forEach(source => this._trackSource(source));
     }
 
-    _requestRender() {
-        if (!this.dockUI || this._renderDebounceId) return;
-        this._renderDebounceId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, RENDER_DEBOUNCE_INTERVAL_MS, () => {
-            this._renderDebounceId = 0;
-            if (this.dockUI) this.dockUI.queueRender();
+    _requestRefresh() {
+        if (!this.dockUI || this._refreshDebounceId) return;
+        this._refreshDebounceId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, REFRESH_DEBOUNCE_INTERVAL_MS, () => {
+            this._refreshDebounceId = 0;
+            if (this.dockUI) this.dockUI.refreshBadges();
             return GLib.SOURCE_REMOVE;
         });
     }
 
-    _requestRenderForSource(source) {
-        if (this._getSourceAppId(source)) this._requestRender();
+    _requestRefreshForSource(source) {
+        if (this._getSourceAppId(source)) this._requestRefresh();
     }
 
     _trackSource(source) {
@@ -127,7 +131,7 @@ export default class NotificationManager {
     _untrackSource(source) {
         if (!this._trackedSources.delete(source)) return;
         source.disconnectObject(this);
-        this._requestRenderForSource(source);
+        this._requestRefreshForSource(source);
     }
 
     _trackNotification(source, notification) {
@@ -136,9 +140,9 @@ export default class NotificationManager {
 
         notification.connectObject('destroy', () => {
             this._trackedNotifications.delete(notification);
-            this._requestRenderForSource(source);
+            this._requestRefreshForSource(source);
         }, this);
-        this._requestRenderForSource(source);
+        this._requestRefreshForSource(source);
     }
 
     _onLauncherEntryUpdate(sender, parameters) {
@@ -152,7 +156,7 @@ export default class NotificationManager {
         entry.sender = sender;
 
         this._launcherEntries.set(appId, entry);
-        if (this._getLauncherCount(appId) !== previousCount) this._requestRender();
+        if (this._getLauncherCount(appId) !== previousCount) this._requestRefresh();
     }
 
     _onNameOwnerChanged(parameters) {
@@ -165,7 +169,7 @@ export default class NotificationManager {
             changed = changed || this._getLauncherCount(appId) > 0;
             this._launcherEntries.delete(appId);
         });
-        if (changed) this._requestRender();
+        if (changed) this._requestRefresh();
     }
 
     _getSourceAppId(source) {
@@ -207,11 +211,18 @@ export default class NotificationManager {
         return launcherCount > 0 ? launcherCount : this._getNotificationCount(appId);
     }
 
+    /** Everything a badge's look depends on besides the icon size. Empty when the app shows none. */
+    getBadgeKey(app) {
+        if (!Settings.showNotificationBadges) return '';
+        const count = this.getUnreadCount(app);
+        return count > 0 ? `${badgeText(count)} ${this._getBadgeColor().join()}` : '';
+    }
+
     createBadgeActor(count, iconSize) {
         if (count <= 0) return null;
 
         const baseHeight = Math.max(18, Math.floor(iconSize * 0.38));
-        const displayCount = count > 99 ? '99+' : count.toString();
+        const displayCount = badgeText(count);
         const baseFontSize = Math.max(10, Math.floor(baseHeight * 0.62));
 
         const drawHeight = baseHeight * BADGE_OVERSAMPLE;

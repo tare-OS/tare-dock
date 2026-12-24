@@ -25,7 +25,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { Settings } from '../../core/SettingsManager.js';
 import { createWindowControl } from './ContextMenuItems.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
-import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
+import { animateMinimize, animateRestore, restoreInstantly } from '../effects/WindowEffects.js';
 
 
 const THUMB_SPACING = 12;
@@ -148,7 +148,8 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
         controlsBox.ease({ opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK });
         titleLbl.ease({ opacity: 0, duration: 150 });
         thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); transition-duration: 150ms;');
-        if (menu.peekManager) menu.peekManager.startPeek(win);
+        // A menu that is closing still gets enter events while it fades out.
+        if (menu.peekManager && !menu._isHiding) menu.peekManager.startPeek(win);
         return Clutter.EVENT_PROPAGATE;
     }, menu);
 
@@ -162,7 +163,11 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
 
     thumbBtn.connectObject('clicked', () => {
         menu._previousFocus = null;
-        if (win.minimized) animateRestore(win, menu.buttonActor, menu.dockUI.dockPosition);
+        const hadPreview = Boolean(menu.peekManager) && menu.peekManager.handOff(win);
+        if (win.minimized) {
+            if (hadPreview) restoreInstantly(win);
+            else animateRestore(win, menu.buttonActor, menu.dockUI.dockPosition);
+        }
         win.activate(global.get_current_time());
         Main.activateWindow(win);
         menu.hide();

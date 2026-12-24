@@ -72,8 +72,8 @@ msgid "Disclaimer"
 msgstr "Отказ от ответственности"
 
 #: src/prefs/AboutPage.js:123
-msgid "Dhruva Dock is an independent open-source project."
-msgstr "Dhruva Dock — независимый проект с открытым исходным кодом."
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock — независимый проект с открытым исходным кодом."
 
 #: src/prefs/AboutPage.js:130
 msgid "Support Development"
@@ -1789,12 +1789,12 @@ msgid "New Window"
 msgstr "Новое окно"
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Unpin from Dhruva"
-msgstr "Открепить от Dhruva"
+msgid "Unpin from Tare Dock"
+msgstr "Открепить от Tare Dock"
 
 #: src/ui/context-menu/AppContextMenu.js:305
-msgid "Pin to Dhruva"
-msgstr "Закрепить в Dhruva"
+msgid "Pin to Tare Dock"
+msgstr "Закрепить в Tare Dock"
 
 #: src/ui/context-menu/AppContextMenu.js:316
 msgid "Stack"
@@ -1818,8 +1818,8 @@ msgid "Quit"
 msgstr "Завершить"
 
 #: src/ui/context-menu/AppContextMenu.js:373
-msgid "Dhruva Settings"
-msgstr "Настройки Dhruva"
+msgid "Tare Dock Settings"
+msgstr "Настройки Tare Dock"
 
 #: src/ui/context-menu/TrashActionsHandler.js:73
 msgid "Empty Trash?"

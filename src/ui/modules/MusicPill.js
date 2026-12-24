@@ -19,7 +19,6 @@
 
 import St from 'gi://St';
 import Gio from 'gi://Gio';
-import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
@@ -31,28 +30,30 @@ import { FrameTicker } from '../../core/FrameTicker.js';
 import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
-import { MusicPlayerService } from './music/MusicPlayerService.js';
-import { LyricsClient, USER_AGENT } from './music/LyricsClient.js';
+import { acquireMusicService, releaseMusicService } from './music/MusicPlayerService.js';
+import { acquireLyricsClient, releaseLyricsClient } from './music/LyricsClient.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { KaraokeLyricsWidget } from './music/KaraokeLyricsWidget.js';
 import { extractColorsFromPixbuf } from './music/MusicColorExtractor.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { isActorAlive, setBoxVertical, loadPixbufAtScale } from '../../core/Utils.js';
+import { Perf } from '../../core/Perf.js';
+import { nextPlaybackTickMs } from './music/PlaybackTick.js';
+import { acquireCoverDownloader, releaseCoverDownloader } from './music/CoverDownloader.js';
+import { artFilesToPrune } from './music/ArtCopies.js';
 
 
-Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
-Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_contents_finish');
 
 const MARQUEE_PAUSE_MS = 1200;
 const MARQUEE_MIN_DURATION_MS = 3500;
 const MARQUEE_MS_PER_PX = 42;
 const LYRICS_REVEAL_DELAY_MS = 1200;
+const PLAYBACK_RESYNC_MS = 50;
 const DOUBLE_CLICK_TIMEOUT_MS = 250;
 const SEEK_STEP_MS = 5000;
 const VOLUME_STEP = 0.05;
 const TRACK_SCROLL_COOLDOWN_MS = 400;
-const ART_DOWNLOAD_TIMEOUT_S = 4;
 const COLOR_SAMPLE_PX = 64;
 const MAX_ART_CACHE_FILES = 100;
 const LYRICS_OFFSET_LIMIT_MS = 10000;
@@ -67,7 +68,7 @@ async function fileExists(file, cancellable) {
     }
 }
 
-export const MusicPill = GObject.registerClass(
+export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' },
     class MusicPill extends St.Widget {
         _init(dockUI, settings) {
             super._init({
@@ -89,6 +90,7 @@ export const MusicPill = GObject.registerClass(
             this._isHovered = false;
             this._lastArtUrl = null;
             this._artPath = null;
+            this._popupArtPath = null;
             this._lastExtractedColors = null;
             this._hasValidTrack = false;
             this._isPlaying = false;
@@ -115,17 +117,17 @@ export const MusicPill = GObject.registerClass(
             this._modeTransitionTimeoutId = 0;
             this._lyricsApplyIdleId = 0;
             this._lyricsReadyForTrack = false;
+            this._hasServiceState = false;
+            this._isOnScreen = true;
 
             this._cacheDir = userCacheDir('music-art');
-            GLib.mkdir_with_parents(this._cacheDir, 0o755);
+            this._covers = acquireCoverDownloader();
             this._pruneArtCache();
 
-            this._httpSession = new Soup.Session();
-            this._httpSession.timeout = ART_DOWNLOAD_TIMEOUT_S;
-            this._httpSession.user_agent = USER_AGENT;
-
-            this._service = new MusicPlayerService();
-            this._lyricsClient = new LyricsClient();
+            this._service = acquireMusicService();
+            this._lyricsClient = acquireLyricsClient();
+            this._stopOffsetWatch = this._lyricsClient.onOffsetChanged(
+                (title, artist, offsetMs) => this._onLyricsOffsetChanged(title, artist, offsetMs));
             this.connectObject('destroy', () => this._onDestroy(), this);
             this.connectObject('notify::allocation', () => {
                 if (this._cancellable && this._dockUI && this._dockUI.syncPanelSpace) {
@@ -135,19 +137,11 @@ export const MusicPill = GObject.registerClass(
 
             this._buildUI();
 
-            this._service.connectObject('playback-state-changed',
-                (_service, isPlaying, title, artist, artUrl, duration, hasPlayer) => {
-                    this._hasDuration = duration > 0;
-                    this._durationSec = this._hasDuration ? duration : 1;
-                    this._handlePlaybackEvent(isPlaying, title, artist, artUrl, duration, hasPlayer);
-                }, this);
-
-            this._service.connectObject('position-changed',
-                (_service, positionMs, monoMs) => {
-                    this._lastBasePositionMs = positionMs;
-                    this._lastPositionTimeMs = monoMs || (GLib.get_monotonic_time() / 1000);
-                    this._updateSliderProgress(positionMs);
-                }, this);
+            this._service.connectObject(
+                'playback-state-changed', (_service, ...state) => this._onPlaybackState(...state),
+                'position-changed', (_service, positionMs, monoMs) => this._onPosition(positionMs, monoMs),
+                this
+            );
 
             this.connectObject('notify::hover', () => {
                 if (!this._cancellable) return;
@@ -186,7 +180,43 @@ export const MusicPill = GObject.registerClass(
                 );
             }
 
+            // A dock that auto-hides fades out but stays mapped.
+            this.connectObject('notify::mapped', () => this._syncOnScreen(), this);
+            this._dockUI.actor.connectObject('notify::opacity', () => this._syncOnScreen(), this);
+
             this.hide();
+            this._syncOnScreen();
+            this._adoptServiceState();
+        }
+
+        _onPlaybackState(isPlaying, title, artist, artUrl, duration, hasPlayer) {
+            this._hasServiceState = true;
+            this._hasDuration = duration > 0;
+            this._durationSec = this._hasDuration ? duration : 1;
+            this._handlePlaybackEvent(isPlaying, title, artist, artUrl, duration, hasPlayer);
+        }
+
+        _onPosition(positionMs, monoMs) {
+            const isJump = Math.abs(positionMs - this._interpolatedPositionMs()) > PLAYBACK_RESYNC_MS;
+            this._lastBasePositionMs = positionMs;
+            this._lastPositionTimeMs = monoMs || (GLib.get_monotonic_time() / 1000);
+            this._updateSliderProgress(positionMs);
+            if (isJump) this._resyncPlayback();
+        }
+
+        // The service is shared: when another dock started it, it has already reported
+        // the track that is playing and will not say it again for this pill.
+        _adoptServiceState() {
+            this._tracker.addIdle(GLib.PRIORITY_DEFAULT, () => {
+                if (!this._cancellable || !this._service || this._hasServiceState) return GLib.SOURCE_REMOVE;
+
+                const state = this._service.state;
+                if (state.hasPlayer) {
+                    this._onPlaybackState(state.isPlaying, state.title, state.artist, state.artUrl, state.duration, state.hasPlayer);
+                    this._onPosition(state.positionMs, state.positionMono);
+                }
+                return GLib.SOURCE_REMOVE;
+            });
         }
 
         _buildUI() {
@@ -381,31 +411,46 @@ export const MusicPill = GObject.registerClass(
         }
 
         _startLyricsSyncLoop() {
-            if (this._interpolatedTickId) {
-                this._tracker.remove(this._interpolatedTickId);
+            this._schedulePlaybackTick(PLAYBACK_RESYNC_MS);
+        }
+
+        // For when the position, the lyrics or the progress style changed under a running track.
+        _resyncPlayback() {
+            if (this._isPlaying) this._schedulePlaybackTick(PLAYBACK_RESYNC_MS);
+        }
+
+        _schedulePlaybackTick(delayMs) {
+            this._stopLyricsSyncLoop();
+            if (!this._cancellable) return;
+
+            this._interpolatedTickId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, delayMs, () => {
                 this._interpolatedTickId = 0;
-            }
-
-            this._interpolatedTickId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, 50, () => {
-                if (!this._cancellable || !isActorAlive(this)) {
-                    this._interpolatedTickId = 0;
-                    return GLib.SOURCE_REMOVE;
-                }
-
-                if (this._isPlaying) {
-                    const nowMono = GLib.get_monotonic_time() / 1000;
-                    const elapsed = Math.max(0, nowMono - this._lastPositionTimeMs);
-                    const accuratePositionMs = this._lastBasePositionMs + elapsed;
-
-                    this._updateSliderProgress(accuratePositionMs);
-
-                    if (this._lyricsSynced) {
-                        this._syncLyricsToPosition(accuratePositionMs - this._lyricsOffsetMs);
-                    }
-                }
-
-                return GLib.SOURCE_CONTINUE;
+                this._playbackTick();
+                return GLib.SOURCE_REMOVE;
             });
+        }
+
+        // Shows the current position, then sleeps until the progress or the lyrics next change.
+        _playbackTick() {
+            if (!this._cancellable || !isActorAlive(this) || !this._isPlaying) return;
+
+            const positionMs = this._interpolatedPositionMs();
+            const lyricPositionMs = positionMs - this._lyricsOffsetMs;
+            this._updateSliderProgress(positionMs);
+            if (this._lyricsSynced) this._syncLyricsToPosition(lyricPositionMs);
+
+            const delayMs = nextPlaybackTickMs({
+                durationMs: this._durationSec * 1000,
+                hasProgress: Settings.musicPillProgress !== 'none',
+                lyrics: this._lyricsSynced ? this._lyrics : [],
+                lyricPositionMs,
+            });
+            if (delayMs !== null) this._schedulePlaybackTick(delayMs);
+        }
+
+        _interpolatedPositionMs() {
+            if (!this._isPlaying) return this._lastBasePositionMs;
+            return this._lastBasePositionMs + Math.max(0, GLib.get_monotonic_time() / 1000 - this._lastPositionTimeMs);
         }
 
         _stopLyricsSyncLoop() {
@@ -427,6 +472,7 @@ export const MusicPill = GObject.registerClass(
             const style = Settings.musicPillProgress;
             this._slider.visible = style === 'pill';
             this._artRing.visible = style === 'art';
+            this._resyncPlayback();
         }
 
         _onScroll(event) {
@@ -545,9 +591,27 @@ export const MusicPill = GObject.registerClass(
                     lineDurationMs = Math.max(800, rawGap);
                 }
 
+                if (Perf.enabled) {
+                    Perf.count('lyrics.lines');
+                    Perf.count('lyrics.late.ms', Math.max(0, Math.round(positionMs - this._lyrics[activeIdx].time)));
+                }
                 if (isActorAlive(this._karaokeWidget)) {
                     this._karaokeWidget.setLyricLine(this._lyrics[activeIdx].text, lineDurationMs);
                 }
+            }
+        }
+
+        // Text that nobody can see does not scroll. It goes on from where it was when the dock is back.
+        _syncOnScreen() {
+            if (!this._cancellable) return;
+            const isOnScreen = this.mapped && this.get_paint_opacity() > 0;
+            if (this._isOnScreen === isOnScreen) return;
+            this._isOnScreen = isOnScreen;
+
+            if (isActorAlive(this._karaokeWidget)) this._karaokeWidget.setOnScreen(isOnScreen);
+            if (!isOnScreen) return;
+            for (const scrollBin of [this._titleScroll, this._artistScroll, this._miniScroll]) {
+                if (scrollBin && scrollBin._marqueeState) scrollBin._marqueeState.resume();
             }
         }
 
@@ -583,6 +647,7 @@ export const MusicPill = GObject.registerClass(
                     phaseStart: 0,
                     pauseId: 0,
                     ticker: null,
+                    heldMs: null,
                 };
                 scrollBin._marqueeState = state;
 
@@ -593,17 +658,29 @@ export const MusicPill = GObject.registerClass(
                     state.pauseId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, MARQUEE_PAUSE_MS, () => {
                         state.pauseId = 0;
                         if (isLive()) {
-                            state.phaseStart = GLib.get_monotonic_time() / 1000;
-                            state.ticker.start();
+                            state.heldMs = 0;
+                            state.resume();
                         }
                         return GLib.SOURCE_REMOVE;
                     });
                 };
 
+                state.resume = () => {
+                    if (state.heldMs === null || !this._isOnScreen || !isLive()) return;
+                    state.phaseStart = GLib.get_monotonic_time() / 1000 - state.heldMs;
+                    state.heldMs = null;
+                    state.ticker.start();
+                };
+
                 state.ticker = new FrameTicker(scrollBin, () => {
                     if (!isLive()) return false;
+                    if (Perf.enabled) Perf.count('marquee.frames');
 
                     const elapsed = GLib.get_monotonic_time() / 1000 - state.phaseStart;
+                    if (!this._isOnScreen) {
+                        state.heldMs = elapsed;
+                        return false;
+                    }
                     const t = Math.min(1, elapsed / scrollDuration);
                     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
                     scrollBin.translation_x = -overflow * (state.forward ? e : 1 - e);
@@ -836,6 +913,7 @@ export const MusicPill = GObject.registerClass(
                     this._lyricsReadyForTrack = entry.synced;
                     this._lyricsVersion++;
                     if (entry.synced && this._isPlaying && !this._isLyricsVisible) this._scheduleLyricsReveal();
+                    this._resyncPlayback();
                 } else {
                     this._cancelModeTransition();
                     this._switchMode(false, 200);
@@ -879,6 +957,17 @@ export const MusicPill = GObject.registerClass(
             this._lyricsOffsetMs = Math.max(-LYRICS_OFFSET_LIMIT_MS, Math.min(LYRICS_OFFSET_LIMIT_MS, this._lyricsOffsetMs + deltaMs));
             this._lyricsClient.setOffset(this._activeTitle, this._activeArtist, this._lyricsOffsetMs);
             this._currentLyricIndex = -1;
+            this._resyncPlayback();
+        }
+
+        // The offset was changed on another dock's pill.
+        _onLyricsOffsetChanged(title, artist, offsetMs) {
+            if (!this._cancellable || !this._lyricsSynced) return;
+            if (title !== this._activeTitle || artist !== this._activeArtist) return;
+            if (offsetMs === this._lyricsOffsetMs) return;
+            this._lyricsOffsetMs = offsetMs;
+            this._currentLyricIndex = -1;
+            this._resyncPlayback();
         }
 
         _switchMode(showLyrics, durationOverride = null) {
@@ -968,44 +1057,23 @@ export const MusicPill = GObject.registerClass(
             }
 
             const exists = localPath ? await fileExists(Gio.File.new_for_path(localPath), this._cancellable) : false;
+            const copies = exists && this._covers ? await this._covers.getCopies(localPath) : null;
             if (!this._cancellable || !isActorAlive(this) || this._pendingArtUrl !== artUrl) return;
             this._pendingArtUrl = null;
 
-            if (exists) {
+            if (copies) {
                 this._lastArtUrl = artUrl;
                 this._artPath = localPath;
-                this._applyArtStyle(localPath);
+                this._popupArtPath = copies.popup;
+                this._applyArtStyle(localPath, copies.pill);
             } else {
                 this._resetArt();
             }
         }
 
         async _downloadImage(url) {
-            if (!this._cancellable) return null;
-
-            const urlParts = url.split('/');
-            let uniqueID = urlParts[urlParts.length - 1].split('?')[0].replace(/[^a-z0-9]/gi, '_');
-            if (!uniqueID || uniqueID.length < 2) uniqueID = 'img_' + Math.floor(Math.random() * 10000);
-
-            const filePath = GLib.build_filenamev([this._cacheDir, uniqueID + '.jpg']);
-            const file = Gio.File.new_for_path(filePath);
-
-            if (await fileExists(file, this._cancellable)) return filePath;
-
-            const msg = Soup.Message.new('GET', url);
-
-            try {
-                const bytes = await this._httpSession.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancellable);
-                if (!this._cancellable) return null;
-
-                if (msg.status_code === 200 && bytes) {
-                    await file.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, this._cancellable);
-                    return filePath;
-                }
-            } catch (_e) {
-                return null;
-            }
-            return null;
+            if (!this._cancellable || !this._covers) return null;
+            return this._covers.getCover(url);
         }
 
         _updatePillBgAppearance() {
@@ -1035,10 +1103,10 @@ export const MusicPill = GObject.registerClass(
             this._pillBg.style = `background-color: ${colors.background}; border: 1px solid ${borderRgba};`;
         }
 
-        async _applyArtStyle(filePath) {
+        async _applyArtStyle(filePath, shownPath) {
             if (!this._cancellable || !isActorAlive(this) || !isActorAlive(this._artBin)) return;
 
-            const fileUri = Gio.File.new_for_path(filePath).get_uri();
+            const fileUri = Gio.File.new_for_path(shownPath).get_uri();
             this._artBin.style = 'background-image: url("' + fileUri + '"); background-size: cover; background-position: center; border-radius: 999px;';
             if (isActorAlive(this._artFallbackIcon)) this._artFallbackIcon.visible = false;
 
@@ -1096,6 +1164,7 @@ export const MusicPill = GObject.registerClass(
             if (!this._cancellable || !isActorAlive(this)) return;
             this._lastArtUrl = null;
             this._artPath = null;
+            this._popupArtPath = null;
             this._lastExtractedColors = null;
             if (isActorAlive(this._artBin)) this._artBin.style = '';
             if (isActorAlive(this._artFallbackIcon)) this._artFallbackIcon.visible = true;
@@ -1139,15 +1208,14 @@ export const MusicPill = GObject.registerClass(
                             for (const info of infos) {
                                 const name = info.get_name();
                                 const modified = info.get_modification_date_time();
-                                if (name.endsWith('.jpg') && modified) files.push({ name, time: modified.to_unix() });
+                                if (modified) files.push({ name, time: modified.to_unix() });
                             }
                             readMore();
                             return;
                         }
 
                         enumerator.close_async(GLib.PRIORITY_LOW, this._cancellable, () => {});
-                        files.sort((a, b) => b.time - a.time);
-                        for (const { name } of files.slice(MAX_ART_CACHE_FILES))
+                        for (const name of artFilesToPrune(files, MAX_ART_CACHE_FILES))
                             d.get_child(name).delete_async(GLib.PRIORITY_LOW, this._cancellable, () => {});
                     });
                 };
@@ -1197,19 +1265,20 @@ export const MusicPill = GObject.registerClass(
                 this._tracker = null;
             }
 
-            if (this._httpSession) {
-                this._httpSession.abort();
-                this._httpSession = null;
+            if (this._covers) {
+                this._covers = null;
+                releaseCoverDownloader();
             }
 
             if (this._lyricsClient) {
-                this._lyricsClient.destroy();
+                this._stopOffsetWatch();
                 this._lyricsClient = null;
+                releaseLyricsClient();
             }
 
             if (this._service) {
-                this._service.destroy();
                 this._service = null;
+                releaseMusicService();
             }
         }
     }

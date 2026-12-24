@@ -1,0 +1,872 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Measures what the dock costs, one scenario at a time.
+#
+#   tools/measure.sh list
+#   tools/measure.sh run <scenario> [label]
+#   tools/measure.sh compare <scenario> <before-label> <after-label>
+#
+# "run" copies the working tree into a temporary folder and loads it in a
+# headless GNOME Shell with its own D-Bus session, settings, home and runtime
+# folders, so the desktop you are working in is never touched and no log-out is
+# needed. It plays the scenario with injected input, then writes
+#   tools/results/<scenario>/<label>.json
+# The label defaults to the short commit hash, plus "-dirty" when the working
+# tree has uncommitted changes.
+#
+# Each result holds three kinds of numbers:
+#   process   CPU time, main-thread wake-ups and memory of the shell, from /proc
+#   log       errors and window-manager warnings the shell printed
+#   counters, timers, gauges
+#             what the extension counted itself (src/core/Perf.js); these are
+#             exact and do not depend on how busy the machine is
+#
+# Needs: gnome-shell, dbus-run-session, gsettings, glib-compile-schemas, gjs, jq
+# ==============================================================================
+set -euo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "${HERE}/.." && pwd)
+RESULTS_DIR="${PERF_RESULTS_DIR:-${HERE}/results}"
+MONITOR="1920x1080"
+# Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
+# may ask for more; PERF_MONITORS sets it for any scenario.
+MONITOR_COUNT="${PERF_MONITORS:-1}"
+# A scenario's settings_<name> sets this to 1 to keep what was counted while the shell
+# started, for work the dock does at login.
+COUNT_FROM_START=0
+WAYLAND_NAME="wl-tare-perf"
+SETTLE_SECONDS=5
+# The two apps the notifications scenario puts on the dock.
+COUNTING_APP="org.gnome.Calculator.desktop"
+NOTIFYING_APP="org.gnome.TextEditor.desktop"
+# Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
+GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
+IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
+
+# Top-level names that are not part of the running extension.
+NOT_STAGED=(tests media po tools build node_modules "*.zip" "*.md" Makefile LICENSE)
+
+SCENARIOS=(
+	"idle:Nothing happens for ${IDLE_SECONDS} seconds: timer wake-ups, CPU and memory at rest"
+	"clock:Clock at the right end of a full-width dock, 10 windows opened and closed: clock widgets and timers left alive"
+	"pointer-away:Pointer moves 1200 steps far from the dock: cost per motion event"
+	"hover:Pointer sweeps along the dock 8 times: cost per zoom frame, settle animations"
+	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
+	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
+	"minimize-monitor:Two monitors, a window on the second one minimized and restored: effects that fly to another monitor's dock"
+	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
+	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
+	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
+	"panel-hover:Top-bar items on a dock that is not full width, icons hovered and left 6 times with 6 layout requests after each leave: starts of the background's settle animation"
+	"preview-close:A preview shown and left 5 times: starts of its fade-out"
+	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
+	"peek:A window preview hovered until the window itself shows, then left, 3 times: window clones left attached"
+	"window-move:12 windows open and one of them moved with the keyboard across the dock and back: cost of each auto-hide check"
+	"notifications:Unread counts and notifications arrive for apps on and off the dock: dock rebuilds against badge changes"
+	"fullscreen-bypass:Two monitors, a fullscreen window on the first: docks that stop the compositor from bypassing itself for that window"
+	"start-search:Two monitors, a home folder of 6000 files, the start menu opened and \"zz\" typed: walks of the home folder and entries held at each step"
+	"music:A media player plays for 20 seconds, pauses for 20, then quits and 20 more pass: timers and D-Bus calls in each state"
+	"music-hidden:A track with a title too long for the pill plays while a maximized window keeps the dock hidden: frames spent scrolling a title nobody sees"
+	"covers:40 songs with a cover each, one a second: memory the shell keeps for the covers"
+	"overview:The overview opened and closed, empty and with a maximized window: the dock's glass in the overview"
+	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
+)
+
+SHELL_PID=""
+WINDOW_PIDS=()
+
+die() {
+	echo "Error: $*" >&2
+	exit 1
+}
+
+scenario_names() {
+	local entry
+	for entry in "${SCENARIOS[@]}"; do
+		echo "${entry%%:*}"
+	done
+}
+
+is_scenario() {
+	local name
+	for name in $(scenario_names); do
+		[ "${name}" = "$1" ] && return 0
+	done
+	return 1
+}
+
+require_tools() {
+	local tool
+	for tool in gnome-shell dbus-run-session gsettings glib-compile-schemas gjs jq; do
+		command -v "${tool}" >/dev/null 2>&1 || die "${tool} is required."
+	done
+}
+
+default_label() {
+	local label
+	label=$(git -C "${REPO}" rev-parse --short HEAD 2>/dev/null || echo "worktree")
+	if [ -n "$(git -C "${REPO}" status --porcelain 2>/dev/null)" ]; then
+		label="${label}-dirty"
+	fi
+	echo "${label}"
+}
+
+# ------------------------------------------------------------------------------
+# Scenarios. Each one is a function named scenario_<name> (dashes as
+# underscores); an optional settings_<name> runs before the shell starts.
+# ------------------------------------------------------------------------------
+
+drive() {
+	gjs -m "${HERE}/driver.js" "$@"
+}
+
+ext_set() {
+	gsettings --schemadir "${EXT_DIR}/schemas" set "${SCHEMA_ID}" "$1" "$2"
+}
+
+# open_window <title> [fullscreen|maximized]
+open_window() {
+	gjs -m "${HERE}/window.js" "$@" >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+}
+
+close_windows() {
+	local pid
+	for pid in "${WINDOW_PIDS[@]}"; do
+		kill "${pid}" 2>/dev/null || true
+		wait "${pid}" 2>/dev/null || true
+	done
+	WINDOW_PIDS=()
+}
+
+scenario_idle() {
+	sleep "${IDLE_SECONDS}"
+}
+
+settings_clock() {
+	ext_set show-clock true
+	ext_set full-width true
+	ext_set clock-position RIGHT_END
+}
+
+scenario_clock() {
+	local i
+	for i in {1..10}; do
+		open_window "perf ${i}"
+		sleep 1
+		close_windows
+		sleep 1
+	done
+	sleep 10
+}
+
+scenario_pointer_away() {
+	local i
+	drive home move:300,200
+	for i in {1..10}; do
+		drive sweep:1200,0,60,8 sweep:-1200,0,60,8
+	done
+}
+
+scenario_hover() {
+	local i
+	drive home move:660,1045 sleep:300
+	for i in {1..4}; do
+		drive sweep:600,0,80,10 sweep:-600,0,80,10
+	done
+	drive move:0,-600 sleep:1500
+}
+
+scenario_windows() {
+	local i
+	for i in {1..10}; do
+		open_window "perf ${i}"
+		sleep 1
+		close_windows
+		sleep 1
+	done
+
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	for i in {1..10}; do
+		drive key:Alt_L+Tab sleep:400
+	done
+	for i in {1..5}; do
+		drive key:Super_L+h sleep:800 key:Alt_L+Tab sleep:800
+	done
+	close_windows
+	sleep 1
+}
+
+# Lyrics are off so the run stays offline; the stand-in player has no cover art.
+settings_music() {
+	ext_set music-pill-lyrics false
+}
+
+scenario_music() {
+	gjs -m "${HERE}/player.js" 20 20
+	sleep 20
+}
+
+# The lyrics come from a cache file written here, so nothing is fetched.
+settings_music_hidden() {
+	settings_music
+}
+
+marquee_frames() {
+	perf_request snapshot | jq '.counters["marquee.frames"] // 0'
+}
+
+scenario_music_hidden() {
+	open_window "perf" maximized
+	sleep 2
+	gjs -m "${HERE}/player.js" 22 1 "A track title that is much too long to fit in the music pill of the dock" &
+	local player=$!
+	sleep 12
+	shot 1-hidden
+	echo "    frames scrolled, dock hidden for 12 seconds: $(marquee_frames)"
+	close_windows
+	sleep 5
+	shot 2-back
+	sleep 1
+	shot 3-back
+	echo "    frames scrolled, dock back for 6 seconds: $(marquee_frames)"
+	wait "${player}"
+}
+
+# Drawn in software, so the pictures the shell keeps count as its own memory and not as the graphics card's.
+settings_covers() {
+	settings_music
+	export LIBGL_ALWAYS_SOFTWARE=1
+}
+
+proc_anon_mb() {
+	echo $(($(proc_field Anonymous "/proc/${SHELL_PID}/smaps_rollup") / 1024))
+}
+
+# COVER_DIR=<folder> uses the covers in that folder, 1.png and up, instead of plain ones.
+scenario_covers() {
+	local covers="${COVER_DIR:-${PERF_WORK}/covers}" i
+	mkdir -p "${covers}"
+	echo "    memory before the first song: $(proc_anon_mb) MB"
+	gjs -m "${HERE}/player.js" 41 4 "Song" "${covers}" &
+	local player=$!
+	for i in 20 40; do
+		sleep 20
+		echo "    memory after ${i} songs with a cover each: $(proc_anon_mb) MB"
+	done
+	sleep 3
+	shot 1-paused
+	wait "${player}"
+}
+
+settings_lyrics() {
+	local dir="${XDG_CACHE_HOME}/${UUID}"
+	mkdir -p "${dir}"
+	jq -n '{
+		"perf track::perf artist": {
+			synced: true,
+			offset: 0,
+			lines: [range(1; 20; 2) | { time: (. * 1000), text: "perf line \(.)" }]
+		}
+	}' >"${dir}/lyrics_cache.json"
+}
+
+scenario_lyrics() {
+	gjs -m "${HERE}/player.js" 20 5
+}
+
+scenario_overview() {
+	shot desktop
+	drive key:Super_L sleep:1500
+	shot overview
+	drive key:Super_L sleep:1500
+	shot after
+	# A window behind the dock leaves the glass with the other windows when the overview opens.
+	open_window overview-window maximized
+	sleep 2
+	drive key:Super_L sleep:1500
+	shot overview-window
+	drive key:Super_L sleep:1500
+}
+
+settings_minimize_none() {
+	ext_set minimize-effect none
+}
+
+scenario_minimize_none() {
+	local i
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	for i in {1..5}; do
+		drive key:Super_L+h sleep:800 key:Alt_L+Tab sleep:800
+	done
+	close_windows
+	sleep 1
+}
+
+# No pinned apps, so the first test window is the dock's first icon and Super+1
+# does what a click on that icon does.
+# A slow effect, so that a picture can be taken half way.
+settings_minimize_monitor() {
+	MONITOR_COUNT=2
+	ext_set window-effect-speed 1500
+}
+
+# The window opens on the monitor the pointer is on.
+scenario_minimize_monitor() {
+	drive home move:1900,400 move:900,0 sleep:300
+	open_window "perf a"
+	sleep 3
+	shot 1-open
+	drive key:Super_L+h sleep:250
+	shot 2-minimizing
+	sleep 2
+	drive key:Alt_L+Tab sleep:250
+	shot 3-restoring
+	sleep 2
+	close_windows
+	sleep 1
+}
+
+settings_dock_toggle() {
+	gsettings set org.gnome.shell favorite-apps "[]"
+}
+
+scenario_dock_toggle() {
+	# The icon of a window that is open but not focused: raises it.
+	open_window "perf a"
+	sleep 1
+	open_window "perf b"
+	sleep 1
+	drive key:Super_L+1 sleep:2000
+	close_windows
+	sleep 1
+
+	# The icon of the focused window, then of the minimized one.
+	open_window "perf c"
+	sleep 1
+	drive key:Super_L+1 sleep:1500 key:Super_L+1 sleep:2000
+	close_windows
+	sleep 1
+}
+
+# No pinned apps, so the test window is the dock's first icon and the shell's own
+# Super+1 has nothing to open.
+settings_quick_launch() {
+	gsettings set org.gnome.shell favorite-apps "[]"
+}
+
+scenario_quick_launch() {
+	local i
+	open_window "perf a"
+	sleep 1
+	for i in {1..3}; do
+		drive key:Super_L+1 sleep:1200 key:Super_L+1 sleep:1200
+	done
+	close_windows
+	sleep 1
+}
+
+# No pinned apps, so the Trash is the dock's first icon and Super+1 does what a
+# click on it does. Folders open with a stand-in that notes what it was asked to
+# open and exits, so no file manager starts.
+settings_module_launch() {
+	local handler="${XDG_DATA_HOME}/tare-perf-open.sh"
+	gsettings set org.gnome.shell favorite-apps "[]"
+	mkdir -p "${XDG_DATA_HOME}/applications"
+	# shellcheck disable=SC2016
+	printf '#!/bin/sh\necho "$1" >>"%s"\n' "${XDG_RUNTIME_DIR}/tare-perf-opened" >"${handler}"
+	chmod +x "${handler}"
+	printf '[Desktop Entry]\nType=Application\nName=Perf Folder Handler\nExec=%s %%u\nMimeType=inode/directory;\n' "${handler}" \
+		>"${XDG_DATA_HOME}/applications/tare-perf-folders.desktop"
+	printf '[Default Applications]\ninode/directory=tare-perf-folders.desktop\n' >"${XDG_CONFIG_HOME}/mimeapps.list"
+}
+
+scenario_module_launch() {
+	drive key:Super_L+1 sleep:3000
+	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
+}
+
+settings_panel_hover() {
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+}
+
+scenario_panel_hover() {
+	local count nudge
+	drive home sleep:500
+	shot 1-at-rest
+	for ((count = 0; count < 6; count++)); do
+		drive home move:700,1045 sleep:300 sweep:160,0,16,10 sleep:400
+		[ "${count}" -ne 0 ] || shot 2-hovered
+		drive move:0,-600
+		# A style setting that leaves the dock's size alone stands in for a
+		# top-bar item asking for a new layout while the background settles.
+		for nudge in 91 92 91 92 91 92; do
+			ext_set context-menu-opacity "${nudge}"
+		done
+		sleep 1.2
+	done
+}
+
+scenario_preview_close() {
+	local count
+	for ((count = 0; count < 5; count++)); do
+		drive home move:900,1045 sleep:1500 move:0,-500 sleep:1200
+	done
+}
+
+scenario_preview_toggle() {
+	drive home move:900,1045 sleep:1500
+	ext_set hover-zoom false
+	ext_set show-apps-preview false
+	sleep 2
+	ext_set show-apps-preview true
+	sleep 2
+	drive move:0,-400 sleep:500 move:0,400 sleep:1500 move:120,0 sleep:1500 move:0,-400 sleep:1000
+}
+
+# 6000 files in 60 folders. Four names in ten have no ending that tells the type, so only
+# reading the file would tell it. Every name starts with "zz", which the scenario types
+# and which no app is called.
+settings_start_search() {
+	MONITOR_COUNT=2
+	COUNT_FROM_START=1
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	local folder file dir
+	local endings=(.txt .pdf .png .md "" "" .odt .jpg .dat .log)
+	for folder in {1..60}; do
+		dir="${HOME}/perf-files/area$((folder % 6))/project${folder}"
+		mkdir -p "${dir}"
+		for file in {1..100}; do
+			printf 'plain words in a file\n' >"${dir}/zz-notes${file}${endings[file % 10]}"
+		done
+	done
+}
+
+# Walks of the home folder and the entries they collected, since the shell started.
+index_counts() {
+	perf_request snapshot | jq -r '.counters | "walks \(.["startmenu.index.runs"] // 0), entries collected \(.["startmenu.index.files"] // 0), detail lookups \(.["startmenu.details.lookups"] // 0)"'
+}
+
+scenario_start_search() {
+	sleep 3
+	echo "    after login, menu never opened: $(index_counts)"
+	drive home move:1064,1040 sleep:400
+	drive click:left
+	sleep 2
+	echo "    menu open, nothing typed: $(index_counts)"
+	drive key:z key:z
+	sleep 3
+	shot 1-results
+	echo "    \"zz\" typed: $(index_counts)"
+	drive key:Escape
+	sleep 1
+}
+
+settings_peek() {
+	gsettings set org.gnome.shell favorite-apps "[]"
+	ext_set show-trash false
+}
+
+# The window is the only app, so its icon is the first one on the dock.
+scenario_peek() {
+	local count
+	open_window "perf a"
+	sleep 2
+	for ((count = 0; count < 3; count++)); do
+		drive home move:925,1045 sleep:1500 move:0,-200 sleep:1500
+		shot "${count}-shown"
+		drive move:0,-600 sleep:1500
+	done
+	shot left
+	close_windows
+	sleep 1
+}
+
+# Alt+F8 starts a keyboard move of the focused window; the arrows then move it 10 pixels each.
+scenario_window_move() {
+	local number step down=() up=()
+	for ((number = 1; number <= 12; number++)); do
+		open_window "perf ${number}"
+		# One at a time, so that the same window is on top in every run.
+		sleep 0.5
+	done
+	sleep 1
+	for ((step = 0; step < 40; step++)); do
+		down+=(key:Down sleep:20)
+		up+=(key:Up sleep:20)
+	done
+	drive home key:Alt_L+F8 sleep:300 "${down[@]}" sleep:600
+	shot 1-over-the-dock
+	drive "${up[@]}" key:Return sleep:600
+	shot 2-back
+	close_windows
+	sleep 1
+}
+
+settings_notifications() {
+	gsettings set org.gnome.shell favorite-apps "['${COUNTING_APP}', '${NOTIFYING_APP}']"
+}
+
+# 26 updates, one every 300 ms. The counts disappear with their sender, so it is stopped last.
+scenario_notifications() {
+	drive home
+	gjs -m "${HERE}/notifier.js" "${COUNTING_APP}" "${NOTIFYING_APP}" &
+	local notifier=$!
+	sleep 6
+	shot 1-counts
+	sleep 4
+	shot 2-notified
+	kill "${notifier}" 2>/dev/null || true
+	wait "${notifier}" 2>/dev/null || true
+	sleep 1
+}
+
+settings_fullscreen_bypass() {
+	MONITOR_COUNT=2
+}
+
+# How many docks are stopping the compositor from showing a fullscreen window directly.
+bypass_blocks() {
+	perf_request snapshot | jq '.gauges["unredirect.blocks"].current // 0'
+}
+
+scenario_fullscreen_bypass() {
+	drive home
+	open_window "perf fullscreen" fullscreen
+	sleep 3
+	shot 1-fullscreen-at-rest
+	echo "    docks blocking the bypass, fullscreen window at rest: $(bypass_blocks)"
+	# Rest the pointer on the bottom edge of the fullscreen monitor, where its dock would come up.
+	drive move:960,2000 sleep:2000
+	shot 2-pointer-on-fullscreen-edge
+	echo "    docks blocking the bypass, pointer on that monitor's dock edge: $(bypass_blocks)"
+	# A maximized window on the second monitor, which has no top bar, then its dock called up over it.
+	drive move:1920,-600 sleep:500
+	open_window "perf maximized" maximized
+	sleep 3
+	shot 3-maximized-on-second-monitor
+	echo "    docks blocking the bypass, maximized window on the second monitor: $(bypass_blocks)"
+	drive move:0,2000 sleep:2000
+	shot 4-pointer-on-second-edge
+	echo "    docks blocking the bypass, pointer on the second monitor's dock edge: $(bypass_blocks)"
+	drive move:0,-600 sleep:2000
+}
+
+# ------------------------------------------------------------------------------
+# Sampling
+# ------------------------------------------------------------------------------
+
+# Prints the value of "<key>: <value> ..." from a /proc file.
+proc_field() {
+	local key="$1" file="$2" name value _
+	while read -r name value _; do
+		if [ "${name}" = "${key}:" ]; then
+			echo "${value}"
+			return 0
+		fi
+	done <"${file}"
+	echo 0
+}
+
+# CPU time of the whole process in milliseconds.
+proc_cpu_ms() {
+	local stat fields
+	stat=$(<"/proc/${SHELL_PID}/stat")
+	read -r -a fields <<<"${stat##*) }"
+	echo $(((fields[11] + fields[12]) * 1000 / $(getconf CLK_TCK)))
+}
+
+# The JavaScript main loop runs on the main thread, so its voluntary context
+# switches are a count of how often the shell woke up.
+proc_wakeups() {
+	proc_field voluntary_ctxt_switches "/proc/${SHELL_PID}/status"
+}
+
+proc_pss_kb() {
+	proc_field Pss "/proc/${SHELL_PID}/smaps_rollup"
+}
+
+log_count() {
+	grep -c -E "$1" "${PERF_WORK}/shell.log" || true
+}
+
+# Saves a picture of the screen as <name>.png in the folder PERF_SHOTS names; does nothing without it.
+shot() {
+	[ -n "${PERF_SHOTS:-}" ] || return 0
+	mkdir -p "${PERF_SHOTS}"
+	[ "$(perf_request "screenshot ${PERF_SHOTS}/$1.png" | jq '.screenshot')" = "true" ] ||
+		echo "    no picture saved for '$1'" >&2
+}
+
+# Asks the extension for its counters: "reset" starts a new window, "snapshot" reads it.
+perf_request() {
+	local command="$1" dir="${XDG_RUNTIME_DIR}/tare-dock-perf" id="$$-${RANDOM}${RANDOM}" _
+	printf '%s %s\n' "${id}" "${command}" >"${dir}/request"
+	for _ in {1..50}; do
+		if [ -f "${dir}/reply" ] && [ "$(jq -r '.id' "${dir}/reply" 2>/dev/null)" = "${id}" ]; then
+			cat "${dir}/reply"
+			return 0
+		fi
+		sleep 0.1
+	done
+	die "the extension did not answer; see ${PERF_WORK}/shell.log"
+}
+
+# ------------------------------------------------------------------------------
+# The isolated session
+# ------------------------------------------------------------------------------
+
+stage_extension() {
+	local target="$1" entry pattern skip
+	mkdir -p "${target}"
+	for entry in "${REPO}"/*; do
+		skip=0
+		for pattern in "${NOT_STAGED[@]}"; do
+			# shellcheck disable=SC2254
+			case "$(basename "${entry}")" in
+			${pattern}) skip=1 ;;
+			esac
+		done
+		[ "${skip}" -eq 1 ] || cp -R "${entry}" "${target}/"
+	done
+	glib-compile-schemas "${target}/schemas"
+}
+
+stop_shell() {
+	close_windows
+	if [ -n "${SHELL_PID}" ]; then
+		kill "${SHELL_PID}" 2>/dev/null || true
+		wait "${SHELL_PID}" 2>/dev/null || true
+		SHELL_PID=""
+	fi
+}
+
+start_shell() {
+	local _ count monitors=()
+	for ((count = 0; count < MONITOR_COUNT; count++)); do
+		monitors+=(--virtual-monitor "${MONITOR}")
+	done
+	gnome-shell --headless "${monitors[@]}" --wayland-display "${WAYLAND_NAME}" \
+		>"${PERF_WORK}/shell.log" 2>&1 &
+	SHELL_PID=$!
+
+	for _ in {1..150}; do
+		kill -0 "${SHELL_PID}" 2>/dev/null || die "GNOME Shell exited; see ${PERF_WORK}/shell.log"
+		if grep -q 'GNOME Shell started' "${PERF_WORK}/shell.log" &&
+			[ -d "${XDG_RUNTIME_DIR}/tare-dock-perf" ]; then
+			return 0
+		fi
+		sleep 0.2
+	done
+	die "the extension did not start; see ${PERF_WORK}/shell.log"
+}
+
+# Runs inside the isolated D-Bus session that cmd_run sets up.
+cmd_inside() {
+	local scenario="$1" label="$2" out="$3"
+	local fn="${scenario//-/_}"
+
+	gsettings set org.gnome.shell disable-user-extensions false
+	gsettings set org.gnome.shell enabled-extensions "['${UUID}']"
+	gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
+	gsettings set org.gnome.desktop.session idle-delay 0
+	# The driver parks the pointer in the top-left corner, which would open the overview.
+	gsettings set org.gnome.desktop.interface enable-hot-corners false
+	if declare -F "settings_${fn}" >/dev/null; then
+		"settings_${fn}"
+	fi
+	# Extra settings for a one-off variant of a scenario, as "key=value key=value".
+	local pair
+	for pair in ${PERF_SETTINGS:-}; do
+		ext_set "${pair%%=*}" "${pair#*=}"
+	done
+
+	trap stop_shell EXIT
+	start_shell
+	export WAYLAND_DISPLAY="${WAYLAND_NAME}" GDK_BACKEND=wayland
+
+	# The shell starts in the overview; leave it and let the dock settle.
+	drive key:Escape
+	sleep "${SETTLE_SECONDS}"
+
+	local cpu_before wakeups_before pss_before errors_before warnings_before criticals_before started
+	[ "${COUNT_FROM_START}" = 1 ] || perf_request reset >/dev/null
+	cpu_before=$(proc_cpu_ms)
+	wakeups_before=$(proc_wakeups)
+	pss_before=$(proc_pss_kb)
+	errors_before=$(log_count 'JS ERROR')
+	warnings_before=$(log_count 'accounting')
+	criticals_before=$(log_count "${GJS_CRITICAL}")
+	started=${EPOCHREALTIME/,/.}
+
+	echo "--> Running scenario '${scenario}'..."
+	"scenario_${fn}"
+
+	shot end
+	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
+	if [ -n "${PERF_KEEP_LOG:-}" ]; then
+		cp "${PERF_WORK}/shell.log" "${PERF_KEEP_LOG}"
+	fi
+
+	local seconds perf
+	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
+	perf=$(perf_request snapshot)
+
+	jq -n \
+		--arg scenario "${scenario}" \
+		--arg label "${label}" \
+		--arg commit "$(git -C "${REPO}" rev-parse HEAD 2>/dev/null || true)" \
+		--arg shell "$(gnome-shell --version)" \
+		--arg date "$(date -Is)" \
+		--argjson seconds "${seconds}" \
+		--argjson cpu "$(($(proc_cpu_ms) - cpu_before))" \
+		--argjson wakeups "$(($(proc_wakeups) - wakeups_before))" \
+		--argjson pss "$(proc_pss_kb)" \
+		--argjson pss_before "${pss_before}" \
+		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
+		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
+		--argjson criticals "$(($(log_count "${GJS_CRITICAL}") - criticals_before))" \
+		--argjson clashes "$(log_count 'Overwriting existing binding')" \
+		--argjson perf "${perf}" '
+        def round2: (. * 100 | round) / 100;
+        {
+            scenario: $scenario, label: $label, commit: $commit, shell: $shell, date: $date,
+            seconds: ($seconds | round2),
+            process: {
+                cpu_ms: $cpu,
+                main_thread_wakeups: $wakeups,
+                pss_kb: $pss,
+                pss_growth_kb: ($pss - $pss_before)
+            },
+            log: {
+                js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings,
+                keybinding_clashes: $clashes
+            },
+            counters: $perf.counters,
+            timers: $perf.timers,
+            gauges: $perf.gauges,
+            per_call: (
+                ($perf.timers | with_entries(
+                    .key += " avg us"
+                    | .value = (if .value.calls > 0 then (.value.totalUs / .value.calls | round2) else 0 end)))
+                + ($perf.counters | with_entries(
+                    select(.key | test("^[^>]+>[^>]+$"))
+                    | (.key | split(">")) as [$section, $name]
+                    | select(($perf.timers[$section].calls // 0) > 0)
+                    | .key = "\($name) per \($section)"
+                    | .value = (.value / $perf.timers[$section].calls | round2)))
+            )
+        }' >"${out}"
+}
+
+# ------------------------------------------------------------------------------
+# Commands
+# ------------------------------------------------------------------------------
+
+# shellcheck disable=SC2016
+FLATTEN='def flat: [paths(type == "number") as $p | { key: ($p | map(tostring) | join(" / ")), value: getpath($p) }];'
+
+print_table() {
+	if command -v column >/dev/null 2>&1; then
+		column -t -s $'\t'
+	else
+		cat
+	fi
+}
+
+cmd_list() {
+	local entry
+	for entry in "${SCENARIOS[@]}"; do
+		printf '%s\t%s\n' "${entry%%:*}" "${entry#*:}"
+	done | print_table
+}
+
+cmd_run() {
+	local scenario="${1:-}" label="${2:-}"
+	[ -n "${scenario}" ] || die "which scenario? Try: $0 list"
+	is_scenario "${scenario}" || die "unknown scenario '${scenario}'. Try: $0 list"
+	require_tools
+	[ -n "${label}" ] || label=$(default_label)
+
+	local work out
+	work=$(mktemp -d "${TMPDIR:-/tmp}/tare-dock-perf.XXXXXX")
+	# shellcheck disable=SC2064
+	trap "rm -rf '${work}'" EXIT
+	mkdir -p "${work}/home" "${work}/config" "${work}/cache" "${work}/run" "${RESULTS_DIR}/${scenario}"
+	chmod 700 "${work}/run"
+	out="${RESULTS_DIR}/${scenario}/${label}.json"
+
+	echo "--> Staging the working tree and starting an isolated headless GNOME Shell..."
+	stage_extension "${work}/data/gnome-shell/extensions/${UUID}"
+
+	if ! env -u WAYLAND_DISPLAY -u DISPLAY \
+		HOME="${work}/home" \
+		XDG_DATA_HOME="${work}/data" \
+		XDG_CONFIG_HOME="${work}/config" \
+		XDG_CACHE_HOME="${work}/cache" \
+		XDG_RUNTIME_DIR="${work}/run" \
+		TARE_DOCK_PERF=1 \
+		PERF_WORK="${work}" \
+		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
+		echo "--- last lines of the shell log ---" >&2
+		tail -n 20 "${work}/shell.log" >&2 || true
+		die "the scenario did not complete."
+	fi
+
+	echo "--> Saved ${out#"${REPO}"/}"
+	jq -r "${FLATTEN}"' flat[] | [.key, .value] | @tsv' "${out}" | print_table
+}
+
+cmd_compare() {
+	local scenario="${1:-}" before="${2:-}" after="${3:-}"
+	[ -n "${after}" ] || die "usage: $0 compare <scenario> <before-label> <after-label>"
+	local a="${RESULTS_DIR}/${scenario}/${before}.json" b="${RESULTS_DIR}/${scenario}/${after}.json"
+	[ -f "${a}" ] || die "no result at ${a}"
+	[ -f "${b}" ] || die "no result at ${b}"
+
+	{
+		printf 'metric\t%s\t%s\tchange\n' "${before}" "${after}"
+		jq -rn --slurpfile a "${a}" --slurpfile b "${b}" "${FLATTEN}"'
+            ($a[0] | flat) as $x | ($b[0] | flat) as $y
+            | ($x | from_entries) as $before | ($y | from_entries) as $after
+            | (($x + $y) | map(.key) | unique)[] as $key
+            # A counter that is missing was never hit, which is a count of zero.
+            | (if ($key | startswith("counters / ")) then 0 else "-" end) as $missing
+            | ($before[$key] // $missing) as $was | ($after[$key] // $missing) as $now
+            | [
+                $key,
+                $was,
+                $now,
+                (if ($was | type) == "number" and ($now | type) == "number" and $was != 0
+                 then "\((($now - $was) / $was * 1000 | round) / 10)%"
+                 else "" end)
+              ] | @tsv'
+	} | print_table
+}
+
+UUID=$(jq -r '.uuid' "${REPO}/metadata.json")
+SCHEMA_ID=$(jq -r '."settings-schema"' "${REPO}/metadata.json")
+EXT_DIR="${XDG_DATA_HOME:-}/gnome-shell/extensions/${UUID}"
+
+ACTION="${1:-}"
+shift || true
+
+case "${ACTION}" in
+list) cmd_list ;;
+run) cmd_run "$@" ;;
+compare) cmd_compare "$@" ;;
+__inside) cmd_inside "$@" ;;
+*)
+	echo "Usage: $0 list | run <scenario> [label] | compare <scenario> <before-label> <after-label>" >&2
+	exit 1
+	;;
+esac

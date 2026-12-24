@@ -21,6 +21,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { getVisibleMounts } from '../../core/Mounts.js';
 import { Settings } from '../../core/SettingsManager.js';
 
 
@@ -32,6 +33,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
         const homeDir = GLib.get_home_dir();
         const btn = createBtn('user-home', _('Home'), (b) => toggleAppWindow(`file://${homeDir}`, homeDir, _('Home'), b), homeDir);
         btn._modType = 'home';
+        btn._placeUri = Gio.File.new_for_path(homeDir).get_uri();
         if (btn._delegate && btn._delegate.app) btn._delegate.app.get_id = () => 'dhruva-sys-home';
         systemModules.push(btn);
     }
@@ -44,6 +46,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
             const uri = file.get_uri();
             const btn = createBtn(icon, localizedName, (b) => toggleAppWindow(uri, dirPath, localizedName, b), dirPath);
             btn._modType = modName;
+            btn._placeUri = uri;
             if (btn._delegate && btn._delegate.app) btn._delegate.app.get_id = () => `dhruva-sys-${modName}`;
             systemModules.push(btn);
         }
@@ -56,8 +59,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
     addHomeFolder('show-music', 'folder-music', GLib.UserDirectory.DIRECTORY_MUSIC, _('Music'), 'Music');
 
     if (Settings.showMounts) {
-        const volumeMonitor = Gio.VolumeMonitor.get();
-        const mounts = volumeMonitor.get_mounts();
+        const mounts = getVisibleMounts(Gio.VolumeMonitor.get());
         mounts.forEach((mount, idx) => {
             const name = mount.get_name();
             const uri = mount.get_root().get_uri();
@@ -96,6 +98,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
         const btn = createBtn(fIcon, fName, (b) => toggleAppWindow(uri, fPath, fName, b), fPath);
         btn._customFolderIndex = idx;
         btn._modType = `custom-${idx}`;
+        btn._placeUri = uri;
 
         const cleanName = fName.toLowerCase().replace(/[^a-z0-9]/g, '-');
         const customAppId = `dhruva-sys-custom-${idx}-${cleanName}`;

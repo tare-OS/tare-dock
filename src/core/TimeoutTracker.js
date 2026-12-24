@@ -19,6 +19,8 @@
 
 import GLib from 'gi://GLib';
 
+import { Perf } from './Perf.js';
+
 
 export class TimeoutTracker {
     constructor() {
@@ -30,14 +32,15 @@ export class TimeoutTracker {
         let id = 0;
         id = GLib.timeout_add(priority, interval, () => {
             if (!this._sources) return GLib.SOURCE_REMOVE;
+            if (Perf.enabled) Perf.count('timeouts.fired');
             const result = callback();
             if (result === GLib.SOURCE_REMOVE || result === false) {
-                if (this._sources) this._sources.delete(id);
+                this._forget(id);
                 return GLib.SOURCE_REMOVE;
             }
             return GLib.SOURCE_CONTINUE;
         });
-        this._sources.add(id);
+        this._track(id);
         return id;
     }
 
@@ -46,14 +49,15 @@ export class TimeoutTracker {
         let id = 0;
         id = GLib.idle_add(priority, () => {
             if (!this._sources) return GLib.SOURCE_REMOVE;
+            if (Perf.enabled) Perf.count('idles.fired');
             const result = callback();
             if (result === GLib.SOURCE_REMOVE || result === false) {
-                if (this._sources) this._sources.delete(id);
+                this._forget(id);
                 return GLib.SOURCE_REMOVE;
             }
             return GLib.SOURCE_CONTINUE;
         });
-        this._sources.add(id);
+        this._track(id);
         return id;
     }
 
@@ -61,7 +65,7 @@ export class TimeoutTracker {
         if (!id || !this._sources) return;
         if (this._sources.has(id)) {
             GLib.source_remove(id);
-            this._sources.delete(id);
+            this._forget(id);
         }
     }
 
@@ -72,8 +76,18 @@ export class TimeoutTracker {
                     GLib.source_remove(id);
                 }
             });
+            if (Perf.enabled) Perf.gauge('sources.live', -this._sources.size);
             this._sources.clear();
             this._sources = null;
         }
+    }
+
+    _track(id) {
+        this._sources.add(id);
+        if (Perf.enabled) Perf.gauge('sources.live', 1);
+    }
+
+    _forget(id) {
+        if (this._sources && this._sources.delete(id) && Perf.enabled) Perf.gauge('sources.live', -1);
     }
 }

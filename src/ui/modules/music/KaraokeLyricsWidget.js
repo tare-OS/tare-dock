@@ -18,6 +18,7 @@
 
 
 import St from 'gi://St';
+import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
@@ -31,8 +32,12 @@ const LYRIC_FONT_PX = 17;
 const CAP_HEIGHT_RATIO = 0.72;
 const FALLBACK_FONT = 'Sans Bold 17px';
 
+function monotonicMs() {
+    return GLib.get_monotonic_time() / 1000;
+}
+
 export const KaraokeLyricsWidget = GObject.registerClass({
-    GTypeName: 'DhruvaKaraokeLyricsWidget',
+    GTypeName: 'TareDockKaraokeLyricsWidget',
 }, class KaraokeLyricsWidget extends St.DrawingArea {
     _init(width, height) {
         super._init({
@@ -56,6 +61,8 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         this._marqueeOffset = 0;
         this._marqueeOverflow = 0;
         this._marqueeDuration = 0;
+        this._marqueeStartedAt = 0;
+        this._isOnScreen = true;
 
         this._measuredCurrentW = 0;
 
@@ -69,10 +76,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         this._marqueeTimeline = new Clutter.Timeline({ actor: this, duration: 1000 });
         this._marqueeTimeline.connectObject(
             'new-frame', () => this._onMarqueeFrame(),
-            'completed', () => {
-                this._marqueeOffset = -this._marqueeOverflow;
-                this.queue_repaint();
-            },
+            'completed', () => this._finishMarquee(),
             this
         );
 
@@ -104,7 +108,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
     resetState() {
         if (!this._isAlive) return;
         this._slideTimeline.stop();
-        this._marqueeTimeline.stop();
+        this._stopMarquee();
         this._currentText = '';
         this._previousText = '';
         this._marqueeOffset = 0;
@@ -119,7 +123,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         this._previousText = this._currentText;
         this._currentText = text ? text.trim() : '';
 
-        this._marqueeTimeline.stop();
+        this._stopMarquee();
         this._marqueeOffset = 0;
 
         if (this._currentText) {
@@ -170,7 +174,39 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         this._marqueeTimeline.stop();
         this._marqueeTimeline.set_duration(INITIAL_HEAD_PAUSE_MS + this._marqueeDuration);
         this._marqueeTimeline.rewind();
+        this._marqueeStartedAt = monotonicMs();
+        if (this._isOnScreen) this._marqueeTimeline.start();
+    }
+
+    _stopMarquee() {
+        this._marqueeTimeline.stop();
+        this._marqueeStartedAt = 0;
+    }
+
+    _finishMarquee() {
+        this._marqueeStartedAt = 0;
+        this._marqueeOffset = -this._marqueeOverflow;
+        this.queue_repaint();
+    }
+
+    // The line does not scroll while nobody can see it. Unlike the title it follows the song,
+    // so it goes on from where the singer is by then.
+    setOnScreen(isOnScreen) {
+        if (!this._isAlive || this._isOnScreen === isOnScreen) return;
+        this._isOnScreen = isOnScreen;
+        if (!this._marqueeStartedAt) return;
+
+        this._marqueeTimeline.pause();
+        if (!isOnScreen) return;
+
+        const elapsed = monotonicMs() - this._marqueeStartedAt;
+        if (elapsed >= this._marqueeTimeline.get_duration()) {
+            this._finishMarquee();
+            return;
+        }
+        this._marqueeTimeline.advance(elapsed);
         this._marqueeTimeline.start();
+        this._onMarqueeFrame();
     }
 
     _onMarqueeFrame() {

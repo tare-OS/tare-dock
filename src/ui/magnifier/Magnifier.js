@@ -28,6 +28,7 @@ import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
 import { getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground } from './MagnifierMath.js';
 import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
 import { clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { Perf } from '../../core/Perf.js';
 
 
 const TOOLTIP_EXIT_PAD = 4;
@@ -168,8 +169,8 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
         }, dockActor);
     }
 
-    global.stage.connectObject('captured-event', (_stage, event) => {
-        if (!isActorAlive(dockActor) || dockActor._isAutohiding) return Clutter.EVENT_PROPAGATE;
+    const onCapturedEvent = (_stage, event) => {
+        if (!isActorAlive(dockActor)) return Clutter.EVENT_PROPAGATE;
         const evType = event.type();
 
         if (evType === Clutter.EventType.MOTION) {
@@ -186,7 +187,6 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
 
             const insideTooltip = isInsideTooltip(dockActor, ex, ey, TOOLTIP_EXIT_PAD);
             const insideBridge = isPointerInDockTooltipBridge(dockActor, ex, ey, settings);
-            const pos = Settings.dockPosition || 'BOTTOM';
             if (dockActor._magTooltip && dockActor._magTooltip.visible) _watchTooltipPointer(dockActor, settings);
 
             if (!onDock && !insideTooltip && !insideBridge) {
@@ -204,6 +204,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
                 return Clutter.EVENT_PROPAGATE;
             }
 
+            const pos = Settings.dockPosition || 'BOTTOM';
             if (pos === 'BOTTOM' && onDock && dockActor._tooltipBridgeActive && dockActor._magTooltip && dockActor._magTooltip.visible) {
                 hideTooltip(dockActor);
                 return Clutter.EVENT_PROPAGATE;
@@ -368,5 +369,20 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
         if (closestBtn && invokeButton(closestBtn)) return Clutter.EVENT_STOP;
 
         return Clutter.EVENT_PROPAGATE;
-    }, dockActor);
+    };
+
+    global.stage.connectObject('captured-event',
+        Perf.enabled ? _timedMotion(onCapturedEvent) : onCapturedEvent, dockActor);
+}
+
+function _timedMotion(handler) {
+    return (stage, event) => {
+        if (event.type() !== Clutter.EventType.MOTION) return handler(stage, event);
+        const t0 = Perf.begin('stage.motion');
+        try {
+            return handler(stage, event);
+        } finally {
+            Perf.end('stage.motion', t0);
+        }
+    };
 }

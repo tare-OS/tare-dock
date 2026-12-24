@@ -1,0 +1,125 @@
+# Measuring what the dock costs
+
+`measure.sh` runs one scenario at a time against the working tree and saves the
+numbers, so a change can be judged by a before and an after.
+
+```
+tools/measure.sh list
+tools/measure.sh run <scenario> [label]
+tools/measure.sh compare <scenario> <before-label> <after-label>
+```
+
+A typical round for one fix:
+
+```
+tools/measure.sh run idle baseline     # before the change
+# ...make the change...
+tools/measure.sh run idle fix          # after
+tools/measure.sh compare idle baseline fix
+```
+
+Results are written to `tools/results/<scenario>/<label>.json`, which git
+ignores. Without a label the short commit hash is used, with `-dirty` added
+when there are uncommitted changes.
+
+## How a run works
+
+`run` copies the working tree to a temporary folder and loads it in a headless
+GNOME Shell that has its own D-Bus session, settings, home and runtime folders.
+Your own session is not touched and you do not need to log out. The shell
+starts with the settings a fresh install has (the defaults in
+`schemas/10_tare-dock.gschema.override`), plus whatever the scenario sets.
+
+The scenario is then played with injected pointer and keyboard input
+(`driver.js`) and plain test windows (`window.js`). The hot corner is off, so
+parking the pointer in the top-left corner does not open the overview.
+
+## What the numbers are
+
+| Group | Source | Notes |
+|---|---|---|
+| `process` | `/proc` of the shell | CPU time, main-thread wake-ups, memory. Depends on the machine and on what else is running. |
+| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. |
+| `counters`, `timers`, `gauges` | the extension itself (`src/core/Perf.js`) | Exact counts. The same code gives the same counts on any machine. |
+| `per_call` | derived | Average time of each timed section, and counts per call of that section. |
+
+A counter written as `zoom.frame>settings.reads` is the part of
+`settings.reads` that happened inside the timed section `zoom.frame`.
+
+Prefer the counts when judging a change. Times in microseconds include the
+cost of the counters themselves and vary from run to run.
+
+## Scenarios
+
+| Scenario | What it does | What to read |
+|---|---|---|
+| `idle` | nothing, for 60 seconds | `timeouts.fired`, `process / main_thread_wakeups`, `process / cpu_ms` |
+| `clock` | clock at the right end of a full-width dock; 10 windows opened and closed | `gauges / clock.live`, `gauges / sources.live` |
+| `pointer-away` | pointer moves far from the dock | `per_call / stage.motion avg us`, `settings.reads per stage.motion` |
+| `hover` | pointer sweeps along the dock | `per_call / zoom.frame avg us`, `settings.reads per zoom.frame`, `uigroup.scans per zoom.frame`, `alive.checks per zoom.frame`, `zoom.values.written` against `zoom.values.kept` |
+| `windows` | windows opened, closed, focused, minimized | `timers / model.compute / calls`, `timers / dock.render` (time of each full rebuild of the dock), `dock.renders`, `indicator.rebuilds`, `module.window.scans` |
+| `minimize-none` | minimize effect off; a window minimized and restored 5 times | `wm.minimize` against `wm.minimize.completed`, `log / wm_accounting_warnings` |
+| `minimize-monitor` | two monitors, a window on the second one minimized and restored | `wm.effects.wrong.monitor` must be 0: effects that flew to an icon in another monitor's dock; `wm.minimize.completed` and `wm.unminimize.completed` must be 1 |
+| `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
+| `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
+| `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
+| `panel-hover` | top-bar items on a dock that is not full width; the icons are hovered and left 6 times, and after each leave 6 layout requests arrive while the background is still settling | `bg.settle.eases` should be one per leave (`zoom.resets`), not one per layout request; `log / js_errors` must be 0 |
+| `preview-close` | an icon hovered until its preview shows, then left, 5 times | `tooltip.fade.starts` must equal `tooltip.populated` (5): one fade-out per preview, however often the close is asked for; `log / js_errors` must be 0 |
+| `preview-toggle` | a preview shown, hover zoom and previews switched off, previews switched back on, two icons hovered | `log / js_errors` must be 0; `tooltip.populated` must be 3, one preview before the switches and two after; `gauges / tooltip.blurs` peak must stay 1 |
+| `peek` | an open window's icon hovered, then its thumbnail until the window shows full size, then left, 3 times | `gauges / peek.clones`: peak must be 1, so the previews were really shown, and current must be 0; `log / js_errors` must be 0 |
+| `window-move` | 12 windows open, one of them moved with the keyboard across the dock and back | `per_call / autohide.window.scans per autohide.check` (at most 3: menus, covering windows, visible windows), `per_call / autohide.check avg us` |
+| `notifications` | a stand-in app (`notifier.js`) sends 26 unread counts and notifications, for apps on and off the dock | `dock.renders` must be 0, a badge needs no rebuild; `badge.updates` counts the badges redrawn; `log / js_errors` must be 0 |
+| `fullscreen-bypass` | two monitors; a fullscreen window on the first and the pointer on that monitor's dock edge, then a maximized window on the second and the pointer on its dock edge | `gauges / unredirect.blocks`: docks stopping the compositor from showing a window directly, also printed at each step. 0 is right whenever no dock is drawn over a window that fills its monitor, 1 when one is (the last step; with `PERF_SETTINGS="fullscreen-mode=show"` also the second). `unredirect.unprotected.frames` must be 0: frames in which a dock was painted over such a window with nothing blocking |
+| `start-search` | two monitors and a home folder of 6000 files, four in ten with no ending in their name; the start menu is opened and "zz" typed, which only files match | printed at each step (after login, menu open, text typed) and counted from the shell's start: `startmenu.index.runs` (walks of the home folder) and `startmenu.index.files` (entries collected). With the default settings both must stay 0 until text is typed, then be 1 walk and 6067 entries for both docks together. `startmenu.details.lookups` is the files asked about one by one because they were shown, at most 20 per search. `PERF_SETTINGS="start-menu-file-index=login"` and the other `start-menu-file-*` keys show each setting |
+| `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
+| `music-hidden` | a track with a title too long for the pill plays while a maximized window keeps the dock hidden for 12 seconds; then the window closes and the dock comes back | the frames printed at each step: 0 while hidden, and more than 0 once the dock is back, when the title scrolls again |
+| `covers` | a player changes song every second for 40 seconds, each with a 640 px cover of its own; the shell draws in software, so the covers it keeps count as its memory | the memory printed before, after 20 and after 40 songs: it must stay about level. At full size every cover adds 1.6 MB |
+| `overview` | the overview opened and closed on an empty desktop, then again with a maximized window | the pictures `PERF_SHOTS` saves: the dock must be the same glass in `desktop`, `overview`, `after` and `overview-window`, never a black pill; `log / js_errors` must be 0 |
+| `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
+
+`PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
+where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
+log, which is otherwise deleted with the session.
+
+`PERF_SHOTS=<folder>` saves a picture of the screen as `end.png` when the
+scenario is over, so the result can be looked at and not only counted. Inside
+a scenario, `shot <name>` saves one at that moment as `<name>.png`; without
+`PERF_SHOTS` it does nothing.
+
+`PERF_MONITORS=2` runs a scenario with two monitors, each with its own dock:
+`PERF_MONITORS=2 tools/measure.sh run music two-docks`. Compare it with a
+one-monitor run to see what a second dock adds; `gauges / music.services` must
+stay 1.
+
+`PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
+the scenario's own, for a one-off variant. Give such a run its own label:
+
+```
+PERF_SETTINGS="clock-position=END full-width=false" tools/measure.sh run clock clock-at-end
+```
+
+## Adding a scenario
+
+In `measure.sh`, add a line to `SCENARIOS` and a function `scenario_<name>`
+(dashes in the name become underscores). An optional `settings_<name>` runs
+before the shell starts and can change settings with `ext_set <key> <value>`.
+
+To count something new, call `Perf.count`, `Perf.gauge` or
+`Perf.begin`/`Perf.end` in the extension, guarded by `if (Perf.enabled)` on hot
+paths.
+
+## Limits
+
+- Memory (`pss_kb`) is still falling from start-up when a scenario begins, so
+  it is not a usable before/after number yet.
+- The headless shell has one 1920x1080 monitor, no network share and an empty
+  home folder. Scenarios that need those do not exist yet.
+- The shell log of most runs holds five GLib critical lines, starting with
+  `g_settings_get_value: assertion 'G_IS_SETTINGS (settings)' failed`. They
+  come from GNOME Shell itself, when the driver's first key press arrives: a
+  headless shell with no extension at all prints them too, and it prints none
+  when no key is sent. They are not counted in `log / gjs_criticals`.
+- The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
+  When they are on, the extension answers requests written to
+  `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written
+  otherwise.

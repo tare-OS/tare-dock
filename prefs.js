@@ -32,6 +32,8 @@ import { disconnectSettingSignals } from './src/prefs/SettingsSignals.js';
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 
+const PREFS_WINDOW_WIDTH = 760;
+
 export default class DhruvaPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
@@ -47,6 +49,10 @@ export default class DhruvaPreferences extends ExtensionPreferences {
         buildMusicPillPage(window, settings);
         buildAboutPage(this, window);
         setupHeaderBar(this, window);
+
+        // Opens with room for the names of all the tabs and three styles side by side.
+        const [, height] = window.get_default_size();
+        window.set_default_size(PREFS_WINDOW_WIDTH, height);
 
         window.connect('close-request', () => {
             disconnectSettingSignals();

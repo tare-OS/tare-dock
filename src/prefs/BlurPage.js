@@ -56,6 +56,7 @@ const LOOKS = () => [
 ];
 
 const MATERIAL_KEYS = ['blur-tint-color', 'blur-intensity', 'blur-vibrancy', 'blur-brightness', 'blur-tint-opacity'];
+const MENU_KEYS = ['blur-menu-background'];
 const LIGHT_KEYS = ['blur-border-glow', 'blur-highlight-angle'];
 
 function presetPath(key) {
@@ -408,14 +409,21 @@ export function buildBlurPage(window, settings) {
     const materialGroup = addGroup(page, _('Glass'), _('Start from a look, then fine-tune'));
     addGroupReset(materialGroup, settings, MATERIAL_KEYS);
 
-    const looksBox = new Gtk.Box({
-        spacing: 8,
+    // Wraps onto more lines in a narrow window: side by side in one fixed
+    // line, the looks made every page wider than the window.
+    const looksBox = new Gtk.FlowBox({
+        selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
+        min_children_per_line: 2,
+        max_children_per_line: 5,
+        column_spacing: 8,
+        row_spacing: 8,
         margin_top: 10,
         margin_bottom: 10,
         margin_start: 10,
         margin_end: 10,
     });
+    const addLook = button => looksBox.append(new Gtk.FlowBoxChild({ child: button, focusable: false }));
 
     const looks = LOOKS();
     const lookButtons = [];
@@ -427,7 +435,7 @@ export function buildBlurPage(window, settings) {
                 settings.set_double(key, value);
             }
         });
-        looksBox.append(button);
+        addLook(button);
         lookButtons.push({ button, values });
     }
 
@@ -435,7 +443,7 @@ export function buildBlurPage(window, settings) {
         label: _('Custom'),
         css_classes: ['pill'],
     });
-    looksBox.append(customLookBtn);
+    addLook(customLookBtn);
 
     const setLookActive = (btn, active) => {
         if (active) btn.add_css_class('suggested-action');
@@ -476,6 +484,13 @@ export function buildBlurPage(window, settings) {
     addSliderRow(materialGroup, settings, 'blur-brightness', _('Brightness'), _('Darker glass on the left, lighter on the right'),
         { lower: 0, upper: 1, step: 0.01 }, fmt.fraction);
     showWhen(materialGroup, settings, ['blur-enabled'], isBlurOn);
+
+    const menuGroup = addGroup(page, _('Menus'), _('The start menu, right-click menus and popups'));
+    addGroupReset(menuGroup, settings, MENU_KEYS);
+    addSliderRow(menuGroup, settings, 'blur-menu-background', _('Menu Background'),
+        _('Glass on the left, solid dark on the right'),
+        { lower: 0, upper: 1, step: 0.05 }, fmt.fraction);
+    showWhen(menuGroup, settings, ['blur-enabled'], isBlurOn);
 
     const lightGroup = addGroup(page, _('Edge Light'), _('A thin highlight along the rim of the glass'));
     addGroupReset(lightGroup, settings, LIGHT_KEYS);

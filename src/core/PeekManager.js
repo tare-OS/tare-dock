@@ -19,11 +19,13 @@
 
 import St from 'gi://St';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import Clutter from 'gi://Clutter';
 
 import { isActorAlive } from './Utils.js';
 import { Settings } from './SettingsManager.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
+import { Perf } from './Perf.js';
 
 
 const DEFAULT_PEEK_SPEED = 1000;
@@ -37,13 +39,15 @@ export default class PeekManager {
         this._peekTimer = null;
         this._isPeeking = false;
         this._currentTarget = null;
+        this._shownTarget = null;
         this._hideTimer = null;
-        this._pendingWrapBin = null;
+        this._pendingClone = null;
+        this._handOffLaterId = 0;
 
-        this.bigPreviewContainer = new St.Bin({
+        this.bigPreviewContainer = new St.Widget({
+            layout_manager: new Clutter.BinLayout(),
             reactive: false,
-            opacity: 0,
-            style_class: 'context-menu-big-preview-container'
+            opacity: 0
         });
 
         overlayActor.add_child(this.bigPreviewContainer);
@@ -122,6 +126,60 @@ export default class PeekManager {
         });
     }
 
+    // The previewed window was activated. The preview already shows it where it
+    // is, so the window takes over with nothing to animate: it is opaque at once,
+    // and the preview goes once the window is shown and raised under it. Returns
+    // whether a preview of this window was on screen.
+    handOff(targetWin) {
+        const container = this.bigPreviewContainer;
+        if (this._shownTarget !== targetWin || !isActorAlive(container)) return false;
+
+        if (this._hideTimer) {
+            this.timers.remove(this._hideTimer);
+            this._hideTimer = null;
+        }
+        if (this._peekTimer) {
+            this.timers.remove(this._peekTimer);
+            this._peekTimer = null;
+        }
+        this._currentTarget = null;
+
+        if (this._isPeeking) {
+            this._isPeeking = false;
+            this._ghostWindows(255, this._getPeekSpeed() * 0.38, Clutter.AnimationMode.EASE_OUT_SINE);
+
+            const windowActor = targetWin.get_compositor_private();
+            if (windowActor) {
+                windowActor.remove_transition('opacity');
+                windowActor.opacity = 255;
+            }
+        }
+
+        // Mutter shows and restacks windows before the next redraw, ahead of
+        // this callback, so the preview covers the window until then.
+        container.remove_all_transitions();
+        container.opacity = 255;
+        this._cancelHandOff();
+        this._handOffLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._handOffLaterId = 0;
+            if (isActorAlive(this.bigPreviewContainer)) {
+                this.bigPreviewContainer.remove_all_transitions();
+                this.bigPreviewContainer.opacity = 0;
+                this.bigPreviewContainer.destroy_all_children();
+                this._shownTarget = null;
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+
+        return true;
+    }
+
+    _cancelHandOff() {
+        if (!this._handOffLaterId) return;
+        global.compositor.get_laters().remove(this._handOffLaterId);
+        this._handOffLaterId = 0;
+    }
+
     _getPeekSpeed() {
         const val = Settings.peekAnimationSpeed;
         return val > 0 ? val : DEFAULT_PEEK_SPEED;
@@ -138,113 +196,70 @@ export default class PeekManager {
         });
     }
 
+    // The preview stands where the window is, at its real size, so activating the
+    // window changes nothing on screen. A window actor spans the buffer rect:
+    // the frame plus the shadow margin the window draws around itself.
     _swapPreview(win) {
         const compPrivate = win.get_compositor_private();
         if (!compPrivate) return;
 
-        const { monitor } = this.dockUI.monitorManager.getCurrentMonitor();
-        const rect = win.get_frame_rect();
-        const w = Math.max(1, rect.width || 1);
-        const h = Math.max(1, rect.height || 1);
+        const container = this.bigPreviewContainer;
+        if (!isActorAlive(container)) return;
 
-        const scalePercent = Settings.bigPreviewSize;
-
-        const maxW = monitor.width * (scalePercent / 100);
-        const maxH = monitor.height * (scalePercent / 100);
-
-        let previewW = w;
-        let previewH = h;
-        if (previewW > maxW) {
-            previewW = maxW;
-            previewH = (h / w) * previewW;
-        }
-        if (previewH > maxH) {
-            previewH = maxH;
-            previewW = (w / h) * previewH;
-        }
+        const rect = win.get_buffer_rect();
+        if (rect.width <= 0 || rect.height <= 0) return;
 
         const clone = new Clutter.Clone({
             source: compPrivate,
             reactive: false
         });
-        clone.set_size(previewW, previewH);
+        clone.set_size(rect.width, rect.height);
 
-        const wrapBin = new St.Bin({
-            child: clone,
-            style: 'border-radius: 14px; overflow: hidden; box-shadow: none;'
-        });
+        if (this._pendingClone && isActorAlive(this._pendingClone)) this._pendingClone.destroy();
+        this._pendingClone = clone;
+        this._cancelHandOff();
 
-        if (this._pendingWrapBin) {
-            if (isActorAlive(this._pendingWrapBin)) {
-                this._pendingWrapBin.destroy();
+        const show = () => {
+            this._pendingClone = null;
+            container.destroy_all_children();
+            container.add_child(clone);
+            this._shownTarget = win;
+            if (Perf.enabled) {
+                Perf.gauge('peek.clones', 1);
+                clone.connect('destroy', () => Perf.gauge('peek.clones', -1));
             }
-            this._pendingWrapBin = null;
-        }
-        this._pendingWrapBin = wrapBin;
-
-        const targetX = monitor.x + (monitor.width / 2) - (previewW / 2);
-        const targetY = monitor.y + (monitor.height / 2) - (previewH / 2);
-
-        if (!isActorAlive(this.bigPreviewContainer)) return;
-
-        const alreadyVisible = this.bigPreviewContainer.opacity > 50;
-
-        this.bigPreviewContainer.remove_all_transitions();
-
-        if (alreadyVisible) {
-            this.bigPreviewContainer.ease({
-                opacity: 0,
-                scale_x: 0.97,
-                scale_y: 0.97,
-                duration: 160,
-                mode: Clutter.AnimationMode.EASE_IN_QUAD,
-                onComplete: () => {
-                    if (!this._currentTarget || this._pendingWrapBin !== wrapBin) {
-                        if (isActorAlive(wrapBin)) {
-                            wrapBin.destroy();
-                        }
-                        return;
-                    }
-
-                    this._pendingWrapBin = null;
-                    if (!isActorAlive(this.bigPreviewContainer)) return;
-
-                    this.bigPreviewContainer.destroy_all_children();
-                    this.bigPreviewContainer.add_child(wrapBin);
-                    this.bigPreviewContainer.set_size(previewW, previewH);
-                    this.bigPreviewContainer.set_pivot_point(0.5, 0.5);
-                    this.bigPreviewContainer.set_position(targetX, targetY + 10);
-                    this.bigPreviewContainer.set_scale(0.96, 0.96);
-
-                    this.bigPreviewContainer.ease({
-                        opacity: 255,
-                        scale_x: 1.0,
-                        scale_y: 1.0,
-                        y: targetY,
-                        duration: this._getPeekSpeed(),
-                        mode: Clutter.AnimationMode.EASE_OUT_QUINT
-                    });
-                }
-            });
-        } else {
-            this._pendingWrapBin = null;
-            this.bigPreviewContainer.destroy_all_children();
-            this.bigPreviewContainer.add_child(wrapBin);
-            this.bigPreviewContainer.set_size(previewW, previewH);
-            this.bigPreviewContainer.set_pivot_point(0.5, 0.5);
-            this.bigPreviewContainer.set_position(targetX, targetY + 22);
-            this.bigPreviewContainer.set_scale(0.94, 0.94);
-            this.bigPreviewContainer.opacity = 0;
-
-            this.bigPreviewContainer.ease({
+            container.set_position(rect.x, rect.y);
+            container.set_size(rect.width, rect.height);
+            container.ease({
                 opacity: 255,
-                scale_x: 1.0,
-                scale_y: 1.0,
-                y: targetY,
                 duration: this._getPeekSpeed(),
                 mode: Clutter.AnimationMode.EASE_OUT_QUINT
             });
+        };
+
+        container.remove_all_transitions();
+
+        if (container.opacity <= 50) {
+            container.opacity = 0;
+            show();
+            return;
         }
+
+        container.ease({
+            opacity: 0,
+            duration: 160,
+            mode: Clutter.AnimationMode.EASE_IN_QUAD,
+            onComplete: () => {
+                if (this._pendingClone !== clone) return;
+
+                if (this._currentTarget && isActorAlive(this.bigPreviewContainer)) {
+                    show();
+                    return;
+                }
+                this._pendingClone = null;
+                if (isActorAlive(clone)) clone.destroy();
+            }
+        });
     }
 
     _hideBigPreview() {
@@ -252,10 +267,14 @@ export default class PeekManager {
         this.bigPreviewContainer.remove_all_transitions();
         this.bigPreviewContainer.ease({
             opacity: 0,
-            scale_x: 0.96,
-            scale_y: 0.96,
             duration: this._getPeekSpeed() * 0.38,
-            mode: Clutter.AnimationMode.EASE_IN_QUINT
+            mode: Clutter.AnimationMode.EASE_IN_QUINT,
+            // An attached clone keeps its window drawing at full rate, even when other windows cover it.
+            onComplete: () => {
+                if (!isActorAlive(this.bigPreviewContainer)) return;
+                this.bigPreviewContainer.destroy_all_children();
+                this._shownTarget = null;
+            }
         });
     }
 
@@ -270,17 +289,18 @@ export default class PeekManager {
         }
 
         this.timers.destroy();
+        this._cancelHandOff();
 
         if (this._isPeeking) {
             this._ghostWindows(255, 200, Clutter.AnimationMode.EASE_OUT_QUAD);
             this._isPeeking = false;
         }
 
-        if (this._pendingWrapBin) {
-            if (isActorAlive(this._pendingWrapBin)) {
-                this._pendingWrapBin.destroy();
+        if (this._pendingClone) {
+            if (isActorAlive(this._pendingClone)) {
+                this._pendingClone.destroy();
             }
-            this._pendingWrapBin = null;
+            this._pendingClone = null;
         }
 
         if (this.bigPreviewContainer) {

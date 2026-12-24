@@ -54,6 +54,7 @@ SCENARIOS=(
 	"hover:Pointer sweeps along the dock 8 times: cost per zoom frame, settle animations"
 	"windows:Windows opened, closed, focused and minimized: dock-model computes per window event"
 	"minimize-none:Minimize effect off, one window minimized and restored 5 times: completions per minimize"
+	"minimize-monitor:Two monitors, a window on the second one minimized and restored: effects that fly to another monitor's dock"
 	"dock-toggle:A window raised, minimized and restored through its dock icon: animations blocked afterwards"
 	"quick-launch:Super+1 pressed 6 times with the shell's own Super+1 shortcut left on: presses that reach the dock"
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
@@ -269,6 +270,28 @@ scenario_minimize_none() {
 
 # No pinned apps, so the first test window is the dock's first icon and Super+1
 # does what a click on that icon does.
+# A slow effect, so that a picture can be taken half way.
+settings_minimize_monitor() {
+	MONITOR_COUNT=2
+	ext_set window-effect-speed 1500
+}
+
+# The window opens on the monitor the pointer is on.
+scenario_minimize_monitor() {
+	drive home move:1900,400 move:900,0 sleep:300
+	open_window "perf a"
+	sleep 3
+	shot 1-open
+	drive key:Super_L+h sleep:250
+	shot 2-minimizing
+	sleep 2
+	drive key:Alt_L+Tab sleep:250
+	shot 3-restoring
+	sleep 2
+	close_windows
+	sleep 1
+}
+
 settings_dock_toggle() {
 	gsettings set org.gnome.shell favorite-apps "[]"
 }

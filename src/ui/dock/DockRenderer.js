@@ -285,7 +285,7 @@ function _computeDesiredStateImpl(dockUI) {
         };
 
         if (dockUI.appManager.hasApp(app)) pinnedItemsMap.set(appId, appItem);
-        else unpinnedItems.push(appItem);
+        else if (!isIsolated || activeWindows.length > 0) unpinnedItems.push(appItem);
     }
 
     for (let i = 0; i < folders.length; i++) {

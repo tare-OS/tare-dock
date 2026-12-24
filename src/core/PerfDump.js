@@ -34,7 +34,7 @@ let monitor = null;
 /**
  * Turns the counters on when the shell was started with TARE_DOCK_PERF=1.
  *
- * tools/perf/measure.sh then asks for the numbers by writing "<id> snapshot"
+ * tools/measure.sh then asks for the numbers by writing "<id> snapshot"
  * or "<id> reset" to $XDG_RUNTIME_DIR/tare-dock-perf/request; the answer lands
  * in the file "reply" next to it. "<id> screenshot <file.png>" saves a picture
  * of the whole screen, so a scenario can be looked at. The directory is only

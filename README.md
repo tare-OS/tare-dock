@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/tare-logo.svg" alt="Tare logo" width="160">
+<img src="media/tare-logo.svg" alt="Tare logo" width="160">
 
 <h1>Tare Dock</h1>
 
@@ -18,7 +18,7 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 <a href="#credits"><b>Credits</b></a>
 </p>
 
-<img src="docs/media/tare-dock.png" alt="Tare Dock with five apps, zoomed under the pointer, the Recycle Bin and the App Grid button" width="558">
+<img src="media/tare-dock.png" alt="Tare Dock with five apps, zoomed under the pointer, the Recycle Bin and the App Grid button" width="558">
 
 </div>
 
@@ -261,7 +261,7 @@ Everything is done with `make` from the project folder:
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 
-To measure what a change costs in CPU, memory and redraws, see [tools/perf](tools/perf/README.md).
+To measure what a change costs in CPU, memory and redraws, see [tools](tools/README.md).
 
 <details>
 <summary><b>Unit tests</b></summary>

@@ -2,15 +2,15 @@
 # ==============================================================================
 # Measures what the dock costs, one scenario at a time.
 #
-#   tools/perf/measure.sh list
-#   tools/perf/measure.sh run <scenario> [label]
-#   tools/perf/measure.sh compare <scenario> <before-label> <after-label>
+#   tools/measure.sh list
+#   tools/measure.sh run <scenario> [label]
+#   tools/measure.sh compare <scenario> <before-label> <after-label>
 #
 # "run" copies the working tree into a temporary folder and loads it in a
 # headless GNOME Shell with its own D-Bus session, settings, home and runtime
 # folders, so the desktop you are working in is never touched and no log-out is
 # needed. It plays the scenario with injected input, then writes
-#   tools/perf/results/<scenario>/<label>.json
+#   tools/results/<scenario>/<label>.json
 # The label defaults to the short commit hash, plus "-dirty" when the working
 # tree has uncommitted changes.
 #
@@ -26,7 +26,7 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-REPO=$(cd "${HERE}/../.." && pwd)
+REPO=$(cd "${HERE}/.." && pwd)
 RESULTS_DIR="${PERF_RESULTS_DIR:-${HERE}/results}"
 MONITOR="1920x1080"
 # Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
@@ -45,7 +45,7 @@ GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # Top-level names that are not part of the running extension.
-NOT_STAGED=(tests docs po tools build node_modules "*.zip" "*.md" Makefile LICENSE)
+NOT_STAGED=(tests media po tools build node_modules "*.zip" "*.md" Makefile LICENSE)
 
 SCENARIOS=(
 	"idle:Nothing happens for ${IDLE_SECONDS} seconds: timer wake-ups, CPU and memory at rest"

@@ -4,21 +4,21 @@
 numbers, so a change can be judged by a before and an after.
 
 ```
-./manage.sh perf list
-./manage.sh perf run <scenario> [label]
-./manage.sh perf compare <scenario> <before-label> <after-label>
+tools/perf/measure.sh list
+tools/perf/measure.sh run <scenario> [label]
+tools/perf/measure.sh compare <scenario> <before-label> <after-label>
 ```
 
 A typical round for one fix:
 
 ```
-./manage.sh perf run idle baseline     # before the change
+tools/perf/measure.sh run idle baseline     # before the change
 # ...make the change...
-./manage.sh perf run idle fix          # after
-./manage.sh perf compare idle baseline fix
+tools/perf/measure.sh run idle fix          # after
+tools/perf/measure.sh compare idle baseline fix
 ```
 
-Results are written to `perf-results/<scenario>/<label>.json`, which git
+Results are written to `tools/perf/results/<scenario>/<label>.json`, which git
 ignores. Without a label the short commit hash is used, with `-dirty` added
 when there are uncommitted changes.
 
@@ -86,7 +86,7 @@ a scenario, `shot <name>` saves one at that moment as `<name>.png`; without
 `PERF_SHOTS` it does nothing.
 
 `PERF_MONITORS=2` runs a scenario with two monitors, each with its own dock:
-`PERF_MONITORS=2 ./manage.sh perf run music two-docks`. Compare it with a
+`PERF_MONITORS=2 tools/perf/measure.sh run music two-docks`. Compare it with a
 one-monitor run to see what a second dock adds; `gauges / music.services` must
 stay 1.
 
@@ -94,7 +94,7 @@ stay 1.
 the scenario's own, for a one-off variant. Give such a run its own label:
 
 ```
-PERF_SETTINGS="clock-position=END full-width=false" ./manage.sh perf run clock clock-at-end
+PERF_SETTINGS="clock-position=END full-width=false" tools/perf/measure.sh run clock clock-at-end
 ```
 
 ## Adding a scenario

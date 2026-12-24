@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="media/tare-logo.svg" alt="Tare logo" width="160">
+<img src="docs/media/tare-logo.svg" alt="Tare logo" width="160">
 
 <h1>Tare Dock</h1>
 
@@ -18,7 +18,7 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 <a href="#credits"><b>Credits</b></a>
 </p>
 
-<img src="media/tare-dock.png" alt="Tare Dock with five apps, zoomed under the pointer, the Recycle Bin and the App Grid button" width="558">
+<img src="docs/media/tare-dock.png" alt="Tare Dock with five apps, zoomed under the pointer, the Recycle Bin and the App Grid button" width="558">
 
 </div>
 
@@ -187,8 +187,7 @@ Use this to try the latest code before it is released.
 ```bash
 git clone https://github.com/tare-OS/tare-dock.git
 cd tare-dock
-chmod +x manage.sh
-./manage.sh install
+make install
 ```
 
 After either way, restart GNOME Shell so it picks up the extension:
@@ -209,7 +208,7 @@ gnome-extensions enable tare-dock@tare-os
 ```bash
 cd tare-dock
 git pull
-./manage.sh install
+make install
 ```
 
 Log out and back in afterwards so the new version loads.
@@ -249,18 +248,20 @@ journalctl -f -o cat /usr/bin/gnome-shell
 
 ## Development
 
-Everything is done through `manage.sh` from the project folder:
+Everything is done with `make` from the project folder:
 
 | Command | What it does |
 | --- | --- |
-| `./manage.sh install` | Install your local copy into GNOME Shell |
-| `./manage.sh test` | Run the unit tests |
-| `./manage.sh pack` | Run the tests, then build the extension zip |
-| `./manage.sh uninstall` | Remove the local install |
-| `./manage.sh clean` | Remove build files |
-| `./manage.sh help` | Show every option in detail |
+| `make install` | Install your local copy into GNOME Shell |
+| `make test` | Run the unit tests |
+| `make pack` | Run the tests, then build the extension zip in `build/` |
+| `make uninstall` | Remove the local install |
+| `make clean` | Remove build files |
+| `make help` | List these commands |
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
+
+To measure what a change costs in CPU, memory and redraws, see [tools/perf](tools/perf/README.md).
 
 <details>
 <summary><b>Unit tests</b></summary>
@@ -269,26 +270,12 @@ Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main`
 The tests live in `tests/` and run with `gjs`, which comes with GNOME. No GNOME Shell session is needed:
 
 ```bash
-./manage.sh test
+make test
 ```
 
 `pack` runs them first and stops if any test fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
 
 To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`.
-
-</details>
-
-<details>
-<summary><b>Tab completion for manage.sh</b></summary>
-<br>
-
-Add this line to the end of your `~/.zshrc` (or `~/.bashrc`, with `bash` instead of `zsh`), using the real path to the script:
-
-```bash
-eval "$(/path/to/tare-dock/manage.sh completion zsh)"
-```
-
-Open a new terminal, and `./manage.sh ins` + <kbd>Tab</kbd> completes to `./manage.sh install`.
 
 </details>
 <br>

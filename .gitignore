@@ -1,8 +1,5 @@
-# Compiled Schemas & Binary Files
-schemas/gschemas.compiled
-
-# Local Compiled Translations (Source .po files remain tracked)
-locale/
+# Build output (make install, make pack)
+build/
 
 # Compressed Builds & Extension Packages
 *.zip
@@ -28,4 +25,4 @@ __pycache__/
 *.swo
 
 # Performance measurements (tools/perf/measure.sh)
-perf-results/
+tools/perf/results/

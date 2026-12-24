@@ -34,4 +34,4 @@ jobs:
           RELEASE_BRANCH: ${{ github.head_ref }}
         run: .github/scripts/stamp-version.sh "${RELEASE_BRANCH#dev/}"
       - name: Run the tests and pack the extension
-        run: ./manage.sh pack
+        run: make pack

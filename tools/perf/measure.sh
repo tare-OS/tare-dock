@@ -10,7 +10,7 @@
 # headless GNOME Shell with its own D-Bus session, settings, home and runtime
 # folders, so the desktop you are working in is never touched and no log-out is
 # needed. It plays the scenario with injected input, then writes
-#   perf-results/<scenario>/<label>.json
+#   tools/perf/results/<scenario>/<label>.json
 # The label defaults to the short commit hash, plus "-dirty" when the working
 # tree has uncommitted changes.
 #
@@ -27,7 +27,7 @@ set -euo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "${HERE}/../.." && pwd)
-RESULTS_DIR="${PERF_RESULTS_DIR:-${REPO}/perf-results}"
+RESULTS_DIR="${PERF_RESULTS_DIR:-${HERE}/results}"
 MONITOR="1920x1080"
 # Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
 # may ask for more; PERF_MONITORS sets it for any scenario.
@@ -45,7 +45,7 @@ GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # Top-level names that are not part of the running extension.
-NOT_STAGED=(tests docs po media tools perf-results node_modules "*.zip" "*.md" manage.sh LICENSE)
+NOT_STAGED=(tests docs po tools build node_modules "*.zip" "*.md" Makefile LICENSE)
 
 SCENARIOS=(
 	"idle:Nothing happens for ${IDLE_SECONDS} seconds: timer wake-ups, CPU and memory at rest"

@@ -36,17 +36,17 @@ jobs:
           RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: .github/scripts/stamp-version.sh "${RELEASE_BRANCH#dev/}"
       - name: Run the tests and pack the extension
-        run: ./manage.sh pack
+        run: make pack
       - name: Check the packed version
         env:
           RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
-          packed=$(unzip -p tare-dock@tare-os.zip metadata.json | jq -r '."version-name"')
+          packed=$(unzip -p build/tare-dock@tare-os.zip metadata.json | jq -r '."version-name"')
           [[ "v$packed" == "${RELEASE_BRANCH#dev/}" ]]
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: extension
-          path: tare-dock@tare-os.zip
+          path: build/tare-dock@tare-os.zip
           if-no-files-found: error
 
   release:

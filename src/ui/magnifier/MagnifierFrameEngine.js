@@ -30,7 +30,7 @@ import { resetMagnification } from './MagnifierReset.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
 import { isDynamicPanelLayout, isFullBarLayout } from '../../core/LayoutMode.js';
-import { setEdgePivot, counterScaleIndicator, setCrispIconHiRes } from '../dock/DockButtonBase.js';
+import { setEdgePivot, counterScaleIndicator, setActorTranslation, setCrispIconHiRes } from '../dock/DockButtonBase.js';
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
 import { getDockButtons, getFixedSlots, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
 import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
@@ -102,15 +102,14 @@ function getLateralLimits(dockActor, isVertical) {
     return { start, end };
 }
 
-function getIconRowShift(dockActor, btns, isVertical, origin, centers, sizeScales) {
+function getIconRowShift(dockActor, sizes, isVertical, origin, centers, sizeScales) {
     const { start, end } = getLateralLimits(dockActor, isVertical);
     const dockScale = (isVertical ? dockActor.scale_y : dockActor.scale_x) || 1.0;
 
     let minEdge = Infinity;
     let maxEdge = -Infinity;
-    for (let i = 0; i < btns.length; i++) {
-        const b = btns[i];
-        const size = ((isVertical ? b.height : b.width) || 48) * sizeScales[i] * dockScale;
+    for (let i = 0; i < sizes.length; i++) {
+        const size = (sizes[i] || 48) * sizeScales[i] * dockScale;
         const center = origin + centers[i] * dockScale;
         minEdge = Math.min(minEdge, center - size / 2);
         maxEdge = Math.max(maxEdge, center + size / 2);
@@ -245,7 +244,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         }
     }
 
-    const btns = getDockButtons(dockActor);
+    const traits = [];
+    const btns = getDockButtons(dockActor, traits);
     const n = btns.length;
     if (!n || btns[0].width === 0) return;
     if (n > 1 && btns[0].x === btns[n - 1].x && btns[0].y === btns[n - 1].y) return;
@@ -345,17 +345,18 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
     clusterEnvelope = clusterEnvelope * clusterEnvelope * (3.0 - 2.0 * clusterEnvelope);
 
     // Asked once per button and frame; the loops below need them several times.
-    const styleClasses = new Array(n);
+    // getDockButtons() has already checked that every button is alive.
     const staticItems = new Array(n);
+    const sizes = new Array(n);
     for (let i = 0; i < n; i++) {
         const b = btns[i];
-        styleClasses[i] = (b.get_style_class_name ? b.get_style_class_name() : b.style_class) || '';
-        staticItems[i] = isStaticItem(b, styleClasses[i]);
+        staticItems[i] = isStaticItem(b, traits[i]);
+        sizes[i] = isVertical ? b.height : b.width;
     }
 
     const pointerAxis = isVertical ? cy : cx;
     const pointerOnClock = btns.some((b, i) => {
-        if (!styleClasses[i].includes('clock-module') || !isActorAlive(b) || !b.visible) return false;
+        if (!traits[i].isClock || !b.visible) return false;
         const [spanStart, spanEnd] = axisSpan(b, isVertical);
         return pointerAxis >= spanStart && pointerAxis <= spanEnd;
     });
@@ -444,11 +445,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     orderedCenters[0] = orderedSlots[0];
     for (let orderIndex = 1; orderIndex < n; orderIndex++) {
-        const prevBtn = btns[orderToBtn[orderIndex - 1]];
-        const currBtn = btns[orderToBtn[orderIndex]];
-
-        const prevW = isVertical ? prevBtn.height : prevBtn.width;
-        const currW = isVertical ? currBtn.height : currBtn.width;
+        const prevW = sizes[orderToBtn[orderIndex - 1]];
+        const currW = sizes[orderToBtn[orderIndex]];
         const prevScale = widthPushEnabled ? orderedScales[orderIndex - 1] : 1.0;
         const currScale = widthPushEnabled ? orderedScales[orderIndex] : 1.0;
 
@@ -605,15 +603,14 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         let origMax = -Infinity;
 
         for (let i = 0; i < n; i++) {
-            const btnStyleClass = styleClasses[i];
-            if (btns[i]._isMusicPill || btnStyleClass.includes('clock-module') || btnStyleClass.includes('dock-drag-handle') || btnStyleClass.includes('dhruva-music-pill')) continue;
+            if (btns[i]._isMusicPill || traits[i].isUnbounded) continue;
             const c = scaledCenters[i] + zoomOffset;
-            const half = (isVertical ? btns[i].height : btns[i].width) * scales[i] / 2;
+            const half = sizes[i] * scales[i] / 2;
             if (c - half < minVis) minVis = c - half;
             if (c + half > maxVis) maxVis = c + half;
 
             const origC = centersByBtn[i];
-            const origHalf = (isVertical ? btns[i].height : btns[i].width) / 2;
+            const origHalf = sizes[i] / 2;
             if (origC - origHalf < origMin) origMin = origC - origHalf;
             if (origC + origHalf > origMax) origMax = origC + origHalf;
         }
@@ -648,7 +645,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
                 isVertical ? topExp : leftExp, isVertical ? botExp : rightExp);
         } else {
             const targetCenters = scaledCenters.map(center => center + zoomOffset);
-            clusterBoundaryShift = getIconRowShift(dockActor, btns, isVertical, origin, targetCenters, isVertical ? scalesY : scales);
+            clusterBoundaryShift = getIconRowShift(dockActor, sizes, isVertical, origin, targetCenters, isVertical ? scalesY : scales);
         }
     }
 
@@ -659,7 +656,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     for (let i = 0; i < n; i++) {
         const b = btns[i];
-        if (b._isPanelBox || styleClasses[i].includes('dhruva-hybrid-panel-box')) {
+        if (b._isPanelBox || traits[i].isPanelBox) {
             b.scale_x = 1.0;
             b.scale_y = 1.0;
             b[lateralAxis] = 0;
@@ -753,7 +750,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
             const boxKids = appBox.get_children();
             for (let k = 0; k < boxKids.length; k++) {
                 const c = boxKids[k];
-                if (c._isHoverBg || !isActorAlive(c)) continue;
+                if (c._isHoverBg) continue;
 
                 if (c._isIndicator) {
                     c.remove_transition('scale-x');
@@ -773,10 +770,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
                 } else {
                     c.remove_transition('translation-x');
                     c.remove_transition('translation-y');
-                    if (zoomEnabled) {
-                        c.translation_x = c._baseTx || 0;
-                        c.translation_y = c._baseTy || 0;
-                    }
+                    if (zoomEnabled) setActorTranslation(c, c._baseTx || 0, c._baseTy || 0);
                 }
             }
         }
@@ -872,9 +866,13 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     let closestIndex = -1;
     let minDiff = Infinity;
+    let tbx = 0;
+    let tby = 0;
+    let tbw = 0;
+    let tbh = 0;
     for (let i = 0; i < n; i++) {
         const btn = btns[i];
-        if (!isActorAlive(btn) || !btn.visible) continue;
+        if (!btn.visible) continue;
         const bPos = btn.get_transformed_position();
         const bSz = btn.get_transformed_size();
         const bx = bPos[0];
@@ -889,14 +887,15 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         if (diff < minDiff) {
             minDiff = diff;
             closestIndex = i;
+            tbx = bx;
+            tby = by;
+            tbw = bw;
+            tbh = bh;
         }
     }
 
     let isHovering = false;
     if (closestIndex !== -1) {
-        const targetBtn = btns[closestIndex];
-        const [tbx, tby] = targetBtn.get_transformed_position();
-        const [tbw, tbh] = targetBtn.get_transformed_size();
         const reach = (isVertical ? tbh : tbw) / 2 + HOVER_EDGE_PX;
 
         let isOverIcon;

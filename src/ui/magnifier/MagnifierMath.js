@@ -24,7 +24,34 @@ import { isDynamicPanelLayout, isPanelOrFullWidth } from '../../core/LayoutMode.
 
 const CORRIDOR_BOX_PAD = 15;
 const CORRIDOR_CLUSTER_PAD = 4;
+const BUTTON_STYLE_CLASSES = ['dock-app-button', 'dock-module', 'trash-module', 'clock-module', 'dock-separator', 'dhruva-music-pill'];
 const STATIC_STYLE_CLASSES = ['dock-separator', 'clock-module', 'dock-drag-handle', 'dhruva-music-pill'];
+const UNBOUNDED_STYLE_CLASSES = ['clock-module', 'dock-drag-handle', 'dhruva-music-pill'];
+
+// The dock's children share a few style class strings, so each string is searched once.
+const styleTraits = new Map();
+
+export function getStyleTraits(styleClass) {
+    const key = styleClass || '';
+    let traits = styleTraits.get(key);
+    if (!traits) {
+        const matches = names => names.some(name => key.includes(name));
+        traits = {
+            isButton: matches(BUTTON_STYLE_CLASSES),
+            isStatic: matches(STATIC_STYLE_CLASSES),
+            isClock: key.includes('clock-module'),
+            isPanelBox: key.includes('dhruva-hybrid-panel-box'),
+            // Items that the background does not have to grow around while icons zoom.
+            isUnbounded: matches(UNBOUNDED_STYLE_CLASSES),
+        };
+        styleTraits.set(key, traits);
+    }
+    return traits;
+}
+
+function readStyleClass(actor) {
+    return actor.get_style_class_name ? actor.get_style_class_name() : actor.style_class;
+}
 
 // Size to load an icon's zoomed copy at: twice its largest on-screen size, because a copy loaded
 // at just the on-screen size looks soft while it zooms. GNOME Shell keeps every copy for the whole
@@ -40,50 +67,42 @@ export function easeOutCirc(t) {
     return Math.sqrt(1 - Math.pow(t - 1, 2));
 }
 
-export function getDockButtons(dockActor) {
+// Given an array, traitsOut receives the style traits of each returned button.
+export function getDockButtons(dockActor, traitsOut = null) {
     if (!isActorAlive(dockActor)) return [];
 
     const box = dockActor.boxActor || dockActor;
     if (!isActorAlive(box)) return [];
 
     const buttons = [];
+    const add = (actor, traits) => {
+        buttons.push(actor);
+        if (traitsOut) traitsOut.push(traits);
+    };
 
     box.get_children().forEach(c => {
         if (!isActorAlive(c) || !c.visible) return;
-        const sClass = c.get_style_class_name ? c.get_style_class_name() : (c.style_class || '');
-        if (
-            sClass.includes('dock-app-button') ||
-            sClass.includes('dock-module') ||
-            sClass.includes('trash-module') ||
-            sClass.includes('clock-module') ||
-            sClass.includes('dock-separator') ||
-            sClass.includes('dhruva-music-pill') ||
-            c._isFolder || c._isGridBtn || c._isMusicPill || c._delegate
-        ) {
-            buttons.push(c);
-        }
+        const traits = getStyleTraits(readStyleClass(c));
+        if (traits.isButton || c._isFolder || c._isGridBtn || c._isMusicPill || c._delegate) add(c, traits);
     });
 
     if (Settings.hybridPanelMode) return buttons;
 
     if (dockActor.extractedClock && isActorAlive(dockActor.extractedClock) && dockActor.extractedClock.get_parent() === dockActor) {
-        buttons.push(dockActor.extractedClock);
+        add(dockActor.extractedClock, getStyleTraits(readStyleClass(dockActor.extractedClock)));
     }
     if (dockActor.extractedDesktop && isActorAlive(dockActor.extractedDesktop) && dockActor.extractedDesktop.get_parent() === dockActor) {
-        buttons.push(dockActor.extractedDesktop);
+        add(dockActor.extractedDesktop, getStyleTraits(readStyleClass(dockActor.extractedDesktop)));
     }
 
     return buttons;
 }
 
-// styleClass is for a caller that already has the actor's style class.
-export function isStaticItem(actor, styleClass = null) {
+// traits is for a caller that already has the actor's style traits.
+export function isStaticItem(actor, traits = null) {
     if (actor._isOverflowBtn) return false;
     if (actor._isStatic) return true;
-    const sClass = styleClass !== null
-        ? styleClass
-        : (actor.get_style_class_name ? (actor.get_style_class_name() || '') : (actor.style_class || ''));
-    return STATIC_STYLE_CLASSES.some(name => sClass.includes(name));
+    return (traits || getStyleTraits(readStyleClass(actor))).isStatic;
 }
 
 export function axisSpan(actor, isVertical) {

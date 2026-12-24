@@ -24,6 +24,8 @@ import {
     easeOutCirc,
     axisSpan,
     isStaticItem,
+    getDockButtons,
+    getStyleTraits,
     getFixedSlots,
     getPanelSideActors,
     isPointerInIconCorridor,
@@ -71,10 +73,39 @@ test('isStaticItem: separators, clocks and pills do not magnify', () => {
     assertTrue(isStaticItem(new FakeActor({ _isStatic: true })));
 });
 
-test('isStaticItem: a style class handed in is used instead of asking the actor again', () => {
-    assertTrue(isStaticItem(new FakeActor({ styleClass: 'dock-app-button' }), 'dock-separator'));
-    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-separator' }), ''));
-    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-app-button', _isOverflowBtn: true }), 'dock-separator'));
+test('isStaticItem: traits handed in are used instead of asking the actor again', () => {
+    assertTrue(isStaticItem(new FakeActor({ styleClass: 'dock-app-button' }), getStyleTraits('dock-separator')));
+    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-separator' }), getStyleTraits('')));
+    assertFalse(isStaticItem(new FakeActor({ styleClass: 'dock-app-button', _isOverflowBtn: true }), getStyleTraits('dock-separator')));
+});
+
+test('getStyleTraits: reads what each kind of dock item is from its style class', () => {
+    assertDeepEqual(getStyleTraits('dock-app-button'), { isButton: true, isStatic: false, isClock: false, isPanelBox: false, isUnbounded: false });
+    assertDeepEqual(getStyleTraits('dock-separator'), { isButton: true, isStatic: true, isClock: false, isPanelBox: false, isUnbounded: false });
+    assertDeepEqual(getStyleTraits('extra clock-module'), { isButton: true, isStatic: true, isClock: true, isPanelBox: false, isUnbounded: true });
+    assertDeepEqual(getStyleTraits('dock-drag-handle'), { isButton: false, isStatic: true, isClock: false, isPanelBox: false, isUnbounded: true });
+    assertDeepEqual(getStyleTraits('dhruva-music-pill'), { isButton: true, isStatic: true, isClock: false, isPanelBox: false, isUnbounded: true });
+    assertDeepEqual(getStyleTraits('dhruva-hybrid-panel-box'), { isButton: false, isStatic: false, isClock: false, isPanelBox: true, isUnbounded: false });
+});
+
+test('getStyleTraits: an actor without a style class has none of them', () => {
+    const none = { isButton: false, isStatic: false, isClock: false, isPanelBox: false, isUnbounded: false };
+    assertDeepEqual(getStyleTraits(null), none);
+    assertDeepEqual(getStyleTraits(''), none);
+});
+
+test('getDockButtons: hands out the traits of the buttons it returns, in the same order', () => {
+    withSettings({}, () => {
+        const app = new FakeActor({ styleClass: 'dock-app-button' });
+        const spacer = new FakeActor({ styleClass: 'spacer' });
+        const separator = new FakeActor({ styleClass: 'dock-separator' });
+        const dock = new FakeActor({});
+        dock.boxActor = new FakeActor({ children: [app, spacer, separator] });
+
+        const traits = [];
+        assertDeepEqual(getDockButtons(dock, traits).map(b => b.get_style_class_name()), ['dock-app-button', 'dock-separator']);
+        assertDeepEqual(traits.map(t => t.isStatic), [false, true]);
+    });
 });
 
 test('isStaticItem: app buttons and the overflow button do magnify', () => {

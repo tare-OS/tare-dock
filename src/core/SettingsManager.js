@@ -179,6 +179,7 @@ const KEYS = {
     blurHighlightAngle: [DOUBLE, 'blur-highlight-angle'],
     blurTintColor: [STRING, 'blur-tint-color'],
     blurTintOpacity: [DOUBLE, 'blur-tint-opacity'],
+    blurMenuBackground: [DOUBLE, 'blur-menu-background'],
 };
 
 // Values are remembered after the first read: the getters are called many times

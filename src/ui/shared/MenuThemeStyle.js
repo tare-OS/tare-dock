@@ -22,6 +22,7 @@ import cairo from 'gi://cairo';
 import { hexToRgba } from '../../core/Utils.js';
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from './MenuShape.js';
+import { menuGlassFill } from './MenuGlass.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 
@@ -64,7 +65,7 @@ export function applyMenuThemeStyle(menu, panel) {
     let bgRgba = 'rgba(24, 24, 28, 0.90)';
 
     if (isBlurEnabled) {
-        bgRgba = 'rgba(0, 0, 0, 0)';
+        bgRgba = menuGlassFill();
     } else {
         const resolved = resolveTooltipColors(menu.dockUI, themeId);
         const css = (resolved && resolved.css) ? resolved.css : '';

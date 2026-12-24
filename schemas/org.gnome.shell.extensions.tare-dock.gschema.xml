@@ -901,6 +901,13 @@
       <summary>Tint color blend opacity</summary>
     </key>
 
+    <key name="blur-menu-background" type="d">
+      <default>0.75</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Menu background strength over the blur</summary>
+      <description>How strong the dark layer is that the start menu, right-click menus and popups draw over their blurred background when blur is on. 0 is bare glass, 1 hides what is behind the menu.</description>
+    </key>
+
     <key name="blur-mode" type="s">
       <default>'dynamic'</default>
       <summary>Blur Mode (dynamic or static)</summary>

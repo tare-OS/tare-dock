@@ -287,13 +287,18 @@ export class StartMenu {
     _applyTheme() {
         const colors = resolvePopupBubbleColors(this._dockUI);
         const strokeWidth = Math.max(1, colors.strokeWidth);
-        const background = this._dockUI.settings.get_boolean('blur-enabled') ? '' : `background-color: ${colors.fill};`;
-        this._box.set_style(`${background} border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
+        // With blur on, the fill is the dark layer over the glass. The menu draws it once; the search
+        // box inside must not add a second one, and the folder and right-click popups, which have no
+        // glass of their own, keep the solid colour the stylesheet gives them.
+        const isGlass = this._dockUI.settings.get_boolean('blur-enabled');
+        const entryFill = isGlass ? 'transparent' : colors.fill;
+        const popupFill = isGlass ? '' : `background-color: ${colors.fill};`;
+        this._box.set_style(`background-color: ${colors.fill}; border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
             `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
-        this._entry.set_style(`background-color: ${colors.fill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
+        this._entry.set_style(`background-color: ${entryFill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
-        this._folderBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
-        this._contextBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke};`);
+        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
+        this._contextBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke};`);
     }
 
     _syncBlur() {

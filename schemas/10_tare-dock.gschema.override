@@ -1,7 +1,8 @@
 # Tare Dock defaults: the look a fresh install starts with.
 #
-# The schema file next to this one stays as upstream wrote it, so merges from upstream
-# do not conflict here. The preset settings below must match the 'tare' preset in
+# The schema file next to this one keeps upstream's keys and defaults as upstream wrote them,
+# so merges from upstream do not conflict here; it only gains keys for settings this dock
+# adds (blur-menu-background). The preset settings below must match the 'tare' preset in
 # src/prefs/PresetData.js; tests/Presets.test.js checks that.
 
 [org.gnome.shell.extensions.tare-dock]

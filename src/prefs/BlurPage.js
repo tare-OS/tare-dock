@@ -56,6 +56,7 @@ const LOOKS = () => [
 ];
 
 const MATERIAL_KEYS = ['blur-tint-color', 'blur-intensity', 'blur-vibrancy', 'blur-brightness', 'blur-tint-opacity'];
+const MENU_KEYS = ['blur-menu-background'];
 const LIGHT_KEYS = ['blur-border-glow', 'blur-highlight-angle'];
 
 function presetPath(key) {
@@ -483,6 +484,13 @@ export function buildBlurPage(window, settings) {
     addSliderRow(materialGroup, settings, 'blur-brightness', _('Brightness'), _('Darker glass on the left, lighter on the right'),
         { lower: 0, upper: 1, step: 0.01 }, fmt.fraction);
     showWhen(materialGroup, settings, ['blur-enabled'], isBlurOn);
+
+    const menuGroup = addGroup(page, _('Menus'), _('The start menu, right-click menus and popups'));
+    addGroupReset(menuGroup, settings, MENU_KEYS);
+    addSliderRow(menuGroup, settings, 'blur-menu-background', _('Menu Background'),
+        _('Glass on the left, solid dark on the right'),
+        { lower: 0, upper: 1, step: 0.05 }, fmt.fraction);
+    showWhen(menuGroup, settings, ['blur-enabled'], isBlurOn);
 
     const lightGroup = addGroup(page, _('Edge Light'), _('A thin highlight along the rim of the glass'));
     addGroupReset(lightGroup, settings, LIGHT_KEYS);

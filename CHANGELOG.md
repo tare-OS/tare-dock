@@ -1,3 +1,42 @@
+## [1.0.0] - Unreleased
+
+The first release of Tare Dock, a fork of Dhruva by NarkAgni with its performance and look adapted to fit tare-OS. It starts from Dhruva 5.2.2 plus the changes made there up to 25-11-2026. Version numbers start again at 1.0.0, and the entries from 5.2.2 down are Dhruva's.
+
+### New
+* **Tare Preset:** A new install starts with the tare-OS look: a blurred Dynamic Panel with a gentle hover zoom, window previews with Peek, and the Music Pill. The other presets are still there.
+* **Its Own Extension:** Tare Dock has its own extension ID and settings, so your Dhruva settings are neither changed nor carried over.
+* **Menu Background:** With blur on, menus could be hard to read over a bright window. A new slider on the Blur page sets how dark the layer behind their text is.
+* **More in the Right-Click Menus:** Drives can be ejected, unmounted or formatted. Drives, folders and the Recycle Bin have Properties, and the Recycle Bin has a shortcut to its settings.
+* **File Search Settings:** Four new Start Menu settings turn file search on or off, choose when your files are listed, and decide whether to include other drives and read file types.
+
+### Improved
+* **Lighter Hover Zoom:** Each step of the zoom does much less work, with the same motion.
+* **Lighter Notifications:** A notification now changes only its badge instead of rebuilding every icon. It also no longer interrupts the preview of the icon you are pointing at.
+* **Quieter When Idle:** The clock updates once a minute instead of checking every second, and the Music Pill sleeps until the next lyric line or progress step. Long titles and lyrics stop scrolling while the dock is hidden.
+* **Lighter Window Handling:** The dock does less work when windows open, close or move, and when auto-hide decides whether to show it.
+* **Several Monitors:** Docks now share one music service, lyrics, album art downloads and file list instead of each having their own.
+* **Start Menu File Search:** Your home folder is listed when you first search, not at every login.
+* **Large Window Preview:** The large preview now appears where the window is, at its real size, so switching to it no longer looks like a resize. The setting for its size is gone.
+
+### Fixed
+* **Soft Icons While Zooming:** App icons, module icons and the App Grid button stay sharp while they zoom.
+* **Window Previews:** The background of a closing preview no longer blinks. A window no longer keeps drawing in the background after its large preview has closed.
+* **Super + 1–9:** The shortcuts now work in every session. GNOME's own shortcuts on the same keys sometimes took them over.
+* **Opening Folders:** Opening a folder, a drive or the Recycle Bin from the dock no longer freezes the desktop while a slow disk or network drive answers.
+* **Minimize and Close Animations:** Windows no longer lose their close or maximize animation after you click their dock icon.
+* **Dock Background Jumping:** In panel mode, the background no longer jumps while it settles after a hover. Based on Dhruva #138 by Alejandro Aguilar.
+* **Empty Trash:** The Recycle Bin's right-click menu shows Empty Trash again. From Dhruva #140 by Alejandro Aguilar.
+* **Duplicate Drives:** A drive that the system reports twice now shows one icon.
+* **Folder Images:** Choosing your own image for an app folder now works.
+* **Album Art:** YouTube videos no longer all show the same cover, and a cover that fails to load is not requested again and again.
+* **Music Volume:** Scrolling on the Music Pill changes the volume correctly in players like Firefox.
+* **Lyrics Timing:** Moving the lyrics on one dock now moves them on every dock.
+* **Settings Window:** The right side of the window is no longer cut off.
+
+### From Dhruva Since 5.2.2
+* **New:** live thumbnails for minimized windows, tray icons shown directly on the panel, a switch for Super + 1–9, and launching an app on the discrete graphics card.
+* **Fixed:** a hidden dock no longer appears too early at an edge shared by two monitors, blur follows the dock while it hides, and screen recording controls show in panel mode.
+
 ## [5.2.2] - 09-11-2026
 
 ### New

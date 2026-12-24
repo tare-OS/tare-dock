@@ -1,43 +1,34 @@
 <div align="center">
 
-<img src="media/hero.svg" alt="Dhruva, a clean and customizable dock for GNOME Shell" width="100%">
+<h1>Tare Dock</h1>
 
-<br>
+<p>A dock for GNOME Shell, made to fit tare-OS.<br>
+A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a href="https://github.com/narkagni">NarkAgni</a>, with its performance and look adapted.</p>
 
-<a href="https://extensions.gnome.org/extension/9495/dhruva/"><img src="https://img.shields.io/badge/GNOME_Shell-45_to_51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 45 to 51"></a>
-<a href="https://github.com/narkagni/dhruva/releases"><img src="https://img.shields.io/github/v/release/narkagni/dhruva?style=flat-square" alt="Latest release"></a>
-<a href="https://extensions.gnome.org/extension/9495/dhruva/"><img src="https://img.shields.io/badge/dynamic/json?style=flat-square&color=orange&label=Downloads&query=%24.downloads&url=https%3A%2F%2Fextensions.gnome.org%2Fextension-query%2F%3Fsearch%3Ddhruva" alt="Downloads"></a>
+<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-45_to_51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 45 to 51"></a>
+<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/github/v/release/tare-OS/tare-dock?style=flat-square" alt="Latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square" alt="GPL-3.0 license"></a>
 
 <p>
-<a href="https://extensions.gnome.org/extension/9495/dhruva/"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#what-is-different-from-dhruva"><b>What is different</b></a> &nbsp;·&nbsp;
 <a href="#gallery"><b>Gallery</b></a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/narkagni/dhruva/issues"><b>Report an issue</b></a> &nbsp;·&nbsp;
-<a href="#support-dhruva"><b>Support</b></a>
+<a href="#credits"><b>Credits</b></a>
 </p>
 
 </div>
 
-Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as a floating dock, stretch it edge to edge, or turn it into a full panel that holds your workspaces, tray, Quick Settings and clock, all in one bar.
+Tare Dock can be a floating dock, stretch edge to edge, or become a full panel that holds your workspaces, tray, Quick Settings and clock, all in one bar.
 
-<h2 align="center">Featured on</h2>
+## What is different from Dhruva
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://www.omgubuntu.co.uk/2026/11/dhruva-dock-gnome-extension-blingy">
-        <img src="media/featured-omgubuntu.png" alt="Featured on OMG! Ubuntu! — Read the article" width="100%">
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://www.youtube.com/watch?v=EOmLGyFPSmU">
-        <img src="media/featured-itsfoss.png" alt="Featured on It's FOSS — Watch the video on YouTube" width="100%">
-      </a>
-    </td>
-  </tr>
-</table>
+Most of what this dock can do was built for Dhruva. Tare Dock keeps those features and changes two things to fit tare-OS:
 
+- **Look:** a new install starts with the Tare preset: a blurred Dynamic Panel with a gentle hover zoom, window previews and the Music Pill. Icons stay sharp while they zoom, and a Menu Background slider keeps menus readable when blur is on. Dhruva's other presets are still there.
+- **Performance:** the dock does less work while icons zoom, when windows open and close, and when notifications arrive. It wakes up less often when nothing is happening, and docks on several monitors share their music and file search work.
+
+Tare Dock has its own extension ID and settings, so your Dhruva settings are neither changed nor carried over. The <a href="CHANGELOG.md">changelog</a> lists every notable change.
 <br>
 
 ## Features
@@ -72,7 +63,7 @@ Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as
 <summary><b>Start Menu</b></summary>
 <br>
 
-- In Panel and Dynamic Panel mode, the App Grid button opens Dhruva's own start menu. Turn it off to get GNOME's app grid back.
+- In Panel and Dynamic Panel mode, the App Grid button opens Tare Dock's own start menu. Turn it off to get GNOME's app grid back.
 - Pinned apps and folders, with pages when you pin more than 12. Drag to rearrange, and hold <kbd>Ctrl</kbd> while dropping one app on another to make a folder.
 - Recent apps, and the files you worked on last with real previews of photos and code.
 - Search apps, files and Settings panels, plus results from GNOME apps like Characters, Calendar and Contacts.
@@ -120,7 +111,7 @@ Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as
 - Works with any player that supports media controls: Spotify, Rhythmbox, VLC, or a browser playing YouTube. It switches to whichever player starts playing.
 - Synced lyrics on the pill, fetched from <a href="https://lrclib.net">LRCLIB</a>, with a switch to turn them off.
 - Full lyrics in the player popup: the current line stays in the middle, and clicking a line jumps to that part of the song.
-- Lyrics running early or late? Shift them by half a second at a time, and Dhruva remembers it for that song.
+- Lyrics running early or late? Shift them by half a second at a time, and Tare Dock remembers it for that song.
 - A player popup with a seek bar, shuffle and repeat, coloured from the album art.
 - Choose what a click, middle click, right click or double click does.
 
@@ -164,57 +155,30 @@ Dhruva is a dock for GNOME Shell that you can shape the way you like. Keep it as
 <summary><b>Settings</b></summary>
 <br>
 
-- Presets set up a whole style in one click: Fresh Start, GNOME Classic+, macOS Dock, Windows 11 Taskbar, Classic Taskbar, Floating Island, Ubuntu Dock, Minimal and Showcase. Your pinned apps and folders stay as they are.
+- Presets set up a whole style in one click: Tare (the default), Fresh Start, GNOME Classic+, macOS Dock, Windows 11 Taskbar, Classic Taskbar, Floating Island, Ubuntu Dock, Minimal and Showcase. Your pinned apps and folders stay as they are.
 - Search any setting from the top of the preferences window.
 - Import and export your setup as a profile.
 - Settings you never changed keep working the same way after an update.
 
 </details>
-
-<br>
-
-## Gallery
-
-<details open>
-<summary><b>The dock</b></summary>
-<br>
-<img src="media/dock.png" alt="Dhruva dock" width="100%">
-</details>
-
-<details>
-<summary><b>Hover zoom and minimize effects</b></summary>
-<br>
-<table>
-<tr>
-<td width="50%" align="center"><video src="https://github.com/user-attachments/assets/5c9d7773-230f-4ff6-a129-2656d7f2421d" controls width="800"></video><br><sub>Hover zoom</sub></td>
-<td width="50%" align="center"><video src="https://github.com/user-attachments/assets/878602a3-e1d8-45a8-86a5-9d7dd5d33b0b" controls width="800"></video><br><sub>Genie</sub></td>
-</tr>
-</table>
-</details>
-
-<details>
-<summary><b>Window previews and folders</b></summary>
-<br>
-<table>
-<tr>
-<td width="50%" align="center"><video src="https://github.com/user-attachments/assets/d0b40aaa-910a-452a-918d-431f92ed0f37" controls width="800"></video><br><sub>Peek</sub></td>
-<td width="50%" align="center"><img src="media/folder.png" alt="App folder" width="100%"><br><sub>App folders</sub></td>
-</tr>
-</table>
-</details>
-
 <br>
 
 ## Installation
 
-### From extensions.gnome.org (recommended)
+Tare Dock is not on extensions.gnome.org. The Dhruva page there installs the original dock, not this one.
 
-1. Open <a href="https://extensions.gnome.org/extension/9495/dhruva/"><b>Dhruva on extensions.gnome.org</b></a>.
-2. Turn the switch on and confirm the install.
+### From a release (recommended)
 
-### Manual install
+1. Download `tare-dock@tare-os.zip` from the <a href="https://github.com/tare-OS/tare-dock/releases"><b>latest release</b></a>.
+2. Install it from the folder you saved it in:
 
-Use this to try the latest code from GitHub before it reaches extensions.gnome.org.
+```bash
+gnome-extensions install --force tare-dock@tare-os.zip
+```
+
+### From the source code
+
+Use this to try the latest code before it is released.
 
 ```bash
 git clone https://github.com/tare-OS/tare-dock.git
@@ -223,7 +187,7 @@ chmod +x manage.sh
 ./manage.sh install
 ```
 
-Then restart GNOME Shell so it picks up the extension:
+After either way, restart GNOME Shell so it picks up the extension:
 
 - **Wayland:** log out and log back in.
 - **X11** (older GNOME versions only): press <kbd>Alt</kbd> + <kbd>F2</kbd>, type `r` and press <kbd>Enter</kbd>.
@@ -235,7 +199,7 @@ gnome-extensions enable tare-dock@tare-os
 ```
 
 <details>
-<summary><b>Update a manual install</b></summary>
+<summary><b>Update an install from the source code</b></summary>
 <br>
 
 ```bash
@@ -256,7 +220,7 @@ Log out and back in afterwards so the new version loads.
 gnome-extensions uninstall tare-dock@tare-os
 ```
 
-To also remove all of Dhruva's settings:
+To also remove all of Tare Dock's settings:
 
 ```bash
 dconf reset -f /org/gnome/shell/extensions/tare-dock/
@@ -268,7 +232,7 @@ dconf reset -f /org/gnome/shell/extensions/tare-dock/
 <summary><b>Something not working?</b></summary>
 <br>
 
-- Turn off other dock extensions, like Ubuntu Dock or Dash to Dock. Two docks fight over the same space.
+- Turn off other dock extensions, like Dhruva, Ubuntu Dock or Dash to Dock. Two docks fight over the same space.
 - Extensions that change the top bar clock or date can show a second clock in Panel mode.
 - When you report an issue, include your GNOME Shell version (`gnome-shell --version`) and the log from the moment it happened:
 
@@ -288,7 +252,7 @@ Everything is done through `manage.sh` from the project folder:
 | --- | --- |
 | `./manage.sh install` | Install your local copy into GNOME Shell |
 | `./manage.sh test` | Run the unit tests |
-| `./manage.sh pack` | Run the tests, then build the zip for extensions.gnome.org |
+| `./manage.sh pack` | Run the tests, then build the extension zip |
 | `./manage.sh release` | Pack, commit, tag and publish a GitHub release |
 | `./manage.sh uninstall` | Remove the local install |
 | `./manage.sh clean` | Remove build files |
@@ -317,7 +281,7 @@ To add a test, create a `tests/Something.test.js` file and import it in `tests/r
 Add this line to the end of your `~/.zshrc` (or `~/.bashrc`, with `bash` instead of `zsh`), using the real path to the script:
 
 ```bash
-eval "$(/path/to/dhruva/manage.sh completion zsh)"
+eval "$(/path/to/tare-dock/manage.sh completion zsh)"
 ```
 
 Open a new terminal, and `./manage.sh re` + <kbd>Tab</kbd> completes to `./manage.sh release`.
@@ -326,17 +290,14 @@ Open a new terminal, and `./manage.sh re` + <kbd>Tab</kbd> completes to `./manag
 
 <br>
 
-## Support Dhruva
+## Credits
 
-Dhruva is free and open source, and it's built and looked after by one person in their spare time. If it has made your desktop a nicer place, you can help keep it going:
+Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors. If you like this dock, star Dhruva or rate it on <a href="https://extensions.gnome.org/extension/9495/dhruva/">extensions.gnome.org</a>.
 
-- Star the repository so more people find it.
-- Rate Dhruva on extensions.gnome.org.
-- <a href="https://github.com/narkagni/dhruva/issues">Report bugs</a> with clear steps, or suggest features.
-- Share a screenshot of your setup.
+Tare Dock is maintained separately, so please don't report its problems to Dhruva unless they also happen there.
 
 <br>
 
 <div align="center">
-<sub>Made by <a href="https://github.com/narkagni">NarkAgni</a> · Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
+<sub>Based on <a href="https://github.com/narkagni/dhruva">Dhruva</a> by NarkAgni · Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
 </div>

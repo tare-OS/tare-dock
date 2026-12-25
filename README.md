@@ -22,6 +22,10 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 
 </div>
 
+> **Tare Dock is an unofficial fork of Dhruva, maintained on its own.** NarkAgni and Dhruva's contributors did not make it and do not support it. Please report problems with it <a href="https://github.com/tare-OS/tare-dock/issues">here</a>, not to Dhruva.
+>
+> The changes in Tare Dock were developed with the help of generative AI. See <a href="#use-of-ai">Use of AI</a>.
+
 Tare Dock can be a floating dock, stretch edge to edge, or become a full panel that holds your workspaces, tray, Quick Settings and clock, all in one bar.
 
 ## What is different from Dhruva
@@ -171,6 +175,16 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 
 Tare Dock is not on extensions.gnome.org. The Dhruva page there installs the original dock, not this one.
 
+### Before you install
+
+Please read and understand what Tare Dock changes before you install it. The changes were written with generative AI and have been tested on few machines. Tare Dock runs inside GNOME Shell, the program that draws your desktop, so a fault in it can disturb your whole session.
+
+The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> lists what changed in each version, and the <a href="https://github.com/tare-OS/tare-dock/commits/main">commits</a> say what each change does and why. If the desktop misbehaves after you turn Tare Dock on, turn it off from a terminal:
+
+```bash
+gnome-extensions disable tare-dock@tare-os
+```
+
 ### From a release (recommended)
 
 1. Download `tare-dock@tare-os.zip` from the <a href="https://github.com/tare-OS/tare-dock/releases"><b>latest release</b></a>.
@@ -246,6 +260,34 @@ journalctl -f -o cat /usr/bin/gnome-shell
 </details>
 <br>
 
+## Reporting problems
+
+Please report problems with Tare Dock, and ask about it, in its <a href="https://github.com/tare-OS/tare-dock/issues">issue tracker</a>. Please don't take them to <a href="https://github.com/narkagni/dhruva">Dhruva</a>: its authors have nothing to do with Tare Dock.
+
+Say which GNOME Shell you have (`gnome-shell --version`), which mode the dock is in and which other extensions are on. The shell's log helps. Run this after the problem happened:
+
+```bash
+journalctl -b -o cat /usr/bin/gnome-shell
+```
+
+### Security problems
+
+Please don't report a security problem in a public issue. Use GitHub's <a href="https://github.com/tare-OS/tare-dock/security/advisories/new">private vulnerability reporting</a>, so that only the maintainer sees the report until a fixed release is out. Say what the problem is and what it lets someone do, which version has it, and how to make it happen.
+
+## Memory
+
+Tare Dock runs inside GNOME Shell, so the memory it uses is part of the shell's. This is what turning it on added, in three runs each:
+
+| | JavaScript memory | Private memory |
+| --- | --- | --- |
+| GNOME Shell with no extensions | 9.2 MB | 117 MB |
+| Tare Dock adds | 2.2 MB | 5.7 to 6.7 MB |
+| Tare Dock and <a href="https://github.com/mordilloSan/tare-topbar">Tare Topbar</a> together add | 3.1 to 3.2 MB | 6.7 to 8.3 MB |
+
+Open windows, running apps, a song with its cover and the start menu add to it.
+
+How it was measured: on 2026-12-25, at commit `f6c2214`, with GNOME Shell 51.0 and GJS 1.90.1, in a headless session of 1280 by 720 with the settings of a fresh install and no windows. JavaScript memory is what GJS reports for the shell (`System.dumpMemoryInfo`: its heap and what it allocated for it); private memory is `Private_Clean` plus `Private_Dirty` in `/proc/PID/smaps_rollup`. Both were read after a garbage collection, before the extension was turned on and 20 seconds after. Pictures kept on the graphics card are not counted. To measure what one change costs, see [tools](tools/README.md).
+
 ## Development
 
 Everything is done with `make` from the project folder:
@@ -289,6 +331,12 @@ To add a test, create a `tests/Something.test.js` file and import it in `tests/r
 ## Use of AI
 
 AI tools are used to develop Tare Dock. They help write its code, tests and documentation, and they made many of its translations. Those translations carry the comment `Machine translation, not reviewed.` in `po/` until a person corrects them.
+
+Some projects do not accept work made with AI. So please don't take Tare Dock's code, its fixes or its analysis to Dhruva as they are. If something here is useful to Dhruva, check it yourself and write it up in your own words.
+
+## Maintainers
+
+Tare Dock is maintained by <a href="https://github.com/mordilloSan">@mordilloSan</a>. NarkAgni and Dhruva's contributors are not involved in it.
 
 ## Credits
 

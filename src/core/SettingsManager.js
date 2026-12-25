@@ -68,6 +68,7 @@ const KEYS = {
     isolateMonitors: [BOOLEAN, 'isolate-monitors'],
     independentDock: [BOOLEAN, 'independent-dock'],
     showIndependentInOverview: [BOOLEAN, 'show-independent-in-overview'],
+    showOverviewAtLogin: [BOOLEAN, 'show-overview-at-login'],
     fullWidth: [BOOLEAN, 'full-width'],
     hybridPanelMode: [BOOLEAN, 'hybrid-panel-mode'],
     trayInline: [BOOLEAN, 'tray-inline'],

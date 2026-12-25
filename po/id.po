@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 membuka sembilan aplikasi pertama di dok. Matikan untuk memakai tombol ini sebagai pintasan GNOME"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Tampilkan Ringkasan saat Masuk"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Matikan untuk memulai di desktop"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Aplikasi di Dok"
 

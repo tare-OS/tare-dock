@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 otevře prvních devět aplikací v doku. Vypněte, chcete-li tyto klávesy používat pro zkratky GNOME"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Zobrazit přehled po přihlášení"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Vypněte, chcete-li začínat na ploše"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Aplikace v doku"
 

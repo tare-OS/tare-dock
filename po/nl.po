@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 opent de eerste negen toepassingen in het dock. Zet uit om deze toetsen voor GNOME-sneltoetsen te gebruiken"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Overzicht tonen bij aanmelden"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Schakel uit om op het bureaublad te beginnen"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Toepassingen in het dock"
 

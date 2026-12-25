@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 打开程序坞中的前九个应用。关闭后可将这些按键用于 GNOME 快捷键"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "登录时显示活动概览"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "关闭后将从桌面开始"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "程序坞中的应用"
 

@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 avab doki üheksa esimest rakendust. Lülita välja, et kasutada neid klahve GNOME kiirklahvidena"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Näita sisselogimisel ülevaadet"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Lülita välja, et alustada töölaualt"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Rakendused dokil"
 

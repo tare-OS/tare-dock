@@ -70,6 +70,7 @@ SCENARIOS=(
 	"music-hidden:A track with a title too long for the pill plays while a maximized window keeps the dock hidden: frames spent scrolling a title nobody sees"
 	"covers:40 songs with a cover each, one a second: memory the shell keeps for the covers"
 	"overview:The overview opened and closed, empty and with a maximized window: the dock's glass in the overview"
+	"login:The shell started, then the overview opened and closed: frames in which the overview shows during login"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 )
 
@@ -277,6 +278,20 @@ settings_lyrics() {
 
 scenario_lyrics() {
 	gjs -m "${HERE}/player.js" 20 5
+}
+
+settings_login() {
+	COUNT_FROM_START=1
+}
+
+# The overview is opened afterwards to show that closing it during login leaves it working.
+scenario_login() {
+	echo "    overview frames during login: $(perf_request snapshot | jq '.counters["login.overview.frames"] // 0')"
+	shot login-desktop
+	drive key:Super_L sleep:1500
+	shot login-overview
+	drive key:Super_L sleep:1500
+	shot login-after
 }
 
 scenario_overview() {

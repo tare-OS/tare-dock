@@ -274,7 +274,7 @@ msgstr ""
 msgid "Outline Opacity"
 msgstr ""
 
-#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:223
+#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:227
 msgid "Running Apps"
 msgstr ""
 
@@ -895,27 +895,35 @@ msgid ""
 "GNOME shortcuts"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:222
+#: src/prefs/BehaviorPage.js:223
+msgid "Show Overview at Login"
+msgstr ""
+
+#: src/prefs/BehaviorPage.js:224
+msgid "Turn off to start on the desktop"
+msgstr ""
+
+#: src/prefs/BehaviorPage.js:226
 msgid "Apps on the Dock"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:223
+#: src/prefs/BehaviorPage.js:227
 msgid "Also show open apps that are not pinned"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:224
+#: src/prefs/BehaviorPage.js:228
 msgid "This Workspace Only"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:224
+#: src/prefs/BehaviorPage.js:228
 msgid "Show only apps open on the current workspace"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:225
+#: src/prefs/BehaviorPage.js:229
 msgid "Lock Order"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:225
+#: src/prefs/BehaviorPage.js:229
 msgid "Stop icons from being dragged around"
 msgstr ""
 

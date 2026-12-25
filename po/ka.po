@@ -231,7 +231,7 @@ msgstr "გაბუნდოვნება ჩართულია"
 
 # Machine translation, not reviewed.
 msgid "The dock is made of glass now. Its look is set on the Blur page"
-msgstr "დოკი ახლა მინისგანაა. მისი იერსახე „გაბუნდოვნების“ გვერდზე იცვლება"
+msgstr "დოკი ახლა მინისგანაა. მისი იერსახე „ბუნდოვანი“ გვერდზე იცვლება"
 
 # Machine translation, not reviewed.
 msgid "Shape"
@@ -939,7 +939,7 @@ msgstr "დინამიკური გაბუნდოვნება"
 
 # Machine translation, not reviewed.
 msgid "Blur"
-msgstr "გაბუნდოვნება"
+msgstr "ბუნდოვანი"
 
 # Machine translation, not reviewed.
 msgid "Blur Material"

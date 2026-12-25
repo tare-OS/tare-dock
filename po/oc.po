@@ -529,9 +529,9 @@ msgstr "Zoom e fondut (trèva)"
 msgid "3D Spin (Coin)"
 msgstr "Rotacion 3D (pèça)"
 
-# From GNOME's own translation (gnome-text-editor).
+# Machine translation, not reviewed.
 msgid "Behavior"
-msgstr "Compòrtament"
+msgstr "Accions"
 
 # Machine translation, not reviewed.
 msgid "Auto-Hide"

@@ -231,7 +231,7 @@ msgstr "மங்கலாக்கம் இயக்கத்தில் உ�
 
 # Machine translation, not reviewed.
 msgid "The dock is made of glass now. Its look is set on the Blur page"
-msgstr "கப்பல்துறை இப்போது கண்ணாடியால் ஆனது. அதன் தோற்றம் மங்கலாக்கம் பக்கத்தில் அமைக்கப்படும்"
+msgstr "கப்பல்துறை இப்போது கண்ணாடியால் ஆனது. அதன் தோற்றம் மங்கல் பக்கத்தில் அமைக்கப்படும்"
 
 # Machine translation, not reviewed.
 msgid "Shape"
@@ -939,7 +939,7 @@ msgstr "மாறும் மங்கலாக்கம்"
 
 # Machine translation, not reviewed.
 msgid "Blur"
-msgstr "மங்கலாக்கம்"
+msgstr "மங்கல்"
 
 # Machine translation, not reviewed.
 msgid "Blur Material"
@@ -971,7 +971,7 @@ msgstr "நிலையான மங்கலாக்கம் உருவா�
 
 # Machine translation, not reviewed.
 msgid "Presets"
-msgstr "முன்னமைவுகள்"
+msgstr "பாணிகள்"
 
 # Machine translation, not reviewed.
 msgid "Your Photo"
@@ -1127,7 +1127,7 @@ msgstr "குறுக்குவழியை நீக்கு"
 
 # Machine translation, not reviewed.
 msgid "Layout"
-msgstr "தளவமைப்பு"
+msgstr "அமைப்பு"
 
 # Machine translation, not reviewed.
 msgid "Screen Edge"

@@ -99,7 +99,7 @@ function buildAboutLinks(page, window) {
     };
 
     addLink(_('GitHub Repository'), 'github.com/tare-OS/tare-dock', 'system-software-install-symbolic', 'https://github.com/tare-OS/tare-dock');
-    addLink(_('Based on Dhruva'), 'github.com/narkagni/dhruva', 'emblem-shared-symbolic', 'https://github.com/narkagni/dhruva');
+    addLink(_('Based on Dhruva'), 'github.com/narkagni/dhruva', 'folder-publicshare-symbolic', 'https://github.com/narkagni/dhruva');
 }
 
 function buildAboutAuthor(prefs, page) {

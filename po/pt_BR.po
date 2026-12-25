@@ -529,9 +529,9 @@ msgstr "Ampliar e desvanecer (fantasma)"
 msgid "3D Spin (Coin)"
 msgstr "Giro 3D (moeda)"
 
-# From GNOME's own translation (gnome-text-editor).
+# Machine translation, not reviewed.
 msgid "Behavior"
-msgstr "Comportamento"
+msgstr "Ações"
 
 # Machine translation, not reviewed.
 msgid "Auto-Hide"

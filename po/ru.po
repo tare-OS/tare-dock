@@ -21,9 +21,10 @@ msgstr ""
 msgid "New Folder"
 msgstr "Новая папка"
 
+# Machine translation, not reviewed.
 #: src/prefs/AboutPage.js:29
 msgid "About"
-msgstr "О расширении"
+msgstr "О доке"
 
 #: src/prefs/AboutPage.js:62
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
@@ -486,9 +487,10 @@ msgstr "Угол подсветки"
 msgid "Specular light angle in degrees"
 msgstr "Угол зеркального света в градусах"
 
+# Machine translation, not reviewed.
 #: src/prefs/MusicPillPage.js:28
 msgid "Music Pill"
-msgstr "Музыкальный виджет"
+msgstr "Музыка"
 
 #: src/prefs/MusicPillPage.js:34
 msgid "General Settings"
@@ -913,9 +915,10 @@ msgstr ""
 msgid "Reset Settings"
 msgstr "Сбросить настройки"
 
+# Machine translation, not reviewed.
 #: src/prefs/AppearancePage.js:29
 msgid "Appearance"
-msgstr "Внешний вид"
+msgstr "Вид"
 
 #: src/prefs/AppearancePage.js:35
 msgid "Panel Style"

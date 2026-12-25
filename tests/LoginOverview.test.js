@@ -24,12 +24,24 @@ import { test, assertDeepEqual, assertEqual, assertFalse } from './lib/assert.js
 const HIDDEN = 0;
 const WINDOW_PICKER = 1;
 
-function createShell({ startingUp = true, overviewVisible = true } = {}) {
+function createShell({ startingUp = true, overviewVisible = true, laidOut = true } = {}) {
     const calls = [];
     const handlers = [];
+    const layoutWaiters = [];
     const shell = {
         calls,
         handlers,
+        // What GNOME does when the overview's first layout is over: it tells everyone who waits for it.
+        finishLayout: async () => {
+            layoutWaiters.splice(0).forEach(resolve => resolve());
+            await null;
+        },
+        controls: {
+            has_allocation: () => laidOut,
+            layout_manager: {
+                ensureAllocation: () => new Promise(resolve => layoutWaiters.push(resolve)),
+            },
+        },
         layoutManager: {
             _startingUp: startingUp,
             connectObject: (signal, handler, owner) => handlers.push({ signal, handler, owner }),
@@ -92,4 +104,58 @@ test('LoginOverview: the overview still closes when the shell has no state adjus
     const shell = createShell();
     closeOverviewAtLogin({ ...shell, stateAdjustment: null, owner: {} });
     assertDeepEqual(shell.calls, ['hide']);
+});
+
+test('LoginOverview: an overview GNOME has not laid out yet is closed only once it is laid out', async () => {
+    const shell = createShell({ laidOut: false });
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    // Hiding it now would cancel the layout GNOME's start-up waits for, and the session would never start.
+    assertDeepEqual(shell.calls, []);
+
+    await shell.finishLayout();
+    assertDeepEqual(shell.calls, ['hide', 'stop value']);
+    assertEqual(shell.stateAdjustment.value, HIDDEN);
+});
+
+test('LoginOverview: while the layout is awaited, the end of the start-up closes the overview as well', async () => {
+    const shell = createShell({ laidOut: false });
+    const owner = {};
+    closeOverviewAtLogin({ ...shell, owner });
+    assertEqual(shell.handlers.length, 1);
+    assertEqual(shell.handlers[0].signal, 'startup-complete');
+    assertEqual(shell.handlers[0].owner, owner);
+
+    shell.handlers[0].handler();
+    assertDeepEqual(shell.calls, ['hide', 'stop value']);
+
+    await shell.finishLayout();
+    assertDeepEqual(shell.calls, ['hide', 'stop value'], 'closed once only');
+});
+
+test('LoginOverview: a shell that cannot say when the layout is done has its overview closed when the start-up ends', () => {
+    for (const controls of [null, {}, { has_allocation: () => false, layout_manager: {} }]) {
+        const shell = createShell();
+        closeOverviewAtLogin({ ...shell, controls, owner: {} });
+        assertDeepEqual(shell.calls, []);
+        assertEqual(shell.handlers.length, 1);
+
+        shell.handlers[0].handler();
+        assertDeepEqual(shell.calls, ['hide', 'stop value']);
+    }
+});
+
+test('LoginOverview: a dock disabled while the layout is awaited closes nothing', async () => {
+    const shell = createShell({ laidOut: false });
+    const cancel = closeOverviewAtLogin({ ...shell, owner: {} });
+    cancel();
+    await shell.finishLayout();
+    assertDeepEqual(shell.calls, []);
+});
+
+test('LoginOverview: a layout that only comes once the start-up is over closes nothing', async () => {
+    const shell = createShell({ laidOut: false });
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    shell.layoutManager._startingUp = false;
+    await shell.finishLayout();
+    assertDeepEqual(shell.calls, []);
 });

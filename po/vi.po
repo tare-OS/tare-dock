@@ -1,0 +1,2451 @@
+# Vietnamese translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Thư mục mới"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Quản lý khay"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Khay"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Xong"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "Không có biểu tượng nào trong khay"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "Trong khay"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Hiện trên bảng"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "Trên bảng"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Không có gì trên bảng"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Chuyển vào khay"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Tiểu ứng dụng rộng có hàng riêng trong khay"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Đặt lại"
+
+# Machine translation, not reviewed.
+msgid "About"
+msgstr "Giới thiệu"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Thanh neo được chăm chút và tùy biến cao cho GNOME Shell"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Liên kết"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "Kho mã GitHub"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Dựa trên Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Ghi công"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Tác giả của Dhruva, thanh neo làm nền cho thanh này"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Tính năng"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Chỉ báo cho từng ứng dụng · Phóng to khi trỏ vào · Hiệu ứng thu nhỏ cửa sổ (đèn thần, con rắn, xoáy nước &amp; hơn nữa) · Hoạt ảnh khi bấm (nảy, thạch, nhịp tim &amp; hơn 20 kiểu) · Tự ẩn thông minh, hiện lại khi đẩy vào cạnh · Chủ đề tắc kè (lấy màu từ hình nền) · Thanh neo rộng toàn màn hình · Nhiều màn hình · Thư mục riêng, thùng rác, nút màn hình nền &amp; lưới ứng dụng · Tách theo vùng làm việc · Xem trước cửa sổ Aero Peek · Khóa biểu tượng để tránh di chuyển nhầm"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Tuyên bố miễn trừ"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock là một dự án nguồn mở độc lập."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Màu tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Màu hình nền"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Than chì"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Kính tro"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Cực quang"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Biển đá phiến"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Diện mạo"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Thanh neo của bạn"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Thay đổi hiện ngay tại đây"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Nền"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Chủ đề"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Bảng màu có sẵn hoặc màu của riêng bạn"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "Hợp với hình nền của bạn"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Màu thanh neo và chỉ báo theo hình nền hiện tại"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Màu"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Chuyển màu"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "Hòa sang màu thứ hai"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Màu thứ hai"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Hướng"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Dọc"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Ngang"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "Độ mờ đục"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Độ đục nền của thanh neo và bảng"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Độ đục của trình đơn &amp; cửa sổ bật lên"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Độ đục nền của trình đơn ngữ cảnh, thư mục, khay và cửa sổ phần dư"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Hiệu ứng mờ đang bật"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Thanh neo giờ làm bằng kính. Diện mạo của nó được đặt ở trang Làm mờ"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Hình dạng"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Bán kính góc"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Đường viền"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Đường quanh thanh neo, 0 để ẩn"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Màu đường viền"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Độ đục đường viền"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Ứng dụng đang chạy"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Chỉ báo"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Dấu dưới các ứng dụng đang mở"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Kiểu"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Chấm"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Gạch"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Đường kẻ"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Vuông"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Động"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "Từ biểu tượng"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Tuỳ chỉnh"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Màu tùy chọn"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Kích cỡ"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Phát sáng"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Ánh sáng dịu quanh chỉ báo"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Huy hiệu thông báo"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Số mục chưa đọc trên biểu tượng ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Màu nhấn"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Độ đục khung xem trước"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Nền của khung xem trước và phần tô sáng ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Vạch ngăn"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Độ dày"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Chiều dài"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Tỷ lệ so với chiều cao thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Giữa đã ghim và đang chạy"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Ngăn ứng dụng đã ghim với các ứng dụng đang mở khác"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Trước các mô-đun"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Ngăn ứng dụng với đồng hồ, trình khởi chạy và thư mục"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Trước các mục của thanh trên cùng"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Nằm giữa các biểu tượng và vùng trạng thái của thanh trên cùng ở chế độ bảng động"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Thông minh"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Ẩn khi cửa sổ hiện hành chạm vào thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Tránh cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Ẩn khi bất kỳ cửa sổ nào chạm vào thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Phóng to hết cỡ"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Ẩn khi có cửa sổ phóng to hết cỡ"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Luôn luôn"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Ẩn cho đến khi bạn chạm cạnh màn hình"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Không bao giờ"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Thanh neo luôn hiện"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Hiện"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Hiện ở cạnh màn hình như trên màn hình nền"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Có độ trễ"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Cần đẩy lâu hơn vào cạnh màn hình"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Ẩn"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Ẩn cho đến khi ứng dụng thoát toàn màn hình"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Không có"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Nảy"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Nhảy"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Nhịp tim"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Xoay"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Lật"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Bóp"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Rung"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Thạch"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Tada"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Đung đưa"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Làm tối"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Chuyển lên"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Chuyển xuống"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Chuyển sang trái"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Chuyển sang phải"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Phóng lớn"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Lăn (bánh xe)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Bẹp (giọt nước)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Phóng to rồi mờ dần (bóng ma)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "Xoay 3D (đồng xu)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Ứng xử"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Tự động ẩn"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Khi nào thanh neo nhường chỗ"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Ẩn"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Phần còn hiện"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Phần thanh neo còn lại trên màn hình khi ẩn"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "Khi toàn màn hình"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Đẩy cạnh khi toàn màn hình"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Không bao giờ ngắn hơn lần đẩy cạnh thông thường"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Trò chơi và con trỏ ẩn"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Ứng dụng ẩn con trỏ, như hầu hết trò chơi và trình phát video, không làm thanh neo hiện ra. Với trò chơi có con trỏ riêng, hãy chọn Ẩn trong mục Khi toàn màn hình"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Thời gian tự động ẩn"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Ẩn sau"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Hiện sau"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Lực đẩy vào mép"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Giữ con trỏ ở cạnh bao lâu"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Thời lượng trượt"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Hoạt hình"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Khi bấm"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Biểu tượng phản ứng thế nào khi được bấm"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Cửa sổ bay vào thanh neo thế nào"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Đèn thần"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Con rắn"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Xoáy nước (hố đen)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Origami (gấp 3D)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Thạch (nén & giãn)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Thời lượng thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Thu nhỏ thành hình thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Cửa sổ thu nhỏ có bản xem trước trực tiếp riêng trên thanh neo, cạnh thùng rác"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Hoạt ảnh khi trỏ"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Tạo hoạt ảnh cho nền biểu tượng dưới con trỏ"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Phóng to khi trỏ"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Biểu tượng lớn lên khi con trỏ đi qua"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Phóng to khi trỏ vào"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Chuyển động"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Hình dạng của làn sóng"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Mượt mà"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Domino"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Hình trụ"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Nam châm"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Thu phóng"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Kích thước lớn nhất mà biểu tượng đạt tới"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Độ mượt"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Biểu tượng theo con trỏ êm đến mức nào"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Độ lan"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Bao nhiêu biểu tượng bên cạnh phản ứng"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Độ nâng"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Biểu tượng nâng lên về phía con trỏ bao xa"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Nhường chỗ"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Các biểu tượng bên cạnh dạt ra cho biểu tượng phóng to"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Lực đẩy"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Chi tiết chuyển động"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Độ nghiêng"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Độ cong"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Lực hút"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Biểu tượng bám vào con trỏ mạnh đến mức nào"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Giãn"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Nén"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Góc thẻ"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Xem trước cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Xem trước khi trỏ vào"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Hình thu nhỏ của cửa sổ phía trên biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Chọn cửa sổ khi bấm"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Bấm vào ứng dụng có nhiều cửa sổ sẽ hiện các bản xem trước để chọn"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Chiều rộng hình thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Nhìn lướt"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Làm mờ các cửa sổ khác khi trỏ vào hình thu nhỏ"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Độ mờ khi nhìn lướt"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Chuột &amp; bàn phím"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Cửa sổ mới"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Mở thêm một cửa sổ của ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + bấm"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Bấm chuột giữa"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Cả hai"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Trình đơn ngữ cảnh khi bấm chuột phải"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Hiện trình đơn ngữ cảnh khi bấm chuột phải vào biểu tượng trên thanh neo. Nút lưới ứng dụng luôn giữ trình đơn của nó"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Cuộn trên thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Chuyển vùng làm việc"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Cuộn trên biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Lần lượt qua các cửa sổ của ứng dụng đó"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Khởi chạy nhanh"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 mở chín ứng dụng đầu tiên trên thanh neo. Tắt đi để dùng các phím này cho phím tắt của GNOME"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Ứng dụng trên thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Hiện cả ứng dụng đang mở mà chưa ghim"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Chỉ vùng làm việc này"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Chỉ hiện ứng dụng đang mở ở vùng làm việc hiện tại"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Khóa thứ tự"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Không cho kéo biểu tượng đi chỗ khác"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Trừu tượng tối"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Bắc cực quang"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Ánh hoàng hôn"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Neon cyberpunk"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Đá phiến tối giản"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Pha lê"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Phủ sương"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Rực rỡ"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Nửa đêm"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Tắt làm mờ"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Làm mờ tĩnh"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Làm mờ động"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Làm mờ"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Chất liệu làm mờ"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Kính mờ phía sau thanh neo, trình đơn và bảng"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Chế độ"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Theo cửa sổ và hình nền phía sau thanh neo theo thời gian thực"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Tĩnh"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Làm mờ một ảnh cố định một lần. Nhẹ nhất cho pin và GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Ảnh dùng để tạo hiệu ứng mờ tĩnh"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Mẫu có sẵn"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Ảnh của bạn"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Chọn…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Bỏ ảnh"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Chọn ảnh khác để thay thế"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Chọn ảnh và dải ảnh nằm phía sau thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Kính"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Bắt đầu từ một kiểu rồi tinh chỉnh"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Sắc màu"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Màu phủ lên kính"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Cường độ sắc màu"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Sắc màu hiện nhiều đến mức nào"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Nền trở nên mềm đến mức nào"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Độ tươi"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Độ bão hòa của màu nhìn qua kính"
+
+# Machine translation, not reviewed.
+msgid "Brightness"
+msgstr "Độ sáng"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Kính tối hơn bên trái, sáng hơn bên phải"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Trình đơn"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Trình đơn bắt đầu, trình đơn chuột phải và cửa sổ bật lên"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Nền trình đơn"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Kính bên trái, tối đặc bên phải"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Ánh sáng viền"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Vệt sáng mảnh dọc theo mép kính"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Cường độ vệt sáng viền"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Hướng ánh sáng"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Ánh sáng chiếu từ đâu"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Ảnh"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Chọn ảnh nền"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Chọn dải phía sau thanh neo"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Thôi"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Dùng cái này"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Màn hình chính"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Màn hình"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Màn hình hiện thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Đặt phím tắt"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Nhấn một tổ hợp phím, ví dụ Super+Alt+I\nEsc để hủy, Backspace để xóa"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Phím tắt chuyển đổi"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Bật tắt chế độ độc lập từ bàn phím"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Bỏ phím tắt"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Bố cục"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Mép màn hình"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Vị trí của thanh neo"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Dưới"
+
+# Machine translation, not reviewed.
+msgid "Left"
+msgstr "Trái"
+
+# Machine translation, not reviewed.
+msgid "Right"
+msgstr "Phải"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Trên"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Màn hình"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Mọi màn hình"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Hiện thanh neo trên từng màn hình được kết nối"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Ứng dụng theo màn hình"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Mỗi thanh neo chỉ hiện ứng dụng đang mở trên màn hình của nó"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Thanh neo nổi hoặc thanh dọc toàn bộ cạnh"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Toàn chiều rộng"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Kéo giãn thanh neo từ cạnh này sang cạnh kia"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Căn chỉnh biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Biểu tượng nằm ở đâu trên thanh toàn chiều rộng"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Đầu"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "Giữa"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Cuối"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Kích thước &amp; khoảng cách"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Kích thước biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Khoảng cách biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Khoảng trống thêm phía trên và dưới biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Khoảng trống ở hai đầu"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Khoảng trống ở cả hai đầu thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Khoảng cách tới cạnh"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Khoảng cách từ cạnh màn hình"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Thanh neo độc lập"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Ứng dụng đã ghim và trình khởi chạy riêng, tách khỏi mục ưa thích của GNOME"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Hiện trong tổng quan"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Giữ thanh neo ở bên trái khi xem tổng quan"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Biểu tượng của riêng bạn"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Ảnh vuông, 256 hoặc 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Trở về biểu tượng mặc định"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Chọn biểu tượng trình khởi chạy"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Mô-đun"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Trình khởi chạy ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Mở danh sách ứng dụng của bạn"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Vị trí"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Sát mép"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Biểu tượng lưới cổ điển"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Lưới chấm thay cho logo của thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Màu biểu tượng lưới"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Hiện màn hình nền"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Một lần bấm ẩn mọi cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Chiều rộng dải"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Dải mảnh ở cuối thanh"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Màu dải"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Độ đục dải"
+
+# Machine translation, not reviewed.
+msgid "Places"
+msgstr "Địa điểm"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Lối tắt mở trong trình quản lý tập tin"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Thư mục riêng"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Bản tải về"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Tài liệu"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Ảnh"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Phim"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Nhạc"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; ổ đĩa khác"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Hiện khi đang được kết nối"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Thùng rác"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Thư mục của bạn"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Bất kỳ thư mục nào bạn thích, với tên và biểu tượng riêng"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Thư mục hệ thống (mặc định)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Công cộng"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Mẫu"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Dự án / mã nguồn"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Đám mây / từ xa"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Sửa thư mục nhanh"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Thêm thư mục nhanh"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Cập nhật"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Thêm"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Tên thư mục (ví dụ Công việc)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Đường dẫn thư mục"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Duyệt thư mục…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Chọn thư mục"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Biểu tượng hệ thống có sẵn"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Tập tin ảnh tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Emoji tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Loại biểu tượng"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Chọn biểu tượng có sẵn"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Chọn tập tin ảnh"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Định dạng PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Duyệt…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Chọn ảnh cho biểu tượng thư mục tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Ảnh (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Nhập emoji (chỉ cho phép 1 emoji)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Chỉ cho phép 1 emoji. Không hỗ trợ nhiều emoji."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Thư mục tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Sửa thư mục"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Gỡ thư mục"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Đồng hồ"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Ngày và giờ trên thanh neo. Ẩn khi thanh neo ở bên cạnh"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "Giờ 24 tiếng"
+
+# Machine translation, not reviewed.
+msgid "Text Size"
+msgstr "Cỡ chữ"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Sao lưu"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Thiết lập, ứng dụng đã ghim và thư mục của bạn trong một tập tin"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Xuất"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Lưu mọi thứ vào một tập tin"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Xuất…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Nhập vào"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Nạp tập tin bạn đã xuất trước đây"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Nhập…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Bắt đầu lại"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Đưa mọi thiết lập của Tare Dock về mặc định"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Đặt lại tất cả…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Xuất thiết lập Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Thiết lập Tare Dock (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Nhập thiết lập Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Đặt lại mọi thiết lập?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock trở lại như ngày đầu tiên. Không thể hoàn tác thao tác này."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Không gì"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Phát hoặc tạm dừng"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Bài tiếp theo"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Bài trước"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Mở trình phát lớn"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Hiện hoặc ẩn trình phát"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Viên nhạc"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Bài đang phát trên thanh neo: ảnh bìa, nút điều khiển và lời bài hát trực tiếp. Dùng được với Spotify, trình duyệt và các trình phát nhạc khác"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Vị trí đặt"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Trước các ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "Ở đầu thanh neo"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Sau các ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "Ở cuối thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Diện mạo"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Tiến độ bài hát"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Vị trí vẽ đường tiến độ"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Quanh viên nhạc"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Quanh ảnh bìa"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Nút Trước"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Hiện khi trỏ vào viên nhạc"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Nút Tiếp"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Lời bài hát trực tiếp"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Hiện lời bài hát trên viên nhạc khi phát. Lời bài hát lấy từ lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Chuột"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Viên nhạc làm gì khi bạn bấm hoặc cuộn trên nó"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Bấm"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Đợi một chút để phân biệt với bấm đúp, trừ khi bấm đúp không làm gì"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Nhấn đúp"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Bấm chuột phải"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Cuộn"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Đổi âm lượng"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "Tua 5 giây"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Bài tiếp theo hoặc bài trước"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "Ở lần tìm đầu tiên"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Khi mở trình đơn"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Khi đăng nhập"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Mặc định của hệ thống"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Định dạng ngày"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Cách viết ngày bên dưới đồng hồ"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Máy tìm kiếm"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Nhà cung cấp tìm kiếm web trong trình đơn bắt đầu"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Địa chỉ tìm kiếm tùy chọn (%s là nội dung tìm)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Bảng"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Chế độ bảng"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Đưa thanh trên cùng của GNOME vào thanh neo: vùng làm việc, khay, thiết lập nhanh và đồng hồ trên một thanh"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Bố cục bảng"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Chỉ báo vùng làm việc"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Hiện các chấm vùng làm việc ở đầu bảng"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Biểu tượng ứng dụng và nút trình đơn bắt đầu nằm ở đâu"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Bảng động (thanh neo + bảng)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Thu bảng vừa với nội dung như thanh neo nổi mà vẫn giữ mọi tiểu ứng dụng và nút điều khiển"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Bảng động"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Dùng nền gọn, góc bo tròn và đường viền kiểu thanh neo cho bảng"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Chiều dài bảng"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% tự động vừa với nội dung; giá trị cao hơn đặt chiều dài tối thiểu"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Tự động"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Vị trí của bảng động dọc theo cạnh màn hình"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Trình đơn bắt đầu"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Mở từ nút lưới ứng dụng ở chế độ bảng và luôn mở ở chế độ độc lập"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Trình đơn bắt đầu của Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Ứng dụng đã ghim, ứng dụng và tập tin gần đây, tìm kiếm, khóa và tắt máy. Tắt đi để mở lưới ứng dụng của GNOME thay thế"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Ứng dụng gần đây"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Hiện ứng dụng bạn dùng nhiều nhất dưới mục Đã ghim"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Tiếp tục từ chỗ bạn dừng"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Hiện các tập tin bạn mở gần đây"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Tập tin gần đây"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Số tập tin mà Tiếp tục từ chỗ bạn dừng hiển thị"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Nhà cung cấp tìm kiếm"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Kết quả từ các ứng dụng như Ký tự, Lịch và Máy tính"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Tìm tập tin"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Tìm tập tin và thư mục trong thư mục riêng theo tên"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Quét tập tin"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Khi nào danh sách tập tin của bạn được lập"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Gồm cả ổ đĩa khác"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Tìm cả trong các thư mục thuộc thư mục riêng nằm trên chia sẻ mạng hoặc đĩa khác"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Đọc loại tập tin"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Mở các tập tin được hiện để biết chúng là gì. Khi tắt, chỉ dựa vào tên"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Tìm trên web"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Đề nghị tìm trên web nội dung bạn gõ"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Đây là thiết lập đồng hồ của chính GNOME nên màn hình khóa cũng theo"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Ngày"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Dòng thứ hai bên dưới giờ"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Giây"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Biểu tượng nhỏ của các phần mở rộng khác nằm sau mũi tên. Biểu tượng rộng như CPU hay tốc độ mạng ở lại trên thanh"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Hiện biểu tượng khay trên thanh"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Hiện biểu tượng khay ngay trên thanh thay vì thu gọn sau mũi tên"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Dọn dẹp khay"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Hoàn tác mọi lần di chuyển và sắp xếp lại từ khay"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Ghim biểu tượng vào thanh"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Mở khay từ mũi tên để ghim, sắp xếp lại hoặc chuyển tiểu ứng dụng rộng vào đó"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Chọn một kiểu để xem tại đây rồi áp dụng. Sau đó bạn vẫn có thể đổi mọi thiết lập"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Áp dụng"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Kiểu"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Về lại mẫu có sẵn"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Chưa áp dụng"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Kiểu hiện tại: %s, với thay đổi của riêng bạn"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Kiểu hiện tại: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Đặt lại mọi thứ trong nhóm này"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Chồng"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Tách chồng"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Đóng mọi ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "Xóa %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Thêm vào %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Mở %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Bỏ ghim khỏi Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Ghim vào Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Gỡ khỏi %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Đóng mọi cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Đóng thư mục"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Thoát"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Thiết lập Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Không thể khởi chạy ứng dụng"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Khởi chạy sử dụng Card đồ họa tích hợp"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Khởi chạy sử dụng Card đồ họa chuyên dụng"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Tháo"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Ngắt kết nối"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Gỡ bỏ ổ đĩa một cách an toàn"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Ngắt kết nối ổ đĩa"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Dừng ổ nhiều đĩa"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Khóa thiết bị"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Dừng"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Không thể tháo “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "Không thể ngắt kết nối %s"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Không thể ngưng “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Định dạng…"
+
+# Machine translation, not reviewed.
+msgid "Trash Settings…"
+msgstr "Cài đặt Thùng rác…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Thuộc tính"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Dọn thùng rác?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Bạn có chắc muốn xóa vĩnh viễn mọi mục trong thùng rác không?\nKhông thể hoàn tác thao tác này."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Đổ rác"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Đang kiểm tra thùng rác…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Thùng rác trống rỗng"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Dùng gần đây"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Mặt cười & cảm xúc"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Con người & cơ thể"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Động vật & Tự nhiên"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Thức ăn & Đồ uống"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Du lịch & Thắng cảnh"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Hoạt động"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Đối tượng"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Ký hiệu"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Cờ"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Không tìm thấy emoji nào"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Tìm emoji"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Chọn một emoji để dùng thường xuyên"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Kết quả tìm kiếm"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Đổi tên thư mục"
+
+# Machine translation, not reviewed.
+msgid "Background color"
+msgstr "Màu nền"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Kiểu chữ cái"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Ảnh tùy chọn"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Biểu tượng emoji"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Đặt lại kiểu"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Tên thư mục"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Lưu"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Cần có zenity cho hộp thoại chọn tập tin."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Chọn biểu tượng thư mục tùy chọn"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Ứng dụng"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Ngày & giờ"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Lời bài hát"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Phát ngẫu nhiên"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Lặp lại"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Hiện lời sớm hơn"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Hiện lời muộn hơn"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Mọi ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Chuyển giữa danh sách và lưới"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Đã ghim"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Trang %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Mở"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Bỏ ghim khỏi trình đơn bắt đầu"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Ứng dụng gần đây"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d cửa sổ"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Tiếp tục từ chỗ bạn dừng"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Thư mục"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Cài đặt"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Khóa"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Tắt máy / Đăng xuất"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Chuyển Người dùng"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Tạm dừng"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Khởi động lại"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Tắt máy"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Đăng xuất"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Gõ lệnh để chạy"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Câu lệnh"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Chạy trong thiết bị cuối · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Chạy dưới nền · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Chạy dưới nền · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Ứng dụng"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Ứng dụng"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Tập tin"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Không có kết quả cho “%s”"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "Tìm trên %s “%s”"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Tìm “%s” trên web"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Mở trong %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Mở trong trình duyệt của bạn"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Web"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Máy tính bỏ túi"
+
+# Machine translation, not reviewed.
+msgid "Open in Calculator"
+msgstr "Mở trong Máy tính"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Ghim vào trình đơn bắt đầu"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Khớp nhất · Ứng dụng"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Hiện thêm %d"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Ghim vào thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Bỏ ghim khỏi thanh neo"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Ghim vào bảng động"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Bỏ ghim khỏi bảng động"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Ghim vào bảng"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Bỏ ghim khỏi bảng"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Hiển thị trong Trình duyệt Tập tin"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Đổi tên"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Gỡ khỏi thư mục"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Tìm ứng dụng, tập tin và thiết lập"
+
+# From GNOME's own translation (nautilus).
+msgid "Back"
+msgstr "Kế trước"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Vừa xong"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d phút trước"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d giờ trước"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d ngày trước"

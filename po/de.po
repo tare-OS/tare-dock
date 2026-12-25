@@ -1,0 +1,2456 @@
+# German translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Neuer Ordner"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Tray verwalten"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Tray"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Fertig"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "Keine Symbole im Tray"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "Im Tray"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "In der Leiste zeigen"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "In der Leiste"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Nichts in der Leiste"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "In den Tray verschieben"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Breite Applets bekommen im Tray eine eigene Zeile"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "Über"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Ein schön gestaltetes, vielseitig anpassbares Dock für die GNOME Shell"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Links"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub-Repository"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Basiert auf Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Mitwirkende"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Autor von Dhruva, dem Dock, auf dem dieses aufbaut"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Funktionen"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Laufanzeigen für jede Anwendung · Vergrößerung beim Überfahren · Effekte beim Minimieren (Wunderlampe, Schlange, Strudel &amp; mehr) · Klickanimationen (Hüpfen, Wackelpudding, Herzschlag &amp; über 20 weitere) · Intelligentes Ausblenden mit Einblenden durch Druck am Rand · Chamäleon-Thema (passt sich den Hintergrundfarben an) · Dock in voller Breite · Mehrere Bildschirme · Eigene Ordner, Papierkorb, Schreibtisch-Knopf &amp; Anwendungsraster · Trennung nach Arbeitsflächen · Aero-Peek-Fenstervorschau · Symbole sperren gegen versehentliches Umordnen"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Haftungsausschluss"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock ist ein unabhängiges Open-Source-Projekt."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Eigene Farbe"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Farbe des Hintergrundbilds"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Karbon"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Rauchglas"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Polarlicht"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Sonnenuntergang"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Schieferozean"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Aussehen"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Ihr Dock"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Änderungen sind hier sofort zu sehen"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Hintergrund"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Thema"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Eine fertige Palette oder eigene Farben"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "Passend zum Hintergrundbild"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Die Farben von Dock und Anzeigen folgen dem aktuellen Hintergrundbild"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Farbe"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Verlauf"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "In eine zweite Farbe übergehen"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Zweite Farbe"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Richtung"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Vertikal"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Horizontal"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "Deckkraft"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Deckkraft des Hintergrunds von Dock und Leiste"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Deckkraft von Menüs &amp; Popups"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Deckkraft des Hintergrunds von Kontextmenüs, Ordnern, Tray und Überlauf-Popups"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Unschärfe ist an"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Das Dock besteht jetzt aus Glas. Sein Aussehen wird auf der Seite „Unschärfe“ eingestellt"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Form"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Eckenradius"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Umriss"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Linie um das Dock, 0 blendet sie aus"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Umrissfarbe"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Deckkraft des Umrisses"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Laufende Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Anzeigen"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Markierungen unter geöffneten Anwendungen"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Stil"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Punkt"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Strich"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Linie"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Quadrat"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Dynamisch"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "Vom Symbol"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Eigene Farbe"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Größe"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Leuchten"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Ein weiches Licht um die Anzeige"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Benachrichtigungszähler"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Zahl der ungelesenen Nachrichten auf den Symbolen"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Akzent"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Deckkraft des Vorschaufelds"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Hintergrund der Vorschau beim Überfahren und der Hervorhebung"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Trennlinien"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Dicke"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Länge"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Anteil an der Höhe des Docks"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Zwischen angehefteten und laufenden"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Trennt angeheftete von anderen geöffneten Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Vor den Modulen"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Trennt Anwendungen von Uhr, Starter und Ordnern"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Vor den Elementen der oberen Leiste"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Im dynamischen Leistenmodus mittig zwischen den Symbolen und dem Statusbereich der oberen Leiste"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Intelligent"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Blendet sich aus, wenn das aktive Fenster das Dock berührt"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Fenstern ausweichen"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Blendet sich aus, wenn irgendein Fenster das Dock berührt"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Maximiert"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Blendet sich aus, wenn ein Fenster maximiert ist"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Immer"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Bleibt ausgeblendet, bis Sie den Bildschirmrand erreichen"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Nie"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Das Dock ist immer sichtbar"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Einblenden"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Erscheint am Bildschirmrand wie auf dem Schreibtisch"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Verzögert"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Braucht einen längeren Druck am Bildschirmrand"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Bleibt ausgeblendet, bis die Anwendung den Vollbildmodus verlässt"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Keines"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Hüpfen"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Springen"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Herzschlag"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Drehen"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Umklappen"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Zusammendrücken"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Schütteln"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Wackelpudding"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Tada"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Schwingen"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Abdunkeln"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Nach oben bewegen"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Nach unten bewegen"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Nach links bewegen"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Nach rechts bewegen"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Vergrößern"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Verkleinern"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Rollen (Rad)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Platschen (Tropfen)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Zoomen und Verblassen (Geist)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D-Drehung (Münze)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Verhalten"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Automatisch ausblenden"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Wann das Dock Platz macht"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Verbergen"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Bleibt sichtbar"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Teil des Docks, der beim Ausblenden auf dem Bildschirm bleibt"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "Im Vollbild"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Druck am Rand im Vollbild"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Nie kürzer als der normale Druck am Rand"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Spiele und versteckte Zeiger"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Anwendungen, die den Zeiger verstecken, wie die meisten Spiele und Videoplayer, holen das Dock nicht hervor. Für Spiele mit eigenem Zeiger unter „Im Vollbild“ die Option „Ausgeblendet“ wählen"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Zeiten beim Ausblenden"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Ausblenden nach"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Einblenden nach"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Druck am Rand"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Wie lange der Zeiger am Rand ruhen muss"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Dauer des Gleitens"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Animationen"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Beim Klicken"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Wie ein Symbol auf einen Klick reagiert"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Minimieren"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Wie Fenster ins Dock fliegen"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Wunderlampe"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Schlange"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Strudel (Schwarzes Loch)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Origami (3D-Faltung)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Wackelpudding (Stauchen & Dehnen)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Dauer des Minimierens"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Als Vorschaubild minimieren"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Minimierte Fenster bekommen eine eigene Live-Vorschau im Dock, neben dem Papierkorb"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Animation beim Überfahren"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Den Symbolhintergrund unter dem Zeiger animieren"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Zoom beim Überfahren"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Symbole wachsen, wenn der Zeiger über sie fährt"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Beim Überfahren vergrößern"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Bewegung"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Die Form der Welle"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Fließend"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Domino"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Zylinder"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Magnetisch"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Zoom"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Größte Größe, die ein Symbol erreicht"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Geschmeidigkeit"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Wie weich die Symbole dem Zeiger folgen"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Ausbreitung"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Wie viele Nachbarn reagieren"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Anheben"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Wie weit Symbole dem Zeiger entgegenkommen"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Platz machen"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Nachbarn rücken für das vergrößerte Symbol auseinander"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Stärke des Schubs"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Details der Bewegung"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Neigung"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Krümmung"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Anziehung"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Wie stark Symbole am Zeiger einrasten"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Dehnen"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Stauchen"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Kartenwinkel"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Fenstervorschau"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Vorschau beim Überfahren"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Vorschaubilder der Fenster über dem Symbol"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Fenster beim Klicken wählen"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Ein Klick auf eine Anwendung mit mehreren Fenstern zeigt deren Vorschau zur Auswahl"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Breite der Vorschaubilder"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Durchblick"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Andere Fenster ausblenden, während der Zeiger auf einem Vorschaubild steht"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Stärke des Durchblicks"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Maus &amp; Tastatur"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Neues Fenster"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Ein weiteres Fenster einer Anwendung öffnen"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Strg + Klick"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Mittelklick"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Beides"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Kontextmenü beim Rechtsklick"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Das Kontextmenü beim Rechtsklick auf Symbole im Dock zeigen. Der Knopf für das Anwendungsraster behält sein Menü immer"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Scrollen auf dem Dock"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Arbeitsflächen wechseln"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Scrollen auf dem Symbol"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Durch die Fenster dieser Anwendung blättern"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Schnellstart"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 öffnet die ersten neun Anwendungen im Dock. Ausschalten, um diese Tasten für GNOME-Tastenkürzel zu nutzen"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Anwendungen im Dock"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Auch geöffnete Anwendungen zeigen, die nicht angeheftet sind"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Nur diese Arbeitsfläche"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Nur Anwendungen zeigen, die auf der aktuellen Arbeitsfläche geöffnet sind"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Reihenfolge sperren"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Verhindern, dass Symbole verschoben werden"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Abstrakt dunkel"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Nordlicht"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Abendrot"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Cyberpunk-Neon"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Schlichter Schiefer"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Kristall"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Frost"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Lebhaft"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Mitternacht"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Unschärfe aus"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Statische Unschärfe"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Dynamische Unschärfe"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Unschärfe"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Material der Unschärfe"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Milchglas hinter Dock, Menüs und Leisten"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Modus"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Folgt Fenstern und Hintergrundbild hinter dem Dock in Echtzeit"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Statisch"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Zeichnet ein festes Bild einmal weich. Am sparsamsten für Akku und GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Das Bild, aus dem die statische Unschärfe entsteht"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Vorlagen"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Ihr Foto"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Auswählen …"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Foto entfernen"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Ein anderes Bild als Ersatz auswählen"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Ein Bild auswählen und festlegen, welcher Streifen davon hinter dem Dock liegt"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Glas"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Mit einem Look beginnen, dann feinabstimmen"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Tönung"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Farbe, die über dem Glas liegt"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Stärke der Tönung"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Wie viel von der Tönung zu sehen ist"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Wie weich der Hintergrund wird"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Lebendigkeit"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Farbsättigung durch das Glas gesehen"
+
+# Machine translation, not reviewed.
+msgid "Brightness"
+msgstr "Helligkeit"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Links dunkleres Glas, rechts helleres"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Menüs"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Startmenü, Kontextmenüs und Popups"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Menühintergrund"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Links Glas, rechts deckend dunkel"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Kantenlicht"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Ein schmaler Glanz am Rand des Glases"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Stärke des Glanzes am Rand"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Lichtrichtung"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Woher das Licht fällt"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Bilder"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Ein Hintergrundfoto auswählen"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Den Streifen hinter dem Dock auswählen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Abbrechen"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Dieses verwenden"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Primärer Bildschirm"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Bildschirm"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Bildschirm, der das Dock zeigt"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Tastenkürzel festlegen"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Eine Tastenkombination drücken, z. B. Super+Alt+I\nEsc bricht ab, die Rücktaste löscht"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Tastenkürzel zum Umschalten"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Den unabhängigen Modus mit der Tastatur umschalten"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Tastenkürzel entfernen"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Layout"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Bildschirmrand"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Wo das Dock sitzt"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Unten"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "Links"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "Rechts"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Oben"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Bildschirme"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Jeder Bildschirm"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Auf jedem angeschlossenen Bildschirm ein Dock zeigen"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Anwendungen je Bildschirm"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Jedes Dock zeigt nur die Anwendungen, die auf seinem Bildschirm geöffnet sind"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Schwebendes Dock oder eine Leiste über den ganzen Rand"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Volle Breite"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Das Dock von Rand zu Rand strecken"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Ausrichtung der Symbole"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Wo die Symbole auf der Leiste in voller Breite sitzen"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Anfang"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "Mitte"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Ende"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Größe &amp; Abstände"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Symbolgröße"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Symbolabstand"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Zusätzlicher Platz über und unter den Symbolen"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Abstand an den Enden"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Platz an beiden Enden des Docks"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Randabstand"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Abstand zum Bildschirmrand"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Unabhängiges Dock"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Eigene angeheftete Anwendungen und eigener Starter, getrennt von den GNOME-Favoriten"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "In der Übersicht zeigen"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Das Dock in der Übersicht auf der linken Seite behalten"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Eigenes Symbol"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Quadratisches Bild, 256 oder 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Zurück zum Standardsymbol"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Ein Symbol für den Starter auswählen"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Module"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Anwendungsstarter"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Öffnet die Liste Ihrer Anwendungen"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Position"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Äußerster Rand"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Klassisches Rastersymbol"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Punktraster statt des Dock-Logos"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Farbe des Rastersymbols"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Schreibtisch zeigen"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Ein Klick blendet alle Fenster aus"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Breite des Streifens"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Der schmale Streifen am Ende der Leiste"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Farbe des Streifens"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Deckkraft des Streifens"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Orte"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Verknüpfungen, die in Ihrer Dateiverwaltung öffnen"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Persönlicher Ordner"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Downloads"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Dokumente"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Bilder"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Videos"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Musik"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB- &amp; andere Laufwerke"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Erscheinen, solange sie angeschlossen sind"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Papierkorb"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Ihre Ordner"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Beliebige Ordner mit eigenem Namen und Symbol"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Systemordner (Standard)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Öffentlich"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Vorlagen"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Schreibtisch"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Projekte / Code"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Cloud / Entfernt"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Schnellordner bearbeiten"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Schnellordner hinzufügen"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Aktualisieren"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Hinzufügen"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Ordnername (z. B. Arbeit)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Ordnerpfad"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Ordner suchen …"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Ordner auswählen"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Vorgegebenes Systemsymbol"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Eigene Bilddatei"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Eigenes Emoji"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Art des Symbols"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Vorgegebenes Symbol auswählen"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Bilddatei auswählen"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Format PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Durchsuchen …"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Eigenes Bild als Ordnersymbol auswählen"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Bilder (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Emoji eingeben (nur 1 Emoji erlaubt)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Nur 1 Emoji ist erlaubt. Mehrere Emojis werden nicht unterstützt."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Eigener Ordner"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Ordner bearbeiten"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Ordner entfernen"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Uhr"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Datum und Uhrzeit im Dock. Bei seitlichen Docks ausgeblendet"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24-Stunden-Format"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Textgröße"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Sicherung"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Ihre Einstellungen, angehefteten Anwendungen und Ordner in einer Datei"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Exportieren"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Alles in einer Datei speichern"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Exportieren …"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Importieren"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Eine zuvor exportierte Datei laden"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Importieren …"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Neu beginnen"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Alle Einstellungen von Tare Dock auf den Standard zurücksetzen"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Alles zurücksetzen …"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Einstellungen von Tare Dock exportieren"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Einstellungen von Tare Dock (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Einstellungen von Tare Dock importieren"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Alle Einstellungen zurücksetzen?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock sieht wieder aus wie am ersten Tag. Das kann nicht rückgängig gemacht werden."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Nichts"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Wiedergabe oder Pause"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Nächster Titel"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Vorheriger Titel"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Großen Player öffnen"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Player ein- oder ausblenden"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Musik-Pille"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Die aktuelle Wiedergabe im Dock: Cover, Steuerung und Live-Songtexte. Funktioniert mit Spotify, Browsern und anderen Musikplayern"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Platzierung"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Vor den Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "Am Anfang des Docks"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Nach den Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "Am Ende des Docks"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Aussehen"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Titelfortschritt"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Wo die Fortschrittslinie gezeichnet wird"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Um die Pille"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Um das Cover"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Zurück-Knopf"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Erscheint, wenn der Zeiger auf der Pille steht"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Weiter-Knopf"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Live-Songtexte"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Den Text des laufenden Titels auf der Pille zeigen. Die Songtexte kommen von lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Maus"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Was die Pille beim Klicken oder Scrollen tut"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Klick"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Wartet kurz, um ihn von einem Doppelklick zu unterscheiden, außer der Doppelklick tut nichts"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Doppelklick"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Rechtsklick"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Scrollen"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Lautstärke ändern"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5 Sekunden springen"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Nächster oder vorheriger Titel"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "Bei der ersten Suche"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Beim Öffnen des Menüs"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Bei der Anmeldung"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Systemstandard"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Datumsformat"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Wie das Datum unter der Uhr geschrieben wird"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Suchmaschine"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Anbieter für die Websuche im Startmenü"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Eigene Suchadresse (%s ist der Suchtext)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Leiste"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Leistenmodus"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Holt die obere GNOME-Leiste ins Dock: Arbeitsflächen, Tray, Schnelleinstellungen und Uhr in einer Leiste"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Aufbau der Leiste"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Arbeitsflächenanzeige"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Die Arbeitsflächen-Pillen am Anfang der Leiste zeigen"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Wo die Anwendungssymbole und der Startmenü-Knopf sitzen"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Dynamische Leiste (Dock + Leiste)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Die Leiste wie ein schwebendes Dock auf ihren Inhalt schrumpfen und alle Applets und Bedienelemente behalten"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Dynamische Leiste"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Kompakten Hintergrund, runde Ecken und Rahmen wie beim Dock für die Leiste verwenden"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Länge der Leiste"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% passt sich automatisch dem Inhalt an, höhere Werte legen eine Mindestlänge fest"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Automatisch"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Platzierung der dynamischen Leiste am Bildschirmrand"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Startmenü"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Öffnet sich im Leistenmodus über den Knopf für das Anwendungsraster und im unabhängigen Modus immer"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Startmenü von Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Angeheftete Anwendungen, zuletzt verwendete Anwendungen und Dateien, Suche, Sperren und Ausschalten. Deaktivieren, um stattdessen das GNOME-Anwendungsraster zu öffnen"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Zuletzt verwendete Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Die meistgenutzten Anwendungen unter „Angeheftet“ zeigen"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Weitermachen, wo Sie aufgehört haben"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Die zuletzt geöffneten Dateien zeigen"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Zuletzt verwendete Dateien"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Wie viele Dateien „Weitermachen, wo Sie aufgehört haben“ zeigt"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Suchanbieter"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Ergebnisse aus Anwendungen wie Zeichen, Kalender und Taschenrechner"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Dateien suchen"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Dateien und Ordner im persönlichen Ordner nach Namen finden"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Nach Dateien suchen"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Wann die Liste Ihrer Dateien erstellt wird"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Andere Laufwerke einbeziehen"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Auch in Ordnern Ihres persönlichen Ordners suchen, die auf einer Netzwerkfreigabe oder einem anderen Datenträger liegen"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Dateitypen lesen"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Die gezeigten Dateien öffnen, um ihre Art zu erkennen. Wenn aus, entscheidet nur der Name"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Websuche"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Anbieten, im Web nach Ihrer Eingabe zu suchen"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Das sind die Uhreinstellungen von GNOME selbst, daher folgt auch der Sperrbildschirm"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Datum"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Zweite Zeile unter der Uhrzeit"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Sekunden"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Kleine Symbole anderer Erweiterungen liegen hinter dem Pfeil. Breite wie CPU oder Netzwerktempo bleiben in der Leiste"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Tray-Symbole direkt zeigen"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Tray-Symbole direkt in der Leiste zeigen statt eingeklappt hinter dem Pfeil"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Tray aufräumen"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Alles Verschieben und Umordnen im Tray rückgängig machen"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Ein Symbol an die Leiste heften"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Den Tray über den Pfeil öffnen, um Applets anzuheften, umzuordnen oder breite hineinzuschieben"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Einen Stil wählen, um ihn hier zu sehen, dann anwenden. Danach lässt sich weiterhin jede Einstellung ändern"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Anwenden"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Stile"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Auf Vorlage zurücksetzen"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Noch nicht angewendet"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Aktueller Stil: %s, mit eigenen Änderungen"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Aktueller Stil: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Alles in dieser Gruppe zurücksetzen"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Stapel"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Stapel auflösen"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Alle Anwendungen schließen"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "%s löschen"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Zu %s hinzufügen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "%s öffnen"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Von Tare Dock lösen"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "An Tare Dock anheften"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Aus %s entfernen"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Alle Fenster schließen"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Ordner schließen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Beenden"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Einstellungen von Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Anwendung konnte nicht gestartet werden"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Mit integrierter Grafikkarte starten"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Mit diskreter Grafikkarte starten"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Auswerfen"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Aushängen"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Laufwerk sicher entfernen"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Laufwerk trennen"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Multimediengerät stoppen"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Gerät sperren"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Anhalten"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Auswerfen von »%s« nicht möglich"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "»%s« kann nicht ausgehängt werden"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Stoppen von »%s« nicht möglich"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Formatieren …"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Papierkorbeinstellungen …"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Eigenschaften"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Papierkorb leeren?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Möchten Sie wirklich alle Objekte im Papierkorb endgültig löschen?\nDas kann nicht rückgängig gemacht werden."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Papierkorb leeren"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Papierkorb wird geprüft …"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Papierkorb ist leer"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Fenster"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Zuletzt verwendet"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Smileys & Gefühle"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Menschen & Körper"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Natur und Tiere"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Essen und Trinken"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Reise und Orte"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Aktivitäten"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Objekte"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Symbole"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Flaggen"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Keine Emojis gefunden"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Emoji suchen"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Ein Emoji auswählen, um es oft zu verwenden"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Ordner umbenennen"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Hintergrundfarbe"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Buchstabenstil"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Eigenes Bild"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Emoji-Symbol"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Stil zurücksetzen"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Ordnername"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Speichern"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Für Dateiauswahldialoge wird zenity benötigt."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Eigenes Ordnersymbol auswählen"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Anwendungen"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Datum und Zeit"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Songtext"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Zufallswiedergabe"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Wiederholen"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Songtext früher zeigen"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Songtext später zeigen"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Alle Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Zwischen Liste und Raster wechseln"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Angeheftet"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Seite %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Öffnen"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Vom Startmenü lösen"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Zuletzt verwendete Anwendungen"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d Fenster"
+msgstr[1] "%d Fenster"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Weitermachen, wo Sie aufgehört haben"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Ordner"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Einstellungen"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Sperren"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Ausschalten / Abmelden"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Benutzer wechseln"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Bereitschaft"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "Ruhezustand"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Neu starten"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Ausschalten"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Abmelden"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Einen Befehl zum Ausführen eingeben"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Befehl"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Im Terminal ausführen · Eingabe"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Im Hintergrund ausführen · Strg+Eingabe"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Im Hintergrund ausführen · Eingabe"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Anwendungen"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Anwendung"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Dateien"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Keine Ergebnisse für „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "%s nach „%s“ durchsuchen"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Im Web nach „%s“ suchen"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Öffnet sich in %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Öffnet sich im Browser"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Web"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Taschenrechner"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "In Taschenrechner öffnen"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "An Startmenü anheften"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Bester Treffer · Anwendung"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "%d weitere zeigen"
+msgstr[1] "%d weitere zeigen"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "An Dock anheften"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Vom Dock lösen"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "An dynamische Leiste anheften"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Von dynamischer Leiste lösen"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "An Leiste anheften"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Von Leiste lösen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "In Dateien anzeigen"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Umbenennen"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Aus Ordner entfernen"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Anwendungen, Dateien und Einstellungen suchen"
+
+# From GNOME's own translation (nautilus).
+msgid "Back"
+msgstr "Zurück"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Gerade eben"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "vor %d Min."
+msgstr[1] "vor %d Min."
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "vor %d Stunde"
+msgstr[1] "vor %d Stunden"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Gestern"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "vor %d Tag"
+msgstr[1] "vor %d Tagen"

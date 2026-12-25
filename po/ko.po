@@ -1,0 +1,2451 @@
+# Korean translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "새 폴더"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "트레이 관리"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "트레이"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "완료"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "트레이에 아이콘이 없습니다"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "트레이 안"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "패널에 표시"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "패널 위"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "패널에 아무것도 없습니다"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "트레이로 옮기기"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "넓은 애플릿은 트레이에서 한 줄을 차지합니다"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "초기화"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "정보"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "정성껏 만든, 폭넓게 바꿀 수 있는 GNOME Shell용 독"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "링크"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub 저장소"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Dhruva 기반"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "만든 사람들"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "이 독의 바탕이 된 Dhruva의 제작자"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "기능"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "앱별 실행 표시 · 가리키면 확대 · 창 최소화 효과(요술 램프, 뱀, 소용돌이 &amp; 기타) · 아이콘 클릭 애니메이션(튀기, 젤리, 심장 박동 &amp; 20가지 이상) · 가장자리를 밀면 나타나는 똑똑한 자동 숨김 · 카멜레온 테마(배경 화면 색 맞춤) · 전체 너비 독 · 여러 모니터 지원 · 사용자 폴더, 휴지통, 바탕 화면 단추 &amp; 앱 격자 · 작업 공간 분리 · Aero Peek 창 미리 보기 · 실수로 순서가 바뀌지 않도록 아이콘 잠금"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "면책 조항"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock은 독립적인 오픈 소스 프로젝트입니다."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "사용자 지정 색"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "배경 화면 색"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "카본"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "잿빛 유리"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "오로라"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "노을"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "슬레이트 바다"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "모양"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "내 독"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "바꾸는 즉시 여기에 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "배경"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "테마"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "준비된 색상 모음 또는 직접 고른 색"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "배경 화면에 맞춤"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "독과 표시의 색이 현재 배경 화면을 따릅니다"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "색"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "그라데이션"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "두 번째 색으로 자연스럽게 이어집니다"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "두 번째 색"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "방향"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "세로"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "가로"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "불투명도"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "독과 패널 배경의 불투명도"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "메뉴 &amp; 팝업 불투명도"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "컨텍스트 메뉴, 폴더, 트레이, 넘친 항목 팝업의 배경 불투명도"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "흐림 효과가 켜져 있습니다"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "이제 독이 유리로 되어 있습니다. 모양은 흐림 효과 페이지에서 정합니다"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "형태"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "모서리 반경"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "윤곽선"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "독을 두르는 선, 0이면 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "윤곽선 색"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "윤곽선 불투명도"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "실행 중인 앱"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "실행 표시"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "열린 앱 아래에 붙는 표시"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "모양새"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "점"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "대시"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "선"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "정방"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "동적"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "아이콘에서"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "사용자 지정"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "사용자 지정 색"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "크기"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "빛 번짐"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "표시 주위의 부드러운 빛"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "알림 배지"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "앱 아이콘에 읽지 않은 개수를 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "강조색"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "미리 보기 상자 불투명도"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "미리 보기와 앱 강조 표시의 배경"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "구분선"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "두께"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "길이"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "독 높이에 대한 비율"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "고정한 앱과 실행 중인 앱 사이"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "고정한 앱과 그 밖의 열린 앱을 나눕니다"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "모듈 앞"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "앱을 시계, 실행 단추, 폴더와 나눕니다"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "상단 막대 항목 앞"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "동적 패널 모드에서 아이콘과 상단 막대 상태 영역의 가운데에 둡니다"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "똑똑하게"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "활성 창이 독에 닿으면 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "창 피하기"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "어떤 창이든 독에 닿으면 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "최대화"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "창이 최대화되면 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "항상"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "화면 가장자리에 닿을 때까지 숨어 있습니다"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "안 함"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "독이 항상 보입니다"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "표시"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "바탕 화면에서처럼 화면 가장자리에서 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "지연"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "화면 가장자리를 더 오래 밀어야 합니다"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "숨김"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "앱이 전체 화면을 끝낼 때까지 숨어 있습니다"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "없음"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "튀기"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "뛰어오르기"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "심장 박동"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "회전"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "뒤집기"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "움켜쥐기"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "흔들기"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "젤리"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "짜잔"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "그네"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "어둡게"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "위로 이동"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "아래로 이동"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "왼쪽으로 이동"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "오른쪽으로 이동"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "커지기"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "작아지기"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "구르기(바퀴)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "납작해지기(물방울)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "커지며 사라지기(유령)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D 회전(동전)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "동작"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "자동 숨김"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "독이 비켜나는 때"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "숨기기"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "계속 보이는 부분"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "독이 숨을 때 화면에 남는 부분"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "전체 화면에서"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "전체 화면에서 가장자리 밀기"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "평소의 가장자리 밀기보다 짧아지지 않습니다"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "게임과 숨겨진 포인터"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "대부분의 게임과 동영상 재생기처럼 포인터를 숨기는 앱에서는 독이 나타나지 않습니다. 자체 포인터를 쓰는 게임에서는 “전체 화면에서”를 “숨김”으로 고르세요"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "자동 숨김 시간"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "숨기기까지"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "나타나기까지"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "가장자리 밀기"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "포인터를 가장자리에 두어야 하는 시간"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "미끄러지는 시간"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "애니메이션"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "클릭할 때"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "아이콘을 클릭했을 때의 반응"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "최소화"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "창이 독으로 들어가는 방식"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "요술 램프"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "뱀"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "소용돌이(블랙홀)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "종이접기(3D 접기)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "젤리(눌림 & 늘어남)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "최소화 시간"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "축소판으로 최소화"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "최소화한 창은 독의 휴지통 옆에 실시간 미리 보기로 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "가리킬 때 애니메이션"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "포인터 아래 아이콘의 배경을 움직입니다"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "가리키면 확대"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "포인터가 지나가면 아이콘이 커집니다"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "가리킬 때 확대"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "움직임"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "물결의 모양"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "부드럽게"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "도미노"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "원통"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "자석"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "확대"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "아이콘이 커지는 최대 크기"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "부드러움"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "아이콘이 포인터를 얼마나 부드럽게 따라가는지"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "범위"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "반응하는 이웃 아이콘의 수"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "들어 올림"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "아이콘이 포인터 쪽으로 얼마나 올라오는지"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "자리 내주기"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "확대된 아이콘을 위해 이웃 아이콘이 비켜납니다"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "밀어내는 힘"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "움직임 세부 설정"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "기울기"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "곡률"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "끌림"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "아이콘이 포인터에 얼마나 강하게 달라붙는지"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "늘어남"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "눌림"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "카드 각도"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "창 미리 보기"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "가리키면 미리 보기"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "아이콘 위에 창 축소판을 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "클릭해서 창 고르기"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "창이 여러 개인 앱을 클릭하면 고를 수 있도록 미리 보기를 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "축소판 너비"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "엿보기"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "축소판을 가리키는 동안 다른 창을 흐리게 합니다"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "엿보기 흐림 정도"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "마우스 &amp; 키보드"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "새 창"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "앱의 창을 하나 더 엽니다"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + 클릭"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "가운데 클릭"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "모두"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "오른쪽 클릭 컨텍스트 메뉴"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "독 아이콘을 오른쪽 클릭하면 컨텍스트 메뉴를 표시합니다. 앱 격자 단추의 메뉴는 항상 쓸 수 있습니다"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "독 위에서 스크롤"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "작업 공간을 바꿉니다"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "아이콘 위에서 스크롤"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "그 앱의 창을 차례로 바꿉니다"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "빠른 실행"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9로 독의 처음 아홉 개 앱을 엽니다. 이 키를 GNOME 단축키로 쓰려면 끄세요"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "독의 앱"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "고정하지 않은 열린 앱도 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "이 작업 공간만"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "현재 작업 공간에서 열린 앱만 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "순서 잠금"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "아이콘을 끌어서 옮기지 못하게 합니다"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "어두운 추상"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "북극 오로라"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "노을빛"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "사이버펑크 네온"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "미니멀 슬레이트"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "크리스털"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "서리"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "선명함"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "한밤중"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "흐림 효과 끔"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "정적 흐림"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "동적 흐림"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "흐림 효과"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "흐림 재질"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "독, 메뉴, 패널 뒤의 불투명 유리"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "모드"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "독 뒤의 창과 배경 화면을 실시간으로 따라갑니다"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "정적"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "고정된 이미지를 한 번만 흐리게 합니다. 배터리와 GPU 부담이 가장 적습니다"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "정적 흐림에 쓰는 이미지"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "프리셋"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "내 사진"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "고르기…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "사진 제거"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "다른 이미지를 골라 바꿉니다"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "이미지를 고르고 그중 어느 부분을 독 뒤에 둘지 정합니다"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "유리"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "준비된 모양에서 시작해 세밀하게 조정하세요"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "색조"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "유리에 입히는 색"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "색조 강도"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "색조가 보이는 정도"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "배경이 부드러워지는 정도"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "생동감"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "유리를 통해 보이는 색의 채도"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "명도"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "왼쪽은 어두운 유리, 오른쪽은 밝은 유리"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "메뉴"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "시작 메뉴, 오른쪽 클릭 메뉴, 팝업"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "메뉴 배경"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "왼쪽은 유리, 오른쪽은 어두운 단색"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "가장자리 빛"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "유리 테두리를 따라 흐르는 가는 빛"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "테두리 빛의 강도"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "빛의 방향"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "빛이 비치는 방향"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "이미지"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "배경 사진 고르기"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "독 뒤에 둘 부분 고르기"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "취소"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "이것 사용"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "주 모니터"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "모니터"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "독을 표시할 화면"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "바로 가기 설정"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "키 조합을 누르세요. 예: Super+Alt+I\nEsc는 취소, Backspace는 지우기"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "전환 단축키"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "키보드로 독립 모드를 켜고 끕니다"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "바로 가기 제거"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "배치"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "화면 가장자리"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "독이 있는 곳"
+
+# Machine translation, not reviewed.
+msgid "Bottom"
+msgstr "아래"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "왼쪽"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "오른쪽"
+
+# Machine translation, not reviewed.
+msgid "Top"
+msgstr "위"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "모니터"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "모든 모니터"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "연결된 화면마다 독을 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "모니터별 앱"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "독마다 자기 화면에서 열린 앱만 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "떠 있는 독 또는 가장자리 전체를 차지하는 막대"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "전체 너비"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "독을 끝에서 끝까지 늘립니다"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "아이콘 정렬"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "전체 너비 막대에서 아이콘이 놓이는 위치"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "시작"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "중앙"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "끝"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "크기 &amp; 간격"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "아이콘 크기"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "아이콘 간격"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "아이콘 위아래의 추가 공간"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "양 끝 여백"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "독 양 끝의 공간"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "가장자리 간격"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "화면 가장자리와의 거리"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "독립 독"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "GNOME 즐겨찾기와 별도로 고정한 앱과 실행 단추를 씁니다"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "개요에 표시"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "개요에서 독을 왼쪽에 둡니다"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "내 아이콘"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "정사각형 이미지, 256 또는 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "기본 아이콘으로 되돌리기"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "실행 단추 아이콘 고르기"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "모듈"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "앱 실행 단추"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "앱 목록을 엽니다"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "위치"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "맨 끝"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "기본 격자 아이콘"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "독 로고 대신 점 격자를 씁니다"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "격자 아이콘 색"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "바탕 화면 보기"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "한 번 클릭하면 모든 창을 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "띠 너비"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "막대 끝의 가는 띠"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "띠 색"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "띠 불투명도"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "위치"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "파일 관리자에서 열리는 바로 가기"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "내 폴더"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "다운로드"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "문서"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "사진"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "비디오"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "음악"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; 기타 드라이브"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "연결되어 있는 동안 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "휴지통"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "내 폴더"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "원하는 폴더를 이름과 아이콘을 정해 추가합니다"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "시스템 폴더(기본값)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "공유"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "서식"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "바탕화면"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "프로젝트 / 코드"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "클라우드 / 원격"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "빠른 폴더 편집"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "빠른 폴더 추가"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "업데이트"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "추가"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "폴더 이름(예: 업무)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "폴더 경로"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "폴더 찾아보기…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "폴더 선택"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "준비된 시스템 아이콘"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "사용자 이미지 파일"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "사용자 이모지"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "아이콘 종류"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "준비된 아이콘 선택"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "이미지 파일 선택"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO 형식"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "찾아보기…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "폴더 아이콘 이미지 선택"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "이미지(.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "이모지를 입력하세요(1개만 쓸 수 있습니다)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "이모지는 1개만 쓸 수 있습니다. 여러 개는 지원하지 않습니다."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "사용자 폴더"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "폴더 편집"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "폴더 제거"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "시계"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "독에 날짜와 시간을 표시합니다. 옆쪽 독에서는 숨깁니다"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24시간제"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "텍스트 크기"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "백업"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "설정, 고정한 앱, 폴더를 파일 하나에 담습니다"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "내보내기"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "모든 것을 파일에 저장합니다"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "내보내기…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "가져오기"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "전에 내보낸 파일을 불러옵니다"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "가져오기…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "처음부터 다시"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Tare Dock의 모든 설정을 기본값으로 되돌립니다"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "모두 초기화…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Tare Dock 설정 내보내기"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock 설정(JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tare Dock 설정 가져오기"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "모든 설정을 초기화할까요?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock이 첫날의 모습으로 돌아갑니다. 되돌릴 수 없습니다."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "아무것도 하지 않기"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "재생 또는 일시 정지"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "다음 곡"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "이전 곡"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "큰 재생기 열기"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "재생기 표시 또는 숨기기"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "음악 알약"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "지금 재생 중인 음악을 독에 표시: 앨범 그림, 조작 단추, 실시간 가사. Spotify, 브라우저, 그 밖의 음악 재생기와 함께 쓸 수 있습니다"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "배치"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "앱 앞"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "독의 시작 부분"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "앱 뒤"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "독의 끝부분"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "모습"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "곡 진행"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "진행 선을 그리는 곳"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "알약 둘레"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "앨범 그림 둘레"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "이전 단추"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "알약을 가리키면 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "다음 단추"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "실시간 가사"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "재생에 맞춰 알약에 가사를 표시합니다. 가사는 lrclib.net에서 가져옵니다"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "마우스"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "알약을 클릭하거나 스크롤할 때의 동작"
+
+# Machine translation, not reviewed.
+msgid "Click"
+msgstr "클릭"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "두 번 클릭과 구별하려고 잠시 기다립니다. 두 번 클릭에 동작이 없으면 기다리지 않습니다"
+
+# Machine translation, not reviewed.
+msgid "Double Click"
+msgstr "두 번 클릭"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "오른쪽 클릭"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "스크롤"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "음량 조절"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5초 이동"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "다음 또는 이전 곡"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "처음 검색할 때"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "메뉴를 열 때"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "로그인할 때"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "시스템 기본값"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "날짜 형식"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "시계 아래에 날짜를 적는 방식"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "검색 엔진"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "시작 메뉴에서 웹 검색에 쓰는 서비스"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "사용자 검색 주소(%s은(는) 검색어)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "패널"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "패널 모드"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "GNOME 상단 막대를 독으로 옮깁니다. 작업 공간, 트레이, 빠른 설정, 시계가 막대 하나에 모입니다"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "패널 배치"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "작업 공간 표시"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "패널의 시작 부분에 작업 공간 알약을 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "앱 아이콘과 시작 메뉴 단추가 놓이는 위치"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "동적 패널(독 + 패널)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "모든 애플릿과 조작 단추를 유지하면서 떠 있는 독처럼 패널을 내용에 맞게 줄입니다"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "동적 패널"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "패널에 독처럼 작은 배경, 둥근 모서리, 테두리를 씁니다"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "패널 길이"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0%는 내용에 자동으로 맞추고, 값이 크면 최소 길이를 정합니다"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "자동"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "화면 가장자리에서 동적 패널의 위치"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "시작 메뉴"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "패널 모드에서는 앱 격자 단추로, 독립 모드에서는 항상 열립니다"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock 시작 메뉴"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "고정한 앱, 최근 앱과 파일, 검색, 잠금과 전원. 끄면 대신 GNOME 앱 격자를 엽니다"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "최근 앱"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "고정한 앱 아래에 자주 쓰는 앱을 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "이어서 하기"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "최근에 연 파일을 표시합니다"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "최근 파일"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "“이어서 하기”에 표시할 파일 수"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "검색 제공자"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "문자, 달력, 계산기 같은 앱의 결과"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "파일 검색"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "홈 폴더의 파일과 폴더를 이름으로 찾습니다"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "파일 찾기"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "파일 목록을 만드는 때"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "다른 드라이브 포함"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "네트워크 공유나 다른 디스크에 있는 홈 안의 폴더도 찾습니다"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "파일 종류 읽기"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "표시한 파일을 열어 종류를 알아냅니다. 끄면 이름만으로 정합니다"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "웹 검색"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "입력한 내용을 웹에서 검색하는 항목을 제안합니다"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "GNOME 자체의 시계 설정이므로 잠금 화면에도 적용됩니다"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "날짜"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "시간 아래의 둘째 줄"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "초"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "다른 확장 기능의 작은 아이콘은 화살표 안에 있습니다. CPU나 네트워크 속도처럼 넓은 항목은 막대에 남습니다"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "트레이 아이콘을 막대에 표시"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "트레이 아이콘을 화살표 안에 접지 않고 막대에 바로 표시합니다"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "트레이 정리"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "트레이에서 옮기거나 순서를 바꾼 것을 모두 되돌립니다"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "아이콘을 막대에 고정"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "화살표로 트레이를 열어 고정하거나 순서를 바꾸거나 넓은 애플릿을 트레이로 옮기세요"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "스타일을 고르면 여기에서 볼 수 있고, 그런 다음 적용합니다. 그 뒤에도 모든 설정을 바꿀 수 있습니다"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "적용"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "스타일"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "프리셋으로 되돌리기"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "아직 적용하지 않음"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "현재 스타일: %s, 직접 바꾼 내용 있음"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "현재 스타일: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "이 그룹 모두 초기화"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "묶음"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "묶음 풀기"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "모든 앱 닫기"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "%s 삭제"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "%s에 추가"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "%s 앱 열기"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Tare Dock에서 고정 해제"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Tare Dock에 고정"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "%s에서 제거"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "모든 창 닫기"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "폴더 닫기"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "끝내기"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock 설정"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "앱을 실행할 수 없습니다"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "내장 그래픽 카드를 사용해 시작"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "외장 그래픽 카드를 사용해 시작"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "꺼내기"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "마운트 해제"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "안전하게 드라이브 제거"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "드라이브 연결 끊기"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "멀티 디스크 장치 중지"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "장치 잠그기"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "중지"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "“%s”을(를) 꺼낼 수 없습니다"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "“%s” 마운트를 해제할 수 없음"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "“%s”을(를) 중지할 수 없습니다"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "포맷…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "휴지통 설정…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "속성"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "휴지통을 비울까요?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "휴지통의 모든 항목을 완전히 삭제할까요?\n이 동작은 되돌릴 수 없습니다."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "휴지통 비우기"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "휴지통 확인 중…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "휴지통이 비었습니다"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "창"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "최근 사용"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "표정 & 감정"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "사람 & 몸"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "동물 및 자연"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "음식 및 음료"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "여행 및 장소"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "활동"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "오브젝트"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "기호"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "깃발"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "이모지를 찾을 수 없습니다"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "이모지 검색"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "이모지를 고르면 자주 쓰는 항목에 나타납니다"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "검색 결과"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "폴더 이름 바꾸기"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "배경 색"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "글자 스타일"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "사용자 이미지"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "이모지 아이콘"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "스타일 초기화"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "폴더 이름"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "저장"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "파일 선택 창에는 zenity가 필요합니다."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "사용자 폴더 아이콘 선택"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "응용 프로그램"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "날짜 및 시각"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "가사"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "무작위 재생"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "반복"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "가사를 더 빨리 표시"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "가사를 더 늦게 표시"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "모든 앱"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "목록과 격자 사이 전환"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "고정됨"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "%d페이지"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "열기"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "시작 메뉴에서 고정 해제"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "최근 앱"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "창 %d개"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "이어서 하기"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "폴더"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "설정"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "잠금"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "전원 끄기 / 로그아웃"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "사용자 바꾸기"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "절전"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "최대절전"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "다시 시작"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "컴퓨터 끄기"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "로그아웃"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "실행할 명령을 입력하세요"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "명령"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "터미널에서 실행 · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "백그라운드에서 실행 · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "백그라운드에서 실행 · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "앱"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "앱"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "파일"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "“%s”에 대한 결과가 없습니다"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "%s에서 “%s” 검색"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "웹에서 “%s” 검색"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "%s에서 열림"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "브라우저에서 열림"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "웹"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "계산기"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "계산기에서 열기"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "시작 메뉴에 고정"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "가장 알맞은 결과 · 앱"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "%d개 더 표시"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "독에 고정"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "독에서 고정 해제"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "동적 패널에 고정"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "동적 패널에서 고정 해제"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "패널에 고정"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "패널에서 고정 해제"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "파일에서 보기"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "폴더에서 제거"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "앱, 파일, 설정 검색"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "뒤로"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "방금"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d분 전"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d시간 전"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "어제"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d일 전"

@@ -74,7 +74,6 @@ function ensureSliderLabelCss() {
     _sliderCssProvider = new Gtk.CssProvider();
     _sliderCssProvider.load_from_string(`
         .dhruva-slider-value {
-            color: #ffffff;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
         }

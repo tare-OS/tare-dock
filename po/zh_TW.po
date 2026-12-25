@@ -1,0 +1,2451 @@
+# Traditional Chinese translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "新資料夾"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "管理系統匣"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "系統匣"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "完成"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "系統匣中沒有圖示"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "在系統匣中"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "在面板中顯示"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "在面板中"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "面板中沒有任何內容"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "移至系統匣"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "較寬的小程式在系統匣中獨立一列"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "重設"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "關於"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "精心打造、可高度自訂的 GNOME Shell Dock"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "連結"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub 儲存庫"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "以 Dhruva 為基礎"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "致謝"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Dhruva 的作者，本 Dock 即以它為基礎"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "功能"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "各應用程式的執行指示器 · 懸停放大 · 視窗最小化效果（神燈、蛇形、漩渦 &amp; 更多） · 圖示點擊動畫（彈跳、果凍、心跳 &amp; 20 多種樣式） · 智慧自動隱藏，推動邊緣即可顯示 · 變色龍主題（配合桌布色彩） · 全寬 Dock · 多螢幕支援 · 自訂資料夾、垃圾桶、桌面按鈕 &amp; 應用程式格線 · 工作區隔離 · Aero Peek 視窗預覽 · 鎖定圖示，避免誤調順序"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "免責聲明"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock 是一個獨立的開放原始碼專案。"
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "自訂色彩"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "桌布色彩"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "碳黑"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "灰燼玻璃"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "極光"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "日落"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "石板海洋"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "外觀"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "您的 Dock"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "您所做的變更會立即顯示在這裡"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "背景"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "主題"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "現成的配色，或您自己的色彩"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "與桌布搭配"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Dock 與指示器的色彩會跟隨目前的桌布"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "色彩"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "漸層"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "漸層過渡到第二種色彩"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "第二種色彩"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "方向"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "垂直"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "水平"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "不透明度"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Dock 與面板的背景不透明度"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "選單 &amp; 彈出視窗不透明度"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "右鍵選單、資料夾、系統匣與溢出彈出視窗的背景不透明度"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "模糊已開啟"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Dock 現在是玻璃材質。其外觀在「模糊」頁面中設定"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "形狀"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "圓角半徑"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "外框"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Dock 周圍的線條，0 表示隱藏"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "外框色彩"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "外框不透明度"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "執行中的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "指示器"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "已開啟應用程式下方的標記"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "風格"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "圓點"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "短線"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "線條"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "正方形"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "動態"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "取自圖示"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "自訂"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "自訂色彩"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "大小"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "發光"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "指示器周圍的柔和光暈"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "通知徽章"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "在應用程式圖示上顯示未讀數量"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "強調色"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "預覽框不透明度"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "懸停預覽與應用程式醒目標示的背景"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "分隔線"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "厚度"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "長度"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "佔 Dock 高度的比例"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "已釘選與執行中之間"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "將已釘選的應用程式與其他已開啟的應用程式分開"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "模組之前"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "將應用程式與時鐘、啟動器和資料夾分開"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "頂端列項目之前"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "在動態面板模式下，位於圖示與頂端列狀態區域的正中間"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "智慧"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "使用中的視窗觸及 Dock 時隱藏"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "避開視窗"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "任何視窗觸及 Dock 時隱藏"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "最大化時"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "有視窗最大化時隱藏"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "一律"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "保持隱藏，直到指標到達螢幕邊緣"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "永不"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Dock 一律可見"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "顯示"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "與在桌面上一樣，在螢幕邊緣出現"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "延遲"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "需要在螢幕邊緣推動更久"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "隱藏"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "保持隱藏，直到應用程式離開全螢幕"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "無"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "彈跳"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "跳躍"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "心跳"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "旋轉"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "翻轉"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "擠壓"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "搖晃"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "果凍"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "閃亮登場"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "擺盪"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "變暗"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "上移"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "下移"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "向左移動"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "向右移動"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "變大"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "變小"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "滾動（車輪）"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "壓扁（水滴）"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "放大淡出（幽靈）"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D 旋轉（硬幣）"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "行為"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "自動隱藏"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Dock 何時讓開"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "隱藏"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "保持可見"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Dock 隱藏時留在螢幕上的部分"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "全螢幕時"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "全螢幕時的邊緣推動"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "不會短於一般的邊緣推動"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "遊戲與隱藏的指標"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "會隱藏指標的應用程式（如大多數遊戲與影片播放器）不會叫出 Dock。若遊戲使用自己的指標，請在「全螢幕時」中選擇「隱藏」"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "自動隱藏時間"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "隱藏延遲"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "顯示延遲"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "邊緣推力"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "指標需要在邊緣停留多久"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "滑動時間長度"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "動畫"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "點擊時"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "圖示被點擊時的反應"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "最小化"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "視窗飛入 Dock 的方式"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "神燈"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "蛇形"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "漩渦（黑洞）"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "摺紙（3D 摺疊）"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "果凍（擠壓 & 拉伸）"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "最小化時間長度"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "最小化為縮圖"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "最小化的視窗會在 Dock 的垃圾桶旁擁有自己的即時預覽"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "懸停動畫"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "為指標下方的圖示背景加上動畫"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "懸停縮放"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "指標經過時圖示會變大"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "懸停時放大"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "動態效果"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "波浪的形狀"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "流暢"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "骨牌"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "圓柱"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "磁吸"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "縮放"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "圖示可達到的最大尺寸"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "平滑度"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "圖示跟隨指標的柔和程度"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "擴散"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "有多少相鄰圖示會反應"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "抬升"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "圖示朝指標抬起的高度"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "讓出空間"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "相鄰圖示會為放大的圖示讓開"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "推開力道"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "動態效果細節"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "傾斜"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "彎曲"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "吸引"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "圖示吸附到指標的力道"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "拉伸"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "壓縮"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "卡片角度"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "視窗預覽"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "懸停時預覽"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "在圖示上方顯示視窗縮圖"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "點擊時選擇視窗"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "點擊有多個視窗的應用程式時，顯示其預覽以供選擇"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "縮圖寬度"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "瞄一眼"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "懸停在縮圖上時淡化其他視窗"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "瞄一眼時的淡化程度"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "滑鼠 &amp; 鍵盤"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "新視窗"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "開啟應用程式的另一個視窗"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + 點擊"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "按中鍵"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "兩者"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "按右鍵的選單"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "在 Dock 圖示上按右鍵時顯示選單。應用程式格線按鈕一律保留其選單"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "在 Dock 上捲動"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "切換工作區"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "在圖示上捲動"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "循環切換該應用程式的視窗"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "快速啟動"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 開啟 Dock 中的前九個應用程式。關閉後可將這些按鍵用於 GNOME 快速鍵"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Dock 上的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "同時顯示未釘選的已開啟應用程式"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "僅此工作區"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "僅顯示在目前工作區中開啟的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "鎖定順序"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "防止圖示被拖曳"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "暗色抽象"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "北極光"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "落日餘暉"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "賽博龐克霓虹"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "極簡石板"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "水晶"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "霧面"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "鮮豔"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "午夜"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "無模糊"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "靜態模糊"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "動態模糊"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "模糊"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "模糊材質"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Dock、選單與面板後方的霧面玻璃"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "模式"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "即時跟隨 Dock 後方的視窗與桌布"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "靜態"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "只對固定影像模糊一次。對電池與 GPU 的負擔最小"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "用來產生靜態模糊的影像"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "預設組合"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "您的相片"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "選擇…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "移除相片"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "選擇另一張影像來取代"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "選擇一張影像，並選擇其中哪一條位於 Dock 後方"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "玻璃"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "從一種外觀開始，再細部調整"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "色調"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "覆蓋在玻璃上的色彩"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "色調強度"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "色調的顯示程度"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "背景的柔化程度"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "鮮豔度"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "透過玻璃看到的色彩飽和度"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "亮度"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "左側玻璃較暗，右側較亮"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "選單"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "開始選單、右鍵選單與彈出視窗"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "選單背景"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "左側為玻璃，右側為純深色"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "邊緣光"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "沿玻璃邊緣的一道細微亮光"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "邊緣亮光的強度"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "光線方向"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "光線從哪裡照射下來"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "影像"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "選擇背景相片"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "選擇 Dock 後方的部分"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "取消"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "使用這個"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "主要螢幕"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "螢幕"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "顯示 Dock 的螢幕"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "設定快捷鍵"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "按下組合鍵，例如 Super+Alt+I\nEsc 取消，Backspace 清除"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "切換快速鍵"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "用鍵盤切換獨立模式"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "移除快捷鍵"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "配置"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "螢幕邊緣"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Dock 所在的位置"
+
+# Machine translation, not reviewed.
+msgid "Bottom"
+msgstr "底部"
+
+# Machine translation, not reviewed.
+msgid "Left"
+msgstr "左側"
+
+# Machine translation, not reviewed.
+msgid "Right"
+msgstr "右側"
+
+# Machine translation, not reviewed.
+msgid "Top"
+msgstr "頂端"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "螢幕"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "所有螢幕"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "在每個已連接的螢幕上顯示 Dock"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "依螢幕顯示應用程式"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "每個 Dock 只顯示在其螢幕上開啟的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "懸浮的 Dock，或橫跨整個邊緣的列"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "全寬"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "將 Dock 從一端延伸到另一端"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "圖示對齊"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "圖示在全寬列中的位置"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "起始"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "置中"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "結尾"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "大小 &amp; 間距"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "圖示大小"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "圖示間距"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "圖示上方與下方的額外空間"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "兩端留白"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Dock 兩端的空間"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "邊緣間距"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "與螢幕邊緣的距離"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "獨立 Dock"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "擁有自己的釘選應用程式與啟動器，與 GNOME 最愛分開"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "在活動概覽中顯示"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "在活動概覽中將 Dock 保持在左側"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "您自己的圖示"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "正方形影像，256 或 512 px（.png, .svg, .ico）"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "恢復預設圖示"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "選擇啟動器圖示"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "模組"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "應用程式啟動器"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "開啟您的應用程式清單"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "位置"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "最邊緣"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "經典格線圖示"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "以點狀格線取代 Dock 標誌"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "格線圖示色彩"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "顯示桌面"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "點擊一次即可隱藏所有視窗"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "細條寬度"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "列末端的細條"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "細條色彩"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "細條不透明度"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "位置"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "在檔案管理程式中開啟的捷徑"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "家目錄"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "下載"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "文件"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "圖片"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "影片"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "音樂"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; 其他磁碟"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "連接時顯示"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "垃圾桶"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "您的資料夾"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "您喜歡的任何資料夾，可自訂名稱與圖示"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "系統資料夾（預設）"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "公開分享"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "模本"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "桌面"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "專案 / 程式碼"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "雲端 / 遠端"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "編輯快速資料夾"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "加入快速資料夾"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "更新"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "加入"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "資料夾名稱（例如：工作）"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "資料夾路徑"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "瀏覽資料夾…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "選擇資料夾"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "內建系統圖示"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "自訂影像檔"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "自訂表情符號"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "圖示類型"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "選擇內建圖示"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "選擇影像檔"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "PNG、SVG、ICO 格式"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "瀏覽…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "選擇自訂資料夾圖示影像"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "影像（.png, .svg, .ico）"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "輸入表情符號（僅允許 1 個）"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "僅允許 1 個表情符號。不支援多個表情符號。"
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "自訂資料夾"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "編輯資料夾"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "移除資料夾"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "時鐘"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "在 Dock 上顯示日期與時間。在側邊 Dock 上隱藏"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24 小時制"
+
+# Machine translation, not reviewed.
+msgid "Text Size"
+msgstr "文字大小"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "備份"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "將您的設定、釘選的應用程式與資料夾存成一個檔案"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "匯出"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "將所有內容儲存到檔案"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "匯出…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "匯入"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "載入您先前匯出的檔案"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "匯入…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "重新開始"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "將 Tare Dock 的所有設定恢復為預設值"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "重設全部…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "匯出 Tare Dock 設定"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock 設定 (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "匯入 Tare Dock 設定"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "要重設所有設定嗎？"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock 會恢復成最初的樣子。此動作無法復原。"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "沒有動作"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "播放或暫停"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "下一首"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "上一首"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "開啟大型播放器"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "顯示或隱藏播放器"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "音樂膠囊"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "在 Dock 上顯示正在播放的音樂：封面、控制項與即時歌詞。支援 Spotify、瀏覽器與其他音樂播放器"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "位置"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "應用程式之前"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "位於 Dock 的開頭"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "應用程式之後"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "位於 Dock 的結尾"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "樣貌"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "曲目進度"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "進度線繪製的位置"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "環繞膠囊"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "環繞封面"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "「上一首」按鈕"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "懸停在膠囊上時出現"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "「下一首」按鈕"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "即時歌詞"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "播放時在膠囊上顯示歌詞。歌詞來自 lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "滑鼠"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "點擊膠囊或在其上捲動時的動作"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "點擊"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "會稍等片刻以區分雙擊，除非雙擊未設定動作"
+
+# Machine translation, not reviewed.
+msgid "Double Click"
+msgstr "雙擊"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "按右鍵"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "捲動"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "調整音量"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "快轉或倒轉 5 秒"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "下一首或上一首"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "首次搜尋時"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "開啟選單時"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "登入時"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "系統預設"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "日期格式"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "時鐘下方日期的書寫方式"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "搜尋引擎"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "開始選單中網頁搜尋使用的服務"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "自訂搜尋網址（%s 為搜尋文字）"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "面板"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "面板模式"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "將 GNOME 頂端列移入 Dock：工作區、系統匣、快速設定與時鐘都在同一列中"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "面板配置"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "工作區指示器"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "在面板開頭顯示工作區膠囊"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "應用程式圖示與開始選單按鈕的位置"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "動態面板（Dock + 面板）"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "像懸浮 Dock 一樣將面板縮小到內容大小，同時保留所有面板小程式與控制項"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "動態面板"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "為面板使用 Dock 風格的精簡背景、圓角與邊框"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "面板長度"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% 會自動貼合內容；較高的值會設定最小長度"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "自動"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "動態面板在螢幕邊緣的位置"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "開始選單"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "在面板模式下透過應用程式格線按鈕開啟，在獨立模式下一律如此"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock 開始選單"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "釘選的應用程式、最近的應用程式與檔案、搜尋、鎖定與電源。關閉後改為開啟 GNOME 的應用程式格線"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "最近的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "在釘選的應用程式下方顯示您最常用的應用程式"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "從上次停下的地方繼續"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "顯示您最近開啟的檔案"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "最近的檔案"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "「從上次停下的地方繼續」顯示多少個檔案"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "搜尋提供者"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "來自字元、日曆與計算機等應用程式的結果"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "搜尋檔案"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "依名稱尋找家目錄中的檔案與資料夾"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "尋找檔案"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "何時建立您的檔案清單"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "包含其他磁碟"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "同時尋找家目錄中位於網路分享或其他磁碟上的資料夾"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "讀取檔案類型"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "開啟所顯示的檔案以判斷其類型。關閉時僅由名稱決定"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "網頁搜尋"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "提供在網頁上搜尋您輸入內容的選項"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "這些是 GNOME 本身的時鐘設定，因此鎖定畫面也會隨之改變"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "日期"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "時間下方的第二行"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "秒"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "其他擴充套件的小圖示位於箭頭後方。較寬的項目（如 CPU 或網路速度）會留在列上"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "直接在列上顯示系統匣圖示"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "將系統匣圖示直接顯示在列上，而不是收合在箭頭後方"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "整理系統匣"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "復原在系統匣中進行的所有移動與重新排序"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "將圖示釘選到列"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "從箭頭開啟系統匣，可釘選、重新排序，或將較寬的小程式移入其中"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "選擇一種樣式即可在此預覽，然後套用。之後您仍可變更任何設定"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "套用"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "樣式"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "恢復為預設組合"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "尚未套用"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "目前樣式：%s，含您自己的變更"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "目前樣式：%s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "重設此群組中的所有設定"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "堆疊"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "拆開堆疊"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "關閉所有應用程式"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "刪除 %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "加入 %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "開啟《%s》"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "從 Tare Dock 取消釘選"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "釘選到 Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "從 %s 移除"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "關閉所有視窗"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "關閉資料夾"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "退出"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock 設定"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "無法啟動應用程式"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "使用整合顯示卡啟動"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "使用獨立顯示卡啟動"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "退出"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "卸載"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "安全地移除裝置"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "中斷裝置連接"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "關閉多磁碟裝置"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "鎖定裝置"
+
+# Machine translation, not reviewed.
+msgid "Stop"
+msgstr "停止"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "無法退出「%s」"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "無法卸載「%s」"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "無法關閉「%s」"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "格式化…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "垃圾桶設定…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "屬性"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "清空垃圾桶？"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "確定要永久刪除垃圾桶中的所有項目嗎？\n此動作無法復原。"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "清空垃圾桶"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "正在檢查垃圾桶…"
+
+# Machine translation, not reviewed.
+msgid "Trash is Empty"
+msgstr "垃圾桶是空的"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "視窗"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "最近使用"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "表情 & 情緒"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "人物 & 身體"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "動物和自然"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "食物和飲品"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "旅行和地點"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "活動"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "物件"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "符號"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "旗幟"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "找不到表情符號"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "搜尋表情符號"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "選擇一個表情符號，方便經常使用"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "搜尋結果"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "重新命名資料夾"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "背景色"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "字母樣式"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "自訂影像"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "表情符號圖示"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "重設樣式"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "資料夾名稱"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "儲存"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "檔案選擇對話方塊需要 zenity。"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "選擇自訂資料夾圖示"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "程式"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "日期與時間"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "歌詞"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "隨機播放"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "重複播放"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "提前顯示歌詞"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "延後顯示歌詞"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "所有應用程式"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "在清單與格線之間切換"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "已釘選"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "第 %d 頁"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "開啟"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "從開始選單取消釘選"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "最近的應用程式"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d 個視窗"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "從上次停下的地方繼續"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "資料夾"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "設定"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "鎖定"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "關機 / 登出"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "切換使用者"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "暫停"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "休眠"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "重新啟動"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "關閉電源"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "登出"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "輸入要執行的指令"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "命令"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "在終端機中執行 · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "在背景執行 · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "在背景執行 · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "應用程式"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "應用程式"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "檔案"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "沒有「%s」的結果"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "在 %s 中搜尋「%s」"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "在網頁上搜尋「%s」"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "在 %s 中開啟"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "在瀏覽器中開啟"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "網頁"
+
+# Machine translation, not reviewed.
+msgid "Calculator"
+msgstr "計算機"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "在計算機中開啟"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "釘選到開始選單"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "最佳符合 · 應用程式"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "再顯示 %d 個"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "釘選到 Dock"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "從 Dock 取消釘選"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "釘選到動態面板"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "從動態面板取消釘選"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "釘選到面板"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "從面板取消釘選"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "使用《檔案》開啟"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "重新命名"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "從資料夾移除"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "搜尋應用程式、檔案與設定"
+
+# Machine translation, not reviewed.
+msgid "Back"
+msgstr "返回"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "剛剛"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d 分鐘前"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d 小時前"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "昨天"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d 天前"

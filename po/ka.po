@@ -1,0 +1,2456 @@
+# Georgian translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "ახალი საქაღალდე"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "სისტემური კუთხის მართვა"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "სისტემური კუთხე"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "მზადაა"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "სისტემურ კუთხეში ხატულები არ არის"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "სისტემურ კუთხეში"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "პანელზე ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "პანელზე"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "პანელზე არაფერია"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "სისტემურ კუთხეში გადატანა"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "განიერ აპლეტებს სისტემურ კუთხეში საკუთარი მწკრივი აქვს"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "ჩამოყრა"
+
+# Machine translation, not reviewed.
+msgid "About"
+msgstr "შესახებ"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "გულდასმით შექმნილი და მრავალმხრივ მორგებადი დოკი GNOME Shell-ისთვის"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "ბმულები"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub-ის რეპოზიტორია"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "ეფუძნება Dhruva-ს"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "მადლობები"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Dhruva-ს ავტორი, რომლის დოკზეც ეს არის აგებული"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "შესაძლებლობები"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "ინდიკატორები თითოეული აპისთვის · გადიდება მაჩვენებლის ქვეშ · ფანჯრის ჩაკეცვის ეფექტები (ჯადოსნური ლამპარი, გველი, მორევი &amp; სხვ.) · დაწკაპუნების ანიმაციები (ახტომა, ჟელე, გულისცემა &amp; 20-ზე მეტი სტილი) · ჭკვიანი დამალვა და დაბრუნება კიდეზე მიწოლით · ქამელეონის თემა (ეკრანის ფონის ფერები) · დოკი მთელ სიგანეზე · რამდენიმე მონიტორი · საკუთარი საქაღალდეები, ნაგვის ყუთი, სამუშაო მაგიდის ღილაკი &amp; აპების ბადე · სამუშაო სივრცეების გამიჯვნა · ფანჯრების მინიატურები Aero Peek · ხატულების ჩაკეტვა შემთხვევითი გადაადგილებისგან"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "პასუხისმგებლობის უარყოფა"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock დამოუკიდებელი, ღია კოდის პროექტია."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "მორგებული ფერი"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "ეკრანის ფონის ფერი"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "ნახშირბადი"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "ფერფლისფერი მინა"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "პოლარული ნათება"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "მზის ჩასვლა"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "ფიქლის ოკეანე"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "იერსახე"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "თქვენი დოკი"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "ცვლილებები აქ მაშინვე ჩანს"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "ფონი"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "გაფორმების თემა"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "მზა პალიტრა ან საკუთარი ფერები"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "ეკრანის ფონთან შეხამებული"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "დოკისა და ინდიკატორების ფერები მიმდინარე ეკრანის ფონს მიჰყვება"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "ფერი"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "გრადიენტი"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "მეორე ფერში გადასვლა"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "მეორე ფერი"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "მიმართულება"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "ვერტიკალური"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "ჰორიზონტალური"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "დოკისა და პანელის ფონის გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "მენიუებისა &amp; ამომხტარი ფანჯრების გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "კონტექსტური მენიუების, საქაღალდეების, სისტემური კუთხისა და გადავსების ფანჯრების ფონის გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "გაბუნდოვნება ჩართულია"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "დოკი ახლა მინისგანაა. მისი იერსახე „გაბუნდოვნების“ გვერდზე იცვლება"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "ფორმა"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "კუთხეების რადიუსი"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "კონტური"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "ხაზი დოკის გარშემო, 0 მალავს მას"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "კონტურის ფერი"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "კონტურის გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "გაშვებული აპები"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "ინდიკატორები"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "ნიშნები გახსნილი აპების ქვეშ"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "სტილი"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "წერტილი"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "ტირე"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "ხაზი"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "კვადრატი"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "დინამიკური"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "ხატულიდან"
+
+# Machine translation, not reviewed.
+msgid "Custom"
+msgstr "მორგებული"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "მორგებული ფერი"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "ზომა"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "ნათება"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "რბილი სინათლე ინდიკატორის გარშემო"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "გაფრთხილებების ნიშნები"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "წაუკითხავების რაოდენობა აპების ხატულებზე"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "აქცენტი"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "გადახედვის ჩარჩოს გაუმჭვირვალობა"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "გადახედვისა და აპის გამოკვეთის ფონი"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "გამყოფები"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "სისქე"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "სიგრძე"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "დოკის სიმაღლის წილი"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "მიმაგრებულებსა და გაშვებულებს შორის"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "ყოფს მიმაგრებულ აპებს სხვა გახსნილი აპებისგან"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "მოდულების წინ"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "ყოფს აპებს საათის, გამშვებისა და საქაღალდეებისგან"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "ზედა ზოლის ელემენტების წინ"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "დინამიკური პანელის რეჟიმში შუაშია ხატულებსა და ზედა ზოლის სტატუსის არეს შორის"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "ჭკვიანი"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "იმალება, როცა აქტიური ფანჯარა დოკს ეხება"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "ფანჯრებისთვის გზის დათმობა"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "იმალება, როცა ნებისმიერი ფანჯარა დოკს ეხება"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "გადიდებული"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "იმალება, როცა ფანჯარა გადიდებულია"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "ყოველთვის"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "დამალულია, სანამ ეკრანის კიდეს არ მიაღწევთ"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "არასდროს"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "დოკი ყოველთვის ჩანს"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "ჩნდება ეკრანის კიდესთან, როგორც სამუშაო მაგიდაზე"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "დაყოვნებით"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "საჭიროა უფრო ხანგრძლივი მიწოლა ეკრანის კიდეზე"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "დამალული"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "დამალულია, სანამ აპი სრული ეკრანიდან არ გამოვა"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "არცერთი"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "ახტომა"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "ნახტომი"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "გულისცემა"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "ტრიალი"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "გადაბრუნება"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "მოჭერა"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "შერხევა"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "ჟელე"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "ტადა"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "ქანაობა"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "ჩაბნელება"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "აწევა"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "ჩამოწევა"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "მარცხნივ გაწევა"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "მარჯვნივ გაწევა"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "გაზრდა"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "შემცირება"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "გორვა (ბორბალი)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "გაჭყლეტა (წვეთი)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "გადიდება და გაქრობა (მოჩვენება)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D ტრიალი (მონეტა)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "ქცევა"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "ავტომატური დამალვა"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "როდის გადგება დოკი გზიდან"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "დამალვა"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "რჩება ხილული"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "დოკის ნაწილი, რომელიც დამალვისას ეკრანზე რჩება"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "სრულ ეკრანზე"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "კიდეზე მიწოლა სრულ ეკრანზე"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "არასდროს არის კიდეზე ჩვეულებრივ მიწოლაზე მოკლე"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "თამაშები და დამალული მაჩვენებლები"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "აპები, რომლებიც მაჩვენებელს მალავს, მაგალითად თამაშებისა და ვიდეოდამკვრელების უმეტესობა, დოკს არ იძახებს. საკუთარი მაჩვენებლის მქონე თამაშებისთვის „სრულ ეკრანზე“ პუნქტში აირჩიეთ „დამალული“"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "ავტომატური დამალვის დრო"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "დამალვა ამდენ ხანში"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "ჩვენება ამდენ ხანში"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "კიდეზე მიწოლა"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "რამდენ ხანს უნდა გაჩერდეს მაჩვენებელი კიდესთან"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "სრიალის ხანგრძლივობა"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "ანიმაციები"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "დაწკაპუნებისას"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "როგორ რეაგირებს ხატულა დაწკაპუნებაზე"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "ჩაკეცვა"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "როგორ შეფრინდება ფანჯრები დოკში"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "ჯადოსნური ლამპარი"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "გველი"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "მორევი (შავი ხვრელი)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "ორიგამი (3D დაკეცვა)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "ჟელე (შეკუმშვა & გაჭიმვა)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "ჩაკეცვის ხანგრძლივობა"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "მინიატურებად ჩაკეცვა"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "ჩაკეცილი ფანჯრები დოკში საკუთარ ცოცხალ მინიატურას იღებს, ნაგვის ყუთის გვერდით"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "ანიმაცია მაჩვენებლის ქვეშ"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "მაჩვენებლის ქვეშ ხატულის ფონის ანიმაცია"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "გადიდება მაჩვენებლის ქვეშ"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "ხატულები იზრდება, როცა მაჩვენებელი მათზე გადაივლის"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "გადიდება მაჩვენებლის მიტანისას"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "მოძრაობა"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "ტალღის ფორმა"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "დენადი"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "დომინო"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "ცილინდრი"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "მაგნიტური"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "გადიდება"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "უდიდესი ზომა, რომელსაც ხატულა აღწევს"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "სირბილე"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "რამდენად რბილად მიჰყვება ხატულები მაჩვენებელს"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "გავრცელება"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "რამდენი მეზობელი რეაგირებს"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "აწევა"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "რამდენად იწევს ხატულები მაჩვენებლისკენ"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "ადგილის დათმობა"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "მეზობლები იწევს გადიდებული ხატულისთვის"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "გაწევის ძალა"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "მოძრაობის დეტალები"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "დახრა"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "სიმრუდე"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "მიზიდვა"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "რამდენად ძლიერად ეკვრის ხატულები მაჩვენებელს"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "გაჭიმვა"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "შეკუმშვა"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "ბარათის კუთხე"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "ფანჯრების მინიატურები"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "გადახედვა მაჩვენებლის მიტანისას"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "ფანჯრების მინიატურები ხატულის ზემოთ"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "ფანჯრის არჩევა დაწკაპუნებით"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "რამდენიმე ფანჯრის მქონე აპზე დაწკაპუნება აჩვენებს მათ მინიატურებს ასარჩევად"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "მინიატურის სიგანე"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "შეთვალიერება"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "სხვა ფანჯრების მიმკრთალება, სანამ მაჩვენებელი მინიატურაზეა"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "მიმკრთალება შეთვალიერებისას"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "თაგუნა &amp; კლავიატურა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "ახალი ფანჯარა"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "აპის კიდევ ერთი ფანჯრის გახსნა"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + დაწკაპუნება"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "შუა ღილაკი"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "ორივე"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "მარჯვენა ღილაკის კონტექსტური მენიუ"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "კონტექსტური მენიუს ჩვენება დოკის ხატულებზე მარჯვენა ღილაკით დაწკაპუნებისას. აპების ბადის ღილაკს მენიუ ყოველთვის აქვს"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "გადახვევა დოკზე"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "სამუშაო სივრცეების გადართვა"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "გადახვევა ხატულაზე"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "ამ აპის ფანჯრების ჩამოვლა"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "სწრაფი გაშვება"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 დოკის პირველ ცხრა აპს ხსნის. გამორთეთ, რომ ეს კლავიშები GNOME-ის მალსახმობებისთვის გამოიყენოთ"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "აპები დოკზე"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "გახსნილი, მაგრამ მიუმაგრებელი აპების ჩვენებაც"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "მხოლოდ ეს სამუშაო სივრცე"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "მხოლოდ მიმდინარე სამუშაო სივრცეში გახსნილი აპების ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "მიმდევრობის ჩაკეტვა"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "ხატულების გადათრევის აკრძალვა"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "მუქი აბსტრაქცია"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "ჩრდილოეთის ნათება"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "მზის ჩასვლის ნათება"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "კიბერპანკის ნეონი"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "მინიმალისტური ფიქალი"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "კრისტალი"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "დაორთქლილი"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "ხასხასა"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "შუაღამე"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "გაბუნდოვნების გარეშე"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "სტატიკური გაბუნდოვნება"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "დინამიკური გაბუნდოვნება"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "გაბუნდოვნება"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "გაბუნდოვნების მასალა"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "მქრქალი მინა დოკის, მენიუებისა და პანელების უკან"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "რეჟიმი"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "რეალურ დროში მიჰყვება დოკის უკან მდებარე ფანჯრებსა და ეკრანის ფონს"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "სტატიკური"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "უძრავ სურათს ერთხელ აბუნდოვნებს. ყველაზე ნაკლებად ტვირთავს ელემენტსა და GPU-ს"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "სურათი, რომლისგანაც სტატიკური გაბუნდოვნება მზადდება"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "ნაკრებები"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "თქვენი ფოტო"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "არჩევა…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "ფოტოს წაშლა"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "აირჩიეთ სხვა სურათი მის შესაცვლელად"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "აირჩიეთ სურათი და ის ზოლი, რომელიც დოკის უკან იქნება"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "მინა"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "დაიწყეთ მზა იერსახით, შემდეგ კი მოირგეთ"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "შეფერილობა"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "მინაზე გადავლებული ფერი"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "შეფერილობის სიძლიერე"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "რამდენად ჩანს შეფერილობა"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "რამდენად რბილი ხდება ფონი"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "სიხასხასე"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "მინიდან დანახული ფერების გაჯერებულობა"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "მარცხნივ უფრო მუქი მინა, მარჯვნივ უფრო ღია"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "მენიუები"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "დაწყების მენიუ, კონტექსტური მენიუები და ამომხტარი ფანჯრები"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "მენიუს ფონი"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "მარცხნივ მინა, მარჯვნივ მთლიანი მუქი"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "კიდის სინათლე"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "თხელი ათინათი მინის კიდის გასწვრივ"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "კიდის ათინათის სიძლიერე"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "სინათლის მიმართულება"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "საიდან ეცემა სინათლე"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "გამოსახულებები"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "აირჩიეთ ფონის ფოტო"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "აირჩიეთ ზოლი დოკის უკან"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "გაუქმება"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "ამის გამოყენება"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "ძირითადი მონიტორი"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "მონიტორი"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "ეკრანი, რომელზეც დოკი ჩანს"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "მალსახმობის დაყენება"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "დააჭირეთ კლავიშების კომბინაციას, მაგ. Super+Alt+I\nEsc აუქმებს, Backspace ასუფთავებს"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "გადართვის მალსახმობი"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "დამოუკიდებელი რეჟიმის გადართვა კლავიატურიდან"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "მალსახმობის წაშლა"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "განლაგება"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "ეკრანის კიდე"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "სად არის დოკი"
+
+# Machine translation, not reviewed.
+msgid "Bottom"
+msgstr "ქვემოთ"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "მარცხენა"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "მარჯვენა"
+
+# Machine translation, not reviewed.
+msgid "Top"
+msgstr "ზემოთ"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "მონიტორები"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "ყველა მონიტორი"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "დოკის ჩვენება ყველა მიერთებულ ეკრანზე"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "აპები მონიტორების მიხედვით"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "თითოეული დოკი მხოლოდ თავის ეკრანზე გახსნილ აპებს აჩვენებს"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "მოტივტივე დოკი ან ზოლი მთელ კიდეზე"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "მთელი სიგანე"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "დოკის გაჭიმვა კიდიდან კიდემდე"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "ხატულების სწორება"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "სად დგას ხატულები მთელი სიგანის ზოლზე"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "დასაწყისი"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "ცენტრი"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "დასასრული"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "ზომა &amp; დაშორებები"
+
+# From Tare Topbar.
+msgid "Icon Size"
+msgstr "ხატულების ზომა"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "დაშორება ხატულებს შორის"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "დამატებითი ადგილი ხატულების ზემოთ და ქვემოთ"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "დაშორება ბოლოებში"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "ადგილი დოკის ორივე ბოლოში"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "დაშორება კიდიდან"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "მანძილი ეკრანის კიდიდან"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "დამოუკიდებელი დოკი"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "საკუთარი მიმაგრებული აპები და გამშვები, GNOME-ის რჩეულებისგან ცალკე"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "მიმოხილვაში ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "მიმოხილვისას დოკის მარცხენა მხარეს დატოვება"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "საკუთარი ხატულა"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "კვადრატული სურათი, 256 ან 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "ნაგულისხმევ ხატულაზე დაბრუნება"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "აირჩიეთ გამშვების ხატულა"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "მოდულები"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "აპების გამშვები"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "ხსნის თქვენი აპების სიას"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "მდებარეობა"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "კიდის ბოლოში"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "ბადის კლასიკური ხატულა"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "წერტილების ბადე დოკის ლოგოს ნაცვლად"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "ბადის ხატულის ფერი"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "სამუშაო მაგიდის ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "ერთი დაწკაპუნება ყველა ფანჯარას მალავს"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "ზოლის სიგანე"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "თხელი ზოლი პანელის ბოლოში"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "ზოლის ფერი"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "ზოლის გაუმჭვირვალობა"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "ადგილები"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "მალსახმობები, რომლებიც ფაილების მმართველში იხსნება"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "სახლი"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "გადმოწერები"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "დოკუმენტები"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "სურათები"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "ვიდეოები"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "მუსიკა"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; სხვა დისკები"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "ჩნდება, სანამ მიერთებულია"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "ნაგვის ყუთი"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "თქვენი საქაღალდეები"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "ნებისმიერი საქაღალდე საკუთარი სახელითა და ხატულით"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "სისტემური საქაღალდე (ნაგულისხმევი)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "საჯარო"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "ნიმუშები"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "სამუშაო მაგიდა"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "პროექტები / კოდი"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "ღრუბელი / დაშორებული"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "სწრაფი საქაღალდის ჩასწორება"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "სწრაფი საქაღალდის დამატება"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "განახლება"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "დამატება"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "საქაღალდის სახელი (მაგ. სამუშაო)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "საქაღალდის ბილიკი"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "საქაღალდეების დათვალიერება…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "აირჩიეთ საქაღალდე"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "სისტემური მზა ხატულა"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "საკუთარი სურათის ფაილი"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "საკუთარი ემოჯი"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "ხატულის ტიპი"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "აირჩიეთ მზა ხატულა"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "აირჩიეთ სურათის ფაილი"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO ფორმატი"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "დათვალიერება…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "აირჩიეთ სურათი საქაღალდის ხატულისთვის"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "სურათები (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "შეიყვანეთ ემოჯი (დასაშვებია მხოლოდ 1 ემოჯი)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "დასაშვებია მხოლოდ 1 ემოჯი. რამდენიმე ემოჯი მხარდაჭერილი არ არის."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "საკუთარი საქაღალდე"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "საქაღალდის ჩასწორება"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "საქაღალდის წაშლა"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "საათი"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "თარიღი და დრო დოკზე. გვერდით დოკებზე დამალულია"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24-საათიანი დრო"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "ტექსტის ზომა"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "მარქაფი"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "თქვენი პარამეტრები, მიმაგრებული აპები და საქაღალდეები ერთ ფაილში"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "გატანა"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "ყველაფრის ფაილში შენახვა"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "გატანა…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "შემოტანა"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "ადრე გატანილი ფაილის ჩატვირთვა"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "შემოტანა…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "თავიდან დაწყება"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Tare Dock-ის ყველა პარამეტრის ნაგულისხმევზე დაბრუნება"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "ყველას ჩამოყრა…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Tare Dock-ის პარამეტრების გატანა"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock-ის პარამეტრები (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tare Dock-ის პარამეტრების შემოტანა"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "ჩამოიყაროს ყველა პარამეტრი?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock ისევ ისეთი გახდება, როგორიც პირველ დღეს იყო. ამის გაუქმება შეუძლებელია."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "არაფერი"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "დაკვრა ან პაუზა"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "შემდეგი ტრეკი"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "წინა ტრეკი"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "დიდი დამკვრელის გახსნა"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "დამკვრელის ჩვენება ან დამალვა"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "მუსიკის აბი"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "მიმდინარე მუსიკა დოკზე: გარეკანი, მართვა და ცოცხალი ტექსტი. მუშაობს Spotify-სთან, ბრაუზერებსა და მუსიკის სხვა დამკვრელებთან"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "განლაგება"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "აპების წინ"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "დოკის დასაწყისში"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "აპების შემდეგ"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "დოკის ბოლოში"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "გარეგნობა"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "ტრეკის მიმდინარეობა"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "სად იხატება მიმდინარეობის ხაზი"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "აბის გარშემო"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "გარეკანის გარშემო"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "ღილაკი „წინა“"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "ჩნდება აბზე მაჩვენებლის მიტანისას"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "ღილაკი „შემდეგი“"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "ცოცხალი ტექსტი"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "სიმღერის ტექსტის აბზე ჩვენება დაკვრისას. ტექსტები მოდის lrclib.net-იდან"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "თაგუნა"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "რას აკეთებს აბი დაწკაპუნებისას ან გადახვევისას"
+
+# Machine translation, not reviewed.
+msgid "Click"
+msgstr "დაწკაპუნება"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "ცოტა ხანს იცდის, რომ ორმაგი დაწკაპუნებისგან გაარჩიოს, თუ ორმაგი დაწკაპუნება რამეს აკეთებს"
+
+# Machine translation, not reviewed.
+msgid "Double Click"
+msgstr "ორმაგი დაწკაპუნება"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "მარჯვენა ღილაკი"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "გადახვევა"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "ხმის სიმაღლის შეცვლა"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5 წამით გადახვევა"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "შემდეგი ან წინა ტრეკი"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "პირველი ძებნისას"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "მენიუს გახსნისას"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "შესვლისას"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "სისტემის ნაგულისხმევი"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "თარიღის ფორმატი"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "როგორ იწერება თარიღი საათის ქვეშ"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "საძიებო სისტემა"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "დაწყების მენიუში ვებში ძებნის მომწოდებელი"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "საკუთარი საძიებო მისამართი (%s საძებნი ტექსტია)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "პანელი"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "პანელის რეჟიმი"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "GNOME-ის ზედა ზოლი დოკში გადააქვს: სამუშაო სივრცეები, სისტემური კუთხე, სწრაფი პარამეტრები და საათი ერთ ზოლზე"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "პანელის განლაგება"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "სამუშაო სივრცეების ინდიკატორი"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "სამუშაო სივრცეების აბების ჩვენება პანელის დასაწყისში"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "სად დგას აპების ხატულები და დაწყების მენიუს ღილაკი"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "დინამიკური პანელი (დოკი + პანელი)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "პანელის შეკუმშვა შიგთავსის ზომამდე, მოტივტივე დოკის მსგავსად, ყველა აპლეტისა და მართვის ელემენტის შენარჩუნებით"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "დინამიკური პანელი"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "პანელისთვის დოკის მსგავსი კომპაქტური ფონის, მომრგვალებული კუთხეებისა და ჩარჩოების გამოყენება"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "პანელის სიგრძე"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% ავტომატურად ერგება შიგთავსს, უფრო დიდი მნიშვნელობა უმცირეს სიგრძეს ადგენს"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "ავტო"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "დინამიკური პანელის მდებარეობა ეკრანის კიდეზე"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "დაწყების მენიუ"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "პანელის რეჟიმში აპების ბადის ღილაკით იხსნება, დამოუკიდებელ რეჟიმში კი ყოველთვის"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock-ის დაწყების მენიუ"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "მიმაგრებული აპები, ბოლო აპები და ფაილები, ძებნა, ჩაკეტვა და გამორთვა. გამორთეთ, რომ მის ნაცვლად GNOME-ის აპების ბადე გაიხსნას"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "ბოლო აპები"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "მიმაგრებულების ქვეშ ყველაზე ხშირად გამოყენებული აპების ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "განაგრძეთ იქიდან, სადაც შეჩერდით"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "ახლახან გახსნილი ფაილების ჩვენება"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "უახლესი ფაილები"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "რამდენ ფაილს აჩვენებს „განაგრძეთ იქიდან, სადაც შეჩერდით“"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "ძებნის მომწოდებლები"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "შედეგები ისეთი აპებიდან, როგორიცაა სიმბოლოები, კალენდარი და კალკულატორი"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "ფაილების ძებნა"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "საწყის საქაღალდეში ფაილებისა და საქაღალდეების სახელით პოვნა"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "ფაილების მოძიება"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "როდის დგება თქვენი ფაილების სია"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "სხვა დისკების ჩათვლით"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "ძებნა საწყისი საქაღალდის იმ საქაღალდეებშიც, რომლებიც ქსელურ რესურსზე ან სხვა დისკზეა"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "ფაილების ტიპის წაკითხვა"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "ნაჩვენები ფაილების გახსნა იმის გასაგებად, თუ რა არის. თუ გამორთულია, მხოლოდ სახელი წყვეტს"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "ვებში ძებნა"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "აკრეფილი ტექსტის ვებში ძებნის შეთავაზება"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "ეს თვით GNOME-ის საათის პარამეტრებია, ამიტომ ჩაკეტილი ეკრანიც მათ მიჰყვება"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "თარიღი"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "მეორე სტრიქონი დროის ქვეშ"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "წამი"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "სხვა გაფართოებების პატარა ხატულები ისრის უკანაა. განიერები, მაგალითად CPU ან ქსელის სიჩქარე, ზოლზე რჩება"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "ხატულების პირდაპირ ზოლზე ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "სისტემური კუთხის ხატულების პირდაპირ ზოლზე ჩვენება, ისრის უკან დაკეცვის ნაცვლად"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "სისტემური კუთხის მილაგება"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "სისტემური კუთხიდან გაკეთებული ყველა გადატანისა და გადალაგების გაუქმება"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "ხატულის ზოლზე მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "გახსენით სისტემური კუთხე ისრით, რომ მიამაგროთ, გადაალაგოთ ან განიერი აპლეტები მასში გადაიტანოთ"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "აირჩიეთ სტილი, რომ აქ ნახოთ, შემდეგ კი გამოიყენეთ. ამის შემდეგ ნებისმიერი პარამეტრის შეცვლა მაინც შეგიძლიათ"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "გადატარება"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "სტილები"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "მზა ნაკრებზე დაბრუნება"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "ჯერ არ არის გამოყენებული"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "მიმდინარე სტილი: %s, თქვენი ცვლილებებით"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "მიმდინარე სტილი: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "ამ ჯგუფში ყველაფრის ჩამოყრა"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "დასტა"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "დასტის დაშლა"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "ყველა აპის დახურვა"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "%s: წაშლა"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "დამატება აქ: %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "გახსენი %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Tare Dock-იდან მოხსნა"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Tare Dock-ზე მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "ამოღება აქედან: %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "ყველა ფანჯრის დახურვა"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "საქაღალდის დახურვა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "გასვლა"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock-ის პარამეტრები"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "აპის გაშვება შეუძლებელია"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "ჩაშენებული ვიდეობარათით გაშვება"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "დისკრეტული ვიდეობარათით გაშვება"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "გამოღება"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "მოხსნა"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "დისკის უსაფრთხოდ მოხსნა"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "დისკის მოხსნა"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "მრავალდისკიანი მოწყობილობის გაჩერება"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "დისკის ჩაკეტვა"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "გაჩერება"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "\"%s\"-ის გამოღება შეუძლებელია"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "\"%s\"-ის მოხსნის შეცდომა"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "\"%s\"-ის გაჩერება შეუძლებელია"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "ფორმატი…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "ნაგვის ყუთის მორგება…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "თვისებები"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "დავაცარიელო ნაგვის ყუთი?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "დარწმუნებული ბრძანდებით, რომ გნებავთ ნაგვის ყუთიდან ყველაფრის სამუდამოდ წაშლა?\nამ ქმედების გაუქმება შეუძლებელია."
+
+# Machine translation, not reviewed.
+msgid "Empty Trash"
+msgstr "ნაგვის ყუთის დაცარიელება"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "ნაგვის ყუთის შემოწმება…"
+
+# Machine translation, not reviewed.
+msgid "Trash is Empty"
+msgstr "ნაგვის ყუთი ცარიელია"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "ფანჯარა"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "ახლახან გამოყენებული"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "სმაილიკები & ემოციები"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "ადამიანები & სხეული"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "ცხოველები & ბუნება"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "საჭმელ-სასმელი"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "მოგზაურობა & ადგილები"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "ქმედებები"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "ობიექტები"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "სიმბოლოები"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "ალმები"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "ემოჯი ვერ მოიძებნა"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "ემოჯის ძებნა"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "აირჩიეთ ემოჯი, რომ ხშირად გამოიყენოთ"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "ძებნის შედეგები"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "საქაღალდის სახელის გადარქმევა"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "ფონის ფერი"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "ასოს სტილი"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "საკუთარი სურათი"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "ემოჯი ხატულად"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "სტილის ჩამოყრა"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "საქაღალდის სახელი"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "შენახვა"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "ფაილის არჩევის ფანჯრებს zenity სჭირდება."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "აირჩიეთ საქაღალდის საკუთარი ხატულა"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "აპლიკაციები"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "თარიღი & დრო"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "სიმღერის ტექსტი"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "არეული მიმდევრობა"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "გამეორება"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "ტექსტის უფრო ადრე ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "ტექსტის უფრო გვიან ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "ყველა აპი"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "სიასა და ბადეს შორის გადართვა"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "მიმაგრებული"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "გვერდი %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "გახსნა"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "დაწყების მენიუდან მოხსნა"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "ბოლო აპები"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d ფანჯარა"
+msgstr[1] "%d ფანჯარა"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "განაგრძეთ იქიდან, სადაც შეჩერდით"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "საქაღალდე"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "მორგება"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "ჩაკეტვა"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "გამორთვა / გასვლა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "მომხმარებლის გადართვა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "ძილი"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "პროგრამული ძილი"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "გადატვრთვა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "გამორთვა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "გასვლა"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "აკრიფეთ გასაშვები ბრძანება"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "ბრძანება"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "ტერმინალში გაშვება · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "ფონურად გაშვება · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "ფონურად გაშვება · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "აპები"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "აპი"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "ფაილები"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "„%s“: შედეგები არ არის"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "%s: მოძებნეთ „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "ვებში ძებნა: „%s“"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "იხსნება აქ: %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "იხსნება თქვენს ბრაუზერში"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "ვები"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "კალკულატორი"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "გახსნა კალკულატორში"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "დაწყების მენიუში მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "საუკეთესო შედეგი · აპი"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "კიდევ %d-ის ჩვენება"
+msgstr[1] "კიდევ %d-ის ჩვენება"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "დოკზე მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "დოკიდან მოხსნა"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "დინამიკურ პანელზე მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "დინამიკური პანელიდან მოხსნა"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "პანელზე მიმაგრება"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "პანელიდან მოხსნა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "ფაილებში ჩვენება"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "სახელის შეცვლა"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "საქაღალდიდან ამოღება"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "აპების, ფაილებისა და პარამეტრების ძებნა"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "უკან"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "ახლა"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d წთ-ის წინ"
+msgstr[1] "%d წთ-ის წინ"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d საათის წინ"
+msgstr[1] "%d საათის წინ"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "გუშინ"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d დღის წინ"
+msgstr[1] "%d დღის წინ"

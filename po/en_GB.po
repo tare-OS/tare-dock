@@ -1,0 +1,1964 @@
+# British English translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "New Folder"
+
+msgid "Manage tray"
+msgstr "Manage tray"
+
+msgid "Tray"
+msgstr "Tray"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "No icons in the tray"
+msgstr "No icons in the tray"
+
+msgid "In tray"
+msgstr "In tray"
+
+msgid "Show on panel"
+msgstr "Show on panel"
+
+msgid "On panel"
+msgstr "On panel"
+
+msgid "Nothing on the panel"
+msgstr "Nothing on the panel"
+
+msgid "Move to tray"
+msgstr "Move to tray"
+
+msgid "Wide applets get their own row in the tray"
+msgstr "Wide applets get their own row in the tray"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "About"
+msgstr "About"
+
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "A beautifully crafted, highly customisable dock for GNOME Shell"
+
+msgid "Links"
+msgstr "Links"
+
+msgid "GitHub Repository"
+msgstr "GitHub Repository"
+
+msgid "Based on Dhruva"
+msgstr "Based on Dhruva"
+
+msgid "Credits"
+msgstr "Credits"
+
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Author of Dhruva, the dock this one is built on"
+
+msgid "Features"
+msgstr "Features"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Per-app running indicators · Hover zoom magnification · Window minimise effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Wastebasket, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+
+msgid "Disclaimer"
+msgstr "Disclaimer"
+
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock is an independent open-source project."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Custom Colour"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Wallpaper Colour"
+
+msgid "Carbon"
+msgstr "Carbon"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+msgid "Ash Glass"
+msgstr "Ash Glass"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Sunset"
+msgstr "Sunset"
+
+msgid "Slate Ocean"
+msgstr "Slate Ocean"
+
+msgid "Appearance"
+msgstr "Appearance"
+
+msgid "Your Dock"
+msgstr "Your Dock"
+
+msgid "Changes show up here as you make them"
+msgstr "Changes show up here as you make them"
+
+msgid "Background"
+msgstr "Background"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Theme"
+
+msgid "A ready palette, or your own colours"
+msgstr "A ready palette, or your own colours"
+
+msgid "Matching your wallpaper"
+msgstr "Matching your wallpaper"
+
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Dock and indicator colours follow the current wallpaper"
+
+msgid "Colour"
+msgstr "Colour"
+
+msgid "Gradient"
+msgstr "Gradient"
+
+msgid "Blend into a second colour"
+msgstr "Blend into a second colour"
+
+msgid "Second Colour"
+msgstr "Second Colour"
+
+msgid "Direction"
+msgstr "Direction"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Vertical"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Opacity"
+msgstr "Opacity"
+
+msgid "Background opacity of dock and panel"
+msgstr "Background opacity of dock and panel"
+
+msgid "Menu &amp; Popup Opacity"
+msgstr "Menu &amp; Popup Opacity"
+
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Background opacity of context menus, folders, tray and overflow popups"
+
+msgid "Blur is on"
+msgstr "Blur is on"
+
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "The dock is made of glass now. Its look is set on the Blur page"
+
+msgid "Shape"
+msgstr "Shape"
+
+msgid "Corner Radius"
+msgstr "Corner Radius"
+
+msgid "Outline"
+msgstr "Outline"
+
+msgid "Line around the dock, 0 hides it"
+msgstr "Line around the dock, 0 hides it"
+
+msgid "Outline Colour"
+msgstr "Outline Colour"
+
+msgid "Outline Opacity"
+msgstr "Outline Opacity"
+
+msgid "Running Apps"
+msgstr "Running Apps"
+
+msgid "Indicators"
+msgstr "Indicators"
+
+msgid "Marks under apps that are open"
+msgstr "Marks under apps that are open"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Style"
+
+msgid "Dot"
+msgstr "Dot"
+
+msgid "Dash"
+msgstr "Dash"
+
+msgid "Line"
+msgstr "Line"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Square"
+
+msgid "Dynamic"
+msgstr "Dynamic"
+
+msgid "From Icon"
+msgstr "From Icon"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Custom"
+
+msgid "Custom Colour"
+msgstr "Custom Colour"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Size"
+
+msgid "Glow"
+msgstr "Glow"
+
+msgid "A soft light around the indicator"
+msgstr "A soft light around the indicator"
+
+msgid "Notification Badges"
+msgstr "Notification Badges"
+
+msgid "Unread counts on app icons"
+msgstr "Unread counts on app icons"
+
+msgid "Accent"
+msgstr "Accent"
+
+msgid "Preview Box Opacity"
+msgstr "Preview Box Opacity"
+
+msgid "Background of the hover preview and app highlight"
+msgstr "Background of the hover preview and app highlight"
+
+msgid "Separators"
+msgstr "Separators"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Thickness"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Length"
+
+msgid "Share of the dock height"
+msgstr "Share of the dock height"
+
+msgid "Between Pinned and Running"
+msgstr "Between Pinned and Running"
+
+msgid "Divides your pinned apps from other open apps"
+msgstr "Divides your pinned apps from other open apps"
+
+msgid "Before Modules"
+msgstr "Before Modules"
+
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Divides apps from clock, launcher and folders"
+
+msgid "Before Top Bar Items"
+msgstr "Before Top Bar Items"
+
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Centred between icons and the top bar status area in dynamic panel mode"
+
+msgid "Smart"
+msgstr "Smart"
+
+msgid "Hides when the active window touches the dock"
+msgstr "Hides when the active window touches the dock"
+
+msgid "Dodge Windows"
+msgstr "Dodge Windows"
+
+msgid "Hides when any window touches the dock"
+msgstr "Hides when any window touches the dock"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Maximised"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Hides when a window is maximised"
+
+msgid "Always"
+msgstr "Always"
+
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Stays hidden until you reach the screen edge"
+
+msgid "Never"
+msgstr "Never"
+
+msgid "The dock is always visible"
+msgstr "The dock is always visible"
+
+msgid "Show"
+msgstr "Show"
+
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Reveals at the screen edge like on the desktop"
+
+msgid "Delayed"
+msgstr "Delayed"
+
+msgid "Needs a longer push at the screen edge"
+msgstr "Needs a longer push at the screen edge"
+
+msgid "Hidden"
+msgstr "Hidden"
+
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Stays hidden until the app leaves fullscreen"
+
+msgid "None"
+msgstr "None"
+
+msgid "Bounce"
+msgstr "Bounce"
+
+msgid "Jump"
+msgstr "Jump"
+
+msgid "Heartbeat"
+msgstr "Heartbeat"
+
+msgid "Spin"
+msgstr "Spin"
+
+msgid "Flip"
+msgstr "Flip"
+
+msgid "Squeeze"
+msgstr "Squeeze"
+
+msgid "Shake"
+msgstr "Shake"
+
+msgid "Jelly"
+msgstr "Jelly"
+
+msgid "Tada"
+msgstr "Tada"
+
+msgid "Swing"
+msgstr "Swing"
+
+msgid "Dim"
+msgstr "Dim"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Move Up"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Move Down"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Move Left"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Move Right"
+
+msgid "Enlarge"
+msgstr "Enlarge"
+
+msgid "Shrink"
+msgstr "Shrink"
+
+msgid "Roll (Wheel)"
+msgstr "Roll (Wheel)"
+
+msgid "Squish (Drop)"
+msgstr "Squish (Drop)"
+
+msgid "Zoom Fade (Ghost)"
+msgstr "Zoom Fade (Ghost)"
+
+msgid "3D Spin (Coin)"
+msgstr "3D Spin (Coin)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Behaviour"
+
+msgid "Auto-Hide"
+msgstr "Auto-Hide"
+
+msgid "When the dock steps out of the way"
+msgstr "When the dock steps out of the way"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Hide"
+
+msgid "Stays Visible"
+msgstr "Stays Visible"
+
+msgid "Part of the dock left on screen when it hides"
+msgstr "Part of the dock left on screen when it hides"
+
+msgid "In Fullscreen"
+msgstr "In Fullscreen"
+
+msgid "Fullscreen Edge Push"
+msgstr "Fullscreen Edge Push"
+
+msgid "Never shorter than the normal edge push"
+msgstr "Never shorter than the normal edge push"
+
+msgid "Games and Hidden Pointers"
+msgstr "Games and Hidden Pointers"
+
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+
+msgid "Auto-Hide Timing"
+msgstr "Auto-Hide Timing"
+
+msgid "Hide After"
+msgstr "Hide After"
+
+msgid "Show After"
+msgstr "Show After"
+
+msgid "Edge Push"
+msgstr "Edge Push"
+
+msgid "How long to rest the pointer at the edge"
+msgstr "How long to rest the pointer at the edge"
+
+msgid "Slide Duration"
+msgstr "Slide Duration"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Animations"
+
+msgid "On Click"
+msgstr "On Click"
+
+msgid "How an icon reacts when clicked"
+msgstr "How an icon reacts when clicked"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Minimise"
+
+msgid "How windows fly into the dock"
+msgstr "How windows fly into the dock"
+
+msgid "Magic Lamp"
+msgstr "Magic Lamp"
+
+msgid "Snake"
+msgstr "Snake"
+
+msgid "Vortex (Black Hole)"
+msgstr "Vortex (Black Hole)"
+
+msgid "Origami (3D Fold)"
+msgstr "Origami (3D Fold)"
+
+msgid "Jelly (Squash & Stretch)"
+msgstr "Jelly (Squash & Stretch)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Minimise Duration"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Minimise into Thumbnails"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Minimised windows get their own live preview in the dock, next to the Wastebasket"
+
+msgid "Hover Animation"
+msgstr "Hover Animation"
+
+msgid "Animate the icon background under the pointer"
+msgstr "Animate the icon background under the pointer"
+
+msgid "Hover Zoom"
+msgstr "Hover Zoom"
+
+msgid "Icons grow as the pointer passes over them"
+msgstr "Icons grow as the pointer passes over them"
+
+msgid "Magnify on Hover"
+msgstr "Magnify on Hover"
+
+msgid "Motion"
+msgstr "Motion"
+
+msgid "The shape of the wave"
+msgstr "The shape of the wave"
+
+msgid "Fluid"
+msgstr "Fluid"
+
+msgid "Domino"
+msgstr "Domino"
+
+msgid "Cylinder"
+msgstr "Cylinder"
+
+msgid "Magnetic"
+msgstr "Magnetic"
+
+msgid "Coverflow"
+msgstr "Coverflow"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Largest size an icon reaches"
+msgstr "Largest size an icon reaches"
+
+msgid "Smoothness"
+msgstr "Smoothness"
+
+msgid "How softly icons follow the pointer"
+msgstr "How softly icons follow the pointer"
+
+msgid "Spread"
+msgstr "Spread"
+
+msgid "How many neighbours react"
+msgstr "How many neighbours react"
+
+msgid "Lift"
+msgstr "Lift"
+
+msgid "How far icons rise towards the pointer"
+msgstr "How far icons rise towards the pointer"
+
+msgid "Make Room"
+msgstr "Make Room"
+
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Neighbours slide apart for the zoomed icon"
+
+msgid "Push Strength"
+msgstr "Push Strength"
+
+msgid "Motion Details"
+msgstr "Motion Details"
+
+msgid "Tilt"
+msgstr "Tilt"
+
+msgid "Curve"
+msgstr "Curve"
+
+msgid "Pull"
+msgstr "Pull"
+
+msgid "How strongly icons snap to the pointer"
+msgstr "How strongly icons snap to the pointer"
+
+msgid "Stretch"
+msgstr "Stretch"
+
+msgid "Squash"
+msgstr "Squash"
+
+msgid "Card Angle"
+msgstr "Card Angle"
+
+msgid "Window Previews"
+msgstr "Window Previews"
+
+msgid "Preview on Hover"
+msgstr "Preview on Hover"
+
+msgid "Window thumbnails above the icon"
+msgstr "Window thumbnails above the icon"
+
+msgid "Pick Window on Click"
+msgstr "Pick Window on Click"
+
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Clicking an app with several windows shows their previews to choose from"
+
+msgid "Thumbnail Width"
+msgstr "Thumbnail Width"
+
+msgid "Peek"
+msgstr "Peek"
+
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Fade other windows while hovering a thumbnail"
+
+msgid "Peek Fade"
+msgstr "Peek Fade"
+
+msgid "Mouse &amp; Keyboard"
+msgstr "Mouse &amp; Keyboard"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "New Window"
+
+msgid "Open another window of an app"
+msgstr "Open another window of an app"
+
+msgid "Ctrl + Click"
+msgstr "Ctrl + Click"
+
+msgid "Middle Click"
+msgstr "Middle Click"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Both"
+
+msgid "Right-Click Context Menu"
+msgstr "Right-Click Context Menu"
+
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+
+msgid "Scroll on Dock"
+msgstr "Scroll on Dock"
+
+msgid "Switch workspaces"
+msgstr "Switch workspaces"
+
+msgid "Scroll on Icon"
+msgstr "Scroll on Icon"
+
+msgid "Cycle through that app’s windows"
+msgstr "Cycle through that app’s windows"
+
+msgid "Quick Launch"
+msgstr "Quick Launch"
+
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+
+msgid "Apps on the Dock"
+msgstr "Apps on the Dock"
+
+msgid "Also show open apps that are not pinned"
+msgstr "Also show open apps that are not pinned"
+
+msgid "This Workspace Only"
+msgstr "This Workspace Only"
+
+msgid "Show only apps open on the current workspace"
+msgstr "Show only apps open on the current workspace"
+
+msgid "Lock Order"
+msgstr "Lock Order"
+
+msgid "Stop icons from being dragged around"
+msgstr "Stop icons from being dragged around"
+
+msgid "Abstract Dark"
+msgstr "Abstract Dark"
+
+msgid "Aurora Borealis"
+msgstr "Aurora Borealis"
+
+msgid "Sunset Glow"
+msgstr "Sunset Glow"
+
+msgid "Cyberpunk Neon"
+msgstr "Cyberpunk Neon"
+
+msgid "Minimal Slate"
+msgstr "Minimal Slate"
+
+msgid "Crystal"
+msgstr "Crystal"
+
+msgid "Frosted"
+msgstr "Frosted"
+
+msgid "Vivid"
+msgstr "Vivid"
+
+msgid "Midnight"
+msgstr "Midnight"
+
+msgid "Blur off"
+msgstr "Blur off"
+
+msgid "Static blur"
+msgstr "Static blur"
+
+msgid "Dynamic blur"
+msgstr "Dynamic blur"
+
+msgid "Blur"
+msgstr "Blur"
+
+msgid "Blur Material"
+msgstr "Blur Material"
+
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Frosted glass behind the dock, menus and panels"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Follows windows and wallpaper behind the dock in real time"
+
+msgid "Static"
+msgstr "Static"
+
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Blurs a fixed image once. Lightest on battery and GPU"
+
+msgid "The image that static blur is made from"
+msgstr "The image that static blur is made from"
+
+msgid "Presets"
+msgstr "Presets"
+
+msgid "Your Photo"
+msgstr "Your Photo"
+
+msgid "Choose…"
+msgstr "Choose…"
+
+msgid "Remove photo"
+msgstr "Remove photo"
+
+msgid "Pick another image to replace it"
+msgstr "Pick another image to replace it"
+
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Pick an image and choose which strip of it sits behind the dock"
+
+msgid "Glass"
+msgstr "Glass"
+
+msgid "Start from a look, then fine-tune"
+msgstr "Start from a look, then fine-tune"
+
+msgid "Tint"
+msgstr "Tint"
+
+msgid "Colour washed over the glass"
+msgstr "Colour washed over the glass"
+
+msgid "Tint Strength"
+msgstr "Tint Strength"
+
+msgid "How much of the tint shows"
+msgstr "How much of the tint shows"
+
+msgid "How soft the background becomes"
+msgstr "How soft the background becomes"
+
+msgid "Vibrancy"
+msgstr "Vibrancy"
+
+msgid "Colour saturation seen through the glass"
+msgstr "Colour saturation seen through the glass"
+
+msgid "Brightness"
+msgstr "Brightness"
+
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Darker glass on the left, lighter on the right"
+
+msgid "Menus"
+msgstr "Menus"
+
+msgid "The start menu, right-click menus and popups"
+msgstr "The start menu, right-click menus and popups"
+
+msgid "Menu Background"
+msgstr "Menu Background"
+
+msgid "Glass on the left, solid dark on the right"
+msgstr "Glass on the left, solid dark on the right"
+
+msgid "Edge Light"
+msgstr "Edge Light"
+
+msgid "A thin highlight along the rim of the glass"
+msgstr "A thin highlight along the rim of the glass"
+
+msgid "Strength of the rim highlight"
+msgstr "Strength of the rim highlight"
+
+msgid "Light Direction"
+msgstr "Light Direction"
+
+msgid "Where the light falls from"
+msgstr "Where the light falls from"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Images"
+
+msgid "Choose a Background Photo"
+msgstr "Choose a Background Photo"
+
+msgid "Choose the Strip Behind the Dock"
+msgstr "Choose the Strip Behind the Dock"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Use This"
+msgstr "Use This"
+
+msgid "Primary monitor"
+msgstr "Primary monitor"
+
+msgid "Monitor"
+msgstr "Monitor"
+
+msgid "Screen that shows the dock"
+msgstr "Screen that shows the dock"
+
+msgid "Set Shortcut"
+msgstr "Set Shortcut"
+
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+
+msgid "Toggle Shortcut"
+msgstr "Toggle Shortcut"
+
+msgid "Switch independent mode from the keyboard"
+msgstr "Switch independent mode from the keyboard"
+
+msgid "Remove shortcut"
+msgstr "Remove shortcut"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Screen Edge"
+msgstr "Screen Edge"
+
+msgid "Where the dock lives"
+msgstr "Where the dock lives"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Bottom"
+
+msgid "Left"
+msgstr "Left"
+
+msgid "Right"
+msgstr "Right"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Top"
+
+msgid "Monitors"
+msgstr "Monitors"
+
+msgid "Every Monitor"
+msgstr "Every Monitor"
+
+msgid "Show a dock on each connected screen"
+msgstr "Show a dock on each connected screen"
+
+msgid "Apps per Monitor"
+msgstr "Apps per Monitor"
+
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Each dock shows only the apps open on its own screen"
+
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Floating dock or a bar across the whole edge"
+
+msgid "Full Width"
+msgstr "Full Width"
+
+msgid "Stretch the dock from edge to edge"
+msgstr "Stretch the dock from edge to edge"
+
+msgid "Icon Alignment"
+msgstr "Icon Alignment"
+
+msgid "Where icons sit along the full-width bar"
+msgstr "Where icons sit along the full-width bar"
+
+msgid "Start"
+msgstr "Start"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "Centre"
+
+msgid "End"
+msgstr "End"
+
+msgid "Size &amp; Spacing"
+msgstr "Size &amp; Spacing"
+
+msgid "Icon Size"
+msgstr "Icon Size"
+
+msgid "Icon Gap"
+msgstr "Icon Gap"
+
+msgid "Extra room above and below the icons"
+msgstr "Extra room above and below the icons"
+
+msgid "End Padding"
+msgstr "End Padding"
+
+msgid "Room at both ends of the dock"
+msgstr "Room at both ends of the dock"
+
+msgid "Edge Gap"
+msgstr "Edge Gap"
+
+msgid "Distance from the screen edge"
+msgstr "Distance from the screen edge"
+
+msgid "Independent Dock"
+msgstr "Independent Dock"
+
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Its own pinned apps and launcher, separate from GNOME favourites"
+
+msgid "Show in Overview"
+msgstr "Show in Overview"
+
+msgid "Keep the dock on the left side during the overview"
+msgstr "Keep the dock on the left side during the overview"
+
+msgid "Your Own Icon"
+msgstr "Your Own Icon"
+
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Square image, 256 or 512 px (.png, .svg, .ico)"
+
+msgid "Back to the default icon"
+msgstr "Back to the default icon"
+
+msgid "Choose a Launcher Icon"
+msgstr "Choose a Launcher Icon"
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid "App Launcher"
+msgstr "App Launcher"
+
+msgid "Opens your list of applications"
+msgstr "Opens your list of applications"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Position"
+
+msgid "Far Edge"
+msgstr "Far Edge"
+
+msgid "Classic Grid Icon"
+msgstr "Classic Grid Icon"
+
+msgid "Dotted grid instead of the dock logo"
+msgstr "Dotted grid instead of the dock logo"
+
+msgid "Grid Icon Colour"
+msgstr "Grid Icon Colour"
+
+msgid "Show Desktop"
+msgstr "Show Desktop"
+
+msgid "One click hides every window"
+msgstr "One click hides every window"
+
+msgid "Strip Width"
+msgstr "Strip Width"
+
+msgid "The thin strip at the end of the bar"
+msgstr "The thin strip at the end of the bar"
+
+msgid "Strip Colour"
+msgstr "Strip Colour"
+
+msgid "Strip Opacity"
+msgstr "Strip Opacity"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Places"
+
+msgid "Shortcuts that open in your file manager"
+msgstr "Shortcuts that open in your file manager"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Home"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Pictures"
+msgstr "Pictures"
+
+msgid "Videos"
+msgstr "Videos"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Music"
+
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; Other Drives"
+
+msgid "Appear while they are connected"
+msgstr "Appear while they are connected"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Wastebasket"
+
+msgid "Your Folders"
+msgstr "Your Folders"
+
+msgid "Any folder you like, with its own name and icon"
+msgstr "Any folder you like, with its own name and icon"
+
+msgid "System Folder (Default)"
+msgstr "System Folder (Default)"
+
+msgid "Public Share"
+msgstr "Public Share"
+
+msgid "Templates"
+msgstr "Templates"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Projects / Code"
+msgstr "Projects / Code"
+
+msgid "Cloud / Remote"
+msgstr "Cloud / Remote"
+
+msgid "Edit Quick Folder"
+msgstr "Edit Quick Folder"
+
+msgid "Add Quick Folder"
+msgstr "Add Quick Folder"
+
+msgid "Update"
+msgstr "Update"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Add"
+
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Folder Name (e.g. Workspace)"
+
+msgid "Folder Path"
+msgstr "Folder Path"
+
+msgid "Browse folder..."
+msgstr "Browse folder..."
+
+msgid "Select Folder"
+msgstr "Select Folder"
+
+msgid "Preset System Icon"
+msgstr "Preset System Icon"
+
+msgid "Custom Image File"
+msgstr "Custom Image File"
+
+msgid "Custom Emoji"
+msgstr "Custom Emoji"
+
+msgid "Icon Type"
+msgstr "Icon Type"
+
+msgid "Select Preset Icon"
+msgstr "Select Preset Icon"
+
+msgid "Select Image File"
+msgstr "Select Image File"
+
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO format"
+
+msgid "Browse..."
+msgstr "Browse..."
+
+msgid "Select Custom Folder Icon Image"
+msgstr "Select Custom Folder Icon Image"
+
+msgid "Images (.png, .svg, .ico)"
+msgstr "Images (.png, .svg, .ico)"
+
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Enter Emoji (Only 1 emoji allowed)"
+
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Only 1 emoji is allowed. Multiple emojis are not supported."
+
+msgid "Custom Folder"
+msgstr "Custom Folder"
+
+msgid "Edit folder"
+msgstr "Edit folder"
+
+msgid "Remove folder"
+msgstr "Remove folder"
+
+msgid "Clock"
+msgstr "Clock"
+
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Date and time on the dock. Hidden on side docks"
+
+msgid "24-Hour Time"
+msgstr "24-Hour Time"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Text Size"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Your settings, pinned apps and folders in one file"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Save everything to a file"
+msgstr "Save everything to a file"
+
+msgid "Export…"
+msgstr "Export…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Import"
+
+msgid "Load a file you exported before"
+msgstr "Load a file you exported before"
+
+msgid "Import…"
+msgstr "Import…"
+
+msgid "Start Over"
+msgstr "Start Over"
+
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Put every Tare Dock setting back to its default"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Reset All…"
+
+msgid "Export Tare Dock Settings"
+msgstr "Export Tare Dock Settings"
+
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock settings (JSON)"
+
+msgid "Import Tare Dock Settings"
+msgstr "Import Tare Dock Settings"
+
+msgid "Reset Every Setting?"
+msgstr "Reset Every Setting?"
+
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock goes back to how it looked on day one. This cannot be undone."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Nothing"
+
+msgid "Play or Pause"
+msgstr "Play or Pause"
+
+msgid "Next Track"
+msgstr "Next Track"
+
+msgid "Previous Track"
+msgstr "Previous Track"
+
+msgid "Open Big Player"
+msgstr "Open Big Player"
+
+msgid "Show or Hide Player"
+msgstr "Show or Hide Player"
+
+msgid "Music Pill"
+msgstr "Music Pill"
+
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+
+msgid "Placement"
+msgstr "Placement"
+
+msgid "Before Apps"
+msgstr "Before Apps"
+
+msgid "At the start of the dock"
+msgstr "At the start of the dock"
+
+msgid "After Apps"
+msgstr "After Apps"
+
+msgid "At the end of the dock"
+msgstr "At the end of the dock"
+
+msgid "Look"
+msgstr "Look"
+
+msgid "Track Progress"
+msgstr "Track Progress"
+
+msgid "Where the progress line is drawn"
+msgstr "Where the progress line is drawn"
+
+msgid "Around the Pill"
+msgstr "Around the Pill"
+
+msgid "Around the Artwork"
+msgstr "Around the Artwork"
+
+msgid "Previous Button"
+msgstr "Previous Button"
+
+msgid "Appears when hovering the pill"
+msgstr "Appears when hovering the pill"
+
+msgid "Next Button"
+msgstr "Next Button"
+
+msgid "Live Lyrics"
+msgstr "Live Lyrics"
+
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "What the pill does when you click or scroll on it"
+msgstr "What the pill does when you click or scroll on it"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Click"
+
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Double Click"
+
+msgid "Right Click"
+msgstr "Right Click"
+
+msgid "Scroll"
+msgstr "Scroll"
+
+msgid "Change Volume"
+msgstr "Change Volume"
+
+msgid "Seek 5 Seconds"
+msgstr "Seek 5 Seconds"
+
+msgid "Next or Previous Track"
+msgstr "Next or Previous Track"
+
+msgid "On First Search"
+msgstr "On First Search"
+
+msgid "When the Menu Opens"
+msgstr "When the Menu Opens"
+
+msgid "At Login"
+msgstr "At Login"
+
+msgid "System Default"
+msgstr "System Default"
+
+msgid "Date Format"
+msgstr "Date Format"
+
+msgid "How the date under the clock is written"
+msgstr "How the date under the clock is written"
+
+msgid "Search Engine"
+msgstr "Search Engine"
+
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Provider used for web searches in the Start Menu"
+
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Custom Search Address (%s is the search text)"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Panel Mode"
+msgstr "Panel Mode"
+
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+
+msgid "Panel Layout"
+msgstr "Panel Layout"
+
+msgid "Workspace Indicator"
+msgstr "Workspace Indicator"
+
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Show the workspace pills at the start of the panel"
+
+msgid "Where app icons and the start menu button sit"
+msgstr "Where app icons and the start menu button sit"
+
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Dynamic Panel (Dock + Panel)"
+
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+
+msgid "Dynamic Panel"
+msgstr "Dynamic Panel"
+
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Use dock-style compact background, rounded corners, and borders for the panel"
+
+msgid "Panel Length"
+msgstr "Panel Length"
+
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% automatically hugs contents; higher values set a custom minimum length"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Placement of the dynamic panel along the screen edge"
+
+msgid "Start Menu"
+msgstr "Start Menu"
+
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Opens from the App Grid button in Panel mode and always in Independent mode"
+
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock Start Menu"
+
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+
+msgid "Recent Apps"
+msgstr "Recent Apps"
+
+msgid "Show the apps you use most under Pinned"
+msgstr "Show the apps you use most under Pinned"
+
+msgid "Continue Where You Left Off"
+msgstr "Continue Where You Left Off"
+
+msgid "Show the files you opened recently"
+msgstr "Show the files you opened recently"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Recent Files"
+
+msgid "How many files Continue where you left off shows"
+msgstr "How many files Continue where you left off shows"
+
+msgid "Search Providers"
+msgstr "Search Providers"
+
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Results from apps like Characters, Calendar and Calculator"
+
+msgid "Search Files"
+msgstr "Search Files"
+
+msgid "Find files and folders in your home folder by name"
+msgstr "Find files and folders in your home folder by name"
+
+msgid "Look for Files"
+msgstr "Look for Files"
+
+msgid "When the list of your files is made"
+msgstr "When the list of your files is made"
+
+msgid "Include Other Drives"
+msgstr "Include Other Drives"
+
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Also look in folders of your home that are on a network share or another disk"
+
+msgid "Read File Types"
+msgstr "Read File Types"
+
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Open the files shown to tell what they are. When off, the name alone decides"
+
+msgid "Web Search"
+msgstr "Web Search"
+
+msgid "Offer to search the web for what you type"
+msgstr "Offer to search the web for what you type"
+
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "These are GNOME’s own clock settings, so the lock screen follows too"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Date"
+
+msgid "Second line under the time"
+msgstr "Second line under the time"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Seconds"
+
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+
+msgid "Show Tray Icons Inline"
+msgstr "Show Tray Icons Inline"
+
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Display tray icons directly on the bar instead of collapsed behind the arrow"
+
+msgid "Tidy Up Tray"
+msgstr "Tidy Up Tray"
+
+msgid "Undo every move and reorder made from the tray"
+msgstr "Undo every move and reorder made from the tray"
+
+msgid "Pin an icon to the bar"
+msgstr "Pin an icon to the bar"
+
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "Reset to Preset"
+msgstr "Reset to Preset"
+
+msgid "Not applied yet"
+msgstr "Not applied yet"
+
+msgid "Current style: %s, with your own changes"
+msgstr "Current style: %s, with your own changes"
+
+msgid "Current style: %s"
+msgstr "Current style: %s"
+
+msgid "Reset all in this group"
+msgstr "Reset all in this group"
+
+msgid "Stack"
+msgstr "Stack"
+
+msgid "Unpack Stack"
+msgstr "Unpack Stack"
+
+msgid "Close All Apps"
+msgstr "Close All Apps"
+
+msgid "Delete %s"
+msgstr "Delete %s"
+
+msgid "Add to %s"
+msgstr "Add to %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Open %s"
+
+msgid "Unpin from Tare Dock"
+msgstr "Unpin from Tare Dock"
+
+msgid "Pin to Tare Dock"
+msgstr "Pin to Tare Dock"
+
+msgid "Remove from %s"
+msgstr "Remove from %s"
+
+msgid "Close All Windows"
+msgstr "Close All Windows"
+
+msgid "Close Folder"
+msgstr "Close Folder"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Quit"
+
+msgid "Tare Dock Settings"
+msgstr "Tare Dock Settings"
+
+msgid "Unable to launch app"
+msgstr "Unable to launch app"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Launch Using Integrated Graphics Card"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Launch Using Discrete Graphics Card"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Eject"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Unmount"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Safely Remove Drive"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Disconnect Drive"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Stop Multi-disk Device"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Lock Device"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Stop"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Unable to eject “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "Unable to unmount “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Unable to stop “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Format…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Wastebasket Settings…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Properties"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Empty Wastebasket?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Are you sure you want to permanently delete all items from the Wastebasket?\nThis action cannot be undone."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Empty Wastebasket"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Checking Wastebasket..."
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Wastebasket is Empty"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Window"
+
+msgid "Recently used"
+msgstr "Recently used"
+
+msgid "Smileys & Emotion"
+msgstr "Smileys & Emotion"
+
+msgid "People & Body"
+msgstr "People & Body"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Animals & Nature"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Food & Drink"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Travel & Places"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Activities"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Objects"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Symbols"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Flags"
+
+msgid "No emojis found"
+msgstr "No emojis found"
+
+msgid "Search emoji"
+msgstr "Search emoji"
+
+msgid "Pick an emoji to use it often"
+msgstr "Pick an emoji to use it often"
+
+msgid "Search results"
+msgstr "Search results"
+
+msgid "Rename folder"
+msgstr "Rename folder"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Background colour"
+
+msgid "Letter style"
+msgstr "Letter style"
+
+msgid "Custom image"
+msgstr "Custom image"
+
+msgid "Emoji icon"
+msgstr "Emoji icon"
+
+msgid "Reset style"
+msgstr "Reset style"
+
+msgid "Folder name"
+msgstr "Folder name"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Save"
+
+msgid "zenity is required for file selection dialogs."
+msgstr "zenity is required for file selection dialogs."
+
+msgid "Select Custom Folder Icon"
+msgstr "Select Custom Folder Icon"
+
+msgid "Applications"
+msgstr "Applications"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Date & Time"
+
+msgid "Lyrics"
+msgstr "Lyrics"
+
+msgid "Shuffle"
+msgstr "Shuffle"
+
+msgid "Repeat"
+msgstr "Repeat"
+
+msgid "Show lyrics earlier"
+msgstr "Show lyrics earlier"
+
+msgid "Show lyrics later"
+msgstr "Show lyrics later"
+
+msgid "All apps"
+msgstr "All apps"
+
+msgid "Switch between list and grid"
+msgstr "Switch between list and grid"
+
+msgid "Pinned"
+msgstr "Pinned"
+
+msgid "Page %d"
+msgstr "Page %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Open"
+
+msgid "Unpin from Start"
+msgstr "Unpin from Start"
+
+msgid "Recent apps"
+msgstr "Recent apps"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d window"
+msgstr[1] "%d windows"
+
+msgid "Continue where you left off"
+msgstr "Continue where you left off"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Folder"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Lock"
+msgstr "Lock"
+
+msgid "Power Off / Log Out"
+msgstr "Power Off / Log Out"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Switch User"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Suspend"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "Hibernate"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Restart"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Power Off"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Log Out"
+
+msgid "Type a command to run"
+msgstr "Type a command to run"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Command"
+
+msgid "Run in Terminal · Enter"
+msgstr "Run in Terminal · Enter"
+
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Run in Background · Ctrl+Enter"
+
+msgid "Run in Background · Enter"
+msgstr "Run in Background · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Apps"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "App"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Files"
+
+msgid "No results for “%s”"
+msgstr "No results for “%s”"
+
+msgid "Search %s for “%s”"
+msgstr "Search %s for “%s”"
+
+msgid "Search the web for “%s”"
+msgstr "Search the web for “%s”"
+
+msgid "Opens in %s"
+msgstr "Opens in %s"
+
+msgid "Opens in your browser"
+msgstr "Opens in your browser"
+
+msgid "Web"
+msgstr "Web"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Calculator"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Open in Calculator"
+
+msgid "Pin to Start"
+msgstr "Pin to Start"
+
+msgid "Best match · App"
+msgstr "Best match · App"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Show %d more"
+msgstr[1] "Show %d more"
+
+msgid "Pin to Dock"
+msgstr "Pin to Dock"
+
+msgid "Unpin from Dock"
+msgstr "Unpin from Dock"
+
+msgid "Pin to Dynamic Panel"
+msgstr "Pin to Dynamic Panel"
+
+msgid "Unpin from Dynamic Panel"
+msgstr "Unpin from Dynamic Panel"
+
+msgid "Pin to Panel"
+msgstr "Pin to Panel"
+
+msgid "Unpin from Panel"
+msgstr "Unpin from Panel"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Show in Files"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Rename"
+
+msgid "Remove from Folder"
+msgstr "Remove from Folder"
+
+msgid "Search apps, files and settings"
+msgstr "Search apps, files and settings"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Back"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Just now"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d min ago"
+msgstr[1] "%d min ago"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d hour ago"
+msgstr[1] "%d hours ago"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Yesterday"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d day ago"
+msgstr[1] "%d days ago"

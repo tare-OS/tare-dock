@@ -1,0 +1,2461 @@
+# Czech translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Nová složka"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Spravovat oznamovací oblast"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Oznamovací oblast"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Hotovo"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "V oznamovací oblasti nejsou žádné ikony"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "V oznamovací oblasti"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Zobrazit na panelu"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "Na panelu"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Na panelu nic není"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Přesunout do oznamovací oblasti"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Široké aplety mají v oznamovací oblasti vlastní řádek"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Obnovit"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "O aplikaci"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Pečlivě navržený a široce přizpůsobitelný dok pro GNOME Shell"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Odkazy"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "Repozitář na GitHubu"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Založeno na projektu Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Poděkování"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Autor doku Dhruva, na kterém je tento postaven"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Funkce"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Ukazatele pro každou aplikaci · Zvětšení při najetí · Efekty při minimalizaci oken (kouzelná lampa, had, vír &amp; další) · Animace kliknutí (odraz, želé, tep srdce &amp; přes 20 stylů) · Chytré skrývání a návrat přitlačením k okraji · Motiv chameleon (barvy z tapety) · Dok přes celou šířku · Více monitorů · Vlastní složky, koš, tlačítko plochy &amp; mřížka aplikací · Oddělení podle pracovních ploch · Náhledy oken Aero Peek · Uzamčení ikon proti náhodnému přesunutí"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Upozornění"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock je nezávislý projekt s otevřeným zdrojovým kódem."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Vlastní barva"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Barva tapety"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Uhlík"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Popelavé sklo"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Polární zář"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Západ slunce"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Břidlicový oceán"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Vzhled"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Váš dok"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Změny se tu projeví hned"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Pozadí"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Motiv"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Hotová paleta, nebo vlastní barvy"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "Ladí s tapetou"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Barvy doku a ukazatelů se řídí aktuální tapetou"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Barva"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Přechod"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "Přechod do druhé barvy"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Druhá barva"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Směr"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Svislý"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Vodorovný"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "Neprůhlednost"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Krytí pozadí doku a panelu"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Krytí nabídek &amp; vyskakovacích oken"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Krytí pozadí místních nabídek, složek, oznamovací oblasti a oken s přebytkem"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Rozostření je zapnuté"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Dok je teď ze skla. Jeho vzhled se nastavuje na stránce Rozostření"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Tvar"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Poloměr rohů"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Obrys"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Čára kolem doku, 0 ji skryje"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Barva obrysu"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Krytí obrysu"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Spuštěné aplikace"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Ukazatele"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Značky pod otevřenými aplikacemi"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Styl"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Tečka"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Čárka"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Čára"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Čtverec"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Dynamický"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "Podle ikony"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Vlastní"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Vlastní barva"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Velikost"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Záře"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Měkké světlo kolem ukazatele"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Odznaky oznámení"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Počty nepřečtených na ikonách aplikací"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Zvýraznění"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Krytí rámečku náhledu"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Pozadí náhledu a zvýraznění aplikace"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Oddělovače"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Tloušťka"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Délka"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Podíl výšky doku"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Mezi připnutými a spuštěnými"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Odděluje připnuté aplikace od ostatních otevřených"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Před moduly"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Odděluje aplikace od hodin, spouštěče a složek"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Před položkami horní lišty"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "V režimu dynamického panelu uprostřed mezi ikonami a stavovou oblastí horní lišty"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Chytře"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Skryje se, když se doku dotkne aktivní okno"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Vyhýbat se oknům"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Skryje se, když se doku dotkne kterékoli okno"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Maximalizované"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Skryje se, když je některé okno maximalizované"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Vždy"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Zůstane skrytý, dokud nedojedete k okraji obrazovky"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Nikdy"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Dok je vždy viditelný"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Zobrazit"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Objeví se u okraje obrazovky stejně jako na ploše"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Se zpožděním"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Vyžaduje delší přitlačení k okraji obrazovky"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Skrytý"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Zůstane skrytý, dokud aplikace neopustí celou obrazovku"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Žádná"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Odraz"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Skok"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Tep srdce"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Otočení"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Převrácení"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Stisknutí"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Zatřesení"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Želé"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Tadá"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Houpání"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Ztmavení"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Přesunout výše"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Přesunout níže"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Posunout doleva"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Posunout doprava"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Zvětšení"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Zmenšení"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Kutálení (kolo)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Rozplácnutí (kapka)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Zvětšení a rozplynutí (duch)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D otočení (mince)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Chování"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Automatické skrývání"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Kdy dok ustoupí z cesty"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Skrýt"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Zůstane vidět"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Část doku, která po skrytí zůstane na obrazovce"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "Na celé obrazovce"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Přitlačení k okraji na celé obrazovce"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Nikdy kratší než běžné přitlačení k okraji"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Hry a skryté ukazatele"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Aplikace, které skrývají ukazatel, jako většina her a přehrávačů videa, dok nevyvolají. U her s vlastním ukazatelem zvolte Skrytý v části Na celé obrazovce"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Časy automatického skrývání"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Skrýt po"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Zobrazit po"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Tlak na okraj"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Jak dlouho ponechat ukazatel u okraje"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Doba vysunutí"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Animace"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Při kliknutí"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Jak ikona reaguje na kliknutí"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Minimalizovat"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Jak okna vlétají do doku"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Kouzelná lampa"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Had"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Vír (černá díra)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Origami (3D skládání)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Želé (zmáčknutí & natažení)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Doba minimalizace"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Minimalizovat do miniatur"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Minimalizovaná okna mají v doku vedle koše vlastní živý náhled"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Animace při najetí"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Animovat pozadí ikony pod ukazatelem"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Zvětšení při najetí"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Ikony rostou, když přes ně přejíždí ukazatel"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Zvětšovat při najetí"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Pohyb"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Tvar vlny"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Plynulý"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Domino"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Válec"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Magnetický"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Zvětšení"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Největší velikost, které ikona dosáhne"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Hladkost"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Jak měkce ikony sledují ukazatel"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Rozsah"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Kolik sousedních ikon reaguje"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Zdvih"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Jak vysoko ikony stoupají k ukazateli"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Udělat místo"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Sousední ikony se zvětšené rozestoupí"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Síla odsunutí"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Podrobnosti pohybu"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Náklon"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Zakřivení"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Přitažlivost"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Jak silně ikony přilnou k ukazateli"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Natažení"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Zmáčknutí"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Úhel karet"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Náhledy oken"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Náhled při najetí"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Miniatury oken nad ikonou"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Výběr okna při kliknutí"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Kliknutí na aplikaci s více okny zobrazí jejich náhledy k výběru"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Šířka miniatur"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Nakouknutí"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Při najetí na miniaturu zprůhlednit ostatní okna"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Zprůhlednění při nakouknutí"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Myš &amp; klávesnice"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Nové okno"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Otevření dalšího okna aplikace"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + kliknutí"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Prostřední tlačítko"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Obojí"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Místní nabídka pravého tlačítka"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Zobrazovat místní nabídku po kliknutí pravým tlačítkem na ikony doku. Tlačítko mřížky aplikací má svou nabídku vždy"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Posouvání kolečkem na doku"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Přepnout pracovní plochu"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Posouvání kolečkem na ikoně"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Procházet okna této aplikace"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Rychlé spuštění"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 otevře prvních devět aplikací v doku. Vypněte, chcete-li tyto klávesy používat pro zkratky GNOME"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Aplikace v doku"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Zobrazovat i otevřené aplikace, které nejsou připnuté"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Jen tato pracovní plocha"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Zobrazovat jen aplikace otevřené na aktuální pracovní ploše"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Uzamknout pořadí"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Zabránit přetahování ikon"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Tmavá abstrakce"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Severní záře"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Zář západu slunce"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Kyberpunkový neon"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Minimalistická břidlice"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Křišťál"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Ojíněné"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Živé"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Půlnoc"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Rozostření vypnuto"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Statické rozostření"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Dynamické rozostření"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Rozostření"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Materiál rozostření"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Matné sklo za dokem, nabídkami a panely"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Režim"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Sleduje okna a tapetu za dokem v reálném čase"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Statické"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Rozostří pevný obrázek jen jednou. Nejšetrnější k baterii a GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Obrázek, ze kterého se statické rozostření vytvoří"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Předvolby"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Vaše fotka"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Vybrat…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Odebrat fotku"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Vyberte jiný obrázek, který ji nahradí"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Vyberte obrázek a pruh, který bude za dokem"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Sklo"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Začněte vzhledem a pak ho dolaďte"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Zabarvení"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Barva nanesená na sklo"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Síla zabarvení"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Jak moc je zabarvení vidět"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Jak měkké bude pozadí"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Živost"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Sytost barev viděných skrz sklo"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "Jas"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Vlevo tmavší sklo, vpravo světlejší"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Nabídky"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Nabídka Start, místní nabídky a vyskakovací okna"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Pozadí nabídek"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Vlevo sklo, vpravo plná tmavá"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Světlo na hraně"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Tenký odlesk podél hrany skla"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Síla odlesku na hraně"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Směr světla"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Odkud světlo dopadá"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Obrázky"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Výběr fotky na pozadí"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Výběr pruhu za dokem"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Zrušit"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Použít"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Hlavní monitor"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Monitor"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Obrazovka, na které je dok"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Nastavit zkratku"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Stiskněte kombinaci kláves, např. Super+Alt+I\nEsc zruší, Backspace vymaže"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Zkratka pro přepnutí"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Přepínat nezávislý režim z klávesnice"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Odebrat zkratku"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Rozvržení"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Okraj obrazovky"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Kde dok sídlí"
+
+# Machine translation, not reviewed.
+msgid "Bottom"
+msgstr "Dole"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "Vlevo"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "Vpravo"
+
+# Machine translation, not reviewed.
+msgid "Top"
+msgstr "Nahoře"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Monitory"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Všechny monitory"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Zobrazit dok na každé připojené obrazovce"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Aplikace podle monitoru"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Každý dok zobrazuje jen aplikace otevřené na své obrazovce"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Plovoucí dok, nebo lišta přes celý okraj"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Celá šířka"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Roztáhnout dok od okraje k okraji"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Zarovnání ikon"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Kde jsou ikony na liště přes celou šířku"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Začátek"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "Uprostřed"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Konec"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Velikost &amp; mezery"
+
+# From Tare Topbar.
+msgid "Icon Size"
+msgstr "Velikost ikony"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Mezera mezi ikonami"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Místo navíc nad ikonami a pod nimi"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Odsazení na koncích"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Místo na obou koncích doku"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Mezera od okraje"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Vzdálenost od okraje obrazovky"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Nezávislý dok"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Vlastní připnuté aplikace a spouštěč, oddělené od oblíbených v GNOME"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Zobrazit v přehledu"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Ponechat dok během přehledu na levé straně"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Vlastní ikona"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Čtvercový obrázek, 256 nebo 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Zpět k výchozí ikoně"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Výběr ikony spouštěče"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Moduly"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Spouštěč aplikací"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Otevře seznam aplikací"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Pozice"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Úplný okraj"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Klasická ikona mřížky"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Tečkovaná mřížka místo loga doku"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Barva ikony mřížky"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Zobrazit plochu"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Jedno kliknutí skryje všechna okna"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Šířka proužku"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Tenký proužek na konci lišty"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Barva proužku"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Krytí proužku"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Umístění"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Zástupci, kteří se otevřou ve správci souborů"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Domů"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Stažené"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Dokumenty"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Obrázky"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Videa"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Hudba"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; jiné disky"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Zobrazují se, dokud jsou připojené"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Koš"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Vaše složky"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Jakákoli složka s vlastním názvem a ikonou"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Systémová složka (výchozí)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Veřejné"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Šablony"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Plocha"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Projekty / kód"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Cloud / vzdálené"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Upravit rychlou složku"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Přidat rychlou složku"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Aktualizovat"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Přidat"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Název složky (např. Práce)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Cesta ke složce"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Procházet složky…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Vybrat složku"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Předvolená systémová ikona"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Vlastní soubor obrázku"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Vlastní emoji"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Typ ikony"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Vybrat předvolenou ikonu"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Vybrat soubor obrázku"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Formát PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Procházet…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Vybrat obrázek pro vlastní ikonu složky"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Obrázky (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Zadejte emoji (povoleno je jen 1 emoji)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Povoleno je jen 1 emoji. Více emoji není podporováno."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Vlastní složka"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Upravit složku"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Odebrat složku"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Hodiny"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Datum a čas v doku. Na bočních docích skryté"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24hodinový formát"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Velikost textu"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Záloha"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Nastavení, připnuté aplikace a složky v jednom souboru"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Exportovat"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Uložit vše do souboru"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Exportovat…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Importovat"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Načíst dříve exportovaný soubor"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Importovat…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Začít znovu"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Vrátit všechna nastavení Tare Dock na výchozí hodnoty"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Všechny na výchozí…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Exportovat nastavení Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Nastavení Tare Dock (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Importovat nastavení Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Obnovit všechna nastavení?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock bude zase vypadat jako první den. Tuto akci nelze vrátit."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Nic nedělat"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Přehrát nebo pozastavit"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Další skladba"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Předchozí skladba"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Otevřít velký přehrávač"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Zobrazit nebo skrýt přehrávač"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Hudba"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Právě hrající skladba v doku: obal, ovládání a živý text. Funguje se Spotify, prohlížeči a dalšími hudebními přehrávači"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Umístění"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Před aplikacemi"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "Na začátku doku"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Za aplikacemi"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "Na konci doku"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Vzhled"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Průběh skladby"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Kde se kreslí čára průběhu"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Kolem pilulky"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Kolem obalu"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Tlačítko Předchozí"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Objeví se při najetí na pilulku"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Tlačítko Další"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Živý text"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Zobrazovat na pilulce text hrající skladby. Texty pocházejí z lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Myš"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Co pilulka udělá při kliknutí nebo otočení kolečkem"
+
+# Machine translation, not reviewed.
+msgid "Click"
+msgstr "Kliknutí"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Chvíli počká, aby ho odlišila od dvojitého kliknutí, pokud dvojité kliknutí něco dělá"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Dvojité kliknutí"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Kliknutí pravým tlačítkem"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Kolečko"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Změnit hlasitost"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "Posunout o 5 sekund"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Další nebo předchozí skladba"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "Při prvním hledání"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Při otevření nabídky"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Při přihlášení"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Výchozí v systému"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Formát data"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Jak se píše datum pod hodinami"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Vyhledávač"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Poskytovatel hledání na webu v nabídce Start"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Vlastní adresa hledání (%s je hledaný text)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Panel"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Režim panelu"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Přesune horní lištu GNOME do doku: pracovní plochy, oznamovací oblast, rychlá nastavení a hodiny v jedné liště"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Rozvržení panelu"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Ukazatel pracovních ploch"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Zobrazit pilulky pracovních ploch na začátku panelu"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Kde jsou ikony aplikací a tlačítko nabídky Start"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Dynamický panel (dok + panel)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Zmenší panel podle obsahu jako plovoucí dok a ponechá všechny jeho aplety a ovládací prvky"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Dynamický panel"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Použít pro panel kompaktní pozadí, zaoblené rohy a okraje jako u doku"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Délka panelu"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% se automaticky přizpůsobí obsahu, vyšší hodnoty určují nejmenší délku"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Automaticky"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Umístění dynamického panelu podél okraje obrazovky"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Nabídka Start"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Otevírá se tlačítkem mřížky aplikací v režimu panelu a v nezávislém režimu vždy"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Nabídka Start pro Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Připnuté aplikace, nedávné aplikace a soubory, hledání, uzamčení a vypnutí. Vypněte, chcete-li místo ní otevírat mřížku aplikací GNOME"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Nedávné aplikace"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Zobrazovat nejpoužívanější aplikace pod připnutými"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Pokračovat, kde jste skončili"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Zobrazovat nedávno otevřené soubory"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Nedávné soubory"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Kolik souborů ukáže Pokračovat, kde jste skončili"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Poskytovatelé hledání"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Výsledky z aplikací jako Znaky, Kalendář a Kalkulačka"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Hledat soubory"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Najít soubory a složky v domovské složce podle názvu"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Vyhledávat soubory"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Kdy se vytváří seznam vašich souborů"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Zahrnout další disky"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Hledat i ve složkách domovské složky, které jsou na síťovém úložišti nebo jiném disku"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Číst typy souborů"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Otevřít zobrazené soubory a zjistit, co jsou zač. Po vypnutí rozhoduje jen název"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Hledání na webu"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Nabízet hledání napsaného textu na webu"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Jde o nastavení hodin samotného GNOME, proto se jím řídí i zamykací obrazovka"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Datum"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Druhý řádek pod časem"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Sekundy"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Malé ikony jiných rozšíření jsou za šipkou. Široké, jako CPU nebo rychlost sítě, zůstávají na liště"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Zobrazit ikony přímo na liště"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Zobrazit ikony oznamovací oblasti přímo na liště místo jejich sbalení za šipku"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Uklidit oznamovací oblast"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Vrátit všechna přesunutí a změny pořadí provedené v oznamovací oblasti"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Připnout ikonu na lištu"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Otevřete oznamovací oblast šipkou a připínejte, řaďte nebo do ní přesouvejte široké aplety"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Vyberte styl, abyste ho tu viděli, a pak ho použijte. Potom můžete dál měnit jakékoli nastavení"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Použít"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Styly"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Vrátit na předvolbu"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Zatím nepoužito"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Aktuální styl: %s, s vlastními změnami"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Aktuální styl: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Obnovit vše v této skupině"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Sada"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Rozbalit sadu"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Zavřít všechny aplikace"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "Smazat %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Přidat do %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Otevřít %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Odepnout z Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Připnout do Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Odebrat z %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Zavřít všechna okna"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Zavřít složku"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Ukončit"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Nastavení Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Aplikaci nelze spustit"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Spustit pomocí integrované grafické karty"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Spustit pomocí samostatné grafické karty"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Vysunout"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Odpojit"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Bezpečně odebrat zařízení"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Odpojit disk"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Deaktivovat vícediskové zařízení"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Uzamknout zařízení"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Zastavit"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Nelze vysunout „%s“"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "Nelze odpojit „%s“"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Nelze zastavit „%s“"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Formátovat…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Nastavení koše…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Vlastnosti"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Vyprázdnit koš?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Opravdu chcete trvale smazat všechny položky v koši?\nTuto akci nelze vrátit."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Vyprázdnit koš"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Kontroluje se koš…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Koš je prázdný"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Okno"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Naposledy použité"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Smajlíky & emoce"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Lidé & tělo"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Zvířata a příroda"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Jídlo a pití"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Cestování a místa"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Činnosti"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Objekty"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Symboly"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Vlajky"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Nenalezena žádná emoji"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Hledat emoji"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Vyberte emoji, které chcete často používat"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Výsledky hledání"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Přejmenovat složku"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Barva pozadí"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Styl písmene"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Vlastní obrázek"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Ikona emoji"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Obnovit styl"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Název složky"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Uložit"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Pro dialogy výběru souborů je potřeba zenity."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Vybrat vlastní ikonu složky"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Aplikace"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Datum a čas"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Text skladby"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Náhodně"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Opakovat"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Zobrazit text dříve"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Zobrazit text později"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Všechny aplikace"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Přepnout mezi seznamem a mřížkou"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Připnuté"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Stránka %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Otevřít"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Odepnout z nabídky Start"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Nedávné aplikace"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d okno"
+msgstr[1] "%d okna"
+msgstr[2] "%d oken"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Pokračovat, kde jste skončili"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Složka"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Nastavení"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Uzamknout"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Vypnout / Odhlásit se"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Přepnout uživatele"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Uspat do paměti"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "Uspat na disk"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Restartovat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Vypnout"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Odhlásit"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Napište příkaz ke spuštění"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Příkaz"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Spustit v terminálu · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Spustit na pozadí · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Spustit na pozadí · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Aplikace"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Aplikace"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Soubory"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Žádné výsledky pro „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "Hledat na %s „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Hledat na webu „%s“"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Otevře se v %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Otevře se v prohlížeči"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Web"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Kalkulačka"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Otevřít v Kalkulačce"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Připnout do nabídky Start"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Nejlepší výsledek · Aplikace"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Zobrazit %d další"
+msgstr[1] "Zobrazit %d další"
+msgstr[2] "Zobrazit %d dalších"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Připnout do doku"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Odepnout z doku"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Připnout na dynamický panel"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Odepnout z dynamického panelu"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Připnout na panel"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Odepnout z panelu"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Zobrazit v Souborech"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Přejmenovat"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Odebrat ze složky"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Hledat aplikace, soubory a nastavení"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Zpět"
+
+# Machine translation, not reviewed.
+msgid "Just now"
+msgstr "Právě teď"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "před %d min"
+msgstr[1] "před %d min"
+msgstr[2] "před %d min"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "před hodinou"
+msgstr[1] "před %d hodinami"
+msgstr[2] "před %d hodinami"
+
+# Machine translation, not reviewed.
+msgid "Yesterday"
+msgstr "Včera"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "před %d dnem"
+msgstr[1] "před %d dny"
+msgstr[2] "před %d dny"

@@ -1,0 +1,2456 @@
+# Finnish translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Uusi kansio"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Hallitse ilmaisinaluetta"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Ilmaisinalue"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Valmis"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "Ei kuvakkeita ilmaisinalueella"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "Ilmaisinalueella"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Näytä paneelissa"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "Paneelissa"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Paneelissa ei ole mitään"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Siirrä ilmaisinalueelle"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Leveät sovelmat saavat ilmaisinalueella oman rivin"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Palauta"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "Tietoja"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Kauniisti viimeistelty ja laajasti muokattava telakka GNOME Shelliin"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Linkit"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub-tietovarasto"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Perustana Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Tekijät"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Dhruva-telakan tekijä; tämä telakka perustuu siihen"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Ominaisuudet"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Sovelluskohtaiset ilmaisimet · Suurennus osoitettaessa · Tehosteet ikkunoita pienennettäessä (taikalamppu, käärme, pyörre &amp; muita) · Napsautusanimaatiot (pomppu, hyytelö, sydämenlyönti &amp; yli 20 tyyliä) · Älykäs piilotus, palautus painamalla reunaa vasten · Kameleonttiteema (värit taustakuvasta) · Täysleveä telakka · Useita näyttöjä · Omat kansiot, roskakori, työpöytäpainike &amp; sovellusruudukko · Työtilakohtainen rajaus · Aero Peek -ikkunaesikatselut · Kuvakkeiden lukitus vahinkosiirtojen varalta"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Vastuuvapauslauseke"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock on itsenäinen avoimen lähdekoodin projekti."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Oma väri"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Taustakuvan väri"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Hiili"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Tuhkalasi"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Revontuli"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Auringonlasku"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Liuskemeri"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Telakkasi"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Muutokset näkyvät tässä heti"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Tausta"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Teema"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Valmis paletti tai omat värisi"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "Taustakuvaan sopiva"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Telakan ja ilmaisinten värit seuraavat nykyistä taustakuvaa"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Väri"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Liukuväri"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "Sulauta toiseen väriin"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Toinen väri"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Suunta"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Pysty"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Vaaka"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "Peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Telakan ja paneelin taustan peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Valikoiden &amp; ponnahdusikkunoiden peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Pikavalikoiden, kansioiden, ilmaisinalueen ja ylivuotoikkunoiden taustan peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Sumennus on käytössä"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Telakka on nyt lasia. Sen ulkoasu asetetaan Sumennus-sivulla"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Muoto"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Kulmien säde"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Ääriviiva"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Viiva telakan ympärillä, 0 piilottaa sen"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Ääriviivan väri"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Ääriviivan peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Avoimet sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Ilmaisimet"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Merkit avoimien sovellusten alla"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Tyyli"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Piste"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Katkoviiva"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Viiva"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Neliö"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Dynaaminen"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "Kuvakkeesta"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Mukautettu"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Oma väri"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Koko"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Hehku"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Pehmeä valo ilmaisimen ympärillä"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Ilmoitusmerkit"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Lukemattomien määrä sovelluskuvakkeissa"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Korostus"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Esikatseluruudun peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Esikatselun ja sovelluksen korostuksen tausta"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Erottimet"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Paksuus"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Pituus"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Osuus telakan korkeudesta"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Kiinnitettyjen ja avointen välissä"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Erottaa kiinnitetyt sovellukset muista avoimista sovelluksista"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Ennen moduuleja"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Erottaa sovellukset kellosta, käynnistimestä ja kansioista"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Ennen yläpalkin kohteita"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Keskellä kuvakkeiden ja yläpalkin tila-alueen välissä dynaamisessa paneelitilassa"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Älykäs"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Piiloutuu, kun aktiivinen ikkuna koskettaa telakkaa"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Väistä ikkunoita"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Piiloutuu, kun mikä tahansa ikkuna koskettaa telakkaa"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Suurennettu"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Piiloutuu, kun jokin ikkuna on suurennettu"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Aina"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Pysyy piilossa, kunnes osoitin on näytön reunassa"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Ei koskaan"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Telakka on aina näkyvissä"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Näytä"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Tulee esiin näytön reunassa kuten työpöydällä"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Viiveellä"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Vaatii pidemmän painalluksen näytön reunaa vasten"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Piilossa"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Pysyy piilossa, kunnes sovellus poistuu koko näytön tilasta"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Ei mitään"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Pomppu"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Hyppy"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Sydämenlyönti"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Pyörähdys"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Kääntö"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Puristus"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Ravistus"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Hyytelö"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Tadaa"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Keinunta"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Himmennä"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Siirrä ylös"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Siirrä alas"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Siirrä vasemmalle"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Siirrä oikealle"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Suurenna"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Kutista"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Vierintä (pyörä)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Litistys (pisara)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Zoomaa ja häivytä (aave)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D-pyörähdys (kolikko)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Toiminta"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Automaattinen piilotus"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Milloin telakka väistyy"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Piilota"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Jää näkyviin"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Telakan osa, joka jää näytölle sen piiloutuessa"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "Koko näytön tilassa"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Reunapainallus koko näytön tilassa"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Ei koskaan lyhyempi kuin tavallinen reunapainallus"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Pelit ja piilotetut osoittimet"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Sovellukset, jotka piilottavat osoittimen, kuten useimmat pelit ja videotoistimet, eivät tuo telakkaa esiin. Jos pelillä on oma osoitin, valitse Piilossa kohdassa Koko näytön tilassa"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Automaattisen piilotuksen ajat"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Piilota viiveellä"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Näytä viiveellä"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Työntö reunaan"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Kuinka kauan osoitinta pidetään reunassa"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Liu'un kesto"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Animaatiot"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Napsautettaessa"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Miten kuvake reagoi napsautukseen"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Pienennä"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Miten ikkunat lentävät telakkaan"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Taikalamppu"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Käärme"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Pyörre (musta aukko)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Origami (3D-taitto)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Hyytelö (litistys & venytys)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Pienennyksen kesto"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Pienennä pikkukuviksi"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Pienennetyt ikkunat saavat telakassa oman reaaliaikaisen esikatselun roskakorin vieressä"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Animaatio osoitettaessa"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Animoi kuvakkeen tausta osoittimen alla"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Zoomaus osoitettaessa"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Kuvakkeet kasvavat, kun osoitin kulkee niiden yli"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Suurenna osoitettaessa"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Liike"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Aallon muoto"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Sulava"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Domino"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Sylinteri"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Magneettinen"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Zoomaus"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Suurin koko, jonka kuvake saavuttaa"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Pehmeys"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Miten pehmeästi kuvakkeet seuraavat osoitinta"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Leviäminen"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Kuinka moni naapuri reagoi"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Nosto"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Miten korkealle kuvakkeet nousevat osoitinta kohti"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Tee tilaa"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Naapurit siirtyvät suurennetun kuvakkeen tieltä"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Työnnön voimakkuus"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Liikkeen yksityiskohdat"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Kallistus"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Kaarevuus"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Veto"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Miten voimakkaasti kuvakkeet tarttuvat osoittimeen"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Venytys"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Litistys"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Korttien kulma"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Ikkunoiden esikatselu"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Esikatselu osoitettaessa"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Ikkunoiden pikkukuvat kuvakkeen yläpuolella"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Valitse ikkuna napsauttamalla"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Useamman ikkunan sovelluksen napsautus näyttää niiden esikatselut valittavaksi"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Pikkukuvien leveys"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Kurkistus"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Häivytä muut ikkunat, kun osoitin on pikkukuvan päällä"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Kurkistuksen häivytys"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Hiiri &amp; näppäimistö"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Uusi ikkuna"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Avaa sovelluksesta toinen ikkuna"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + napsautus"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Keskinapsautus"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Molemmat"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Pikavalikko hiiren oikealla"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Näytä pikavalikko, kun telakan kuvakkeita napsautetaan hiiren oikealla. Sovellusruudukon painikkeella on aina valikkonsa"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Vieritys telakan päällä"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Vaihda työtilaa"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Vieritys kuvakkeen päällä"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Selaa kyseisen sovelluksen ikkunoita"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Pikakäynnistys"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 avaa telakan yhdeksän ensimmäistä sovellusta. Poista käytöstä, jos haluat näppäimet GNOMEn pikanäppäimiksi"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Telakan sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Näytä myös avoimet sovellukset, joita ei ole kiinnitetty"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Vain tämä työtila"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Näytä vain nykyisessä työtilassa avoinna olevat sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Lukitse järjestys"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Estä kuvakkeiden raahaaminen"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Abstrakti tumma"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Revontulet"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Auringonlaskun hehku"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Kyberpunk-neon"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Pelkistetty liuske"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Kristalli"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Huurteinen"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Eloisa"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Keskiyö"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Sumennus pois"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Staattinen sumennus"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Dynaaminen sumennus"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Sumennus"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Sumennuksen materiaali"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Huurrelasi telakan, valikoiden ja paneelien takana"
+
+# Machine translation, not reviewed.
+msgid "Mode"
+msgstr "Tila"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Seuraa telakan takana olevia ikkunoita ja taustakuvaa reaaliajassa"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Staattinen"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Sumentaa kiinteän kuvan kerran. Kevyin akulle ja GPU:lle"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Kuva, josta staattinen sumennus tehdään"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Esiasetukset"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Valokuvasi"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Valitse…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Poista valokuva"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Valitse tilalle toinen kuva"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Valitse kuva ja se kaistale, joka tulee telakan taakse"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Lasi"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Aloita ulkoasusta ja hienosäädä sitten"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Sävy"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Lasin päälle levitetty väri"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Sävyn voimakkuus"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Kuinka paljon sävystä näkyy"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Miten pehmeäksi tausta muuttuu"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Eloisuus"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Lasin läpi näkyvien värien kylläisyys"
+
+# Machine translation, not reviewed.
+msgid "Brightness"
+msgstr "Kirkkaus"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Vasemmalla tummempi lasi, oikealla vaaleampi"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Valikot"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Käynnistysvalikko, pikavalikot ja ponnahdusikkunat"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Valikoiden tausta"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Vasemmalla lasi, oikealla täysin tumma"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Reunavalo"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Ohut kiilto lasin reunassa"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Reunan kiillon voimakkuus"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Valon suunta"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Mistä valo tulee"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Kuvat"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Valitse taustavalokuva"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Valitse kaistale telakan taakse"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Peru"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Käytä tätä"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Ensisijainen näyttö"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Näyttö"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Näyttö, jolla telakka näkyy"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Aseta pikanäppäin"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Paina näppäinyhdistelmää, esim. Super+Alt+I\nEsc peruuttaa, askelpalautin tyhjentää"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Vaihtamisen pikanäppäin"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Vaihda itsenäistä tilaa näppäimistöllä"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Poista pikanäppäin"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Asettelu"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Näytön reuna"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Missä telakka on"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Alin"
+
+# Machine translation, not reviewed.
+msgid "Left"
+msgstr "Vasen"
+
+# Machine translation, not reviewed.
+msgid "Right"
+msgstr "Oikea"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Ylin"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Näytöt"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Kaikki näytöt"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Näytä telakka jokaisella kytketyllä näytöllä"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Sovellukset näytöittäin"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Kukin telakka näyttää vain omalla näytöllään avoinna olevat sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Kelluva telakka tai koko reunan pituinen palkki"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Täysi leveys"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Venytä telakka reunasta reunaan"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Kuvakkeiden tasaus"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Missä kuvakkeet ovat täysleveässä palkissa"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Alku"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "Keskellä"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Loppu"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Koko &amp; välit"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Kuvakekoko"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Kuvakkeiden väli"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Lisätilaa kuvakkeiden ylä- ja alapuolella"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Tila päissä"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Tila telakan molemmissa päissä"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Reunaväli"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Etäisyys näytön reunasta"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Itsenäinen telakka"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Omat kiinnitetyt sovellukset ja käynnistin, erillään GNOMEn suosikeista"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Näytä yleisnäkymässä"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Pidä telakka vasemmalla yleisnäkymän aikana"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Oma kuvakkeesi"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Neliön muotoinen kuva, 256 tai 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Takaisin oletuskuvakkeeseen"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Valitse käynnistimen kuvake"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Moduulit"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Sovelluskäynnistin"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Avaa sovellustesi luettelon"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Sijainti"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Uloin reuna"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Perinteinen ruudukkokuvake"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Pisteruudukko telakan logon sijaan"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Ruudukkokuvakkeen väri"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Näytä työpöytä"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Yksi napsautus piilottaa kaikki ikkunat"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Kaistaleen leveys"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Ohut kaistale palkin päässä"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Kaistaleen väri"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Kaistaleen peittävyys"
+
+# Machine translation, not reviewed.
+msgid "Places"
+msgstr "Paikat"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Pikakuvakkeet, jotka avautuvat tiedostonhallintaan"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Koti"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Lataukset"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Asiakirjat"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Kuvat"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Videot"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Musiikki"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; muut asemat"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Näkyvät, kun ne on kytketty"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Roskakori"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Omat kansiosi"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Mikä tahansa kansio omalla nimellään ja kuvakkeellaan"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Järjestelmän kansio (oletus)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Julkinen"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Mallit"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Työpöytä"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Projektit / koodi"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Pilvi / etä"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Muokkaa pikakansiota"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Lisää pikakansio"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Päivitä"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Lisää"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Kansion nimi (esim. Työ)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Kansion polku"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Selaa kansioita…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Valitse kansio"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Järjestelmän valmis kuvake"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Oma kuvatiedosto"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Oma emoji"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Kuvakkeen tyyppi"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Valitse valmis kuvake"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Valitse kuvatiedosto"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Muodot PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Selaa…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Valitse oman kansiokuvakkeen kuva"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Kuvat (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Kirjoita emoji (vain 1 emoji sallitaan)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Vain 1 emoji sallitaan. Useita emojeja ei tueta."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Oma kansio"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Muokkaa kansiota"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Poista kansio"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Kello"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Päiväys ja aika telakassa. Piilotettu sivulla olevissa telakoissa"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24 tunnin aika"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Tekstin koko"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Varmuuskopio"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Asetuksesi, kiinnitetyt sovellukset ja kansiot yhdessä tiedostossa"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Vie"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Tallenna kaikki tiedostoon"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Vie…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Tuo"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Lataa aiemmin viemäsi tiedosto"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Tuo…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Aloita alusta"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Palauta kaikki Tare Dock -asetukset oletuksiin"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Palauta kaikki oletusasetukset…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Vie Tare Dock -asetukset"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock -asetukset (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tuo Tare Dock -asetukset"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Palautetaanko kaikki asetukset?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock näyttää taas samalta kuin ensimmäisenä päivänä. Tätä ei voi kumota."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Ei mitään"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Toista tai keskeytä"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Seuraava kappale"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Edellinen kappale"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Avaa iso soitin"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Näytä tai piilota soitin"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Musiikki"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Nyt soiva kappale telakassa: kansikuva, ohjaimet ja sanoitukset reaaliajassa. Toimii Spotifyn, selainten ja muiden musiikkisoittimien kanssa"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Sijoitus"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Ennen sovelluksia"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "Telakan alussa"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Sovellusten jälkeen"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "Telakan lopussa"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Ulkoasu"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Kappaleen eteneminen"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Mihin etenemisviiva piirretään"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Pillerin ympärille"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Kansikuvan ympärille"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Edellinen-painike"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Näkyy, kun osoitin on pillerin päällä"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Seuraava-painike"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Reaaliaikaiset sanoitukset"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Näytä kappaleen sanat pillerissä sen soidessa. Sanoitukset tulevat palvelusta lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Hiiri"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Mitä pilleri tekee, kun sitä napsautetaan tai sen päällä vieritetään"
+
+# Machine translation, not reviewed.
+msgid "Click"
+msgstr "Napsautus"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Odottaa hetken erottaakseen sen kaksoisnapsautuksesta, ellei kaksoisnapsautus tee mitään"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Kaksoisnapsautus"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Hiiren oikea napsautus"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Vieritys"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Muuta äänenvoimakkuutta"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "Siirry 5 sekuntia"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Seuraava tai edellinen kappale"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "Ensimmäisessä haussa"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Kun valikko avataan"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Kirjauduttaessa"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Järjestelmän oletus"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Päiväyksen muoto"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Miten kellon alla oleva päiväys kirjoitetaan"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Hakukone"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Käynnistysvalikon verkkohakujen palveluntarjoaja"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Oma hakuosoite (%s on hakuteksti)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Paneeli"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Paneelitila"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Siirtää GNOMEn yläpalkin telakkaan: työtilat, ilmaisinalue, pika-asetukset ja kello yhdessä palkissa"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Paneelin asettelu"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Työtilojen ilmaisin"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Näytä työtilojen pillerit paneelin alussa"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Missä sovelluskuvakkeet ja käynnistysvalikon painike ovat"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Dynaaminen paneeli (telakka + paneeli)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Kutista paneeli sisältönsä kokoiseksi kelluvan telakan tapaan, mutta säilytä kaikki sovelmat ja säätimet"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Dynaaminen paneeli"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Käytä paneelissa telakan kaltaista tiivistä taustaa, pyöristettyjä kulmia ja reunuksia"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Paneelin pituus"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% mukautuu sisältöön automaattisesti, suuremmat arvot asettavat vähimmäispituuden"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Auto"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Dynaamisen paneelin paikka näytön reunalla"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Käynnistysvalikko"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Avautuu sovellusruudukon painikkeesta paneelitilassa ja aina itsenäisessä tilassa"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock -käynnistysvalikko"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Kiinnitetyt sovellukset, viimeisimmät sovellukset ja tiedostot, haku, lukitus ja sammutus. Poista käytöstä, jos haluat avata GNOMEn sovellusruudukon"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Viimeisimmät sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Näytä eniten käyttämäsi sovellukset Kiinnitetyt-kohdan alla"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Jatka siitä, mihin jäit"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Näytä äskettäin avaamasi tiedostot"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Viimeisimmät tiedostot"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Montako tiedostoa Jatka siitä, mihin jäit näyttää"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Hakupalvelut"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Tulokset sovelluksista, kuten Merkit, Kalenteri ja Laskin"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Etsi tiedostoja"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Löydä kotikansion tiedostoja ja kansioita nimen perusteella"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Tiedostojen etsiminen"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Milloin luettelo tiedostoistasi tehdään"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Sisällytä muut asemat"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Etsi myös kotikansiosi kansioista, jotka ovat verkkojaossa tai toisella levyllä"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Lue tiedostotyypit"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Avaa näytetyt tiedostot niiden tyypin selvittämiseksi. Kun tämä on pois päältä, vain nimi ratkaisee"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Verkkohaku"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Ehdota kirjoittamasi tekstin hakemista verkosta"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Nämä ovat GNOMEn omat kelloasetukset, joten myös lukitusnäyttö noudattaa niitä"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Päivämäärä"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Toinen rivi kellonajan alla"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Sekunnit"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Muiden laajennusten pienet kuvakkeet ovat nuolen takana. Leveät, kuten CPU tai verkon nopeus, pysyvät palkissa"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Näytä kuvakkeet palkissa"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Näytä ilmaisinalueen kuvakkeet suoraan palkissa sen sijaan, että ne ovat nuolen takana"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Siisti ilmaisinalue"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Kumoa kaikki ilmaisinalueella tehdyt siirrot ja järjestelyt"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Kiinnitä kuvake palkkiin"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Avaa ilmaisinalue nuolesta, niin voit kiinnittää ja järjestää kuvakkeita tai siirtää sinne leveitä sovelmia"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Valitse tyyli nähdäksesi sen tässä ja ota se sitten käyttöön. Voit edelleen muuttaa kaikkia asetuksia jälkeenpäin"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Toteuta"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Tyylit"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Palauta esiasetukseen"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Ei vielä käytössä"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Nykyinen tyyli: %s, omin muutoksin"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Nykyinen tyyli: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Palauta kaikki tässä ryhmässä"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Pino"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Pura pino"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Sulje kaikki sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "Poista %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Lisää kohteeseen %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Avaa %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Irrota telakasta Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Kiinnitä telakkaan Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Poista kohteesta %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Sulje kaikki ikkunat"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Sulje kansio"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Lopeta"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock -asetukset"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Sovellusta ei voitu käynnistää"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Käynnistä integroitua näytönohjainta käyttäen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Käynnistä erillistä näytönohjainta käyttäen"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Irrota"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Irrota"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Sammuta asema turvallisesti"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Katkaise yhteys asemaan"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Pysäytä usean levyn laite"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Lukitse laite"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Pysäytä"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Aseman %s poistaminen epäonnistui"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "Osiota “%s” ei voitu irrottaa"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Ei voitu pysäyttää “%s”"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Alusta…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Roskakorin asetukset…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Ominaisuudet"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Tyhjennetäänkö roskakori?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Haluatko varmasti poistaa pysyvästi kaikki roskakorin kohteet?\nTätä toimintoa ei voi kumota."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Tyhjennä roskakori"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Tarkistetaan roskakoria…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Roskakori on tyhjä"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Ikkuna"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Viimeksi käytetyt"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Hymiöt & tunteet"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Ihmiset & keho"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Eläimet ja luonto"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Ruoka ja juoma"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Matkustus ja sijainnit"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Aktiviteetit"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Objektit"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Symbolit"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Liput"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Emojeja ei löytynyt"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Etsi emojia"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Valitse emoji, niin voit käyttää sitä usein"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Hakutulokset"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Nimeä kansio uudelleen"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Taustaväri"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Kirjaimen tyyli"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Oma kuva"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Emojikuvake"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Palauta tyyli"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Kansion nimi"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Tallenna"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Tiedostonvalintaikkunoihin tarvitaan zenity."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Valitse oma kansiokuvake"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Sovellukset"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Päivä ja aika"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Sanoitus"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Satunnainen"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Toista uudelleen"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Näytä sanoitus aiemmin"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Näytä sanoitus myöhemmin"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Kaikki sovellukset"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Vaihda luettelon ja ruudukon välillä"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Kiinnitetyt"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Sivu %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Avaa"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Irrota käynnistysvalikosta"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Viimeisimmät sovellukset"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d ikkuna"
+msgstr[1] "%d ikkunaa"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Jatka siitä, mihin jäit"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Kansio"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Asetukset"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Lukitse"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Sammuta / Kirjaudu ulos"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Vaihda käyttäjää"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Valmiustila"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "Lepotila"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Sammuta"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Kirjaudu ulos"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Kirjoita suoritettava komento"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Komento"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Suorita päätteessä · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Suorita taustalla · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Suorita taustalla · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Sovellukset"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Sovellus"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Tiedostot"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Ei tuloksia haulle ”%s”"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "Hae palvelusta %s ”%s”"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Hae verkosta ”%s”"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Avautuu sovelluksessa %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Avautuu selaimessasi"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Verkko"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Laskin"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Avaa laskimessa"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Kiinnitä käynnistysvalikkoon"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Paras osuma · Sovellus"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Näytä %d lisää"
+msgstr[1] "Näytä %d lisää"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Kiinnitä telakkaan"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Irrota telakasta"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Kiinnitä dynaamiseen paneeliin"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Irrota dynaamisesta paneelista"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Kiinnitä paneeliin"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Irrota paneelista"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Näytä tiedostonhallinnassa"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Poista kansiosta"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Etsi sovelluksia, tiedostoja ja asetuksia"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Takaisin"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Juuri nyt"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d min sitten"
+msgstr[1] "%d min sitten"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d tunti sitten"
+msgstr[1] "%d tuntia sitten"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Eilen"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d päivä sitten"
+msgstr[1] "%d päivää sitten"

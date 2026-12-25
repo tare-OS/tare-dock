@@ -1,0 +1,2456 @@
+# Persian translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# Machine translation, not reviewed.
+msgid "New Folder"
+msgstr "پوشهٔ جدید"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "مدیریت سینی"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "سینی"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "انجام شد"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "نقشکی در سینی نیست"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "در سینی"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "نمایش در تابلو"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "در تابلو"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "چیزی در تابلو نیست"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "انتقال به سینی"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "برنامک‌های پهن در سینی ردیف خودشان را دارند"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "بازنشانی"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "درباره"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "داکی خوش‌ساخت و بسیار سفارشی‌پذیر برای GNOME Shell"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "پیوندها"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "مخزن گیت‌هاب"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "بر پایهٔ Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "قدردانی"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "نویسندهٔ Dhruva، داکی که این داک بر پایهٔ آن ساخته شده"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "ویژگی‌ها"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "نشانگر اجرا برای هر برنامه · بزرگ‌نمایی زیر نشانگر · جلوه‌های کمینه‌سازی پنجره (چراغ جادو، مار، گرداب &amp; بیشتر) · پویانمایی کلیک نقشک‌ها (جهش، ژله، تپش قلب &amp; بیش از ۲۰ سبک) · پنهان‌سازی هوشمند با بازگشت به فشار لبه · زمینهٔ آفتاب‌پرست (رنگ‌های کاغذدیواری) · داک تمام‌عرض · پشتیبانی از چند نمایشگر · پوشه‌های سفارشی، زباله‌دان، دکمهٔ رومیزی &amp; شبکهٔ برنامه‌ها · جداسازی فضاهای کاری · پیش‌نمایش پنجره‌ها Aero Peek · قفل نقشک‌ها برای جلوگیری از جابه‌جایی ناخواسته"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "سلب مسئولیت"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock پروژه‌ای مستقل و متن‌باز است."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "رنگ سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "رنگ کاغذدیواری"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "کربن"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "شیشهٔ خاکستری"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "شفق"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "غروب"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "اقیانوس سنگ‌لوح"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "ظاهر"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "داک شما"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "تغییرها همان لحظه اینجا دیده می‌شوند"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "پس‌زمینه"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "زمینه"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "یک پالت آماده یا رنگ‌های خودتان"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "هماهنگ با کاغذدیواری"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "رنگ داک و نشانگرها از کاغذدیواری کنونی پیروی می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "رنگ"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "شیب رنگ"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "آمیختن با رنگ دوم"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "رنگ دوم"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "جهت"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "عمودی"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "افقی"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "ماتی"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "ماتی پس‌زمینهٔ داک و تابلو"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "ماتی فهرست‌ها &amp; پنجره‌های واشو"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "ماتی پس‌زمینهٔ فهرست‌های زمینه، پوشه‌ها، سینی و پنجره‌های سرریز"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "محوی روشن است"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "اکنون داک شیشه‌ای است. ظاهرش در صفحهٔ «محوی» تنظیم می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "شکل"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "شعاع گوشه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "خط دور"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "خط دور داک، ۰ آن را پنهان می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "رنگ خط دور"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "ماتی خط دور"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "برنامه‌های در حال اجرا"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "نشانگرها"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "نشانه‌های زیر برنامه‌های باز"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "سبک"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "نقطه"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "خط تیره"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "خط"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "مربّع"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "پویا"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "از نقشک"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "رنگ سفارشی"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "اندازه"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "درخشش"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "نوری ملایم دور نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "نشان‌های آگاهی"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "شمار نخوانده‌ها روی نقشک برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "رنگ تأکیدی"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "ماتی کادر پیش‌نمایش"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "پس‌زمینهٔ پیش‌نمایش و برجسته‌سازی برنامه"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "جداکننده‌ها"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "ضخامت"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "درازا"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "نسبت از ارتفاع داک"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "میان سنجاق‌شده‌ها و در حال اجراها"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "برنامه‌های سنجاق‌شده را از دیگر برنامه‌های باز جدا می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "پیش از پیمانه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "برنامه‌ها را از ساعت، اجراگر و پوشه‌ها جدا می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "پیش از موارد نوار بالا"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "در حالت تابلوی پویا، وسط نقشک‌ها و ناحیهٔ وضعیت نوار بالا"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "هوشمند"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "وقتی پنجرهٔ فعال به داک برسد پنهان می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "دوری از پنجره‌ها"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "وقتی هر پنجره‌ای به داک برسد پنهان می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "بیشینه‌شده"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "وقتی پنجره‌ای بیشینه باشد پنهان می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "همیشه"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "تا رسیدن به لبهٔ صفحه پنهان می‌ماند"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "هرگز"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "داک همیشه دیده می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "نمایش"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "مانند رومیزی در لبهٔ صفحه نمایان می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "با تأخیر"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "به فشار طولانی‌تری در لبهٔ صفحه نیاز دارد"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "پنهان"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "تا خروج برنامه از حالت تمام‌صفحه پنهان می‌ماند"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "هیچ‌کدام"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "جهش"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "پرش"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "تپش قلب"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "چرخش"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "برگرداندن"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "فشردن"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "لرزش"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "ژله"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "تادا"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "تاب خوردن"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "کم‌نور شدن"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "جابه‌جایی به بالا"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "جابه‌جایی به پایین"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "جابه‌جایی به چپ"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "جابه‌جایی به راست"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "بزرگ شدن"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "کوچک شدن"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "غلتیدن (چرخ)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "له شدن (قطره)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "بزرگ و محو شدن (روح)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "چرخش سه‌بعدی (سکه)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "رفتار"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "پنهان‌سازی خودکار"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "داک کی کنار می‌رود"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "نهفتن"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "دیده می‌ماند"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "بخشی از داک که هنگام پنهان شدن روی صفحه می‌ماند"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "در حالت تمام‌صفحه"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "فشار به لبه در حالت تمام‌صفحه"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "هرگز کوتاه‌تر از فشار عادی به لبه نیست"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "بازی‌ها و نشانگرهای پنهان"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "برنامه‌هایی که نشانگر را پنهان می‌کنند، مانند بیشتر بازی‌ها و پخش‌کننده‌های ویدیو، داک را نمی‌آورند. برای بازی‌هایی با نشانگر خودشان، «پنهان» را در «در حالت تمام‌صفحه» برگزینید"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "زمان‌بندی پنهان‌سازی خودکار"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "پنهان شدن پس از"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "نمایش پس از"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "فشار به لبه"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "نشانگر چه مدت در لبه بماند"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "مدت لغزش"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "پویانمایی‌ها"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "هنگام کلیک"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "واکنش نقشک به کلیک"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "حداقل کردن"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "پنجره‌ها چگونه به داک پرواز می‌کنند"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "چراغ جادو"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "مار"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "گرداب (سیاه‌چاله)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "اوریگامی (تای سه‌بعدی)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "ژله (فشردن & کشیدن)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "مدت کمینه‌سازی"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "کمینه کردن به بندانگشتی"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "پنجره‌های کمینه پیش‌نمایش زندهٔ خود را در داک، کنار زباله‌دان، می‌گیرند"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "پویانمایی زیر نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "پویانمایی پس‌زمینهٔ نقشک زیر نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "بزرگ‌نمایی زیر نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "با گذر نشانگر، نقشک‌ها بزرگ می‌شوند"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "بزرگ کردن هنگام گذر نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "حرکت"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "شکل موج"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "روان"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "دومینو"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "استوانه"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "مغناطیسی"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "بزرگ‌ترین اندازه‌ای که نقشک به آن می‌رسد"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "نرمی"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "نقشک‌ها با چه نرمی نشانگر را دنبال می‌کنند"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "گستره"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "چند نقشک همسایه واکنش نشان می‌دهند"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "بالا آمدن"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "نقشک‌ها چقدر به سوی نشانگر بالا می‌آیند"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "جا باز کردن"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "همسایه‌ها برای نقشک بزرگ‌شده کنار می‌روند"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "نیروی کنار زدن"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "جزئیات حرکت"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "کجی"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "خمیدگی"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "کشش"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "نقشک‌ها با چه نیرویی به نشانگر می‌چسبند"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "کشیدگی"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "فشردگی"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "زاویهٔ کارت‌ها"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "پیش‌نمایش پنجره‌ها"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "پیش‌نمایش زیر نشانگر"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "بندانگشتی پنجره‌ها بالای نقشک"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "گزینش پنجره با کلیک"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "کلیک روی برنامه‌ای با چند پنجره، پیش‌نمایش آن‌ها را برای گزینش نشان می‌دهد"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "پهنای بندانگشتی"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "سرک کشیدن"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "کم‌رنگ کردن دیگر پنجره‌ها هنگام بودن نشانگر روی بندانگشتی"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "کم‌رنگی هنگام سرک کشیدن"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "موشی &amp; صفحه‌کلید"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "پنجرهٔ جدید"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "گشودن پنجره‌ای دیگر از برنامه"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + کلیک"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "کلیک میانی"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "هر دو"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "فهرست زمینهٔ کلیک راست"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "نمایش فهرست زمینه هنگام کلیک راست روی نقشک‌های داک. دکمهٔ شبکهٔ برنامه‌ها همیشه فهرست خود را دارد"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "لغزاندن روی داک"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "تعویض فضای کاری"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "لغزاندن روی نقشک"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "گردش میان پنجره‌های آن برنامه"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "اجرای سریع"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 نه برنامهٔ نخست داک را می‌گشاید. برای استفاده از این کلیدها در میان‌برهای GNOME خاموشش کنید"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "برنامه‌های روی داک"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "نمایش برنامه‌های بازی که سنجاق نشده‌اند"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "تنها این فضای کاری"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "تنها نمایش برنامه‌های باز در فضای کاری کنونی"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "قفل ترتیب"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "جلوگیری از کشیدن نقشک‌ها"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "انتزاعی تیره"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "شفق شمالی"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "درخشش غروب"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "نئون سایبرپانک"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "سنگ‌لوح ساده"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "بلور"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "یخ‌زده"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "پررنگ"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "نیمه‌شب"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "بدون محوی"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "محوی ایستا"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "محوی پویا"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "محوی"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "جنس محوی"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "شیشهٔ مات پشت داک، فهرست‌ها و تابلوها"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "حالت"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "پنجره‌ها و کاغذدیواری پشت داک را بی‌درنگ دنبال می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "ایستا"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "یک تصویر ثابت را یک بار محو می‌کند. سبک‌ترین برای باتری و GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "تصویری که محوی ایستا از آن ساخته می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "پیش‌تنظیم‌ها"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "عکس شما"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "گزینش…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "برداشتن عکس"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "تصویر دیگری را به جای آن برگزینید"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "تصویری را برگزینید و نواری از آن را که پشت داک می‌نشیند انتخاب کنید"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "شیشه"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "با یک ظاهر آماده آغاز کنید، سپس آن را تنظیم کنید"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "ته‌رنگ"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "رنگی که روی شیشه می‌نشیند"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "قدرت ته‌رنگ"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "ته‌رنگ چقدر دیده شود"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "پس‌زمینه چقدر نرم شود"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "سرزندگی"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "سیری رنگ‌هایی که از پشت شیشه دیده می‌شوند"
+
+# Machine translation, not reviewed.
+msgid "Brightness"
+msgstr "روشنایی"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "چپ شیشهٔ تیره‌تر، راست روشن‌تر"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "فهرست‌ها"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "فهرست آغاز، فهرست‌های کلیک راست و پنجره‌های واشو"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "پس‌زمینهٔ فهرست‌ها"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "چپ شیشه، راست تیرهٔ یکدست"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "نور لبه"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "درخششی باریک در امتداد لبهٔ شیشه"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "قدرت درخشش لبه"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "جهت نور"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "نور از کجا می‌تابد"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "تصویرها"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "گزینش عکس پس‌زمینه"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "گزینش نوار پشت داک"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "لغو"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "استفاده از این"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "نمایشگر اصلی"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "نمایشگر"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "صفحه‌ای که داک را نشان می‌دهد"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "تنظیم میان‌بر"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "ترکیبی از کلیدها را بفشارید، مانند Super+Alt+I\nEsc لغو می‌کند، Backspace پاک می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "میان‌بر تغییر"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "روشن و خاموش کردن حالت مستقل با صفحه‌کلید"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "برداشتن میان‌بر"
+
+# Machine translation, not reviewed.
+msgid "Layout"
+msgstr "چینش"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "لبهٔ صفحه"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "جای داک"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "پایین"
+
+# Machine translation, not reviewed.
+msgid "Left"
+msgstr "چپ"
+
+# Machine translation, not reviewed.
+msgid "Right"
+msgstr "راست"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "بالا"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "نمایشگرها"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "همهٔ نمایشگرها"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "نمایش داک در هر صفحهٔ وصل‌شده"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "برنامه‌ها برای هر نمایشگر"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "هر داک تنها برنامه‌های باز در صفحهٔ خودش را نشان می‌دهد"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "داک شناور یا نواری در سراسر لبه"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "تمام‌عرض"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "کشیدن داک از لبه تا لبه"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "تراز نقشک‌ها"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "جای نقشک‌ها در نوار تمام‌عرض"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "آغاز"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "وسط"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "پایان"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "اندازه &amp; فاصله‌ها"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "اندازهٔ نقشک"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "فاصلهٔ نقشک‌ها"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "فضای بیشتر بالا و پایین نقشک‌ها"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "فاصلهٔ دو سر"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "فضای دو سر داک"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "فاصله از لبه"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "فاصله از لبهٔ صفحه"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "داک مستقل"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "برنامه‌های سنجاق‌شده و اجراگر خودش، جدا از پسندیده‌های GNOME"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "نمایش در نمای کلی"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "نگه داشتن داک در سمت چپ هنگام نمای کلی"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "نقشک خودتان"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "تصویر مربعی، 256 یا 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "بازگشت به نقشک پیش‌گزیده"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "گزینش نقشک اجراگر"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "پیمانه‌ها"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "اجراگر برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "فهرست برنامه‌هایتان را می‌گشاید"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "جایگاه"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "دورترین لبه"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "نقشک شبکهٔ کلاسیک"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "شبکهٔ نقطه‌ای به جای نشان داک"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "رنگ نقشک شبکه"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "نمایش رومیزی"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "یک کلیک همهٔ پنجره‌ها را پنهان می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "پهنای باریکه"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "باریکهٔ انتهای نوار"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "رنگ باریکه"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "ماتی باریکه"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "محل‌ها"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "میان‌برهایی که در مدیر پرونده باز می‌شوند"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "خانه"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "بارگیری‌ها"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "سندها"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "نگاره‌ها"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "ویدیوها"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "آهنگ"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; دیگر دیسک‌ها"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "تا وقتی وصل‌اند دیده می‌شوند"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "زباله‌دان"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "پوشه‌های شما"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "هر پوشه‌ای که بخواهید، با نام و نقشک خودش"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "پوشهٔ سامانه (پیش‌گزیده)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "هم‌رسانی عمومی"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "قالب‌ها"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "میز‌کار"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "پروژه‌ها / کد"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "ابر / دوردست"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "ویرایش پوشهٔ سریع"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "افزودن پوشهٔ سریع"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "به‌روز رسانی"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "افزودن"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "نام پوشه (مانند کار)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "مسیر پوشه"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "مرور پوشه‌ها…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "گزینش پوشه"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "نقشک آمادهٔ سامانه"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "پروندهٔ تصویر سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "شکلک سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "گونهٔ نقشک"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "گزینش نقشک آماده"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "گزینش پروندهٔ تصویر"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "قالب PNG، SVG، ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "مرور…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "گزینش تصویر برای نقشک پوشه"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "تصویرها (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "شکلک را وارد کنید (تنها ۱ شکلک مجاز است)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "تنها ۱ شکلک مجاز است. چند شکلک پشتیبانی نمی‌شود."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "پوشهٔ سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "ویرایش پوشه"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "برداشتن پوشه"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "ساعت"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "تاریخ و زمان روی داک. در داک‌های کناری پنهان است"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "زمان ۲۴ساعته"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "اندازهٔ متن"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "پشتیبان"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "تنظیمات، برنامه‌های سنجاق‌شده و پوشه‌هایتان در یک پرونده"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "برون‌ریزی"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "ذخیرهٔ همه چیز در یک پرونده"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "برون‌ریزی…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "درون‌ریزی"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "بار کردن پرونده‌ای که پیش‌تر برون‌ریزی کرده‌اید"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "درون‌ریزی…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "آغاز از نو"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "بازگرداندن همهٔ تنظیمات Tare Dock به پیش‌گزیده"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "بازنشانی همه…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "برون‌ریزی تنظیمات Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "تنظیمات Tare Dock ‏(JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "درون‌ریزی تنظیمات Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "همهٔ تنظیمات بازنشانی شود؟"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock به ظاهر روز نخست بازمی‌گردد. این کار برگشت‌پذیر نیست."
+
+# Machine translation, not reviewed.
+msgid "Nothing"
+msgstr "هیچ‌کار"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "پخش یا مکث"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "قطعهٔ بعدی"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "قطعهٔ پیشین"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "گشودن پخش‌کنندهٔ بزرگ"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "نمایش یا پنهان کردن پخش‌کننده"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "کپسول آهنگ"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "آهنگ در حال پخش روی داک: جلد، دکمه‌ها و متن زنده. با Spotify، مرورگرها و دیگر پخش‌کننده‌های آهنگ کار می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "جای‌گیری"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "پیش از برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "در آغاز داک"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "پس از برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "در پایان داک"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "ظاهر"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "پیشرفت قطعه"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "خط پیشرفت کجا کشیده شود"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "دور کپسول"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "دور جلد"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "دکمهٔ پیشین"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "هنگام بودن نشانگر روی کپسول دیده می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "دکمهٔ بعدی"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "متن زندهٔ آهنگ"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "نمایش متن آهنگ روی کپسول هنگام پخش. متن‌ها از lrclib.net می‌آیند"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "موشی"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "کار کپسول هنگام کلیک یا لغزاندن روی آن"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "کلیک"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "لحظه‌ای صبر می‌کند تا آن را از دوکلیک بازشناسد، مگر آنکه دوکلیک کاری نکند"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "دوبار کلیک"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "کلیک راست"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "لغزاندن"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "تغییر بلندی صدا"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "۵ ثانیه جلو یا عقب"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "قطعهٔ بعدی یا پیشین"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "در نخستین جست‌وجو"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "هنگام باز شدن فهرست"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "هنگام ورود"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "پیش‌گزیدهٔ سامانه"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "قالب تاریخ"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "تاریخ زیر ساعت چگونه نوشته شود"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "موتور جست‌وجو"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "فراهم‌کنندهٔ جست‌وجوی وب در فهرست آغاز"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "نشانی جست‌وجوی سفارشی (%s متن جست‌وجو است)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "تابلو"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "حالت تابلو"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "نوار بالای GNOME را به داک می‌برد: فضاهای کاری، سینی، تنظیمات سریع و ساعت در یک نوار"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "چینش تابلو"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "نشانگر فضای کاری"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "نمایش کپسول‌های فضای کاری در آغاز تابلو"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "جای نقشک برنامه‌ها و دکمهٔ فهرست آغاز"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "تابلوی پویا (داک + تابلو)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "کوچک کردن تابلو به اندازهٔ محتوایش مانند داک شناور، با نگه داشتن همهٔ برنامک‌ها و کنترل‌ها"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "تابلوی پویا"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "استفاده از پس‌زمینهٔ فشرده، گوشه‌های گرد و حاشیهٔ داک برای تابلو"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "طول تابلو"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "۰٪ خودکار به اندازهٔ محتوا می‌شود، مقدارهای بیشتر کمترین طول را تعیین می‌کنند"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "خودکار"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "جای تابلوی پویا در امتداد لبهٔ صفحه"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "فهرست آغاز"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "در حالت تابلو از دکمهٔ شبکهٔ برنامه‌ها و در حالت مستقل همیشه باز می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "فهرست آغاز Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "برنامه‌های سنجاق‌شده، برنامه‌ها و پرونده‌های اخیر، جست‌وجو، قفل و خاموش کردن. برای گشودن شبکهٔ برنامه‌های GNOME به جای آن، خاموشش کنید"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "برنامه‌های اخیر"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "نمایش پرکاربردترین برنامه‌ها زیر سنجاق‌شده‌ها"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "از همان جا که بودید ادامه دهید"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "نمایش پرونده‌هایی که به‌تازگی گشوده‌اید"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "پرونده‌های اخیر"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "«از همان جا که بودید ادامه دهید» چند پرونده نشان دهد"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "فراهم‌کننده‌های جست‌وجو"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "نتیجه از برنامه‌هایی مانند نویسه‌ها، تقویم و ماشین حساب"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "جست‌وجوی پرونده‌ها"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "یافتن پرونده‌ها و پوشه‌های خانه با نام"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "گشتن به دنبال پرونده‌ها"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "سیاههٔ پرونده‌هایتان کی ساخته شود"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "دیگر دیسک‌ها هم"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "گشتن در پوشه‌هایی از خانه که روی هم‌رسانی شبکه یا دیسک دیگری هستند"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "خواندن گونهٔ پرونده‌ها"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "گشودن پرونده‌های نشان‌داده‌شده برای دانستن گونه‌شان. اگر خاموش باشد، تنها نام تعیین می‌کند"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "جست‌وجوی وب"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "پیشنهاد جست‌وجوی نوشته‌تان در وب"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "این‌ها تنظیمات ساعت خود GNOME هستند، پس صفحهٔ قفل هم از آن‌ها پیروی می‌کند"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "تاریخ"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "سطر دوم زیر زمان"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "ثانیه"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "نقشک‌های کوچک دیگر افزونه‌ها پشت پیکان هستند. موارد پهن مانند CPU یا سرعت شبکه روی نوار می‌مانند"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "نمایش نقشک‌ها روی نوار"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "نمایش نقشک‌های سینی مستقیم روی نوار به جای جمع شدن پشت پیکان"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "مرتب کردن سینی"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "واگرد همهٔ جابه‌جایی‌ها و تغییر ترتیب‌های انجام‌شده از سینی"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "سنجاق کردن نقشک به نوار"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "سینی را با پیکان بگشایید تا برنامک‌های پهن را سنجاق کنید، ترتیبشان را تغییر دهید یا به آن ببرید"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "سبکی را برگزینید تا اینجا ببینید، سپس اعمالش کنید. پس از آن همچنان می‌توانید هر تنظیمی را تغییر دهید"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "اعمال"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "سبک‌ها"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "بازگشت به پیش‌تنظیم"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "هنوز اعمال نشده"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "سبک کنونی: %s، با تغییرهای شما"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "سبک کنونی: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "بازنشانی همهٔ موارد این گروه"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "پشته"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "باز کردن پشته"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "بستن همهٔ برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "حذف %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "افزودن به %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "گشودن %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "برداشتن سنجاق از Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "سنجاق کردن به Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "برداشتن از %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "بستن همهٔ پنجره‌ها"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "بستن پوشه"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "خروج"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "تنظیمات Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "ناتوان در اجرای برنامه"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "اجرا با کارت گرافیک یکپارچه"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "اجرا با کارت گرافیک جداگانه"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "بیرون دادن"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "پیاده کردن"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "برداشتن امن گرداننده"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "قطع گرداننده"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "توقف دستگاه چند دیسکی"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "قفل کردن افزاره"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "توقّف"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "ناتوان در بیرون دادن «⁨%s⁩»"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "ناتوان در پیاده کردن «⁨%s⁩»"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "ناتوان در توقّف «⁨%s⁩»"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "قالب‌بندی…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "تنظیمات زباله‌دان…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "ویژگی‌ها"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "خالی کردن زباله‌دان؟"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "مطمئنید که می‌خواهید همهٔ موارد زباله‌دان را برای همیشه حذف کنید؟\nاین کنش برگشت‌پذیر نیست."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "تخلیهٔ زباله‌دان"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "بررسی زباله‌دان…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "زباله‌دان خالی است"
+
+# Machine translation, not reviewed.
+msgid "Window"
+msgstr "پنجره"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "به‌تازگی استفاده‌شده"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "شکلک‌ها & احساسات"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "مردم & بدن"
+
+# Machine translation, not reviewed.
+msgid "Animals & Nature"
+msgstr "حیوانات و طبیعت"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "غذا و نوشیدنی"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "سفر و مکان‌ها"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "فعّالیت‌ها"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "اشیاء"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "نمادها"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "پرچم‌ها"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "شکلکی یافت نشد"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "جست‌وجوی شکلک"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "شکلکی را برای استفادهٔ همیشگی برگزینید"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "نتیجه‌های جست‌وجو"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "تغییر نام پوشه"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "رنگ پس‌زمینه"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "سبک حرف"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "تصویر سفارشی"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "نقشک شکلکی"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "بازنشانی سبک"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "نام پوشه"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "ذخیره"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "پنجره‌های گزینش پرونده به zenity نیاز دارند."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "گزینش نقشک سفارشی پوشه"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "برنامه‌ها"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "تاریخ و زمان"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "متن آهنگ"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "درهم"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "تکرار"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "نمایش زودتر متن"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "نمایش دیرتر متن"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "همهٔ برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "تعویض میان سیاهه و شبکه"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "سنجاق‌شده"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "صفحهٔ %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "گشودن"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "برداشتن سنجاق از فهرست آغاز"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "برنامه‌های اخیر"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d پنجره"
+msgstr[1] "%d پنجره"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "از همان جا که بودید ادامه دهید"
+
+# Machine translation, not reviewed.
+msgid "Folder"
+msgstr "پوشه"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "تنظیمات"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "قفل"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "خاموش کردن / خروج"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "تعویض کاربر"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "تعلیق"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "خواب زمستانی"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "خاموش کردن"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "خروج"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "دستوری برای اجرا بنویسید"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "فرمان"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "اجرا در پایانه · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "اجرا در پس‌زمینه · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "اجرا در پس‌زمینه · Enter"
+
+# Machine translation, not reviewed.
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+# Machine translation, not reviewed.
+msgid "App"
+msgstr "برنامه"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "پرونده‌ها"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "نتیجه‌ای برای «%s» نیست"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "جست‌وجو در %s برای «%s»"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "جست‌وجوی «%s» در وب"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "در %s باز می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "در مرورگرتان باز می‌شود"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "وب"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "ماشین‌حساب"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "گشودن در ماشین‌حساب"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "سنجاق کردن به فهرست آغاز"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "بهترین تطابق · برنامه"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "نمایش %d مورد دیگر"
+msgstr[1] "نمایش %d مورد دیگر"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "سنجاق کردن به داک"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "برداشتن سنجاق از داک"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "سنجاق کردن به تابلوی پویا"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "برداشتن سنجاق از تابلوی پویا"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "سنجاق کردن به تابلو"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "برداشتن سنجاق از تابلو"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "نمایش در پرونده‌ها"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "تغییر نام"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "برداشتن از پوشه"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "جست‌وجوی برنامه‌ها، پرونده‌ها و تنظیمات"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "بازگشت"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "همین الآن"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d دقیقه پیش"
+msgstr[1] "%d دقیقه پیش"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "‫%Id ساعت پیش"
+msgstr[1] "‫%Id ساعت پیش"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "دیروز"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "‫%Id روز پیش"
+msgstr[1] "‫%Id روز پیش"

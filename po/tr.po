@@ -1,0 +1,2451 @@
+# Turkish translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Yeni Klasör"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Tepsiyi yönet"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Tepsi"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Bitti"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "Tepside simge yok"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "Tepside"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Panelde göster"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "Panelde"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Panelde hiçbir şey yok"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Tepsiye taşı"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Geniş uygulamacıklar tepside kendi satırını alır"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Sıfırla"
+
+# From Tare Topbar.
+msgid "About"
+msgstr "Hakkında"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "GNOME Shell için özenle tasarlanmış, çokça özelleştirilebilen bir rıhtım"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Bağlantılar"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub Deposu"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Temeli: Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Emeği Geçenler"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Bu rıhtımın temel aldığı Dhruva’nın yazarı"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Özellikler"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Uygulama başına göstergeler · Üzerine gelince büyütme · Pencere küçültme efektleri (sihirli lamba, yılan, girdap &amp; dahası) · Tıklama canlandırmaları (zıplama, jöle, kalp atışı &amp; 20’den çok biçem) · Kenara itince geri gelen akıllı gizleme · Bukalemun teması (duvar kâğıdının renkleri) · Tam genişlikte rıhtım · Çoklu monitör · Özel klasörler, çöp, masaüstü düğmesi &amp; uygulama ızgarası · Çalışma alanına göre ayırma · Aero Peek pencere önizlemeleri · Yanlışlıkla taşımaya karşı simge kilidi"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Sorumluluk Reddi"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock bağımsız bir açık kaynak projesidir."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Özel Renk"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Duvar Kâğıdı Rengi"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Karbon"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Kül Camı"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Kutup Işığı"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Gün Batımı"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Arduvaz Okyanusu"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Görünüm"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Rıhtımınız"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Değişiklikler yaptıkça burada görünür"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Arka Plan"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Tema"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Hazır bir palet ya da kendi renkleriniz"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "Duvar kâğıdınıza uygun"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Rıhtım ve gösterge renkleri geçerli duvar kâğıdını izler"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Renk"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Renk Geçişi"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "İkinci bir renge geçiş yap"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "İkinci Renk"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Yön"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Dikey"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Yatay"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "Matlık"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Rıhtımın ve panelin arka plan matlığı"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Menü &amp; Açılır Pencere Matlığı"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Bağlam menülerinin, klasörlerin, tepsinin ve taşma pencerelerinin arka plan matlığı"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Bulanıklık açık"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Rıhtım artık camdan. Görünümü Bulanıklık sayfasından ayarlanır"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Şekil"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Köşe Yarıçapı"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Dış Çizgi"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Rıhtımın çevresindeki çizgi, 0 onu gizler"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Dış Çizgi Rengi"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Dış Çizgi Matlığı"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Çalışan Uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Göstergeler"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Açık uygulamaların altındaki işaretler"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Biçim"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Nokta"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Tire"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Çizgi"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Kare"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Dinamik"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "Simgeden"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Custom"
+msgstr "Özel"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Özel Renk"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Boyut"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Parıltı"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Göstergenin çevresinde yumuşak bir ışık"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Bildirim Rozetleri"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Uygulama simgelerinde okunmamış sayıları"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Vurgu"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Önizleme Kutusu Matlığı"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Önizlemenin ve uygulama vurgusunun arka planı"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Ayırıcılar"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Kalınlık"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Uzunluk"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Rıhtım yüksekliğindeki payı"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Sabitlenenler ile Çalışanlar Arasında"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Sabitlenen uygulamaları diğer açık uygulamalardan ayırır"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Modüllerden Önce"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Uygulamaları saat, başlatıcı ve klasörlerden ayırır"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Üst Çubuk Ögelerinden Önce"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Dinamik panel kipinde simgeler ile üst çubuğun durum alanı arasında ortalanır"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Akıllı"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Etkin pencere rıhtıma değince gizlenir"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Pencerelerden Kaç"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Herhangi bir pencere rıhtıma değince gizlenir"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Ekranı Kaplayan"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Bir pencere ekranı kaplayınca gizlenir"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Her Zaman"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Ekranın kenarına ulaşana dek gizli kalır"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Hiçbir Zaman"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Rıhtım her zaman görünür"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Göster"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Masaüstündeki gibi ekranın kenarında belirir"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Gecikmeli"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Ekranın kenarında daha uzun itme gerekir"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Gizli"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Uygulama tam ekrandan çıkana dek gizli kalır"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Yok"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Zıplama"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Sıçrama"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Kalp Atışı"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Dönme"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Çevrilme"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Sıkışma"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Sarsılma"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Jöle"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Tada"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Sallanma"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Kararma"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Yukarı Taşı"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Aşağı Taşı"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Sola Taşı"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Sağa Taşı"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Büyüme"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Küçülme"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Yuvarlanma (Tekerlek)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Ezilme (Damla)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Büyüyüp Solma (Hayalet)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3B Dönme (Madenî Para)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Davranış"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Kendiliğinden Gizle"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Rıhtımın ne zaman yoldan çekileceği"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Gizle"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Görünür Kalan"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Rıhtım gizlenince ekranda kalan bölümü"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "Tam Ekranda"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Tam Ekranda Kenara İtme"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Normal kenara itmeden hiçbir zaman kısa değildir"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Oyunlar ve Gizli İmleçler"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Çoğu oyun ve video oynatıcı gibi imleci gizleyen uygulamalar rıhtımı getirmez. Kendi imleci olan oyunlar için Tam Ekranda altında Gizli’yi seçin"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Kendiliğinden Gizleme Süreleri"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Şu Süreden Sonra Gizle"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Şu Süreden Sonra Göster"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Kenar İtmesi"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "İmlecin kenarda ne kadar bekleyeceği"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Kayma Süresi"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Canlandırmalar"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Tıklayınca"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Bir simgenin tıklamaya nasıl tepki verdiği"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Simge durumuna küçült"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Pencerelerin rıhtıma nasıl uçtuğu"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Sihirli Lamba"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Yılan"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Girdap (Kara Delik)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Origami (3B Katlama)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Jöle (Ezme & Esnetme)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Küçültme Süresi"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Küçük Resimlere Küçült"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Küçültülen pencereler rıhtımda, çöpün yanında kendi canlı önizlemesini alır"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Üzerine Gelme Canlandırması"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "İmlecin altındaki simge arka planını canlandır"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Üzerine Gelince Yakınlaştırma"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "İmleç üzerlerinden geçtikçe simgeler büyür"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Üzerine Gelince Büyüt"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Hareket"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Dalganın biçimi"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Akışkan"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Domino"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Silindir"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Manyetik"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Bir simgenin ulaştığı en büyük boyut"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Yumuşaklık"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Simgelerin imleci ne kadar yumuşak izlediği"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Yayılma"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Kaç komşunun tepki verdiği"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Yükselme"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Simgelerin imlece doğru ne kadar yükseldiği"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Yer Aç"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Komşular büyüyen simge için birbirinden uzaklaşır"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "İtme Gücü"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Hareket Ayrıntıları"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Eğim"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Kavis"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Çekim"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Simgelerin imlece ne kadar güçlü tutunduğu"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Esneme"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Ezilme"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Kart Açısı"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Pencere Önizlemeleri"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Üzerine Gelince Önizle"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Simgenin üstünde pencere küçük resimleri"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Tıklayınca Pencere Seç"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Birkaç penceresi olan bir uygulamaya tıklayınca seçmeniz için önizlemeleri gösterilir"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Küçük Resim Genişliği"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Göz Atma"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "İmleç bir küçük resmin üzerindeyken diğer pencereleri soldur"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Göz Atma Solması"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Fare &amp; Klavye"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Yeni Pencere"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Bir uygulamanın başka bir penceresini aç"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + Tıklama"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Orta Tıklama"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "İkisi de"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Sağ Tıklama Bağlam Menüsü"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Rıhtım simgelerine sağ tıklayınca bağlam menüsünü göster. Uygulama Izgarası düğmesi menüsünü her zaman korur"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Rıhtımda Kaydırma"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Çalışma alanını değiştir"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Simgede Kaydırma"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "O uygulamanın pencereleri arasında dolaş"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Hızlı Başlatma"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 rıhtımdaki ilk dokuz uygulamayı açar. Bu tuşları GNOME kısayollarında kullanmak için kapatın"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Rıhtımdaki Uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Sabitlenmemiş açık uygulamaları da göster"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Yalnızca Bu Çalışma Alanı"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Yalnızca geçerli çalışma alanında açık uygulamaları göster"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Sıralamayı Kilitle"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Simgelerin sürüklenmesini engelle"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Soyut Koyu"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Kuzey Işıkları"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Gün Batımı Parıltısı"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Siberpunk Neon"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Yalın Arduvaz"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Kristal"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Buzlu"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Canlı"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Gece Yarısı"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Bulanıklık kapalı"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Durağan bulanıklık"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Dinamik bulanıklık"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Bulanıklık"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Bulanıklık Malzemesi"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Rıhtımın, menülerin ve panellerin arkasında buzlu cam"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Kip"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Rıhtımın arkasındaki pencereleri ve duvar kâğıdını gerçek zamanlı izler"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Durağan"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Sabit bir resmi bir kez bulanıklaştırır. Pil ve GPU için en hafifi"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Durağan bulanıklığın yapıldığı resim"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Ön Ayarlar"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Fotoğrafınız"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Seç…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Fotoğrafı kaldır"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Yerine başka bir resim seçin"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Bir resim ve onun rıhtımın arkasında duracak şeridini seçin"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Cam"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Bir görünümle başlayın, sonra ince ayar yapın"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Renk Tonu"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Camın üzerine sürülen renk"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Ton Gücü"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Tonun ne kadarının göründüğü"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Arka planın ne kadar yumuşadığı"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Canlılık"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Camdan görülen renklerin doygunluğu"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "Parlaklık"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Solda daha koyu cam, sağda daha açık"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Menüler"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Başlat menüsü, sağ tıklama menüleri ve açılır pencereler"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Menü Arka Planı"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Solda cam, sağda düz koyu"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Kenar Işığı"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Camın kenarı boyunca ince bir parlama"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Kenar parlamasının gücü"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Işık Yönü"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Işığın nereden geldiği"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Resimler"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Arka Plan Fotoğrafı Seç"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Rıhtımın Arkasındaki Şeridi Seç"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "İptal"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Bunu Kullan"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Birincil monitör"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Monitör"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Rıhtımı gösteren ekran"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Kısayol Ayarla"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Bir tuş birleşimine basın, örn. Super+Alt+I\nEsc vazgeçer, Backspace temizler"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Geçiş Kısayolu"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Bağımsız kipi klavyeden aç ya da kapat"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Kısayolu kaldır"
+
+# From GNOME's own translation (gtk40).
+msgid "Layout"
+msgstr "Düzen"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Ekran Kenarı"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Rıhtımın nerede durduğu"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Alt"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "Sol"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "Sağ"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Üst"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Monitörler"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Her Monitör"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Bağlı her ekranda bir rıhtım göster"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Monitör Başına Uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Her rıhtım yalnızca kendi ekranında açık uygulamaları gösterir"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Yüzen rıhtım ya da tüm kenar boyunca bir çubuk"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Tam Genişlik"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Rıhtımı kenardan kenara uzat"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Simge Hizalaması"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Simgelerin tam genişlikteki çubukta nerede durduğu"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Baş"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "Ortala"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Son"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Boyut &amp; Boşluk"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Simge Boyutu"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Simge Aralığı"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Simgelerin üstünde ve altında ek boşluk"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Uç Boşluğu"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Rıhtımın iki ucundaki boşluk"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Kenar Aralığı"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Ekranın kenarından uzaklık"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Bağımsız Rıhtım"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "GNOME gözdelerinden ayrı, kendi sabitlenmiş uygulamaları ve başlatıcısı"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Genel Görünümde Göster"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Genel görünüm sırasında rıhtımı sol tarafta tut"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Kendi Simgeniz"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Kare resim, 256 ya da 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Öntanımlı simgeye dön"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Başlatıcı Simgesi Seç"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Modüller"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Uygulama Başlatıcı"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Uygulama listenizi açar"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Konum"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "En Uç"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Klasik Izgara Simgesi"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Rıhtım logosu yerine noktalı ızgara"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Izgara Simgesi Rengi"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Masaüstünü Göster"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Tek tıklama tüm pencereleri gizler"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Şerit Genişliği"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Çubuğun sonundaki ince şerit"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Şerit Rengi"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Şerit Matlığı"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Yerler"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Dosya yöneticinizde açılan kısayollar"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Ev"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "İndirilenler"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Belgeler"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Resimler"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Videolar"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Müzik"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; Diğer Sürücüler"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Bağlı oldukları sürece görünür"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Geri Dönüşüm Kutusu"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Klasörleriniz"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Kendi adı ve simgesiyle istediğiniz herhangi bir klasör"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Sistem Klasörü (Öntanımlı)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Genel"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Şablonlar"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Masaüstü"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Projeler / Kod"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Bulut / Uzak"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Hızlı Klasörü Düzenle"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Hızlı Klasör Ekle"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Güncelle"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Ekle"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Klasör Adı (örn. İş)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Klasör Yolu"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Klasöre gözat…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Klasör Seç"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Hazır Sistem Simgesi"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Özel Resim Dosyası"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Özel Emoji"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Simge Türü"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Hazır Simge Seç"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Resim Dosyası Seç"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO biçimi"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Gözat…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Özel Klasör Simgesi İçin Resim Seç"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Resimler (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Emoji Girin (Yalnızca 1 emojiye izin verilir)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Yalnızca 1 emojiye izin verilir. Birden çok emoji desteklenmez."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Özel Klasör"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Klasörü düzenle"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Klasörü kaldır"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Saat"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Rıhtımda tarih ve saat. Yandaki rıhtımlarda gizlenir"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24 Saat Biçimi"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Metin Boyutu"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Yedekleme"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Ayarlarınız, sabitlenen uygulamalarınız ve klasörleriniz tek dosyada"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Dışa Aktar"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Her şeyi bir dosyaya kaydet"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Dışa Aktar…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "İçe Aktar"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Önceden dışa aktardığınız bir dosyayı yükleyin"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "İçe Aktar…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Baştan Başla"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Tüm Tare Dock ayarlarını öntanımlı değerlerine döndür"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "Tümünü Sıfırla…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Tare Dock Ayarlarını Dışa Aktar"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock ayarları (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tare Dock Ayarlarını İçe Aktar"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Tüm Ayarlar Sıfırlansın mı?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock ilk günkü görünümüne döner. Bu geri alınamaz."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Hiçbir şey"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Oynat ya da Duraklat"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Sonraki Parça"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Önceki Parça"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Büyük Oynatıcıyı Aç"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Oynatıcıyı Göster ya da Gizle"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Müzik Hapı"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Rıhtımda şu an çalan: kapak, denetimler ve canlı şarkı sözleri. Spotify, tarayıcılar ve diğer müzik oynatıcılarla çalışır"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Yerleşim"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Uygulamalardan Önce"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "Rıhtımın başında"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Uygulamalardan Sonra"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "Rıhtımın sonunda"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Görünüm"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Parça İlerlemesi"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "İlerleme çizgisinin nereye çizildiği"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Hapın Çevresine"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Kapağın Çevresine"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Önceki Düğmesi"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Hapın üzerine gelince görünür"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Sonraki Düğmesi"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Canlı Şarkı Sözleri"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Şarkı çalarken sözlerini hapta göster. Sözler lrclib.net adresinden gelir"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Fare"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Üzerine tıkladığınızda ya da kaydırdığınızda hapın ne yaptığı"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Tıkla"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Çift tıklama bir iş yapıyorsa, onu çift tıklamadan ayırmak için kısa süre bekler"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Çift Tık"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Sağ Tıklama"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Kaydırma"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Ses Düzeyini Değiştir"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5 Saniye Atla"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Sonraki ya da Önceki Parça"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "İlk Aramada"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Menü Açılınca"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Oturum Açılınca"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Sistem Öntanımlısı"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Tarih Biçimi"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Saatin altındaki tarihin nasıl yazıldığı"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Arama Motoru"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Başlat Menüsündeki web aramaları için sağlayıcı"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Özel Arama Adresi (%s arama metnidir)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Panel"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Panel Kipi"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "GNOME üst çubuğunu rıhtıma taşır: çalışma alanları, tepsi, Hızlı Ayarlar ve saat tek çubukta"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Panel Düzeni"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Çalışma Alanı Göstergesi"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Çalışma alanı haplarını panelin başında göster"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Uygulama simgelerinin ve başlat menüsü düğmesinin nerede durduğu"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Dinamik Panel (Rıhtım + Panel)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Tüm uygulamacıkları ve denetimleri koruyarak paneli yüzen rıhtım gibi içeriğine sığacak kadar küçült"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Dinamik Panel"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Panel için rıhtımdaki gibi sıkışık arka plan, yuvarlak köşeler ve kenarlıklar kullan"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Panel Uzunluğu"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% içeriğe kendiliğinden uyar, daha yüksek değerler en az uzunluğu belirler"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Kendiliğinden"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Dinamik panelin ekran kenarındaki yeri"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Başlat Menüsü"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Panel kipinde Uygulama Izgarası düğmesinden, Bağımsız kipte ise her zaman açılır"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock Başlat Menüsü"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Sabitlenen uygulamalar, son uygulamalar ve dosyalar, arama, Kilitle ve Güç. Bunun yerine GNOME uygulama ızgarasını açmak için kapatın"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Son Uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "En çok kullandığınız uygulamaları Sabitlenenler altında göster"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Kaldığınız Yerden Sürdürün"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Son açtığınız dosyaları göster"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Son Dosyalar"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Kaldığınız yerden sürdürün bölümünün kaç dosya gösterdiği"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Arama Sağlayıcılar"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Karakterler, Takvim ve Hesap Makinesi gibi uygulamalardan sonuçlar"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Dosyaları Ara"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Ev klasörünüzdeki dosya ve klasörleri adına göre bul"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Dosyalara Bakma"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Dosyalarınızın listesinin ne zaman yapıldığı"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Diğer Sürücüleri Kat"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Ev klasörünüzün ağ paylaşımında ya da başka diskte bulunan klasörlerine de bak"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Dosya Türlerini Oku"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Ne olduklarını anlamak için gösterilen dosyaları aç. Kapalıyken yalnızca ad belirler"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Web Araması"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Yazdığınızı web’de aramayı öner"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Bunlar GNOME’un kendi saat ayarlarıdır, bu yüzden kilit ekranı da onları izler"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Tarih"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Saatin altındaki ikinci satır"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Saniye"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Diğer eklentilerin küçük simgeleri okun arkasındadır. CPU ya da ağ hızı gibi geniş olanlar çubukta kalır"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Tepsi Simgelerini Çubukta Göster"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Tepsi simgelerini okun arkasında daraltılmış yerine doğrudan çubukta göster"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Tepsiyi Toparla"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Tepsiden yapılan her taşımayı ve sıralamayı geri al"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Çubuğa bir simge sabitle"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Sabitlemek, sıralamak ya da geniş uygulamacıkları içine taşımak için oktan tepsiyi açın"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Burada görmek için bir biçem seçin, sonra uygulayın. Ardından her ayarı yine değiştirebilirsiniz"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Uygula"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Biçemler"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Ön Ayara Dön"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Henüz uygulanmadı"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Geçerli biçem: %s, kendi değişikliklerinizle"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Geçerli biçem: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Bu gruptakilerin tümünü sıfırla"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Yığın"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Yığını Aç"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Tüm Uygulamaları Kapat"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "%s Ögesini Sil"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "%s Klasörüne Ekle"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "%s’i Aç"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Tare Dock Sabitlemesini Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Tare Dock’a Sabitle"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "%s Klasöründen Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Tüm Pencereleri Kapat"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Klasörü Kapat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Kapat"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock Ayarları"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Uygulama başlatılamıyor"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Tümleşik Ekran Kartıyla Başlat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Ayrık Ekran Kartıyla Başlat"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Çıkart"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Ayır"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Sürücüyü Güvenle Kaldır"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Sürücü Bağlantısını Kes"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Çoklu Disk Aygıtını Durdur"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Aygıtı Kilitle"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Dur"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "“%s” çıkartılamadı"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "“%s” ayrılamadı"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "“%s” durdurulamadı"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Biçimlendir…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Çöp Ayarları…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Özellikler"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Çöp Boşaltılsın Mı?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Çöpteki tüm ögeleri kalıcı olarak silmek istediğinizden emin misiniz?\nBu eylem geri alınamaz."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Çöpü Boşalt"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Çöp denetleniyor…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Çöp Boş"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Pencere"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Son kullanılanlar"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Gülen Yüzler & Duygular"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "İnsanlar & Beden"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Hayvanlar ve Doğa"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Yeme ve İçme"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Seyahat ve Yerler"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Etkinlikler"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Nesneler"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Simgeler"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Bayraklar"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Emoji bulunamadı"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Emoji ara"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Sık kullanmak için bir emoji seçin"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Arama sonuçları"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Klasörü yeniden adlandır"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Arka plan rengi"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Harf biçemi"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Özel resim"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Emoji simgesi"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Biçemi sıfırla"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Klasör adı"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Kaydet"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Dosya seçme pencereleri için zenity gerekir."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Özel Klasör Simgesi Seç"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Uygulamalar"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Tarih ve Saat"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Şarkı Sözleri"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Karıştır"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Yinele"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Sözleri daha erken göster"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Sözleri daha geç göster"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Tüm uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Liste ve ızgara arasında geçiş yap"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Sabitlenenler"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Sayfa %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Aç"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Başlat Sabitlemesini Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Son uygulamalar"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d pencere"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Kaldığınız yerden sürdürün"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Klasör"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Ayarlar"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Kilitle"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Kapat / Oturumu Kapat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Kullanıcı Değiştir"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Askıya Al"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "Hazırda Beklet"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Gücü Kapat"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Oturumu Kapat"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Çalıştırmak için bir komut yazın"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Komut"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Uçbirimde Çalıştır · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Arka Planda Çalıştır · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Arka Planda Çalıştır · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Uygulamalar"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Uygulama"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Dosyalar"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "“%s” için sonuç yok"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "%s üzerinde “%s” ara"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Web’de “%s” ara"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "%s içinde açılır"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Tarayıcınızda açılır"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Web"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Hesap Makinesi"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Hesap Makinesinde Aç"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Başlat’a Sabitle"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "En iyi eşleşme · Uygulama"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "%d tane daha göster"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Rıhtıma Sabitle"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Rıhtım Sabitlemesini Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Dinamik Panele Sabitle"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Dinamik Panel Sabitlemesini Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Panele Sabitle"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Panel Sabitlemesini Kaldır"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Dosyalar’da Göster"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Klasörden Kaldır"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Uygulama, dosya ve ayar ara"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Geri"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Şimdi"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d dk önce"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d saat önce"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Dün"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d gün önce"

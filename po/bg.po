@@ -1,0 +1,2456 @@
+# Bulgarian translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# From GNOME's own translation (nautilus).
+msgid "New Folder"
+msgstr "Нова папка"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Управление на областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Област за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Готово"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "Няма икони в областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "В областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Показване на панела"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "На панела"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "Няма нищо на панела"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Преместване в областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Широките аплети имат собствен ред в областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Нулиране"
+
+# Machine translation, not reviewed.
+msgid "About"
+msgstr "Относно"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Грижливо изработен и гъвкаво настройваем док за GNOME Shell"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Връзки"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "Хранилище в GitHub"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Основано на Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Благодарности"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Автор на Dhruva, докът, върху който е изграден този"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Възможности"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Индикатори за всяка програма · Увеличаване при посочване · Ефекти при минимизиране (вълшебна лампа, змия, вихър &amp; други) · Анимации при натискане (отскок, желе, сърцебиене &amp; над 20 стила) · Умно скриване с връщане при натиск върху края · Тема хамелеон (цветове от тапета) · Док по цялата ширина · Няколко монитора · Собствени папки, кошче, бутон за работния плот &amp; решетка с програми · Разделяне по работни пространства · Преглед на прозорците Aero Peek · Заключване на иконите срещу случайно преместване"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Отказ от отговорност"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock е независим проект с отворен код."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Собствен цвят"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Цвят от тапета"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Въглерод"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Пепелно стъкло"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Полярно сияние"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Залез"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Шистов океан"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Изглед"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Вашият док"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Промените се виждат тук веднага"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Фон"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Тема"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Готова палитра или собствени цветове"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "В тон с тапета"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Цветовете на дока и индикаторите следват текущия тапет"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Цвят"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Преливка"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "Преливане във втори цвят"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Втори цвят"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Посока"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Вертикално"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Хоризонтално"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "Плътност"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Плътност на фона на дока и панела"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Плътност на менюта &amp; изскачащи прозорци"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Плътност на фона на контекстните менюта, папките, областта за уведомяване и прозорците с излишъка"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Размиването е включено"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Сега докът е от стъкло. Изгледът му се задава на страницата „Размиване“"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Форма"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Радиус на ъглите"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Контур"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Линия около дока, 0 я скрива"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Цвят на контура"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Плътност на контура"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Работещи програми"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Индикатори"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Знаци под отворените програми"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Стил"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Точка"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Тире"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Линия"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Квадрат"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Динамичен"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "От иконата"
+
+# Machine translation, not reviewed.
+msgid "Custom"
+msgstr "По избор"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Собствен цвят"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Размер"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Сияние"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "Мека светлина около индикатора"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Значки за известия"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Брой непрочетени върху иконите на програмите"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Акцент"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Плътност на полето за преглед"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Фон на прегледа и на открояването на програмата"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Разделители"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Дебелина"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Дължина"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Дял от височината на дока"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Между закачените и работещите"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Отделя закачените програми от останалите отворени"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Преди модулите"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Отделя програмите от часовника, стартера и папките"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Преди елементите от горната лента"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "По средата между иконите и областта за състояние на горната лента в режим на динамичен панел"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Умно"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Скрива се, когато активният прозорец докосне дока"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Избягване на прозорците"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Скрива се, когато който и да е прозорец докосне дока"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Максимизиран"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Скрива се, когато има максимизиран прозорец"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Винаги"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Остава скрит, докато не стигнете края на екрана"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Никога"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Докът се вижда винаги"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Показване"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Появява се в края на екрана както на работния плот"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Със забавяне"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Иска по-дълъг натиск върху края на екрана"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Скрит"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Остава скрит, докато програмата не излезе от цял екран"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Няма"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Отскок"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Скок"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Сърцебиене"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Завъртане"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Обръщане"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Стискане"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Разтърсване"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Желе"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Та-да"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Люлеене"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Затъмняване"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Преместване нагоре"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Преместване надолу"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Преместване наляво"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Преместване надясно"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Уголемяване"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Смаляване"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Търкаляне (колело)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Сплескване (капка)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Увеличаване и избледняване (призрак)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "Триизмерно завъртане (монета)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Поведение"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Автоматично скриване"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Кога докът се отдръпва"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Скриване"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Остава видимо"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Частта от дока, която остава на екрана при скриване"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "На цял екран"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Натиск върху края на цял екран"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Никога по-кратък от обичайния натиск върху края"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Игри и скрити показалци"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Програмите, които скриват показалеца, като повечето игри и видео плейъри, не извикват дока. За игри със собствен показалец изберете „Скрит“ в „На цял екран“"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Времена за автоматично скриване"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Скриване след"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Показване след"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Натиск върху края"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Колко дълго да се задържи показалецът в края"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Времетраене на плъзгането"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Анимации"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "При натискане"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Как иконата реагира при натискане"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Минимизиране"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Как прозорците влитат в дока"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Вълшебна лампа"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Змия"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Вихър (черна дупка)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Оригами (триизмерно сгъване)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Желе (свиване & разтягане)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Времетраене на минимизирането"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Минимизиране в миниатюри"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Минимизираните прозорци получават собствен жив преглед в дока, до кошчето"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Анимация при посочване"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Анимиране на фона на иконата под показалеца"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Увеличаване при посочване"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Иконите растат, когато показалецът минава над тях"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Увеличаване при посочване"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Движение"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Формата на вълната"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Плавно"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Домино"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Цилиндър"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Магнит"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Увеличение"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Най-големият размер, който иконата достига"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Плавност"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Колко меко иконите следват показалеца"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Обхват"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Колко съседни икони реагират"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Повдигане"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Колко се издигат иконите към показалеца"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Правене на място"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Съседните икони се раздалечават заради увеличената"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Сила на избутване"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Подробности за движението"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Наклон"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Извивка"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Привличане"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Колко силно иконите се прилепват към показалеца"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Разтягане"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Свиване"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Ъгъл на картите"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Преглед на прозорците"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Преглед при посочване"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Миниатюри на прозорците над иконата"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Избор на прозорец при натискане"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Натискане на програма с няколко прозореца показва прегледите им за избор"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Ширина на миниатюрите"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Надникване"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Избледняване на другите прозорци при посочване на миниатюра"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Избледняване при надникване"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Мишка &amp; клавиатура"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Нов прозорец"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Отваряне на още един прозорец на програма"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + натискане"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Среден бутон"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "И двете"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Контекстно меню с десен бутон"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Показване на контекстното меню при натискане на иконите в дока с десен бутон. Бутонът за решетката с програми винаги запазва менюто си"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Превъртане върху дока"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Превключване на работните пространства"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Превъртане върху иконата"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Обхождане на прозорците на тази програма"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Бързо стартиране"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 отваря първите девет програми в дока. Изключете, за да ползвате тези клавиши за комбинации на GNOME"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Програми в дока"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Показване и на отворени програми, които не са закачени"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Само това работно пространство"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Показване само на програмите, отворени в текущото работно пространство"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Заключване на реда"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Предотвратяване на влаченето на иконите"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Тъмна абстракция"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Северно сияние"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Сияние от залеза"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Киберпънк неон"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Минималистични шисти"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Кристал"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Скреж"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Живо"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Полунощ"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Без размиване"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Статично размиване"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Динамично размиване"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Размиване"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Материал на размиването"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Матово стъкло зад дока, менютата и панелите"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Режим"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Следва прозорците и тапета зад дока в реално време"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Статично"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Размива неподвижно изображение само веднъж. Най-щадящо за батерията и GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Изображението, от което се прави статичното размиване"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Набори"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Вашата снимка"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Избор…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Премахване на снимката"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Изберете друго изображение на нейно място"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Изберете изображение и коя ивица от него да стои зад дока"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Стъкло"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Започнете от готов изглед и го настройте"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Оттенък"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Цвят, нанесен върху стъклото"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Сила на оттенъка"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Колко се вижда оттенъкът"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Колко мек става фонът"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Живост"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Наситеност на цветовете, гледани през стъклото"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "Яркост"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Отляво по-тъмно стъкло, отдясно по-светло"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Менюта"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Менюто „Старт“, контекстните менюта и изскачащите прозорци"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Фон на менютата"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Отляво стъкло, отдясно плътно тъмно"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Светлина по ръба"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Тънък отблясък по ръба на стъклото"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Сила на отблясъка по ръба"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Посока на светлината"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Откъде пада светлината"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Изображения"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Избор на снимка за фон"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Избор на ивицата зад дока"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Отказване"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Използване"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Основен монитор"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Монитор"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Екранът, на който е докът"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Задаване на клавишна комбинация"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Натиснете клавишна комбинация, напр. Super+Alt+I\nEsc отказва, Backspace изчиства"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Комбинация за превключване"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Превключване на независимия режим от клавиатурата"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Премахване на клавишната комбинация"
+
+# Machine translation, not reviewed.
+msgid "Layout"
+msgstr "Подредба"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Край на екрана"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Къде стои докът"
+
+# From GNOME's own translation (gtk30).
+msgid "Bottom"
+msgstr "Отдолу"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "Ляво"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "Дясно"
+
+# From GNOME's own translation (gtk30).
+msgid "Top"
+msgstr "Отгоре"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Монитори"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Всички монитори"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Показване на док на всеки свързан екран"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Програми по монитори"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Всеки док показва само програмите, отворени на неговия екран"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Плаващ док или лента по целия край"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "Цяла ширина"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Разтягане на дока от край до край"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Подравняване на иконите"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Къде стоят иконите по лентата с цяла ширина"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Начало"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "Среда"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Край"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Размер &amp; разстояния"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Размер на иконите"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Разстояние между иконите"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Допълнително място над и под иконите"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Отстъп в краищата"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Място в двата края на дока"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Отстъп от края"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Разстояние от края на екрана"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Независим док"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Собствени закачени програми и стартер, отделно от любимите на GNOME"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Показване в прегледа"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Запазване на дока отляво по време на прегледа"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Собствена икона"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Квадратно изображение, 256 или 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Връщане на стандартната икона"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Избор на икона за стартера"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Модули"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Стартер на програми"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Отваря списъка с програмите"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Местоположение"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Най-крайно"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Класическа икона с решетка"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Решетка от точки вместо логото на дока"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Цвят на иконата с решетка"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Показване на работния плот"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Едно натискане скрива всички прозорци"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Ширина на лентичката"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Тънката лентичка в края на лентата"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Цвят на лентичката"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Плътност на лентичката"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Места"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Преки пътища, които се отварят във файловия мениджър"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Домашна папка"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Свалени"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Документи"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Изображения"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Видео"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Музика"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; други устройства"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "Появяват се, докато са свързани"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Кошче"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Вашите папки"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Всяка папка, която желаете, със собствено име и икона"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Системна папка (стандартно)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Публични"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Шаблони"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Работен плот"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Проекти / код"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Облак / отдалечено"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Редактиране на бърза папка"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Добавяне на бърза папка"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Обновяване"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Добавяне"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Име на папката (напр. Работа)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Път до папката"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Разглеждане на папките…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Избор на папка"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Готова системна икона"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Собствен файл с изображение"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Собствено емоджи"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Вид на иконата"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Избор на готова икона"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Избор на файл с изображение"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Формат PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Разглеждане…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Избор на изображение за собствена икона на папка"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Изображения (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Въведете емоджи (позволено е само 1 емоджи)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Позволено е само 1 емоджи. Не се поддържат няколко емоджита."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Собствена папка"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Редактиране на папката"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Премахване на папката"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Часовник"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Дата и час в дока. Скрити при страничен док"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24-часов формат"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Размер на текста"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Резервно копие"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Настройките, закачените програми и папките в един файл"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Изнасяне"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Запазване на всичко във файл"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Изнасяне…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Внасяне"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Зареждане на файл, който сте изнесли преди"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Внасяне…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Започване отначало"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Връщане на всички настройки на Tare Dock към стандартните"
+
+# Machine translation, not reviewed.
+msgid "Reset All…"
+msgstr "Нулиране на всичко…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Изнасяне на настройките на Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Настройки на Tare Dock (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Внасяне на настройки на Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Да се нулират ли всички настройки?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock ще изглежда отново като първия ден. Това не може да се отмени."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Нищо"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Пускане или пауза"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Следваща песен"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Предишна песен"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Отваряне на големия плейър"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Показване или скриване на плейъра"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Музика"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Каквото свири в момента, в дока: обложка, бутони и текст на живо. Работи със Spotify, браузъри и други музикални плейъри"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Разположение"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Преди програмите"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "В началото на дока"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "След програмите"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "В края на дока"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Изглед"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Напредък на песента"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Къде се рисува линията на напредъка"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Около хапчето"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Около обложката"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Бутон „Предишна“"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "Появява се при посочване на хапчето"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Бутон „Следваща“"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Текст на живо"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Показване на текста на песента върху хапчето, докато свири. Текстовете идват от lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Мишка"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Какво прави хапчето при натискане или превъртане"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Натискане"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Изчаква миг, за да го различи от двойно натискане, освен ако двойното натискане не прави нищо"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Двукратно натискане"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Десен бутон"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Превъртане"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Промяна на звука"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "Превъртане с 5 секунди"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Следваща или предишна песен"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "При първото търсене"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "При отваряне на менюто"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "При влизане"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Стандартно за системата"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Формат на датата"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Как се изписва датата под часовника"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Търсачка"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Доставчик за търсене в мрежата от менюто „Старт“"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Собствен адрес за търсене (%s е търсеният текст)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Панел"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Режим на панел"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Премества горната лента на GNOME в дока: работни пространства, област за уведомяване, бързи настройки и часовник в една лента"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Подредба на панела"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Индикатор за работните пространства"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Показване на хапчетата за работните пространства в началото на панела"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Къде стоят иконите на програмите и бутонът за менюто „Старт“"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Динамичен панел (док + панел)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Свиване на панела до съдържанието му като плаващ док, като се запазват всички аплети и бутони"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Динамичен панел"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Използване за панела на стегнат фон, заоблени ъгли и рамки като на дока"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Дължина на панела"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% се напасва автоматично към съдържанието, по-големите стойности задават най-малка дължина"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Автоматично"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Разположение на динамичния панел по края на екрана"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Меню „Старт“"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Отваря се от бутона за решетката с програми в режим на панел и винаги в независим режим"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Меню „Старт“ на Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Закачени програми, скорошни програми и файлове, търсене, заключване и изключване. Изключете, за да се отваря решетката с програми на GNOME"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Скорошни програми"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Показване на най-използваните програми под закачените"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Продължете оттам, докъдето стигнахте"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Показване на скоро отваряните файлове"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Скоро ползвани файлове"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Колко файла показва „Продължете оттам, докъдето стигнахте“"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Доставчици на търсене"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Резултати от програми като „Знаци“, „Календар“ и „Калкулатор“"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Търсене на файлове"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Намиране по име на файлове и папки в домашната папка"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Преглеждане за файлове"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Кога се прави списъкът с файловете"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Включване на други устройства"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Търсене и в папките от домашната папка, които са на мрежово място или друг диск"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Четене на видовете файлове"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Отваряне на показаните файлове, за да се разбере какви са. Когато е изключено, решава само името"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Търсене в мрежата"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Предлагане на търсене в мрежата на това, което пишете"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Това са настройките за часовника на самия GNOME, така че и заключеният екран ги следва"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Дата"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Втори ред под часа"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Секунди"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Малките икони от други разширения стоят зад стрелката. Широките, като CPU или скорост на мрежата, остават на лентата"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Показване на иконите на лентата"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Показване на иконите за уведомяване направо на лентата вместо свити зад стрелката"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Подреждане на областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Отмяна на всички премествания, направени от областта за уведомяване"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Закачане на икона на лентата"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Отворете областта за уведомяване от стрелката, за да закачате, пренареждате или премествате широки аплети в нея"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Изберете стил, за да го видите тук, и го приложете. След това пак можете да промените всяка настройка"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Прилагане"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Стилове"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Връщане към готовия стил"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Още не е приложено"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Текущ стил: %s, с ваши промени"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Текущ стил: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Нулиране на всичко в тази група"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Купчина"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Разопаковане на купчината"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Затваряне на всички програми"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "Изтриване на %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Добавяне към %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Отваряне на „%s“"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Откачане от Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Закачане в Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Премахване от %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Затваряне на всички прозорци"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Затваряне на папката"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Спиране на програмата"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Настройки на Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Програмата не може да се стартира"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Стартиране с вградената графична карта"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Стартиране с отделната графична карта"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Изваждане"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Демонтиране"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Безопасно махане на устройството"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Изключване на устройство"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Спиране на многодисково устройство"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Заключване на устройство"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Спиране"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Неуспешно изваждане на „%s“"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "„%s“ не може да се демонтира"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "„%s“ не може да се спре"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Форматиране…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Настройки на кошчето…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Свойства"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Изчистване на кошчето?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Наистина ли искате да изтриете окончателно всичко от кошчето?\nТова действие не може да се отмени."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Изчистване на кошчето"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Проверка на кошчето…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Кошчето е празно"
+
+# Machine translation, not reviewed.
+msgid "Window"
+msgstr "Прозорец"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Скоро използвани"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Усмивки & емоции"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Хора & тяло"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Животни и природа"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Храни и напитки"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Пътешествия и места"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Дейности"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Обекти"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Символи"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Флагове"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Не са намерени емоджита"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Търсене на емоджи"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Изберете емоджи, за да го ползвате често"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Резултати от търсенето"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Преименуване на папката"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Цвят за фон"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Стил на буквата"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Собствено изображение"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Икона емоджи"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Нулиране на стила"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Име на папката"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Запазване"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "За прозорците за избор на файлове е нужен zenity."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Избор на собствена икона за папка"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Програми"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Дата и час"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Текст"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Разбъркано"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Повтаряне"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Показване на текста по-рано"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Показване на текста по-късно"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Всички програми"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Превключване между списък и решетка"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Закачени"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Страница %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Отваряне"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Откачане от менюто „Старт“"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Скорошни програми"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d прозорец"
+msgstr[1] "%d прозореца"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Продължете оттам, докъдето стигнахте"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Папка"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Настройки"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Заключване"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Изключване / Изход"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Смяна на потребител"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Приспиване"
+
+# From GNOME's own translation (gtk40).
+msgid "Hibernate"
+msgstr "Дълбоко приспиване"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Рестартиране"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Изключване"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Изход"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Въведете команда за изпълнение"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Команда"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Изпълнение в терминал · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Изпълнение на заден план · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Изпълнение на заден план · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Програми"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Програма"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Файлове"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Няма резултати за „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "Търсене в %s на „%s“"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Търсене в мрежата на „%s“"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Отваря се в %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Отваря се в браузъра"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Мрежа"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Калкулатор"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Отваряне в „Калкулатор“"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Закачане в менюто „Старт“"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Най-добро съвпадение · Програма"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Показване на още %d"
+msgstr[1] "Показване на още %d"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Закачане в дока"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Откачане от дока"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Закачане на динамичния панел"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Откачане от динамичния панел"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Закачане на панела"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Откачане от панела"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Показване във „Файлове“"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Преименуване"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Премахване от папката"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Търсене на програми, файлове и настройки"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Назад"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Сега"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "преди %d мин"
+msgstr[1] "преди %d мин"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "преди %d час"
+msgstr[1] "преди %d часа"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Вчера"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "преди %d ден"
+msgstr[1] "преди %d дни"

@@ -267,6 +267,8 @@ Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main`
 
 To measure what a change costs in CPU, memory and redraws, see [tools](tools/README.md).
 
+The translations are in `po/`, one file for each of the 38 languages. Many of them were made by a machine and carry the comment `Machine translation, not reviewed.`: when you correct one, remove its comment. The texts that GNOME already had were written by its translators, and their comment names where they come from.
+
 <details>
 <summary><b>Unit tests</b></summary>
 <br>
@@ -287,6 +289,8 @@ To add a test, create a `tests/Something.test.js` file and import it in `tests/r
 ## Credits
 
 Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors.
+
+Part of the translations comes from GNOME's own apps, written by the <a href="https://l10n.gnome.org">GNOME translation teams</a>.
 
 Tare Dock is maintained separately and built specifically for tare-OS, so it is not published on extensions.gnome.org.
 

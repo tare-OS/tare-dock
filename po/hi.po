@@ -1862,3 +1862,1805 @@ msgstr "नाम"
 #: src/ui/folder-menu/FolderMenuBuilder.js:474
 msgid "zenity is required for file selection dialogs."
 msgstr "फ़ाइल चयन संवाद के लिए zenity आवश्यक है।"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "ट्रे प्रबंधित करें"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "ट्रे"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "हो गया"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "ट्रे में कोई आइकन नहीं"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "ट्रे में"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "पैनल पर दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "पैनल पर"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "पैनल पर कुछ नहीं है"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "ट्रे में ले जाएँ"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "चौड़े ऐपलेट को ट्रे में अपनी अलग पंक्ति मिलती है"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "रीसेट करें"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Dhruva पर आधारित"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Dhruva के निर्माता, जिस डॉक पर यह बना है"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "हर ऐप के लिए रनिंग इंडिकेटर · होवर पर आवर्धन · विंडो मिनिमाइज़ प्रभाव (जादुई चिराग, साँप, भँवर &amp; अन्य) · आइकन क्लिक एनिमेशन (बाउंस, जेली, हार्टबीट &amp; 20+ शैलियाँ) · किनारा दबाने पर लौटने वाला समझदार ऑटो-हाइड · गिरगिट थीम (वॉलपेपर के रंग) · पूरी चौड़ाई वाला डॉक · कई मॉनिटरों का समर्थन · कस्टम फ़ोल्डर, ट्रैश, डेस्कटॉप बटन &amp; ऐप ग्रिड · कार्यस्थान के अनुसार अलगाव · Aero Peek विंडो पूर्वावलोकन · ग़लती से क्रम न बदले, इसलिए आइकन लॉक"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "आपका डॉक"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "आपके बदलाव तुरंत यहाँ दिखते हैं"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "थीम"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "तैयार रंग-संयोजन, या आपके अपने रंग"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "आपके वॉलपेपर से मेल खाता"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "डॉक और संकेतकों के रंग मौजूदा वॉलपेपर के अनुसार बदलते हैं"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "रंग"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "ग्रेडिएंट"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "दूसरे रंग में घुलता है"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "दूसरा रंग"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "दिशा"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "डॉक और पैनल की पृष्ठभूमि की अपारदर्शिता"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "मेनू &amp; पॉपअप की अपारदर्शिता"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "संदर्भ मेनू, फ़ोल्डर, ट्रे और ओवरफ़्लो पॉपअप की पृष्ठभूमि की अपारदर्शिता"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "ब्लर चालू है"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "डॉक अब काँच का बना है। इसका रूप ब्लर पेज पर सेट होता है"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "आकृति"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "कोने की त्रिज्या"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "रूपरेखा"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "डॉक के चारों ओर की रेखा, 0 इसे छिपा देता है"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "रूपरेखा का रंग"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "रूपरेखा की अपारदर्शिता"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "चल रहे ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "खुले ऐप्स के नीचे के निशान"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "शैली"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "आइकन से"
+
+# Machine translation, not reviewed.
+msgid "Custom"
+msgstr "कस्टम"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "कस्टम रंग"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "आकार"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "संकेतक के चारों ओर हल्की रोशनी"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "सूचना बैज"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "ऐप आइकन पर अपठित की संख्या"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "एक्सेंट"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "पूर्वावलोकन बॉक्स की अपारदर्शिता"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "पूर्वावलोकन और ऐप हाइलाइट की पृष्ठभूमि"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "लंबाई"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "डॉक की ऊँचाई का हिस्सा"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "पिन किए गए और चल रहे ऐप्स के बीच"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "पिन किए गए ऐप्स को बाकी खुले ऐप्स से अलग करता है"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "मॉड्यूल से पहले"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "ऐप्स को घड़ी, लॉन्चर और फ़ोल्डरों से अलग करता है"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "टॉप बार की चीज़ों से पहले"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "डायनामिक पैनल मोड में आइकनों और टॉप बार के स्टेटस क्षेत्र के बीचोंबीच"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "स्मार्ट"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "सक्रिय विंडो के डॉक को छूने पर छिपता है"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "विंडो से बचें"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "किसी भी विंडो के डॉक को छूने पर छिपता है"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "बड़ी की गई"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "किसी विंडो के अधिकतम होने पर छिपता है"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "हमेशा"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "जब तक आप स्क्रीन के किनारे तक न पहुँचें, छिपा रहता है"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "कभी नहीं"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "डॉक हमेशा दिखाई देता है"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "डेस्कटॉप की तरह स्क्रीन के किनारे पर दिखता है"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "देर से"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "स्क्रीन के किनारे पर ज़्यादा देर तक दबाव चाहिए"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "छिपा हुआ"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "जब तक ऐप फ़ुलस्क्रीन से बाहर न आए, छिपा रहता है"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "ऑटो-हाइड"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "डॉक कब रास्ते से हटता है"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "छुपाएं"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "दिखता रहता है"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "छिपने पर डॉक का जो हिस्सा स्क्रीन पर रहता है"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "फ़ुलस्क्रीन में"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "फ़ुलस्क्रीन में किनारे पर दबाव"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "किनारे पर सामान्य दबाव से कभी कम नहीं"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "गेम और छिपे पॉइंटर"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "पॉइंटर छिपाने वाले ऐप्स, जैसे ज़्यादातर गेम और वीडियो प्लेयर, डॉक को नहीं बुलाते। अपने पॉइंटर वाले गेम के लिए “फ़ुलस्क्रीन में” के नीचे “छिपा हुआ” चुनें"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "ऑटो-हाइड का समय"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "इतनी देर बाद छिपाएँ"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "इतनी देर बाद दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "किनारे पर दबाव"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "पॉइंटर को किनारे पर कितनी देर रखना है"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "सरकने की अवधि"
+
+# Machine translation, not reviewed.
+msgid "Animations"
+msgstr "एनिमेशन"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "क्लिक करने पर"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "क्लिक करने पर आइकन क्या करता है"
+
+# Machine translation, not reviewed.
+msgid "Minimize"
+msgstr "मिनिमाइज़ करें"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "विंडो डॉक में कैसे उड़कर जाती हैं"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "मिनिमाइज़ की अवधि"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "थंबनेल में मिनिमाइज़ करें"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "मिनिमाइज़ की गई विंडो को डॉक में ट्रैश के पास अपना लाइव पूर्वावलोकन मिलता है"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "होवर एनिमेशन"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "पॉइंटर के नीचे आइकन की पृष्ठभूमि को एनिमेट करें"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "पॉइंटर के गुज़रने पर आइकन बड़े होते हैं"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "होवर पर बड़ा करें"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "गति"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "लहर की आकृति"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "ज़ूम"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "आइकन का सबसे बड़ा आकार"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "सहजता"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "आइकन कितनी नरमी से पॉइंटर के पीछे चलते हैं"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "फैलाव"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "कितने पड़ोसी आइकन प्रतिक्रिया करते हैं"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "उठान"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "आइकन पॉइंटर की ओर कितना उठते हैं"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "जगह बनाएँ"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "बड़े हुए आइकन के लिए पड़ोसी आइकन खिसकते हैं"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "धकेलने की ताक़त"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "गति का विवरण"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "झुकाव"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "वक्रता"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "खिंचाव"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "आइकन पॉइंटर से कितनी मज़बूती से चिपकते हैं"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "फैलना"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "दबना"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "कार्ड का कोण"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "विंडो पूर्वावलोकन"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "होवर पर पूर्वावलोकन"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "आइकन के ऊपर विंडो के थंबनेल"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "क्लिक करके विंडो चुनें"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "कई विंडो वाले ऐप पर क्लिक करने से चुनने के लिए उनके पूर्वावलोकन दिखते हैं"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "झलक"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "थंबनेल पर होवर करते समय बाकी विंडो को फीका करें"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "झलक के समय फीकापन"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "माउस &amp; कीबोर्ड"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "ऐप की एक और विंडो खोलें"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + क्लिक"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "मध्य क्लिक"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "राइट-क्लिक संदर्भ मेनू"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "डॉक के आइकनों पर राइट-क्लिक करने पर संदर्भ मेनू दिखाएँ। ऐप ग्रिड बटन का मेनू हमेशा रहता है"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "डॉक पर स्क्रॉल"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "कार्यस्थान बदलें"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "आइकन पर स्क्रॉल"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "उस ऐप की विंडो बारी-बारी से दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "त्वरित लॉन्च"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 डॉक के पहले नौ ऐप्स खोलता है। इन कुंजियों को GNOME शॉर्टकट के लिए इस्तेमाल करने हेतु बंद करें"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "डॉक पर ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "वे खुले ऐप्स भी दिखाएँ जो पिन नहीं हैं"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "केवल यह कार्यस्थान"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "केवल मौजूदा कार्यस्थान पर खुले ऐप्स दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "क्रम लॉक करें"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "आइकनों को खींचे जाने से रोकें"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "क्रिस्टल"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "फ़्रॉस्टेड"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "चटकीला"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "आधी रात"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "ब्लर बंद"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "स्टैटिक ब्लर"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "डायनामिक ब्लर"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "डॉक, मेनू और पैनलों के पीछे धुंधला काँच"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "मोड"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "डॉक के पीछे की विंडो और वॉलपेपर को रीयल टाइम में दिखाता है"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "एक स्थिर छवि को एक बार ब्लर करता है। बैटरी और GPU पर सबसे हल्का"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "वह छवि जिससे स्टैटिक ब्लर बनता है"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "प्रीसेट"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "आपकी फ़ोटो"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "चुनें…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "फ़ोटो हटाएँ"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "इसे बदलने के लिए दूसरी छवि चुनें"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "एक छवि चुनें और तय करें कि उसकी कौन-सी पट्टी डॉक के पीछे रहे"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "काँच"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "किसी तैयार रूप से शुरू करें, फिर बारीकी से ठीक करें"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "टिन्ट"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "काँच पर चढ़ाया गया रंग"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "टिन्ट की मात्रा"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "टिन्ट कितना दिखता है"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "पृष्ठभूमि कितनी धुंधली होती है"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "काँच से दिखने वाले रंगों की संतृप्ति"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "बाईं ओर गहरा काँच, दाईं ओर हल्का"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "मेनू"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "स्टार्ट मेनू, राइट-क्लिक मेनू और पॉपअप"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "मेनू की पृष्ठभूमि"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "बाईं ओर काँच, दाईं ओर ठोस गहरा रंग"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "किनारे की रोशनी"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "काँच के किनारे पर एक पतली चमक"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "किनारे की चमक की तीव्रता"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "रोशनी की दिशा"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "रोशनी कहाँ से पड़ती है"
+
+# Machine translation, not reviewed.
+msgid "Images"
+msgstr "छवियाँ"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "पृष्ठभूमि की फ़ोटो चुनें"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "डॉक के पीछे की पट्टी चुनें"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "इसे इस्तेमाल करें"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "प्राथमिक मॉनिटर"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "वह स्क्रीन जिस पर डॉक दिखता है"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "कुंजियों का संयोजन दबाएँ, जैसे Super+Alt+I\nEsc रद्द करता है, Backspace साफ़ करता है"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "कीबोर्ड से स्वतंत्र मोड चालू या बंद करें"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "शॉर्टकट हटाएँ"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "डॉक कहाँ रहता है"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "मॉनिटर"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "हर मॉनिटर"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "हर कनेक्टेड स्क्रीन पर डॉक दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "हर मॉनिटर के अपने ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "हर डॉक केवल अपनी स्क्रीन पर खुले ऐप्स दिखाता है"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "तैरता डॉक या पूरे किनारे पर फैला बार"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "पूरी चौड़ाई"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "डॉक को किनारे से किनारे तक फैलाएँ"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "पूरी चौड़ाई वाले बार पर आइकन कहाँ रहते हैं"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "आकार &amp; दूरी"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "आइकन आकार"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "आइकनों के ऊपर और नीचे अतिरिक्त जगह"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "सिरों की पैडिंग"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "डॉक के दोनों सिरों पर जगह"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "किनारे से दूरी"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "स्क्रीन के किनारे से फ़ासला"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "स्वतंत्र डॉक"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "इसके अपने पिन किए गए ऐप्स और लॉन्चर, GNOME के पसंदीदा से अलग"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "ओवरव्यू में दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "ओवरव्यू के दौरान डॉक को बाईं ओर रखें"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "आपका अपना आइकन"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "वर्गाकार छवि, 256 या 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "डिफ़ॉल्ट आइकन पर लौटें"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "लॉन्चर का आइकन चुनें"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "ऐप लॉन्चर"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "आपके ऐप्स की सूची खोलता है"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "स्थिति"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "सबसे किनारे पर"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "क्लासिक ग्रिड आइकन"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "डॉक के लोगो की जगह बिंदुओं वाली ग्रिड"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "ग्रिड आइकन का रंग"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "एक क्लिक से सभी विंडो छिप जाती हैं"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "पट्टी की चौड़ाई"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "बार के अंत में पतली पट्टी"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "पट्टी का रंग"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "पट्टी की अपारदर्शिता"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "स्थान"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "आपके फ़ाइल प्रबंधक में खुलने वाले शॉर्टकट"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; अन्य ड्राइव"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "कनेक्ट रहने तक दिखते हैं"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "आपके फ़ोल्डर"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "आपका पसंदीदा कोई भी फ़ोल्डर, अपने नाम और आइकन के साथ"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "घड़ी"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "डॉक पर तारीख़ और समय। बगल वाले डॉक पर छिपे रहते हैं"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24 घंटे का समय"
+
+# Machine translation, not reviewed.
+msgid "Text Size"
+msgstr "पाठ का आकार"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "बैकअप"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "आपकी सेटिंग्स, पिन किए गए ऐप्स और फ़ोल्डर एक ही फ़ाइल में"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "सब कुछ एक फ़ाइल में सहेजें"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "निर्यात करें…"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "पहले निर्यात की गई फ़ाइल लोड करें"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "आयात करें…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "फिर से शुरू करें"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Tare Dock की हर सेटिंग को डिफ़ॉल्ट पर लौटाएँ"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Reset All…"
+msgstr "सभी रीसेट करें…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Tare Dock सेटिंग्स निर्यात करें"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock सेटिंग्स (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tare Dock सेटिंग्स आयात करें"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "हर सेटिंग रीसेट करें?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock पहले दिन जैसा हो जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "चलाएँ या रोकें"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "अगला गाना"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "पिछला गाना"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "बड़ा प्लेयर खोलें"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "प्लेयर दिखाएँ या छिपाएँ"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "डॉक पर अभी चल रहा संगीत: कवर, नियंत्रण और लाइव बोल। Spotify, ब्राउज़र और अन्य संगीत प्लेयर के साथ काम करता है"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "स्थान"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "ऐप्स से पहले"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "डॉक की शुरुआत में"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "ऐप्स के बाद"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "डॉक के अंत में"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "रूप"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "गाने की प्रगति"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "प्रगति की रेखा कहाँ बनती है"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "पिल के चारों ओर"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "कवर के चारों ओर"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "पिछला बटन"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "पिल पर होवर करने पर दिखता है"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "अगला बटन"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "लाइव बोल"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "गाना चलते समय पिल पर उसके बोल दिखाएँ। बोल lrclib.net से आते हैं"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "माउस"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "क्लिक या स्क्रॉल करने पर पिल क्या करता है"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "क्लिक"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "दोहरे क्लिक से अलग पहचानने के लिए थोड़ा रुकता है, जब तक कि दोहरा क्लिक कुछ न करता हो"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "दोहरा क्लिक"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "राइट क्लिक"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "स्क्रॉल"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "वॉल्यूम बदलें"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5 सेकंड आगे या पीछे"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "अगला या पिछला गाना"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "पहली खोज पर"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "मेनू खुलने पर"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "लॉगिन पर"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "सिस्टम डिफ़ॉल्ट"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "तारीख़ का प्रारूप"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "घड़ी के नीचे तारीख़ कैसे लिखी जाती है"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "खोज इंजन"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "स्टार्ट मेनू में वेब खोज के लिए इस्तेमाल होने वाली सेवा"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "कस्टम खोज पता (%s खोज का पाठ है)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "पैनल"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "पैनल मोड"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "GNOME के टॉप बार को डॉक में ले आता है: कार्यस्थान, ट्रे, त्वरित सेटिंग्स और घड़ी एक ही बार में"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "पैनल का लेआउट"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "कार्यस्थान संकेतक"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "पैनल की शुरुआत में कार्यस्थान पिल दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "ऐप आइकन और स्टार्ट मेनू बटन कहाँ रहते हैं"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "डायनामिक पैनल (डॉक + पैनल)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "सभी पैनल ऐपलेट और नियंत्रण रखते हुए पैनल को तैरते डॉक की तरह सामग्री जितना छोटा करें"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "डायनामिक पैनल"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "पैनल के लिए डॉक जैसी छोटी पृष्ठभूमि, गोल कोने और बॉर्डर इस्तेमाल करें"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "पैनल की लंबाई"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% अपने आप सामग्री के बराबर होता है; ज़्यादा मान न्यूनतम लंबाई तय करते हैं"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "स्वतः"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "स्क्रीन के किनारे पर डायनामिक पैनल का स्थान"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "स्टार्ट मेनू"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "पैनल मोड में ऐप ग्रिड बटन से खुलता है, और स्वतंत्र मोड में हमेशा"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock स्टार्ट मेनू"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "पिन किए गए ऐप्स, हाल के ऐप्स और फ़ाइलें, खोज, लॉक और पावर। इसकी जगह GNOME की ऐप ग्रिड खोलने के लिए बंद करें"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "हाल के ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "पिन किए गए ऐप्स के नीचे सबसे ज़्यादा इस्तेमाल होने वाले ऐप्स दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "जहाँ छोड़ा था वहीं से जारी रखें"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "हाल ही में खोली गई फ़ाइलें दिखाएँ"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "हालिया फाइलें"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "“जहाँ छोड़ा था वहीं से जारी रखें” कितनी फ़ाइलें दिखाता है"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "खोज प्रदाता"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "कैरेक्टर, कैलेंडर और कैलकुलेटर जैसे ऐप्स के नतीजे"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "फ़ाइलें खोजें"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "अपने होम फ़ोल्डर में नाम से फ़ाइलें और फ़ोल्डर ढूँढें"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "फ़ाइलें ढूँढना"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "आपकी फ़ाइलों की सूची कब बनती है"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "अन्य ड्राइव शामिल करें"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "होम के उन फ़ोल्डरों में भी ढूँढें जो नेटवर्क शेयर या दूसरी डिस्क पर हैं"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "फ़ाइलों के प्रकार पढ़ें"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "दिखाई गई फ़ाइलें खोलकर पता करें कि वे क्या हैं। बंद होने पर केवल नाम से तय होता है"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "वेब खोज"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "आप जो टाइप करते हैं उसे वेब पर खोजने का विकल्प दें"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "ये GNOME की अपनी घड़ी की सेटिंग्स हैं, इसलिए लॉक स्क्रीन भी इन्हें मानती है"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date"
+msgstr "तिथि"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "समय के नीचे दूसरी पंक्ति"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "सेकेंड"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "अन्य एक्सटेंशन के छोटे आइकन तीर के पीछे रहते हैं। CPU या नेटवर्क स्पीड जैसे चौड़े आइकन बार पर ही रहते हैं"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "ट्रे आइकन सीधे बार पर दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "ट्रे आइकनों को तीर के पीछे समेटने के बजाय सीधे बार पर दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "ट्रे साफ़-सुथरी करें"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "ट्रे से किए गए सभी स्थानांतरण और क्रम के बदलाव पूर्ववत करें"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "आइकन को बार पर पिन करें"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "पिन करने, क्रम बदलने या चौड़े ऐपलेट उसमें ले जाने के लिए तीर से ट्रे खोलें"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "यहाँ देखने के लिए कोई शैली चुनें, फिर उसे लागू करें। इसके बाद भी आप कोई भी सेटिंग बदल सकते हैं"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "शैलियाँ"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "प्रीसेट पर लौटें"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "अभी लागू नहीं है"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "मौजूदा शैली: %s, आपके अपने बदलावों के साथ"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "मौजूदा शैली: %s"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "ऐप खोलने में असमर्थ"
+
+# Machine translation, not reviewed.
+msgid "Launch Using Integrated Graphics Card"
+msgstr "एकीकृत ग्राफ़िक्स कार्ड से खोलें"
+
+# Machine translation, not reviewed.
+msgid "Launch Using Discrete Graphics Card"
+msgstr "अलग ग्राफ़िक्स कार्ड से खोलें"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "बाहर निकालें"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "अनारोहित करें"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "ड्राइव सुरक्षित रूप से निकालें"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "ड्राइव निकालें"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "मल्टी-डिस्क उपकरण रोकें"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "उपकरण लॉक करें"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "रोकें"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "“%s” को बाहर निकालने में असमर्थ"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "“%s” को अनारोहित करने में असमर्थ"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "“%s” को रोकने में असमर्थ"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "प्रारूप…"
+
+# Machine translation, not reviewed.
+msgid "Trash Settings…"
+msgstr "ट्रैश सेटिंग्स…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "गुण"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "हाल ही में इस्तेमाल किए गए"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "स्माइली & भावनाएँ"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "लोग & शरीर"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "पशु और प्रकृति"
+
+# Machine translation, not reviewed.
+msgid "Food & Drink"
+msgstr "भोजन और पेय"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "यात्रा एवं स्थान"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "गतिविधियां"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "वस्तुएं"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "प्रतीक"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "फ्लैग"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "कोई इमोजी नहीं मिला"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "इमोजी खोजें"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "अक्सर इस्तेमाल करने के लिए कोई इमोजी चुनें"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "खोज के नतीजे"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "फ़ोल्डर का नाम बदलें"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "पृष्ठभूमि रंग"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "अक्षर की शैली"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "कस्टम छवि"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "इमोजी आइकन"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "शैली रीसेट करें"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "फ़ोल्डर का नाम"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "सहेजें"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "कस्टम फ़ोल्डर आइकन चुनें"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "बोल"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "शफ़ल"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "बोल पहले दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "बोल बाद में दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "सभी ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "सूची और ग्रिड के बीच बदलें"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "पिन किए गए"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "पृष्ठ %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "खोलें"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "स्टार्ट से अनपिन करें"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "हाल के ऐप्स"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d विंडो"
+msgstr[1] "%d विंडो"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "जहाँ छोड़ा था वहीं से जारी रखें"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "फोल्डर"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "सेटिंग"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "लॉक करें"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "बंद करें / लॉग आउट"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "उपयोक्ता बदलें"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "निलंबित करें"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "हाइबरनेट करें"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "पुनः प्रारंभ करें"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "बंद करें"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "लॉग आउट"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "चलाने के लिए कमांड टाइप करें"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "कमांड"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "टर्मिनल में चलाएँ · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "पृष्ठभूमि में चलाएँ · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "पृष्ठभूमि में चलाएँ · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "ऐप्स"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "App"
+msgstr "ऐप"
+
+# Machine translation, not reviewed.
+msgid "Files"
+msgstr "फ़ाइलें"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "“%s” के लिए कोई नतीजा नहीं"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "%s पर “%s” खोजें"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "वेब पर “%s” खोजें"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "%s में खुलता है"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "आपके ब्राउज़र में खुलता है"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "वेब"
+
+# Machine translation, not reviewed.
+msgid "Calculator"
+msgstr "कैलकुलेटर"
+
+# Machine translation, not reviewed.
+msgid "Open in Calculator"
+msgstr "कैलकुलेटर में खोलें"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "स्टार्ट में पिन करें"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "सबसे अच्छा मिलान · ऐप"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "%d और दिखाएँ"
+msgstr[1] "%d और दिखाएँ"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "डॉक में पिन करें"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "डॉक से अनपिन करें"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "डायनामिक पैनल में पिन करें"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "डायनामिक पैनल से अनपिन करें"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "पैनल में पिन करें"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "पैनल से अनपिन करें"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "फाइल्स में दिखाएं"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "नाम बदलें"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "फ़ोल्डर से हटाएँ"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "ऐप्स, फ़ाइलें और सेटिंग्स खोजें"
+
+# From GNOME's own translation (nautilus).
+msgid "Back"
+msgstr "पीछे"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "अभी"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d मिनट पहले"
+msgstr[1] "%d मिनट पहले"
+
+# Machine translation, not reviewed.
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d घंटा पहले"
+msgstr[1] "%d घंटे पहले"
+
+# Machine translation, not reviewed.
+msgid "Yesterday"
+msgstr "बीता कल"
+
+# Machine translation, not reviewed.
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d दिन पहले"
+msgstr[1] "%d दिन पहले"

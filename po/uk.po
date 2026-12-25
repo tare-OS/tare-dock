@@ -1,0 +1,2466 @@
+# Ukrainian translation for Tare Dock.
+# This file is distributed under the same license as Tare Dock.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+# Machine translation, not reviewed.
+msgid "New Folder"
+msgstr "Нова тека"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "Керувати лотком"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "Лоток"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "Готово"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "У лотку немає піктограм"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "У лотку"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "Показати на панелі"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "На панелі"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "На панелі нічого немає"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "Перемістити до лотка"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "Широкі аплети мають у лотку власний рядок"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "Скинути"
+
+# Machine translation, not reviewed.
+msgid "About"
+msgstr "Про додаток"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "Ретельно продуманий док для GNOME Shell з багатьма налаштуваннями"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "Посилання"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "Репозиторій на GitHub"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Основа: Dhruva"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "Подяки"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Автор Dhruva, дока, на якому побудовано цей"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "Можливості"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "Індикатори для кожної програми · Збільшення під вказівником · Ефекти згортання вікон (чарівна лампа, змія, вир &amp; інші) · Анімація клацання (відскок, желе, серцебиття &amp; понад 20 стилів) · Розумне приховування з поверненням натиском на край · Тема-хамелеон (кольори шпалер) · Док на всю ширину · Кілька моніторів · Власні теки, смітник, кнопка стільниці &amp; сітка програм · Розділення за робочими просторами · Перегляд вікон Aero Peek · Блокування піктограм від випадкового переміщення"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "Відмова від відповідальності"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock — незалежний проєкт із відкритим кодом."
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "Власний колір"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "Колір шпалер"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "Вуглець"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "Попелясте скло"
+
+msgid "Dracula"
+msgstr "Dracula"
+
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "Полярне сяйво"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "Захід сонця"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "Сланцевий океан"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "Вигляд"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "Ваш док"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "Зміни одразу видно тут"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "Тло"
+
+# From GNOME's own translation (gtk40).
+msgid "Theme"
+msgstr "Тема"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "Готова палітра або власні кольори"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "До пари шпалерам"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Кольори дока та індикаторів відповідають поточним шпалерам"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "Колір"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "Градієнт"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "Плавний перехід у другий колір"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "Другий колір"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "Напрямок"
+
+# From GNOME's own translation (gtk40).
+msgid "Vertical"
+msgstr "Вертикальний"
+
+# From GNOME's own translation (gtk40).
+msgid "Horizontal"
+msgstr "Горизонтальний"
+
+# From Tare Topbar.
+msgid "Opacity"
+msgstr "Непрозорість"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "Непрозорість тла дока й панелі"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "Непрозорість меню &amp; спливних вікон"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "Непрозорість тла контекстних меню, тек, лотка та вікон переповнення"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "Розмиття ввімкнено"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "Тепер док зроблено зі скла. Його вигляд налаштовують на сторінці «Розмиття»"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "Форма"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "Радіус кутів"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "Контур"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "Лінія навколо дока, 0 приховує її"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "Колір контуру"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "Непрозорість контуру"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "Запущені програми"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "Індикатори"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "Позначки під відкритими програмами"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Style"
+msgstr "Стиль"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "Крапка"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "Риска"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "Лінія"
+
+# From GNOME's own translation (loupe).
+msgid "Square"
+msgstr "Квадрат"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "Динамічний"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "З піктограми"
+
+# Machine translation, not reviewed.
+msgid "Custom"
+msgstr "Власний"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "Власний колір"
+
+# From GNOME's own translation (nautilus).
+msgid "Size"
+msgstr "Розмір"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "Сяйво"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "М'яке світло навколо індикатора"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "Лічильники сповіщень"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "Кількість непрочитаних на піктограмах програм"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "Акцент"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "Непрозорість вікна перегляду"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "Тло перегляду та підсвічування програми"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "Роздільники"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Thickness"
+msgstr "Товщина"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Length"
+msgstr "Довжина"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "Частка висоти дока"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "Між закріпленими та запущеними"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "Відокремлює закріплені програми від інших відкритих"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "Перед модулями"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Відокремлює програми від годинника, кнопки запуску й тек"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "Перед елементами верхньої панелі"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "Посередині між піктограмами та областю стану верхньої панелі в режимі динамічної панелі"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "Розумно"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "Ховається, коли активне вікно торкається дока"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "Уникати вікон"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "Ховається, коли будь-яке вікно торкається дока"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "Розгорнуте вікно"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "Ховається, коли вікно розгорнуто"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "Завжди"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Приховано, доки ви не сягнете краю екрана"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "Ніколи"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "Док завжди видно"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "Показувати"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "З'являється біля краю екрана, як на стільниці"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "Із затримкою"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "Потребує довшого натиску на край екрана"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "Приховано"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Приховано, доки програма не вийде з повноекранного режиму"
+
+# Machine translation, not reviewed.
+msgid "None"
+msgstr "Немає"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "Відскок"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "Стрибок"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "Серцебиття"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "Обертання"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "Перевертання"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "Стискання"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "Струс"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "Желе"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "Та-да"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "Гойдання"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "Затемнення"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Up"
+msgstr "Пересунути вище"
+
+# From GNOME's own translation (nautilus).
+msgid "Move Down"
+msgstr "Пересунути нижче"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Left"
+msgstr "Пересунути ліворуч"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Move Right"
+msgstr "Пересунути праворуч"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "Збільшення"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "Зменшення"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "Кочення (колесо)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "Розплющення (крапля)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "Збільшення та зникнення (привид)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D-обертання (монета)"
+
+# From GNOME's own translation (gnome-text-editor).
+msgid "Behavior"
+msgstr "Поведінка"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "Автоприховування"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "Коли док поступається місцем"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Hide"
+msgstr "Приховати"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "Лишається видимим"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "Частина дока, що лишається на екрані після приховування"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "На весь екран"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "Натиск на край у повноекранному режимі"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "Ніколи не коротший за звичайний натиск на край"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "Ігри та приховані вказівники"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "Програми, які приховують вказівник, як-от більшість ігор і відеопрогравачів, не викликають док. Для ігор із власним вказівником виберіть «Приховано» в пункті «На весь екран»"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "Час автоприховування"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "Ховати через"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "Показувати через"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "Натиск на край"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "Як довго тримати вказівник біля краю"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "Тривалість зсуву"
+
+# From GNOME's own translation (gtk40).
+msgid "Animations"
+msgstr "Анімація"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "Після клацання"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "Як піктограма реагує на клацання"
+
+# From GNOME's own translation (gtk40).
+msgid "Minimize"
+msgstr "Згорнути"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "Як вікна влітають у док"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "Чарівна лампа"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "Змія"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "Вир (чорна діра)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "Оригамі (3D-складання)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "Желе (стискання & розтягування)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "Тривалість згортання"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "Згортати в мініатюри"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Згорнуті вікна отримують у доці власний живий перегляд поруч зі смітником"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "Анімація під вказівником"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "Анімувати тло піктограми під вказівником"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "Збільшення під вказівником"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "Піктограми ростуть, коли над ними проходить вказівник"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "Збільшувати під вказівником"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "Рух"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "Форма хвилі"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "Плавний"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "Доміно"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "Циліндр"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "Магніт"
+
+# Machine translation, not reviewed.
+msgid "Coverflow"
+msgstr "Coverflow"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "Збільшення"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "Найбільший розмір, якого сягає піктограма"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "Плавність"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "Наскільки м'яко піктограми йдуть за вказівником"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "Охоплення"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "Скільки сусідів реагує"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "Підйом"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "Наскільки піктограми підіймаються до вказівника"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "Звільняти місце"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Сусіди розсуваються перед збільшеною піктограмою"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "Сила відштовхування"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "Подробиці руху"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "Нахил"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "Вигин"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "Притягання"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "Наскільки сильно піктограми тягнуться до вказівника"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "Розтягування"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "Стискання"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "Кут карток"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "Перегляд вікон"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "Перегляд під вказівником"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "Мініатюри вікон над піктограмою"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "Вибір вікна клацанням"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "Клацання програми з кількома вікнами показує їх перегляд для вибору"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "Ширина мініатюр"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "Підглядання"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Приглушувати інші вікна, коли вказівник на мініатюрі"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "Приглушення під час підглядання"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "Миша &amp; клавіатура"
+
+# From GNOME's own translation (gnome-shell).
+msgid "New Window"
+msgstr "Нове вікно"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "Відкрити ще одне вікно програми"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + клацання"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "Клацання середньою кнопкою"
+
+# From GNOME's own translation (gtk40).
+msgid "Both"
+msgstr "Обидва"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "Контекстне меню правої кнопки"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "Показувати контекстне меню після клацання піктограм дока правою кнопкою. Кнопка сітки програм завжди має своє меню"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "Гортання над доком"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "Перемикати робочі простори"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "Гортання над піктограмою"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "Перебирати вікна цієї програми"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "Швидкий запуск"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 відкриває перші дев'ять програм дока. Вимкніть, щоб використовувати ці клавіші для комбінацій GNOME"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "Програми в доці"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "Показувати також відкриті програми, які не закріплено"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "Лише цей робочий простір"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "Показувати лише програми, відкриті в поточному робочому просторі"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "Заблокувати порядок"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "Не дозволяти перетягувати піктограми"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "Темна абстракція"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "Північне сяйво"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "Сяйво заходу сонця"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "Кіберпанк-неон"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "Мінімалістичний сланець"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "Кристал"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "Паморозь"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "Яскраве"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "Північ"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "Без розмиття"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "Статичне розмиття"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "Динамічне розмиття"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "Розмиття"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "Матеріал розмиття"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "Матове скло за доком, меню та панелями"
+
+# From GNOME's own translation (gtk40).
+msgid "Mode"
+msgstr "Режим"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Відстежує вікна та шпалери за доком у реальному часі"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "Статичне"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Розмиває нерухоме зображення один раз. Найощадніше для батареї та GPU"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "Зображення, з якого роблять статичне розмиття"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "Набори"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "Ваше фото"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "Вибрати…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "Вилучити фото"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "Виберіть інше зображення на заміну"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Виберіть зображення та смугу, що буде за доком"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "Скло"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "Почніть із готового вигляду, а потім налаштуйте"
+
+# Machine translation, not reviewed.
+msgid "Tint"
+msgstr "Відтінок"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "Колір, нанесений на скло"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "Сила відтінку"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "Наскільки помітний відтінок"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "Наскільки м'яким стає тло"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "Соковитість"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "Насиченість кольорів, видимих крізь скло"
+
+# From Tare Topbar.
+msgid "Brightness"
+msgstr "Яскравість"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Ліворуч скло темніше, праворуч світліше"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "Меню"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "Меню «Пуск», контекстні меню та спливні вікна"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "Тло меню"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "Ліворуч скло, праворуч суцільне темне"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "Світло на краю"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "Тонкий відблиск уздовж краю скла"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "Сила відблиску на краю"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "Напрямок світла"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "Звідки падає світло"
+
+# From GNOME's own translation (nautilus).
+msgid "Images"
+msgstr "Зображення"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "Вибір фонового фото"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "Вибір смуги за доком"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Cancel"
+msgstr "Скасувати"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "Використати"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "Основний монітор"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "Монітор"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "Екран, на якому показано док"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "Задати комбінацію клавіш"
+
+# Machine translation, not reviewed.
+msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
+msgstr "Натисніть комбінацію клавіш, наприклад Super+Alt+I\nEsc — скасувати, Backspace — очистити"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "Комбінація для перемикання"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "Перемикати незалежний режим із клавіатури"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "Вилучити комбінацію клавіш"
+
+# Machine translation, not reviewed.
+msgid "Layout"
+msgstr "Макет"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "Край екрана"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "Де розташовано док"
+
+# Machine translation, not reviewed.
+msgid "Bottom"
+msgstr "Внизу"
+
+# From Tare Topbar.
+msgid "Left"
+msgstr "Ліворуч"
+
+# From Tare Topbar.
+msgid "Right"
+msgstr "Праворуч"
+
+# Machine translation, not reviewed.
+msgid "Top"
+msgstr "Вгорі"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "Монітори"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "Усі монітори"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "Показувати док на кожному під'єднаному екрані"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "Програми за моніторами"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Кожен док показує лише програми, відкриті на його екрані"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Плаваючий док або смуга вздовж усього краю"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "На всю ширину"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "Розтягнути док від краю до краю"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "Вирівнювання піктограм"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "Де стоять піктограми на смузі на всю ширину"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "Початок"
+
+# From Tare Topbar.
+msgid "Center"
+msgstr "По центру"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "Кінець"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "Розмір &amp; відступи"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "Розмір піктограм"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "Відстань між піктограмами"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "Додаткове місце над піктограмами та під ними"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "Відступ на кінцях"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "Місце на обох кінцях дока"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "Відступ від краю"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "Відстань від краю екрана"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "Незалежний док"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "Власні закріплені програми та кнопка запуску, окремо від улюблених GNOME"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "Показувати в огляді"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "Тримати док ліворуч під час огляду"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "Власна піктограма"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Квадратне зображення, 256 або 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "Повернути типову піктограму"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "Вибір піктограми запуску"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "Модулі"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "Запуск програм"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "Відкриває список програм"
+
+# From GNOME's own translation (gtk40).
+msgid "Position"
+msgstr "Розташування"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "Біля самого краю"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "Класична піктограма сітки"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "Сітка з крапок замість логотипа дока"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "Колір піктограми сітки"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "Показати стільницю"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "Одне клацання ховає всі вікна"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "Ширина смужки"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "Тонка смужка в кінці панелі"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "Колір смужки"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "Непрозорість смужки"
+
+# From GNOME's own translation (gtk30).
+msgid "Places"
+msgstr "Місця"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "Ярлики, які відкриваються у файловому менеджері"
+
+# From GNOME's own translation (nautilus).
+msgid "Home"
+msgstr "Домівка"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Downloads"
+msgstr "Завантажене"
+
+# From GNOME's own translation (nautilus).
+msgid "Documents"
+msgstr "Документи"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Pictures"
+msgstr "Картинки"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "Відео"
+
+# From GNOME's own translation (nautilus).
+msgid "Music"
+msgstr "Музика"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; інші диски"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "З'являються, доки під'єднані"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "Смітник"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "Ваші теки"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "Будь-яка тека з власною назвою та піктограмою"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "Системна тека (типова)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "Загальнодоступні"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Templates"
+msgstr "Шаблони"
+
+# From GNOME's own translation (nautilus).
+msgid "Desktop"
+msgstr "Стільниця"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "Проєкти / код"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "Хмара / віддалено"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "Змінити швидку теку"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "Додати швидку теку"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "Оновити"
+
+# From GNOME's own translation (nautilus).
+msgid "Add"
+msgstr "Додати"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Назва теки (наприклад, Робота)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "Шлях до теки"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "Огляд тек…"
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "Вибрати теку"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "Готова системна піктограма"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "Власний файл зображення"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "Власний емодзі"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "Тип піктограми"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "Вибрати готову піктограму"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "Вибрати файл зображення"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "Формат PNG, SVG, ICO"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "Огляд…"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "Вибрати зображення для піктограми теки"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "Зображення (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Введіть емодзі (дозволено лише 1 емодзі)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Дозволено лише 1 емодзі. Кілька емодзі не підтримуються."
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "Власна тека"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "Змінити теку"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "Вилучити теку"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "Годинник"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Дата й час у доці. На бічних доках приховано"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24-годинний формат"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Text Size"
+msgstr "Розмір шрифту"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "Резервна копія"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Параметри, закріплені програми та теки в одному файлі"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "Експорт"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "Зберегти все у файл"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "Експорт…"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Import"
+msgstr "Імпортувати"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "Завантажити раніше експортований файл"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "Імпорт…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "Почати спочатку"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Повернути всі параметри Tare Dock до типових значень"
+
+# Machine translation, not reviewed.
+msgid "Reset All…"
+msgstr "Скинути все…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Експорт параметрів Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Параметри Tare Dock (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Імпорт параметрів Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "Скинути всі параметри?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock знову матиме вигляд першого дня. Цього не можна скасувати."
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Nothing"
+msgstr "Нічого"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "Відтворити або призупинити"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "Наступна композиція"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "Попередня композиція"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "Відкрити великий програвач"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "Показати або приховати програвач"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "Музика"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "Поточна музика в доці: обкладинка, керування та текст пісні наживо. Працює зі Spotify, браузерами та іншими музичними програвачами"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "Розташування"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "Перед програмами"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "На початку дока"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "Після програм"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "У кінці дока"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "Вигляд"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "Поступ композиції"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "Де малюють лінію поступу"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "Навколо пігулки"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "Навколо обкладинки"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "Кнопка «Попередня»"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "З'являється під вказівником на пігулці"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "Кнопка «Наступна»"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "Текст пісні наживо"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "Показувати на пігулці текст пісні, що грає. Тексти надходять із lrclib.net"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Mouse"
+msgstr "Миша"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "Що робить пігулка після клацання або гортання"
+
+# From GNOME's own translation (gtk40).
+msgid "Click"
+msgstr "Клацання"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "Чекає мить, щоб відрізнити його від подвійного клацання, якщо подвійне клацання щось робить"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Double Click"
+msgstr "Подвійний клац"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "Клацання правою кнопкою"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "Гортання"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "Змінити гучність"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "Перемотати на 5 секунд"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "Наступна або попередня композиція"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "Під час першого пошуку"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "Під час відкриття меню"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "Під час входу"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "Типово для системи"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "Формат дати"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "Як записано дату під годинником"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "Пошукова система"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Служба для пошуку в інтернеті в меню «Пуск»"
+
+# Machine translation, not reviewed.
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Власна адреса пошуку (%s — шуканий текст)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "Панель"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "Режим панелі"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "Переносить верхню панель GNOME у док: робочі простори, лоток, швидкі параметри й годинник на одній смузі"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "Компонування панелі"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "Індикатор робочих просторів"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Показувати пігулки робочих просторів на початку панелі"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "Де стоять піктограми програм і кнопка меню «Пуск»"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Динамічна панель (док + панель)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "Стиснути панель до вмісту, як плаваючий док, зберігши всі аплети й елементи керування"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "Динамічна панель"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "Використовувати для панелі компактне тло, заокруглені кути й рамки, як у дока"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "Довжина панелі"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% підлаштовується під вміст, більші значення задають найменшу довжину"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "Авто"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Розташування динамічної панелі вздовж краю екрана"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "Меню «Пуск»"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "Відкривається кнопкою сітки програм у режимі панелі, а в незалежному режимі — завжди"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Меню «Пуск» Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "Закріплені програми, недавні програми й файли, пошук, блокування та вимкнення. Вимкніть, щоб натомість відкривати сітку програм GNOME"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "Недавні програми"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "Показувати найуживаніші програми під закріпленими"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "Продовжити з того самого місця"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "Показувати нещодавно відкриті файли"
+
+# From GNOME's own translation (nautilus).
+msgid "Recent Files"
+msgstr "Нещодавні файли"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "Скільки файлів показує «Продовжити з того самого місця»"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "Постачальники пошуку"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Результати з програм, як-от «Символи», «Календар» і «Калькулятор»"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "Пошук файлів"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "Знаходити файли й теки в домашній теці за назвою"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "Складання списку файлів"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "Коли складають список ваших файлів"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "Разом з іншими дисками"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "Шукати також у теках домашньої теки, які містяться на мережевому ресурсі або іншому диску"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "Читати типи файлів"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "Відкривати показані файли, щоб дізнатися, що це. Якщо вимкнено, вирішує лише назва"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "Пошук в інтернеті"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "Пропонувати шукати введений текст в інтернеті"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "Це параметри годинника самого GNOME, тож їх дотримується й екран блокування"
+
+# From GNOME's own translation (nautilus).
+msgid "Date"
+msgstr "Дата"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "Другий рядок під часом"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Seconds"
+msgstr "Секунди"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "Малі піктограми інших розширень лежать за стрілкою. Широкі, як-от CPU або швидкість мережі, лишаються на панелі"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "Показувати піктограми на панелі"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Показувати піктограми лотка просто на панелі, а не згортати їх за стрілку"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "Прибрати в лотку"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "Скасувати всі переміщення та зміни порядку, зроблені в лотку"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "Закріпити піктограму на панелі"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "Відкрийте лоток стрілкою, щоб закріпити, упорядкувати або перемістити до нього широкі аплети"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "Виберіть стиль, щоб побачити його тут, а потім застосуйте. Після цього можна змінювати будь-які параметри"
+
+# From GNOME's own translation (gtk40).
+msgid "Apply"
+msgstr "Застосувати"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "Стилі"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "Повернути до набору"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "Ще не застосовано"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s, with your own changes"
+msgstr "Поточний стиль: %s, з вашими змінами"
+
+# Machine translation, not reviewed.
+msgid "Current style: %s"
+msgstr "Поточний стиль: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "Скинути все в цій групі"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "Стос"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "Розібрати стос"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "Закрити всі програми"
+
+# Machine translation, not reviewed.
+msgid "Delete %s"
+msgstr "Вилучити %s"
+
+# Machine translation, not reviewed.
+msgid "Add to %s"
+msgstr "Додати до %s"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Open %s"
+msgstr "Відкрити %s"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Відкріпити від Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Закріпити в Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Remove from %s"
+msgstr "Вилучити з %s"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "Закрити всі вікна"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "Закрити теку"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Quit"
+msgstr "Вийти"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Параметри Tare Dock"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "Не вдалося запустити програму"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Запустити через інтегровану графічну плату"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Запустити через дискретну графічну плату"
+
+# From GNOME's own translation (nautilus).
+msgid "Eject"
+msgstr "Витягнути"
+
+# From GNOME's own translation (nautilus).
+msgid "Unmount"
+msgstr "Демонтувати"
+
+# From GNOME's own translation (nautilus).
+msgid "Safely Remove Drive"
+msgstr "Безпечне вилучення пристрою"
+
+# From GNOME's own translation (nautilus).
+msgid "Disconnect Drive"
+msgstr "Від'єднати диск"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop Multi-disk Device"
+msgstr "Зупинити багатодисковий пристрій"
+
+# From GNOME's own translation (nautilus).
+msgid "Lock Device"
+msgstr "Заблокувати пристрій"
+
+# From GNOME's own translation (nautilus).
+msgid "Stop"
+msgstr "Зупинити"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to eject “%s”"
+msgstr "Не вдалося витягнути «%s»"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to unmount “%s”"
+msgstr "Неможливо демонтувати «%s»"
+
+# From GNOME's own translation (nautilus).
+msgid "Unable to stop “%s”"
+msgstr "Неможливо запустити «%s»"
+
+# From GNOME's own translation (nautilus).
+msgid "Format…"
+msgstr "Форматувати…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash Settings…"
+msgstr "Параметри Смітника…"
+
+# From GNOME's own translation (nautilus).
+msgid "Properties"
+msgstr "Властивості"
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash?"
+msgstr "Спорожнити смітник?"
+
+# Machine translation, not reviewed.
+msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
+msgstr "Справді остаточно вилучити всі об'єкти зі смітника?\nЦю дію не можна скасувати."
+
+# From GNOME's own translation (nautilus).
+msgid "Empty Trash"
+msgstr "Очистити смітник"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "Перевірка смітника…"
+
+# From GNOME's own translation (nautilus).
+msgid "Trash is Empty"
+msgstr "Смітник порожній"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Window"
+msgstr "Вікно"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "Нещодавно вжиті"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "Смайлики & емоції"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "Люди & тіло"
+
+# From GNOME's own translation (gtk40).
+msgid "Animals & Nature"
+msgstr "Тварини і природа"
+
+# From GNOME's own translation (gtk40).
+msgid "Food & Drink"
+msgstr "Їжа і напої"
+
+# From GNOME's own translation (gtk40).
+msgid "Travel & Places"
+msgstr "Подорожі і місця"
+
+# From GNOME's own translation (gtk40).
+msgid "Activities"
+msgstr "Дії"
+
+# From GNOME's own translation (gtk40).
+msgid "Objects"
+msgstr "Об'єкти"
+
+# From GNOME's own translation (gtk40).
+msgid "Symbols"
+msgstr "Символи"
+
+# From GNOME's own translation (gtk40).
+msgid "Flags"
+msgstr "Прапори"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "Емодзі не знайдено"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "Пошук емодзі"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "Виберіть емодзі, щоб часто його вживати"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "Результати пошуку"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "Перейменувати теку"
+
+# From GNOME's own translation (gtk40).
+msgid "Background color"
+msgstr "Колір тла"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "Стиль літери"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "Власне зображення"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "Піктограма-емодзі"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "Скинути стиль"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "Назва теки"
+
+# From GNOME's own translation (nautilus).
+msgid "Save"
+msgstr "Зберегти"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "Для вікон вибору файлів потрібен zenity."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "Вибрати власну піктограму теки"
+
+# From GNOME's own translation (xdg-user-dirs).
+msgid "Applications"
+msgstr "Програми"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Date & Time"
+msgstr "Дата й час"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "Текст пісні"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "Упереміш"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "Повторювати"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "Показувати текст раніше"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "Показувати текст пізніше"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "Усі програми"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "Перемкнути між списком і сіткою"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "Закріплені"
+
+# Machine translation, not reviewed.
+msgid "Page %d"
+msgstr "Сторінка %d"
+
+# From GNOME's own translation (nautilus).
+msgid "Open"
+msgstr "Відкрити"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "Відкріпити від меню «Пуск»"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "Недавні програми"
+
+# Machine translation, not reviewed.
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d вікно"
+msgstr[1] "%d вікна"
+msgstr[2] "%d вікон"
+msgstr[3] "%d вікно"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "Продовжити з того самого місця"
+
+# From GNOME's own translation (nautilus).
+msgid "Folder"
+msgstr "Тека"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Settings"
+msgstr "Параметри"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "Заблокувати"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "Вимкнути / Вийти"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Switch User"
+msgstr "Змінити користувача"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Suspend"
+msgstr "Призупинити"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "Приспати"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Restart"
+msgstr "Перезапустити"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Power Off"
+msgstr "Вимкнути"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Log Out"
+msgstr "Вийти"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "Введіть команду для запуску"
+
+# From GNOME's own translation (gnome-control-center-2.0).
+msgid "Command"
+msgstr "Команда"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "Запустити в терміналі · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Запустити у тлі · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "Запустити у тлі · Enter"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Apps"
+msgstr "Програми"
+
+# From GNOME's own translation (nautilus).
+msgid "App"
+msgstr "Програма"
+
+# From GNOME's own translation (nautilus).
+msgid "Files"
+msgstr "Файли"
+
+# Machine translation, not reviewed.
+msgid "No results for “%s”"
+msgstr "Немає результатів для «%s»"
+
+# Machine translation, not reviewed.
+msgid "Search %s for “%s”"
+msgstr "Шукати в %s «%s»"
+
+# Machine translation, not reviewed.
+msgid "Search the web for “%s”"
+msgstr "Шукати в інтернеті «%s»"
+
+# Machine translation, not reviewed.
+msgid "Opens in %s"
+msgstr "Відкриється в %s"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "Відкриється у вашому браузері"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "Інтернет"
+
+# From GNOME's own translation (gtk40).
+msgid "Calculator"
+msgstr "Калькулятор"
+
+# From GNOME's own translation (gnome-calculator).
+msgid "Open in Calculator"
+msgstr "Відкрити у «Калькуляторі»"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "Закріпити в меню «Пуск»"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "Найкращий збіг · Програма"
+
+# Machine translation, not reviewed.
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Показати ще %d"
+msgstr[1] "Показати ще %d"
+msgstr[2] "Показати ще %d"
+msgstr[3] "Показати ще %d"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "Закріпити в доці"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "Відкріпити від дока"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "Закріпити на динамічній панелі"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "Відкріпити від динамічної панелі"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "Закріпити на панелі"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "Відкріпити від панелі"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Show in Files"
+msgstr "Показувати у «Файлах»"
+
+# From GNOME's own translation (nautilus).
+msgid "Rename"
+msgstr "Перейменувати"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "Вилучити з теки"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "Пошук програм, файлів і параметрів"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Back"
+msgstr "Назад"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Just now"
+msgstr "Щойно"
+
+# Machine translation, not reviewed.
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d хв тому"
+msgstr[1] "%d хв тому"
+msgstr[2] "%d хв тому"
+msgstr[3] "%d хв тому"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d година тому"
+msgstr[1] "%d години тому"
+msgstr[2] "%d годин тому"
+msgstr[3] "%d година тому"
+
+# From GNOME's own translation (gnome-shell).
+msgid "Yesterday"
+msgstr "Учора"
+
+# From GNOME's own translation (gnome-shell).
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d день тому"
+msgstr[1] "%d дні тому"
+msgstr[2] "%d днів тому"
+msgstr[3] "%d день тому"

@@ -26,6 +26,8 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { destroyUtils } from './src/core/Utils.js';
 import { Settings } from './src/core/SettingsManager.js';
 import { migrateLegacyPaths } from './src/core/DataPaths.js';
+import { getOverviewStateAdjustment } from './src/core/Compat.js';
+import { closeOverviewAtLogin, countLoginOverviewFrames } from './src/core/LoginOverview.js';
 import { TimeoutTracker } from './src/core/TimeoutTracker.js';
 import { migrateSettings } from './src/core/SettingsMigration.js';
 import QuickLaunchManager from './src/core/QuickLaunchManager.js';
@@ -46,6 +48,7 @@ export default class DhruvaExtension extends Extension {
         migrateLegacyPaths(this._settings);
         migrateSettings(this._settings, this.metadata['version-name']);
         Settings.init(this._settings);
+        this._startLogin();
         this._timers = new TimeoutTracker();
         this._isShortcutRegistered = false;
         this._monitorsChangedId = 0;
@@ -73,6 +76,19 @@ export default class DhruvaExtension extends Extension {
         this._quickLaunchManager = new QuickLaunchManager(this._settings, () => this._monitorController.getQuickLaunchDock());
     }
 
+    // Runs before the docks are built, so that the overview is on screen as briefly as possible.
+    _startLogin() {
+        const login = {
+            layoutManager: Main.layoutManager,
+            overview: Main.overview,
+            stateAdjustment: getOverviewStateAdjustment(),
+            stage: global.stage,
+            owner: this,
+        };
+        countLoginOverviewFrames(login);
+        if (!Settings.showOverviewAtLogin) closeOverviewAtLogin(login);
+    }
+
     _syncShortcut() {
         if (this._isShortcutRegistered) {
             Main.wm.removeKeybinding(SHORTCUT_KEY);
@@ -93,6 +109,7 @@ export default class DhruvaExtension extends Extension {
         this._isShortcutRegistered = false;
 
         Main.layoutManager.disconnectObject(this);
+        global.stage.disconnectObject(this);
         this._settings.disconnectObject(this);
         this._timers.destroy();
         this._timers = null;

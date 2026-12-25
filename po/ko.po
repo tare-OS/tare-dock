@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9로 독의 처음 아홉 개 앱을 엽니다. 이 키를 GNOME 단축키로 쓰려면 끄세요"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "로그인할 때 개요 표시"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "끄면 바탕 화면에서 시작합니다"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "독의 앱"
 

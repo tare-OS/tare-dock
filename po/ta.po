@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 கப்பல்துறையின் முதல் ஒன்பது செயலிகளைத் திறக்கும். இந்த விசைகளை GNOME குறுக்குவழிகளுக்குப் பயன்படுத்த இதை அணைக்கவும்"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "உள்நுழையும்போது மேலோட்டத்தைக் காட்டு"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "மேசைத்தளத்தில் தொடங்க அணைக்கவும்"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "கப்பல்துறையில் உள்ள செயலிகள்"
 

@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 отваря първите девет програми в дока. Изключете, за да ползвате тези клавиши за комбинации на GNOME"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Показване на прегледа при влизане"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Изключете, за да започвате от работния плот"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Програми в дока"
 

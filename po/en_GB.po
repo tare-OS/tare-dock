@@ -684,6 +684,12 @@ msgstr "Quick Launch"
 msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
 msgstr "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
 
+msgid "Show Overview at Login"
+msgstr "Show Overview at Login"
+
+msgid "Turn off to start on the desktop"
+msgstr "Turn off to start on the desktop"
+
 msgid "Apps on the Dock"
 msgstr "Apps on the Dock"
 

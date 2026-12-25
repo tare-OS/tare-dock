@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "A Super + 1–9 megnyitja a dokk első kilenc alkalmazását. Kapcsolja ki, ha ezeket a billentyűket a GNOME gyorsbillentyűihez használná"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Áttekintés megjelenítése bejelentkezéskor"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Kapcsolja ki, hogy az asztalon induljon"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Alkalmazások a dokkon"
 

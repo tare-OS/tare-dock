@@ -156,6 +156,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 - Scroll on the dock to switch workspaces, or on an icon to cycle through its windows.
 - Open a new window with <kbd>Ctrl</kbd> + click or middle click.
 - Drag apps from the app grid straight onto the dock.
+- Logging in takes you to the desktop. To start in GNOME's overview, turn on Show Overview at Login on the Behavior page.
 
 </details>
 

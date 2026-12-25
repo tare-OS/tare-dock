@@ -2,7 +2,7 @@
 #
 # The schema file next to this one keeps upstream's keys and defaults as upstream wrote them,
 # so merges from upstream do not conflict here; it only gains keys for settings this dock
-# adds (blur-menu-background, start-menu-file-*). The preset settings below must match the 'tare' preset in
+# adds (blur-menu-background, show-overview-at-login, start-menu-file-*). The preset settings below must match the 'tare' preset in
 # src/prefs/PresetData.js; tests/Presets.test.js checks that.
 
 [org.gnome.shell.extensions.tare-dock]

@@ -46,6 +46,12 @@
       <description>Display the custom dock when the GNOME overview is active.</description>
     </key>
 
+    <key name="show-overview-at-login" type="b">
+      <default>false</default>
+      <summary>Show the Overview at Login</summary>
+      <description>Start the session in the GNOME overview, as GNOME does. Off starts on the desktop.</description>
+    </key>
+
     <key name="full-width" type="b">
       <default>false</default>
       <summary>Full Width Dock</summary>

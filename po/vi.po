@@ -866,6 +866,14 @@ msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys 
 msgstr "Super + 1–9 mở chín ứng dụng đầu tiên trên thanh neo. Tắt đi để dùng các phím này cho phím tắt của GNOME"
 
 # Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "Hiện tổng quan khi đăng nhập"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "Tắt để bắt đầu ở màn hình nền"
+
+# Machine translation, not reviewed.
 msgid "Apps on the Dock"
 msgstr "Ứng dụng trên thanh neo"
 

@@ -219,6 +219,10 @@ export function buildBehaviorPage(window, settings) {
     addSwitchRow(utilGroup, settings, 'quick-launch-enabled', _('Quick Launch'),
         _('Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts'));
 
+    const loginGroup = addGroup(page);
+    addSwitchRow(loginGroup, settings, 'show-overview-at-login', _('Show Overview at Login'),
+        _('Turn off to start on the desktop'));
+
     const appsGroup = addGroup(page, _('Apps on the Dock'));
     addSwitchRow(appsGroup, settings, 'show-unpinned-apps', _('Running Apps'), _('Also show open apps that are not pinned'));
     addSwitchRow(appsGroup, settings, 'isolate-workspaces', _('This Workspace Only'), _('Show only apps open on the current workspace'));

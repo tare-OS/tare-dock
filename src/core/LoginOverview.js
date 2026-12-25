@@ -25,9 +25,14 @@ import { Perf } from './Perf.js';
  * Since GNOME 50 the shell is already opening the overview by the time it enables extensions, so
  * the overview cannot be prevented from here, only closed. It is closed without its animation:
  * at this point it is still fading in, and playing the way back would only show more of it.
+ *
+ * It must not be closed before GNOME has laid it out for the first time. GNOME's start-up waits
+ * for that layout, a hidden overview is never laid out, and the session would then never start.
+ *
+ * Returns a function that calls off a close that is still waiting, or nothing if none is.
  */
-export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment, owner }) {
-    if (!layoutManager._startingUp) return;
+export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment, controls, owner }) {
+    if (!layoutManager._startingUp) return undefined;
 
     const close = () => {
         overview.hide();
@@ -37,14 +42,26 @@ export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment,
         stateAdjustment.value = stateAdjustment.lower;
     };
 
-    if (overview.visible) {
+    if (overview.visible && controls?.has_allocation?.()) {
         close();
-        return;
+        return undefined;
     }
 
+    // Closes an overview that has not begun to open yet, and any that the wait below did not close.
     layoutManager.connectObject('startup-complete', () => {
         if (overview.visible) close();
     }, owner);
+
+    const layout = controls?.layout_manager;
+    if (!overview.visible || typeof layout?.ensureAllocation !== 'function') return undefined;
+
+    let waiting = true;
+    layout.ensureAllocation().then(() => {
+        if (waiting && layoutManager._startingUp && overview.visible) close();
+    }).catch(e => console.error('[Tare Dock] Closing the overview at login failed:', e));
+    return () => {
+        waiting = false;
+    };
 }
 
 /** Counts the frames in which the overview is on screen while the shell starts. */

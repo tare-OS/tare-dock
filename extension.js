@@ -26,7 +26,7 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { destroyUtils } from './src/core/Utils.js';
 import { Settings } from './src/core/SettingsManager.js';
 import { migrateLegacyPaths } from './src/core/DataPaths.js';
-import { getOverviewStateAdjustment } from './src/core/Compat.js';
+import { getOverviewControls, getOverviewStateAdjustment } from './src/core/Compat.js';
 import { closeOverviewAtLogin, countLoginOverviewFrames } from './src/core/LoginOverview.js';
 import { TimeoutTracker } from './src/core/TimeoutTracker.js';
 import { migrateSettings } from './src/core/SettingsMigration.js';
@@ -82,11 +82,12 @@ export default class DhruvaExtension extends Extension {
             layoutManager: Main.layoutManager,
             overview: Main.overview,
             stateAdjustment: getOverviewStateAdjustment(),
+            controls: getOverviewControls(),
             stage: global.stage,
             owner: this,
         };
         countLoginOverviewFrames(login);
-        if (!Settings.showOverviewAtLogin) closeOverviewAtLogin(login);
+        this._cancelLoginClose = Settings.showOverviewAtLogin ? null : closeOverviewAtLogin(login);
     }
 
     _syncShortcut() {
@@ -108,6 +109,8 @@ export default class DhruvaExtension extends Extension {
         if (this._isShortcutRegistered) Main.wm.removeKeybinding(SHORTCUT_KEY);
         this._isShortcutRegistered = false;
 
+        this._cancelLoginClose?.();
+        this._cancelLoginClose = null;
         Main.layoutManager.disconnectObject(this);
         global.stage.disconnectObject(this);
         this._settings.disconnectObject(this);

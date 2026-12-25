@@ -286,6 +286,10 @@ To add a test, create a `tests/Something.test.js` file and import it in `tests/r
 </details>
 <br>
 
+## Use of AI
+
+AI tools are used to develop Tare Dock. They help write its code, tests and documentation, and they made many of its translations. Those translations carry the comment `Machine translation, not reviewed.` in `po/` until a person corrects them.
+
 ## Credits
 
 Tare Dock is based on <a href="https://github.com/narkagni/dhruva">Dhruva</a>, created by <a href="https://github.com/narkagni">NarkAgni</a> and its contributors.

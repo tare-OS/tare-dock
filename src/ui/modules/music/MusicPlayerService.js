@@ -41,6 +41,7 @@ const DEFAULT_TRACK_ID = '/org/mpris/MediaPlayer2/CurrentTrack';
 const SEEK_GUARD_MS = 3000;
 const POSITION_TOLERANCE_MS = 1500;
 const SKIP_SEEK_MARGIN_MS = 500;
+const NEXT_ACTION_GRACE_MS = 1000;
 const POSITION_POLL_MS = 250;
 const POSITION_QUERY_TIMEOUT_MS = 1000;
 
@@ -80,6 +81,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._posTrackerId = 0;
             this._positionQueryBus = null;
             this._controlSyncId = 0;
+            this._pendingNextId = 0;
             this._metaFetchId = 0;
             this._metaRetries = 0;
             this._players = new Map();
@@ -231,6 +233,7 @@ export const MusicPlayerService = GObject.registerClass({
 
         _setActive(busName) {
             this._cancelMetadataFetch();
+            this._cancelPendingNext();
             this._metaRetries = 0;
 
             const entry = busName ? this._players.get(busName) : null;
@@ -269,6 +272,10 @@ export const MusicPlayerService = GObject.registerClass({
         // Next then seeks to the end of the track, where the player moves on by itself.
         _syncControls() {
             this._hasNextAction = this._playerCan('CanGoNext');
+            if (this._hasNextAction && this._pendingNextId) {
+                this._cancelPendingNext();
+                this.sendControl('Next');
+            }
             const canSeekToEnd = this._currentMeta.duration > 0 && this._playerCan('CanSeek');
             const canGoNext = this._hasNextAction || canSeekToEnd;
             const canGoPrevious = this._playerCan('CanGoPrevious');
@@ -564,10 +571,26 @@ export const MusicPlayerService = GObject.registerClass({
             );
         }
 
+        // A track change takes the next action away for a moment, so a click waits for it before it seeks.
+        _awaitNextAction() {
+            if (this._pendingNextId) return;
+            this._pendingNextId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, NEXT_ACTION_GRACE_MS, () => {
+                this._pendingNextId = 0;
+                if (this._canGoNext) this.seekPosition(this._currentMeta.duration * 1000 - SKIP_SEEK_MARGIN_MS);
+                return GLib.SOURCE_REMOVE;
+            });
+        }
+
+        _cancelPendingNext() {
+            if (!this._pendingNextId) return;
+            this._tracker.remove(this._pendingNextId);
+            this._pendingNextId = 0;
+        }
+
         sendControl(method) {
             if (!this._playerProxy || !this._cancellable) return;
             if (method === 'Next' && !this._hasNextAction) {
-                if (this._canGoNext) this.seekPosition(this._currentMeta.duration * 1000 - SKIP_SEEK_MARGIN_MS);
+                this._awaitNextAction();
                 return;
             }
             if (method === 'Previous' && !this._canGoPrevious) return;

@@ -43,6 +43,7 @@ const STATE_SYNC_MS = 100;
 const SLIDER_HEIGHT = 26;
 const POPUP_GAP_PX = 20;
 const INACTIVE_ICON_OPACITY = 150;
+const UNAVAILABLE_BTN_OPACITY = 90;
 const TOOL_BUTTON_STYLE = 'padding: 6px; border-radius: 999px; border: none; transition-duration: 150ms;';
 const PLAYER_BUTTON_STYLE = 'padding: 5px; border-radius: 999px; border: none; transition-duration: 150ms;';
 const PLAYER_ICON_SIZE = 18;
@@ -100,7 +101,21 @@ export class MusicPillPopup {
         this._buildUI();
         this._waveTicker = new FrameTicker(this._sliderCanvas, () => this._onWaveFrame());
         this._rebuildPlayers();
-        this._service.connectObject('players-changed', () => this._rebuildPlayers(), this);
+        this._syncSkipButtons();
+        this._service.connectObject(
+            'players-changed', () => this._rebuildPlayers(),
+            'controls-changed', () => this._syncSkipButtons(),
+            this
+        );
+    }
+
+    _syncSkipButtons() {
+        const buttons = [[this._prevBtn, this._service.canGoPrevious], [this._nextBtn, this._service.canGoNext]];
+        for (const [btn, canSkip] of buttons) {
+            if (!isActorAlive(btn)) continue;
+            btn.reactive = canSkip;
+            btn.ease({ opacity: canSkip ? 255 : UNAVAILABLE_BTN_OPACITY, duration: 160, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        }
     }
 
     _buildUI() {

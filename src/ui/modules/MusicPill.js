@@ -58,6 +58,7 @@ const COLOR_SAMPLE_PX = 64;
 const MAX_ART_CACHE_FILES = 100;
 const LYRICS_OFFSET_LIMIT_MS = 10000;
 const LYRIC_WHITE_MIX = 0.35;
+const UNAVAILABLE_BTN_OPACITY = 90;
 
 async function fileExists(file, cancellable) {
     try {
@@ -140,6 +141,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             this._service.connectObject(
                 'playback-state-changed', (_service, ...state) => this._onPlaybackState(...state),
                 'position-changed', (_service, positionMs, monoMs) => this._onPosition(positionMs, monoMs),
+                'controls-changed', () => this._setSideButtonsVisible(this._isHovered),
                 this
             );
 
@@ -1018,16 +1020,23 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
         _setSideButtonsVisible(visible) {
             if (!this._cancellable || !isActorAlive(this)) return;
 
-            const buttons = [[this._prevBtn, Settings.musicPillShowPrev], [this._nextBtn, Settings.musicPillShowNext]];
-            for (const [btn, isEnabled] of buttons) {
+            const service = this._service;
+            const buttons = [
+                [this._prevBtn, Settings.musicPillShowPrev, !service || service.canGoPrevious],
+                [this._nextBtn, Settings.musicPillShowNext, !service || service.canGoNext],
+            ];
+            for (const [btn, isEnabled, canSkip] of buttons) {
                 if (!isActorAlive(btn)) continue;
                 const isShown = visible && isEnabled;
+                const shownOpacity = canSkip ? 255 : UNAVAILABLE_BTN_OPACITY;
 
                 btn.remove_all_transitions();
+                // A button that cannot skip stays reactive, so that a click on it does not fall through to the pill.
                 btn.reactive = isShown;
+                btn.track_hover = canSkip;
 
                 btn.ease({
-                    opacity: isShown ? 255 : 0,
+                    opacity: isShown ? shownOpacity : 0,
                     width: isShown ? 24 : 0,
                     scale_x: isShown ? 1.0 : 0.3,
                     scale_y: isShown ? 1.0 : 0.3,

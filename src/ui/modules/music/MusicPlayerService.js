@@ -67,6 +67,7 @@ export const MusicPlayerService = GObject.registerClass({
             ]
         },
         'players-changed': {},
+        'controls-changed': {},
     },
 },
     class MusicPlayerService extends GObject.Object {
@@ -86,6 +87,8 @@ export const MusicPlayerService = GObject.registerClass({
             this._playerProxy = null;
             this._isPlaying = false;
             this._hasPlayer = false;
+            this._canGoNext = true;
+            this._canGoPrevious = true;
             this._currentMeta = { ...EMPTY_META };
             this._positionMs = 0;
             this._positionMono = monotonicMs();
@@ -237,6 +240,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._currentMeta = { ...EMPTY_META };
             this._resetPosition();
             this._syncPositionTracker();
+            this._syncControls();
 
             if (entry) this._syncState(true);
             else this._emitChange();
@@ -247,9 +251,35 @@ export const MusicPlayerService = GObject.registerClass({
             if (entry.busName === this._activePlayerBus) {
                 if (changed.PlaybackStatus) this._setPlaying(changed.PlaybackStatus.unpack() === 'Playing');
                 if (changed.Metadata) this._parseMetadata(changed.Metadata.deepUnpack());
+                if (changed.CanGoNext || changed.CanGoPrevious) this._syncControls();
                 this._emitChange();
             }
             if (changed.PlaybackStatus) this._chooseActive();
+        }
+
+        // A player that does not say whether it can skip is taken to be able to.
+        _canPlayerGo(property) {
+            const value = this._playerProxy ? this._playerProxy.get_cached_property(property) : null;
+            return value ? value.unpack() : true;
+        }
+
+        // A web page can take its next and previous actions away while it keeps playing.
+        _syncControls() {
+            const canGoNext = this._canPlayerGo('CanGoNext');
+            const canGoPrevious = this._canPlayerGo('CanGoPrevious');
+            if (canGoNext === this._canGoNext && canGoPrevious === this._canGoPrevious) return;
+
+            this._canGoNext = canGoNext;
+            this._canGoPrevious = canGoPrevious;
+            this.emit('controls-changed');
+        }
+
+        get canGoNext() {
+            return this._canGoNext;
+        }
+
+        get canGoPrevious() {
+            return this._canGoPrevious;
         }
 
         get players() {
@@ -530,6 +560,8 @@ export const MusicPlayerService = GObject.registerClass({
 
         sendControl(method) {
             if (!this._playerProxy || !this._cancellable) return;
+            if (method === 'Next' && !this._canGoNext) return;
+            if (method === 'Previous' && !this._canGoPrevious) return;
             this._playerProxy.call(method, null, Gio.DBusCallFlags.NONE, -1, this._cancellable, (proxy, res) => {
                 try {
                     proxy.call_finish(res);

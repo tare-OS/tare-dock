@@ -40,6 +40,7 @@ const LOOP_ORDER = ['None', 'Playlist', 'Track'];
 const DEFAULT_TRACK_ID = '/org/mpris/MediaPlayer2/CurrentTrack';
 const SEEK_GUARD_MS = 3000;
 const POSITION_TOLERANCE_MS = 1500;
+const SKIP_SEEK_MARGIN_MS = 500;
 const POSITION_POLL_MS = 250;
 const POSITION_QUERY_TIMEOUT_MS = 1000;
 
@@ -87,6 +88,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._playerProxy = null;
             this._isPlaying = false;
             this._hasPlayer = false;
+            this._hasNextAction = true;
             this._canGoNext = true;
             this._canGoPrevious = true;
             this._currentMeta = { ...EMPTY_META };
@@ -251,22 +253,25 @@ export const MusicPlayerService = GObject.registerClass({
             if (entry.busName === this._activePlayerBus) {
                 if (changed.PlaybackStatus) this._setPlaying(changed.PlaybackStatus.unpack() === 'Playing');
                 if (changed.Metadata) this._parseMetadata(changed.Metadata.deepUnpack());
-                if (changed.CanGoNext || changed.CanGoPrevious) this._syncControls();
+                if (changed.CanGoNext || changed.CanGoPrevious || changed.CanSeek) this._syncControls();
                 this._emitChange();
             }
             if (changed.PlaybackStatus) this._chooseActive();
         }
 
-        // A player that does not say whether it can skip is taken to be able to.
-        _canPlayerGo(property) {
+        // A player that does not say whether it can do something is taken to be able to.
+        _playerCan(property) {
             const value = this._playerProxy ? this._playerProxy.get_cached_property(property) : null;
             return value ? value.unpack() : true;
         }
 
         // A web page can take its next and previous actions away while it keeps playing.
+        // Next then seeks to the end of the track, where the player moves on by itself.
         _syncControls() {
-            const canGoNext = this._canPlayerGo('CanGoNext');
-            const canGoPrevious = this._canPlayerGo('CanGoPrevious');
+            this._hasNextAction = this._playerCan('CanGoNext');
+            const canSeekToEnd = this._currentMeta.duration > 0 && this._playerCan('CanSeek');
+            const canGoNext = this._hasNextAction || canSeekToEnd;
+            const canGoPrevious = this._playerCan('CanGoPrevious');
             if (canGoNext === this._canGoNext && canGoPrevious === this._canGoPrevious) return;
 
             this._canGoNext = canGoNext;
@@ -481,6 +486,7 @@ export const MusicPlayerService = GObject.registerClass({
                 current.duration === knownDuration) return;
             this._currentMeta = { trackId, title, artist, album, artUrl, duration: knownDuration, changed: true };
             if (!isSameTrack) this._resetPosition();
+            this._syncControls();
         }
 
         _scheduleMetadataFetch() {
@@ -560,7 +566,10 @@ export const MusicPlayerService = GObject.registerClass({
 
         sendControl(method) {
             if (!this._playerProxy || !this._cancellable) return;
-            if (method === 'Next' && !this._canGoNext) return;
+            if (method === 'Next' && !this._hasNextAction) {
+                if (this._canGoNext) this.seekPosition(this._currentMeta.duration * 1000 - SKIP_SEEK_MARGIN_MS);
+                return;
+            }
             if (method === 'Previous' && !this._canGoPrevious) return;
             this._playerProxy.call(method, null, Gio.DBusCallFlags.NONE, -1, this._cancellable, (proxy, res) => {
                 try {

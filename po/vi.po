@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Nút Tiếp"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Buộc chuyển bài tiếp theo"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Nếu trình phát không thể bỏ qua, nhảy đến cuối bài để chuyển tiếp"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Lời bài hát trực tiếp"
 

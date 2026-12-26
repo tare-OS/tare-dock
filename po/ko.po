@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "다음 단추"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "다음 곡 강제 이동"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "플레이어가 건너뛸 수 없으면 곡의 끝으로 이동해 다음으로 넘어갑니다"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "실시간 가사"
 

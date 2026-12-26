@@ -2972,6 +2972,14 @@ msgid "Next Button"
 msgstr "अगला बटन"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "अगला गाना बलपूर्वक चलाएँ"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "अगर प्लेयर आगे नहीं बढ़ सकता, तो गाने के अंत पर जाएँ ताकि वह आगे बढ़े"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "लाइव बोल"
 

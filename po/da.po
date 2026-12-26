@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Næste-knap"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Gennemtving næste nummer"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Hvis afspilleren ikke kan springe over, hoppes der til slutningen af nummeret, så den går videre"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Sangtekster undervejs"
 

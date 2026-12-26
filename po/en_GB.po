@@ -1303,6 +1303,12 @@ msgstr "Appears when hovering the pill"
 msgid "Next Button"
 msgstr "Next Button"
 
+msgid "Force Next Track"
+msgstr "Force Next Track"
+
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "If the player cannot skip, jump to the end of the track so it moves on"
+
 msgid "Live Lyrics"
 msgstr "Live Lyrics"
 

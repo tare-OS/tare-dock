@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Következő gomb"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Következő szám kényszerítése"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Ha a lejátszó nem tud léptetni, a szám végére ugrik, hogy továbblépjen"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Élő dalszöveg"
 

@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "「次へ」ボタン"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "次の曲を強制"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "プレーヤーがスキップできない場合、曲の最後に移動して次へ進めます"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "ライブ歌詞"
 

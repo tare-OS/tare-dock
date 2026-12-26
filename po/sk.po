@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Tlačidlo Ďalšia"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Vynútiť ďalšiu skladbu"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Ak prehrávač nemôže preskočiť, skočí na koniec skladby, aby pokračoval ďalej"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Živý text"
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 07:31+0000\n"
+"POT-Creation-Date: 2026-12-26 19:21+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -851,7 +851,7 @@ msgstr ""
 msgid "Ctrl + Click"
 msgstr ""
 
-#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:77
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr ""
 
@@ -1626,7 +1626,7 @@ msgstr ""
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:83
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr ""
 
@@ -1713,53 +1713,61 @@ msgid "Next Button"
 msgstr ""
 
 #: src/prefs/MusicPillPage.js:70
-msgid "Live Lyrics"
+msgid "Force Next Track"
 msgstr ""
 
 #: src/prefs/MusicPillPage.js:70
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr ""
+
+#: src/prefs/MusicPillPage.js:71
+msgid "Live Lyrics"
+msgstr ""
+
+#: src/prefs/MusicPillPage.js:71
 msgid ""
 "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:72
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:72
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:74
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:75
+#: src/prefs/MusicPillPage.js:76
 msgid ""
 "Waits a moment to tell it apart from a double click, unless Double Click "
 "does nothing"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:76
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:78
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:79
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:80
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:81
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr ""
 
-#: src/prefs/MusicPillPage.js:82
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr ""
 
@@ -2303,23 +2311,23 @@ msgstr ""
 msgid "Date & Time"
 msgstr ""
 
-#: src/ui/modules/music/MusicPillPopup.js:217
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr ""
 
-#: src/ui/modules/music/MusicPillPopup.js:220
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr ""
 
-#: src/ui/modules/music/MusicPillPopup.js:221
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr ""
 
-#: src/ui/modules/music/MusicPillPopup.js:463
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr ""
 
-#: src/ui/modules/music/MusicPillPopup.js:465
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr ""
 

@@ -117,6 +117,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 
 - Shows the song that's playing right in the dock, with its album art.
 - Works with any player that supports media controls: Spotify, Rhythmbox, VLC, or a browser playing YouTube. It switches to whichever player starts playing.
+- When a browser page withholds its Next action, the pill jumps to the end of the track so the player moves on. A switch turns this off.
 - Synced lyrics on the pill, fetched from <a href="https://lrclib.net">LRCLIB</a>, with a switch to turn them off.
 - Full lyrics in the player popup: the current line stays in the middle, and clicking a line jumps to that part of the song.
 - Lyrics running early or late? Shift them by half a second at a time, and Tare Dock remembers it for that song.

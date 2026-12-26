@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Seuraava-painike"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Pakota seuraava kappale"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Jos soitin ei voi ohittaa, siirrytään kappaleen loppuun, jotta se jatkaa eteenpäin"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Reaaliaikaiset sanoitukset"
 

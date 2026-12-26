@@ -178,6 +178,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                     'changed::blur-mode', () => this._updatePillBgAppearance(),
                     'changed::music-pill-progress', () => this._applyProgressStyle(),
                     'changed::music-pill-lyrics', () => this._onLyricsSettingChanged(),
+                    'changed::music-pill-force-next', () => this._service.syncControls(),
                     this
                 );
             }

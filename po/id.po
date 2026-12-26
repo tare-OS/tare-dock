@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Tombol Berikutnya"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Paksa Lagu Berikutnya"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Jika pemutar tidak dapat melompati, lompat ke akhir lagu agar berlanjut"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Lirik Langsung"
 

@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "「下一首」按鈕"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "強制下一首"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "如果播放器無法跳過，則跳到曲目結尾以繼續播放下一首"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "即時歌詞"
 

@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "ღილაკი „შემდეგი“"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "შემდეგი ტრეკის იძულება"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "თუ დამკვრელი ვერ გადადის, ტრეკის ბოლოზე გადახტება, რომ გაგრძელდეს"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "ცოცხალი ტექსტი"
 

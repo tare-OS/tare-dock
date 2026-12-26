@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Sonraki Düğmesi"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Sonraki Parçayı Zorla"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Oynatıcı atlayamıyorsa, devam etmesi için parçanın sonuna atlar"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Canlı Şarkı Sözleri"
 

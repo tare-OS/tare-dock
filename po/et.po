@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Nupp Järgmine"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Sunni järgmine lugu"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Kui mängija ei saa vahele jätta, hüpatakse loo lõppu, et see edasi liiguks"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Laulusõnad reaalajas"
 

@@ -709,6 +709,12 @@
       <description>Show the next track button when hovering the music pill.</description>
     </key>
 
+    <key name="music-pill-force-next" type="b">
+      <default>true</default>
+      <summary>Music Pill forced next track</summary>
+      <description>When the player cannot skip to the next track, seek to the end of the current one so that the player moves on by itself.</description>
+    </key>
+
     <key name="music-pill-progress" type="s">
       <choices>
         <choice value='pill'/>

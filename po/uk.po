@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Кнопка «Наступна»"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Примусово наступна композиція"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Якщо програвач не може перемкнути, переходить у кінець композиції, щоб він продовжив"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Текст пісні наживо"
 

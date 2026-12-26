@@ -26,6 +26,7 @@ import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { animateMinimize, animateRestore } from '../../effects/WindowEffects.js';
 import { Perf } from '../../../core/Perf.js';
 import { SharedInstance } from '../../../core/SharedInstance.js';
+import { Settings } from '../../../core/SettingsManager.js';
 
 
 const MPRIS_PATH = '/org/mpris/MediaPlayer2';
@@ -245,7 +246,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._currentMeta = { ...EMPTY_META };
             this._resetPosition();
             this._syncPositionTracker();
-            this._syncControls();
+            this.syncControls();
 
             if (entry) this._syncState(true);
             else this._emitChange();
@@ -256,7 +257,7 @@ export const MusicPlayerService = GObject.registerClass({
             if (entry.busName === this._activePlayerBus) {
                 if (changed.PlaybackStatus) this._setPlaying(changed.PlaybackStatus.unpack() === 'Playing');
                 if (changed.Metadata) this._parseMetadata(changed.Metadata.deepUnpack());
-                if (changed.CanGoNext || changed.CanGoPrevious || changed.CanSeek) this._syncControls();
+                if (changed.CanGoNext || changed.CanGoPrevious || changed.CanSeek) this.syncControls();
                 this._emitChange();
             }
             if (changed.PlaybackStatus) this._chooseActive();
@@ -269,14 +270,14 @@ export const MusicPlayerService = GObject.registerClass({
         }
 
         // A web page can take its next and previous actions away while it keeps playing.
-        // Next then seeks to the end of the track, where the player moves on by itself.
-        _syncControls() {
+        // Next then seeks to the end of the track, where the player moves on by itself, unless that is turned off.
+        syncControls() {
             this._hasNextAction = this._playerCan('CanGoNext');
             if (this._hasNextAction && this._pendingNextId) {
                 this._cancelPendingNext();
                 this.sendControl('Next');
             }
-            const canSeekToEnd = this._currentMeta.duration > 0 && this._playerCan('CanSeek');
+            const canSeekToEnd = Settings.musicPillForceNext && this._currentMeta.duration > 0 && this._playerCan('CanSeek');
             const canGoNext = this._hasNextAction || canSeekToEnd;
             const canGoPrevious = this._playerCan('CanGoPrevious');
             if (canGoNext === this._canGoNext && canGoPrevious === this._canGoPrevious) return;
@@ -493,7 +494,7 @@ export const MusicPlayerService = GObject.registerClass({
                 current.duration === knownDuration) return;
             this._currentMeta = { trackId, title, artist, album, artUrl, duration: knownDuration, changed: true };
             if (!isSameTrack) this._resetPosition();
-            this._syncControls();
+            this.syncControls();
         }
 
         _scheduleMetadataFetch() {

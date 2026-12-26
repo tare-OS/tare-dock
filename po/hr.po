@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Gumb Sljedeća"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Prisili sljedeću pjesmu"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Ako reproduktor ne može preskočiti, skače na kraj pjesme kako bi nastavio dalje"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Stihovi uživo"
 

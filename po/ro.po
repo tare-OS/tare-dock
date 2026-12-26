@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "Butonul Următor"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "Forțează piesa următoare"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "Dacă playerul nu poate sări, trece la sfârșitul piesei ca să continue"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "Versuri în direct"
 

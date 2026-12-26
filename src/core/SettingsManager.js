@@ -149,6 +149,7 @@ const KEYS = {
     musicPillPosition: [STRING, 'music-pill-position'],
     musicPillShowPrev: [BOOLEAN, 'music-pill-show-prev'],
     musicPillShowNext: [BOOLEAN, 'music-pill-show-next'],
+    musicPillForceNext: [BOOLEAN, 'music-pill-force-next'],
     musicPillProgress: [STRING, 'music-pill-progress'],
     musicPillScrollAction: [STRING, 'music-pill-scroll-action'],
     startMenu: [BOOLEAN, 'start-menu'],

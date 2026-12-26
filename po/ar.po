@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "زر التالي"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "فرض المقطع التالي"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "إذا تعذّر على المشغّل التخطي، ينتقل إلى نهاية المقطع ليتابع إلى التالي"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "الكلمات الحية"
 

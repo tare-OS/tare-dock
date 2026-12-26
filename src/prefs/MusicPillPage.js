@@ -67,6 +67,7 @@ export function buildMusicPillPage(window, settings) {
     ]);
     addSwitchRow(lookGroup, settings, 'music-pill-show-prev', _('Previous Button'), _('Appears when hovering the pill'));
     addSwitchRow(lookGroup, settings, 'music-pill-show-next', _('Next Button'), _('Appears when hovering the pill'));
+    addSwitchRow(lookGroup, settings, 'music-pill-force-next', _('Force Next Track'), _('If the player cannot skip, jump to the end of the track so it moves on'));
     addSwitchRow(lookGroup, settings, 'music-pill-lyrics', _('Live Lyrics'), _('Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net'));
 
     const mouseGroup = addGroup(page, _('Mouse'), _('What the pill does when you click or scroll on it'));

@@ -1666,6 +1666,14 @@ msgid "Next Button"
 msgstr "அடுத்த பொத்தான்"
 
 # Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "அடுத்த பாடலைக் கட்டாயப்படுத்து"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "பிளேயரால் தவிர்க்க முடியாவிட்டால், பாடலின் இறுதிக்குச் சென்று தொடரும்"
+
+# Machine translation, not reviewed.
 msgid "Live Lyrics"
 msgstr "நேரடிப் பாடல்வரிகள்"
 

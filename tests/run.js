@@ -30,6 +30,7 @@ import './MagnifierMath.test.js';
 import './MagnifierScene.test.js';
 import './MagnifierSceneFixture.test.js';
 import './DockLayoutSettle.test.js';
+import './BackgroundPlacement.test.js';
 import './TooltipFade.test.js';
 import './LaunchMatcher.test.js';
 import './GpuLaunch.test.js';

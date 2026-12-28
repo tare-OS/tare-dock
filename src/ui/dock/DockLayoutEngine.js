@@ -26,6 +26,7 @@ import { isDynamicPanelLayout, isFullBarLayout, isPanelOrFullWidth } from '../..
 import { isActorAlive, hexToRgba } from '../../core/Utils.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
 import { calculateScale, calculatePivot, calculateBackgroundBounds } from './DockGeometryCalculator.js';
+import { placeBackground } from './BackgroundPlacement.js';
 import { settleBackgroundAfterReset } from './DockLayoutSettle.js';
 import { Perf } from '../../core/Perf.js';
 
@@ -550,9 +551,7 @@ export function updateLayout(dockUI) {
     if (!isFullWidth && dockUI.bgActor._isMagResetting) {
         _settleBackgroundAfterReset(dockUI, bgX, bgY, bgW, bgH);
     } else if (!dockUI.actor._isZoomActive || isFullWidth) {
-        dockUI.bgActor.remove_all_transitions();
-        dockUI.bgActor.set_position(bgX, bgY);
-        dockUI.bgActor.set_size(bgW, bgH);
+        placeBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     }
 
     if (dockUI._syncBlurGeometry) {

@@ -29,7 +29,7 @@ import { traceMenuPath } from '../shared/MenuShape.js';
 import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
-import { FrameTicker } from '../../core/FrameTicker.js';
+import { StageFrameWatcher } from '../../core/StageFrameWatcher.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
@@ -536,7 +536,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     };
 
     if (dockActor._tooltipTicker) dockActor._tooltipTicker.setCallback(trackPos);
-    else dockActor._tooltipTicker = new FrameTicker(dockActor, trackPos);
+    else dockActor._tooltipTicker = new StageFrameWatcher(trackPos);
     dockActor._tooltipTicker.start();
 }
 

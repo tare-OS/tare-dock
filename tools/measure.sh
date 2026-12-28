@@ -85,6 +85,7 @@ SCENARIOS=(
 	"login:The shell started, then the overview opened and closed: frames in which the overview shows during login"
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
+	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
 )
 
 SHELL_PID=""
@@ -600,6 +601,41 @@ scenario_fullscreen_bypass() {
 	drive move:0,-600 sleep:2000
 }
 
+settings_app_drop() {
+	WITH_PROBE=1
+	ext_set hover-zoom true
+}
+
+# drop_app <label>: opens the app grid, drags the first app that is not on the dock to the
+# middle of the dock and lets it go there. The probe finds the app, so the scenario does not
+# depend on which apps this machine has, and watches the dock's background from before the
+# drag until three seconds after the drop.
+drop_app() {
+	local from x y result
+	probe_request show-apps
+	sleep 2
+	from=$(probe_value grid-app '"\(.x) \(.y)"')
+	read -r x y <<<"${from}"
+	probe_request watch-dock
+	drive home "move:${x},${y}" sleep:500 press:left sleep:300 \
+		"sweep:$((DROP_X - x)),$((DROP_Y - y)),60,15" sleep:600 release:left sleep:3000
+	result=$(probe_value "drop-result $1" '"shrank and grew back by \(.dip) px, largest move between two frames \(.jump) px, over \(.frames) frames"')
+	echo "    background after the drop, $1: ${result}"
+	shot "dropped-$1"
+	drive key:Escape sleep:800 key:Escape sleep:1200
+}
+
+# The middle of the dock on the bottom edge of the 1920x1080 monitor.
+DROP_X=960
+DROP_Y=1040
+
+scenario_app_drop() {
+	drop_app zoom
+	ext_set hover-zoom false
+	sleep 1
+	drop_app plain
+}
+
 settings_zoom_replay() {
 	WITH_PROBE=1
 	ext_set hover-zoom true
@@ -731,9 +767,15 @@ perf_request() {
 
 # Asks the probe to write down what the dock shows.
 probe_request() {
+	probe_value "$1" empty
+}
+
+# probe_value <request> <jq filter>: asks the probe and prints that part of its answer.
+probe_value() {
 	local answer
 	answer=$(ask tare-dock-probe "$1")
 	[ "$(jq -r '.error // empty' <<<"${answer}")" = "" ] || die "the probe could not answer: $(jq -r '.error' <<<"${answer}")"
+	jq -r "$2" <<<"${answer}"
 }
 
 # ask <folder> <command>: sends one request to the extension that watches

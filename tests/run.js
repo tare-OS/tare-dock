@@ -62,6 +62,7 @@ import './TrayIndicatorId.test.js';
 import './LoginOverview.test.js';
 import './ImportRules.test.js';
 import './DockState.test.js';
+import './DropFrames.test.js';
 
 
 System.exit(await runAll({ verbose: System.programArgs.includes('--verbose') }) > 0 ? 1 : 0);

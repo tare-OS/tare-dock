@@ -29,6 +29,10 @@
  *   sweep:DX,DY,STEPS,MS     move by DX,DY in STEPS steps, MS apart
  *   key:NAME[+NAME...]       press the keys in order, release them in reverse
  *   click:left|right         press and release a pointer button
+ *   press:left|right         press a pointer button and keep it down
+ *   release:left|right       let it go. Keep a drag in one call: press, the moves,
+ *                            release. A press in one call with its release in the
+ *                            next did not work.
  *   sleep:MS                 wait
  */
 
@@ -117,6 +121,9 @@ try {
             button(BUTTONS[args], true);
             sleepMs(30);
             button(BUTTONS[args], false);
+        } else if (name === 'press' || name === 'release') {
+            if (!(args in BUTTONS)) throw new Error(`unknown button in "${action}"`);
+            button(BUTTONS[args], name === 'press');
         } else if (name === 'sleep') {
             sleepMs(numbers(args, 1, action)[0]);
         } else {

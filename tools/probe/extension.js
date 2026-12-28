@@ -34,6 +34,22 @@
  *   <id> scene <out.json>
  *       Lets the dock finish its zoom under the pointer, then writes what it shows, with
  *       its tooltip.
+ *
+ *   <id> show-apps
+ *       Opens the app grid.
+ *
+ *   <id> grid-app
+ *       Answers with the middle of the first icon in the app grid whose app is not on the
+ *       dock, as { x, y, app }: something to drag there.
+ *
+ *   <id> watch-dock
+ *       Starts writing down where the dock's background is in every frame that is painted.
+ *
+ *   <id> drop-result <label>
+ *       Stops that, and answers with what the background did from the frame in which the
+ *       dock got one icon more: { dip, jump, frames }, see "dropFrames.js". The two numbers
+ *       are also added to the dock's counters, as drop.<label>.bg.dip.px and
+ *       drop.<label>.bg.jump.px, so that they are saved with the run.
  */
 
 import Gio from 'gi://Gio';
@@ -42,11 +58,15 @@ import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { measureDrop } from './dropFrames.js';
+
 
 const DOCK_UUID = 'tare-dock@tare-os';
 const DIR_NAME = 'tare-dock-probe';
 const FRAMES_REQUEST = /^(\S+) frames (\/\S+\.json) (-?\d+),(-?\d+) (-?\d+),(-?\d+) (\d+) (\d+) (\d+)\s*$/;
 const SCENE_REQUEST = /^(\S+) scene (\/\S+\.json)\s*$/;
+const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|watch-dock)\s*$/;
+const DROP_RESULT_REQUEST = /^(\S+) drop-result ([a-z]+)\s*$/;
 
 // The scripted clock starts later than any real one. The dock limits the time between two
 // frames to 60 ms, so a frame from the real clock on either side of a script counts the same
@@ -137,6 +157,7 @@ export default class TareDockProbe extends Extension {
     }
 
     disable() {
+        this._stopWatching();
         this._monitor?.cancel();
         this._monitor = null;
         this._reply = null;
@@ -154,6 +175,12 @@ export default class TareDockProbe extends Extension {
         }
         const scene = SCENE_REQUEST.exec(text);
         if (scene) return this._saveScene(scene[2]);
+        const plain = PLAIN_REQUEST.exec(text);
+        if (plain && plain[2] === 'show-apps') return this._showApps();
+        if (plain && plain[2] === 'grid-app') return this._gridApp();
+        if (plain && plain[2] === 'watch-dock') return this._watchDock();
+        const dropResult = DROP_RESULT_REQUEST.exec(text);
+        if (dropResult) return this._dropResult(dropResult[2]);
         throw new Error(`the probe does not know this request: ${text.trim()}`);
     }
 
@@ -227,5 +254,60 @@ export default class TareDockProbe extends Extension {
 
         GLib.file_set_contents(out, JSON.stringify(scene));
         return { scene: true };
+    }
+
+    _showApps() {
+        Main.overview.showApps();
+        return { shown: true };
+    }
+
+    async _gridApp() {
+        const dockUI = await this._firstDock();
+        const monitor = Main.layoutManager.primaryMonitor;
+        for (const icon of Main.overview._overview.controls.appDisplay.getAllItems()) {
+            // A folder has no app, and an icon of another page is beside the screen.
+            if (!icon.app || !icon.mapped || dockUI.appManager.hasApp(icon.app)) continue;
+            const [left, top, width, height] = rectOf(icon);
+            const x = Math.round(left + width / 2);
+            const y = Math.round(top + height / 2);
+            const isOnScreen = x >= monitor.x && x < monitor.x + monitor.width &&
+                y >= monitor.y && y < monitor.y + monitor.height;
+            if (isOnScreen) return { x, y, app: icon.app.get_id() };
+        }
+        throw new Error('the app grid shows no app that is not on the dock');
+    }
+
+    async _watchDock() {
+        const dockUI = await this._firstDock();
+        this._stopWatching();
+
+        const axis = isVerticalDock(dockUI) ? 1 : 0;
+        const frames = [];
+        const paintId = global.stage.connect('after-paint', () => {
+            if (!dockUI.bgActor?.get_stage() || !dockUI.boxActor) return;
+            const rect = rectOf(dockUI.bgActor);
+            frames.push({ start: rect[axis], length: rect[axis + 2], icons: dockUI.boxActor.get_n_children() });
+        });
+        this._watching = { frames, paintId };
+        return { watching: true };
+    }
+
+    _stopWatching() {
+        if (this._watching) global.stage.disconnect(this._watching.paintId);
+        this._watching = null;
+    }
+
+    async _dropResult(label) {
+        if (!this._watching) throw new Error('nothing is being watched: ask for watch-dock before the drop');
+        const { frames } = this._watching;
+        this._stopWatching();
+
+        const result = measureDrop(frames);
+        if (!result) throw new Error(`the dock got no new icon in the ${frames.length} frames that were watched`);
+
+        const { Perf } = await this._dockFile('src/core/Perf.js');
+        Perf.count(`drop.${label}.bg.dip.px`, result.dip);
+        Perf.count(`drop.${label}.bg.jump.px`, result.jump);
+        return result;
     }
 }

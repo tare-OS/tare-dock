@@ -361,17 +361,17 @@ export default class DockUI {
     _bindAppEvents() {
         this.appManager.appSystem.connectObject(
             'installed-changed', () => this.queueRender('incremental'),
-            'app-state-changed', () => this._refreshForWindows(false),
+            'app-state-changed', () => this.refreshForWindows(false),
             this
         );
     }
 
     _refreshNowAndSoon(timerKey) {
-        this._refreshForWindows(true);
+        this.refreshForWindows(true);
         this.registry.remove(this[timerKey]);
         this[timerKey] = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, WINDOW_SETTLE_REFRESH_MS, () => {
             this[timerKey] = 0;
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -404,7 +404,7 @@ export default class DockUI {
             this.registry.remove(this._isolateMonitorRenderDelayId);
             this._isolateMonitorRenderDelayId = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, ISOLATE_MONITOR_RENDER_DELAY_MS, () => {
                 this._isolateMonitorRenderDelayId = 0;
-                this._refreshForWindows(false);
+                this.refreshForWindows(false);
                 return GLib.SOURCE_REMOVE;
             });
         }
@@ -435,7 +435,7 @@ export default class DockUI {
         // A window that changes monitor or workspace changes which windows count for this dock.
         // Most of the time the same icons stay and only their dots change, which needs no rebuild.
         const refreshIfIsolated = () => {
-            if (!this.isWindowGrabbed && Settings.isolateMonitors) this._refreshForWindows(false);
+            if (!this.isWindowGrabbed && Settings.isolateMonitors) this.refreshForWindows(false);
         };
 
         global.display.connectObject(
@@ -451,7 +451,7 @@ export default class DockUI {
         global.workspace_manager.connectObject('active-workspace-changed', () => {
             if (!Settings.isolateWorkspaces) return;
             dockState(this.actor).lastIconClickTime = 0;
-            this._refreshForWindows(false);
+            this.refreshForWindows(false);
         }, this);
     }
 
@@ -461,7 +461,7 @@ export default class DockUI {
 
         const overflowClosed = !this.overflowMenu || !this.overflowMenu.isOpen;
         if (Settings.hybridPanelMode && this._overflowKeys && overflowClosed && global.display.get_focus_window()) {
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
         }
     }
 
@@ -591,7 +591,8 @@ export default class DockUI {
         });
     }
 
-    _refreshForWindows(force) {
+    /** Windows or running apps may have changed: updates the icons' state, and rebuilds them only when one has come or gone. */
+    refreshForWindows(force) {
         if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor)) {
             const model = computeDockModel(this);
             if (isDockLayoutUnchanged(this, model)) {
@@ -620,7 +621,7 @@ export default class DockUI {
         this._ignoreTimers.set(appId, this.registry.addTimeout(GLib.PRIORITY_DEFAULT, IGNORE_APP_EXPIRY_MS, () => {
             this._ignoreTimers.delete(appId);
             this.ignoredAppIds.delete(appId);
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
             return GLib.SOURCE_REMOVE;
         }));
     }

@@ -420,6 +420,10 @@ settings_module_launch() {
 scenario_module_launch() {
 	drive key:Super_L+1 sleep:3000
 	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
+	# The stand-in opens no window, so the click leaves the dock's icons as they were.
+	local renders
+	renders=$(perf_request snapshot | jq -r '.counters["dock.renders"] // 0')
+	[ "${renders}" = 0 ] || die "the dock was rebuilt ${renders} times after the click, though no icon changed"
 }
 
 settings_panel_hover() {

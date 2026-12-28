@@ -55,13 +55,15 @@ const APP_LAUNCH_RENDER_DELAYS = [300, 600, 1100];
 
 const launchRenderTimers = new WeakMap();
 
+// A launch may bring a window, and with it an icon. The dock looks again a few times while
+// the program starts, and rebuilds its icons only when one has come or gone.
 function scheduleLaunchRenders(dockUI) {
     const previous = launchRenderTimers.get(dockUI) || [];
     previous.forEach(id => dockUI.registry.remove(id));
 
     launchRenderTimers.set(dockUI, APP_LAUNCH_RENDER_DELAYS.map(delay =>
         dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, delay, () => {
-            dockUI.queueRender();
+            dockUI.refreshForWindows(false);
             return GLib.SOURCE_REMOVE;
         })
     ));

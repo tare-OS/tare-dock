@@ -77,9 +77,11 @@ export function createWindowControl(iconName, rgbColor, onClick, bindObj) {
 
 export function createTooltipActor(dockActor, settings) {
     const state = dockState(dockActor);
+    // Starts see-through, so that the first preview fades in like every later one.
     const tooltip = new St.Widget({
         layout_manager: new Clutter.BinLayout(),
         visible: false,
+        opacity: 0,
         reactive: true,
         track_hover: true,
         style: 'background-color: transparent;'

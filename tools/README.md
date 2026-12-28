@@ -132,7 +132,9 @@ two kinds of files:
 - `frames-<name>.json`: scripted zoom frames. The pointer is moved along the
   dock in numbers only, with a clock of its own, and after every frame the size,
   place and angle of each icon, its indicator and the background are written
-  down. The same dock gives the same numbers on every run and every machine.
+  down. The screen is laid out before each frame, as the shell does before every
+  frame it draws. The same dock gives the same numbers on every run and every
+  machine.
 - `pose-<name>.json` and `pose-<name>.png`: the real pointer is put on an icon,
   the zoom and the preview are left to finish, and the same values are written
   down with the place of the preview and a picture of the screen.
@@ -143,9 +145,8 @@ code do match, so any difference comes from the change, or from the machine:
 
 - The clock and the status icons are left out of the pictures.
 - The Trash icon is drawn full when a trash folder on the machine has something
-  in it, and a drive icon appears for a drive that is plugged in. If one of
-  those changed between the two runs, a few hundred pixels differ at that icon
-  in every picture, the one of the dock at rest included.
+  in it. If that changed between the two runs, a few hundred pixels differ at
+  that icon in every picture, the one of the dock at rest included.
 - In panel mode the status icons are part of the dock. If one came or went
   (Bluetooth does), the dock has another width and the panel files are reported
   as `LAYOUT`.
@@ -156,9 +157,9 @@ things slightly.
 
 The scripted frames need a second extension, `tools/probe`, which `measure.sh`
 loads next to the dock for this scenario and for `app-drop`, where it finds an
-app-grid icon to drag and watches the dock's background frame by frame. It calls the dock's own frame
-function and reads the dock's actors; it is not part of the extension and is
-never packed.
+app-grid icon to drag and watches the dock's background frame by frame. It
+calls the dock's own frame function and reads the dock's actors; it is not part
+of the extension and is never packed.
 
 ## Adding a scenario
 

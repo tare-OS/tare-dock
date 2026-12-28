@@ -77,6 +77,14 @@ const POSE_FRAMES = 120;
 const POSE_FRAME_MS = 16;
 const POSE_SETTLE_MS = 400;
 
+// The shell lays the screen out before every frame it draws. Scripted frames run without a
+// pause, so this does it for them. A zoomed icon gets a sharper picture, and until it is laid
+// out again the dock reads it as standing at the dock's start: the zoom then leaves the
+// pointer, and once the last icon is zoomed too the dock drops every frame that follows.
+function layOut(buttons) {
+    for (const button of buttons) button.get_allocation_box();
+}
+
 function isVerticalDock(dockUI) {
     return dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
 }
@@ -213,6 +221,7 @@ export default class TareDockProbe extends Extension {
             const progress = steps > 1 ? Math.min(1, index / (steps - 1)) : 1;
             const x = from[0] + (to[0] - from[0]) * progress;
             const y = from[1] + (to[1] - from[1]) * progress;
+            layOut(getDockButtons(dockUI.actor));
             applyRealtimeFrame(dockUI.actor, x, y, isVertical, dockUI.settings, SCRIPT_START_MS + index * stepMs);
             frames.push({ x, y, ...readScene(dockUI, getDockButtons, dockState) });
         }
@@ -221,6 +230,7 @@ export default class TareDockProbe extends Extension {
         // its way back to rest, as it does when the pointer leaves. The next script starts from there.
         const x = global.stage.width / 2;
         const y = global.stage.height / 2;
+        layOut(getDockButtons(dockUI.actor));
         applyRealtimeFrame(dockUI.actor, x, y, isVertical, dockUI.settings, SCRIPT_START_MS + (steps + hold) * stepMs);
         frames.push({ x, y, ...readScene(dockUI, getDockButtons, dockState) });
 
@@ -239,8 +249,10 @@ export default class TareDockProbe extends Extension {
         // so the same pose gives the same numbers and the same picture in every run.
         const [x, y] = global.get_pointer();
         const isVertical = isVerticalDock(dockUI);
-        for (let index = 0; index < POSE_FRAMES; index++)
+        for (let index = 0; index < POSE_FRAMES; index++) {
+            layOut(getDockButtons(dockUI.actor));
             applyRealtimeFrame(dockUI.actor, x, y, isVertical, dockUI.settings, SCRIPT_START_MS + index * POSE_FRAME_MS);
+        }
         // Time for the tooltip to follow its icon and for the screen to be drawn.
         await new Promise(resolve => GLib.timeout_add(GLib.PRIORITY_DEFAULT, POSE_SETTLE_MS, () => {
             resolve();

@@ -22,10 +22,13 @@ import Clutter from 'gi://Clutter';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
-import { queueMagnifierMotion, cancelMagnifierMotion } from './MagnifierFrameEngine.js';
+import { queueMagnifierMotion, cancelMagnifierMotion, hasPendingMagnifierMotion } from './MagnifierFrameEngine.js';
 import { isActorAlive, getBoxVertical } from '../../core/Utils.js';
 import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
-import { getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground } from './MagnifierMath.js';
+import {
+    getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground,
+    getDockReachRect, isInsideReach, rememberAwayReach, forgetAwayReach, isPointerKnownAway,
+} from './MagnifierMath.js';
 import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
 import { clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 import { Perf } from '../../core/Perf.js';
@@ -162,6 +165,12 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
         return Clutter.EVENT_PROPAGATE;
     }, dockActor);
 
+    // The pointer is on the dock itself, whatever was remembered about its reach.
+    dockActor.connectObject('enter-event', () => {
+        forgetAwayReach(dockActor);
+        return Clutter.EVENT_PROPAGATE;
+    }, dockActor);
+
     if (isActorAlive(dockActor.boxActor)) {
         dockActor.boxActor.connectObject('leave-event', () => {
             _checkPointerLeave(dockActor, settings);
@@ -170,8 +179,19 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
     }
 
     const onCapturedEvent = (_stage, event) => {
-        if (!isActorAlive(dockActor)) return Clutter.EVENT_PROPAGATE;
         const evType = event.type();
+
+        // Most motion happens far from the dock. It ends here, having asked the dock nothing:
+        // with no motion waiting to be applied, every path below would also leave things as they are.
+        if (evType === Clutter.EventType.MOTION && !hasPendingMagnifierMotion(dockActor)) {
+            const awayCoords = event.get_coords();
+            if (isPointerKnownAway(dockActor, awayCoords[0], awayCoords[1], Date.now())) {
+                if (Perf.enabled) Perf.count('motion.known.away');
+                return Clutter.EVENT_PROPAGATE;
+            }
+        }
+
+        if (!isActorAlive(dockActor)) return Clutter.EVENT_PROPAGATE;
 
         if (evType === Clutter.EventType.MOTION) {
             if (dockActor._isDragging) return Clutter.EVENT_PROPAGATE;
@@ -183,13 +203,17 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             const ex = motionCoords[0];
             const ey = motionCoords[1];
             const isVertical = getBoxVertical(dockActor.boxActor);
-            const onDock = isPointerWithinDockBounds(dockActor, ex, ey, isVertical, settings);
+            const reach = getDockReachRect(dockActor, isVertical, settings);
+            const onDock = isInsideReach(reach, ex, ey);
 
             const insideTooltip = isInsideTooltip(dockActor, ex, ey, TOOLTIP_EXIT_PAD);
             const insideBridge = isPointerInDockTooltipBridge(dockActor, ex, ey, settings);
-            if (dockActor._magTooltip && dockActor._magTooltip.visible) _watchTooltipPointer(dockActor, settings);
+            const isTooltipShown = Boolean(dockActor._magTooltip && dockActor._magTooltip.visible);
+            if (isTooltipShown) _watchTooltipPointer(dockActor, settings);
 
             if (!onDock && !insideTooltip && !insideBridge) {
+                // A preview that is still on screen has a reach of its own, so nothing is remembered until it is gone.
+                if (!isTooltipShown) rememberAwayReach(dockActor, reach, Date.now());
                 if (dockActor._isPointerAway) return Clutter.EVENT_PROPAGATE;
                 dockActor._isPointerAway = true;
                 dockActor._tooltipBridgeActive = false;
@@ -198,6 +222,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
                 return Clutter.EVENT_PROPAGATE;
             }
             dockActor._isPointerAway = false;
+            forgetAwayReach(dockActor);
 
             if (insideTooltip || insideBridge) {
                 dockActor._tooltipBridgeActive = true;

@@ -238,7 +238,13 @@ export function getFixedSlots(dockActor, isVertical, btns) {
     return model;
 }
 
-export function isPointerWithinDockBounds(dockActor, px, py, isVertical, settings) {
+// How long a remembered reach is trusted. Short, so that a dock that moved for a reason nobody
+// told the magnifier about is looked at again within a quarter of a second.
+export const AWAY_REACH_TTL_MS = 250;
+
+// The rectangle in which the pointer counts as being on the dock: the dock and its background,
+// and a little more on every side, most of it toward the screen edge.
+export function getDockReachRect(dockActor, isVertical, settings) {
     const isPanelOrFull = isPanelOrFullWidth();
 
     let boundsLeft, boundsRight, boundsTop, boundsBottom;
@@ -297,8 +303,40 @@ export function isPointerWithinDockBounds(dockActor, px, py, isVertical, setting
         padRight = padScreenEdge;
     }
 
-    return px >= (boundsLeft - padLeft) &&
-           px <= (boundsRight + padRight) &&
-           py >= (boundsTop - padTop) &&
-           py <= (boundsBottom + padBottom);
+    return {
+        left: boundsLeft - padLeft,
+        right: boundsRight + padRight,
+        top: boundsTop - padTop,
+        bottom: boundsBottom + padBottom,
+    };
+}
+
+export function isInsideReach(reach, px, py) {
+    return px >= reach.left && px <= reach.right && py >= reach.top && py <= reach.bottom;
+}
+
+export function isPointerWithinDockBounds(dockActor, px, py, isVertical, settings) {
+    return isInsideReach(getDockReachRect(dockActor, isVertical, settings), px, py);
+}
+
+// Pointer motion anywhere on the screen reaches the magnifier. While the pointer stays away from
+// the dock, the reach found last is remembered, so most of that motion costs a comparison and
+// asks the dock nothing.
+export function rememberAwayReach(dockActor, reach, nowMs) {
+    dockActor._awayReach = reach;
+    dockActor._awayReachAt = nowMs;
+}
+
+export function forgetAwayReach(dockActor) {
+    dockActor._awayReach = null;
+}
+
+export function isPointerKnownAway(dockActor, px, py, nowMs) {
+    const reach = dockActor._awayReach;
+    if (!reach) return false;
+
+    const age = nowMs - dockActor._awayReachAt;
+    if (age < 0 || age > AWAY_REACH_TTL_MS) return false;
+
+    return !isInsideReach(reach, px, py);
 }

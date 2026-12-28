@@ -21,7 +21,7 @@ import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 
 import { isActorAlive } from '../../core/Utils.js';
-import { getDockButtons } from './MagnifierMath.js';
+import { getDockButtons, forgetAwayReach } from './MagnifierMath.js';
 import { isFullBarLayout } from '../../core/LayoutMode.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { setCrispIconHiRes } from '../dock/DockButtonBase.js';
@@ -227,6 +227,7 @@ export function teardownMagnification(dockActor) {
         }
 
         global.stage.disconnectObject(dockActor);
+        forgetAwayReach(dockActor);
 
         dockActor.disconnectObject(dockActor);
 

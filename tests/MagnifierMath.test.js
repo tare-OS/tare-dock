@@ -30,6 +30,11 @@ import {
     getPanelSideActors,
     isPointerInIconCorridor,
     isPointerWithinDockBounds,
+    getDockReachRect,
+    rememberAwayReach,
+    forgetAwayReach,
+    isPointerKnownAway,
+    AWAY_REACH_TTL_MS,
     getZoomTextureSize,
 } from '../src/ui/magnifier/MagnifierMath.js';
 
@@ -171,6 +176,56 @@ test('isPointerWithinDockBounds: panel mode reaches past the icon box by the zoo
     assertTrue(isPointerWithinDockBounds(dock, 1234, 1050, false, true));
     assertFalse(isPointerWithinDockBounds(dock, 1235, 1050, false, true));
 }));
+
+test('getDockReachRect: the padded rectangle the pointer is tested against', () => withSettings({}, () => {
+    const dock = { get_transformed_position: () => [500, 1000], get_transformed_size: () => [400, 80] };
+    assertDeepEqual(getDockReachRect(dock, false, true), { left: 482, right: 918, top: 994, bottom: 1105 });
+}));
+
+test('getDockReachRect: a left dock pads more toward the screen edge on its left', () => withSettings({ 'dock-position': 'LEFT' }, () => {
+    const dock = { get_transformed_position: () => [10, 300], get_transformed_size: () => [80, 400] };
+    assertDeepEqual(getDockReachRect(dock, true, true), { left: -15, right: 96, top: 282, bottom: 718 });
+}));
+
+test('isPointerKnownAway: nothing is known before a reach is remembered', () => {
+    assertFalse(isPointerKnownAway({}, 0, 0, 1000));
+});
+
+test('isPointerKnownAway: a pointer outside the remembered reach is away', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertTrue(isPointerKnownAway(dock, 300, 200, 1001), 'far away');
+    assertTrue(isPointerKnownAway(dock, 481, 1040, 1001), 'one pixel left of the reach');
+    assertTrue(isPointerKnownAway(dock, 700, 993, 1001), 'one pixel above the reach');
+});
+
+test('isPointerKnownAway: a pointer inside the remembered reach is not known to be away', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertFalse(isPointerKnownAway(dock, 482, 1040, 1001), 'on the left edge');
+    assertFalse(isPointerKnownAway(dock, 700, 994, 1001), 'on the top edge');
+    assertFalse(isPointerKnownAway(dock, 918, 1105, 1001), 'on the far corner');
+});
+
+test('isPointerKnownAway: the reach is trusted only for a short while', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertTrue(isPointerKnownAway(dock, 300, 200, 1000 + AWAY_REACH_TTL_MS), 'still fresh');
+    assertFalse(isPointerKnownAway(dock, 300, 200, 1001 + AWAY_REACH_TTL_MS), 'too old');
+});
+
+test('isPointerKnownAway: a clock that went backwards does not keep an old reach alive', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertFalse(isPointerKnownAway(dock, 300, 200, 999));
+});
+
+test('isPointerKnownAway: a forgotten reach is not used', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    forgetAwayReach(dock);
+    assertFalse(isPointerKnownAway(dock, 300, 200, 1001));
+});
 
 test('isPointerInIconCorridor: floating docks have no corridor limit', () => withSettings({}, () => {
     assertTrue(isPointerInIconCorridor(new FakeActor(), 0, 0, false));

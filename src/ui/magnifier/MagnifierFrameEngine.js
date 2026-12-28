@@ -187,6 +187,10 @@ export function cancelMagnifierMotion(dockActor) {
     dockActor._magMotionPending = false;
 }
 
+export function hasPendingMagnifierMotion(dockActor) {
+    return Boolean(dockActor._magMotionPending);
+}
+
 export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now = null) {
     if (!Perf.enabled) {
         _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now);

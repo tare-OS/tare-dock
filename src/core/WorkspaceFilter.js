@@ -17,8 +17,22 @@
 */
 
 
+import Meta from 'gi://Meta';
+
 import { Settings } from './SettingsManager.js';
 
+
+const TASKBAR_WINDOW_TYPES = [
+    Meta.WindowType.NORMAL,
+    Meta.WindowType.DIALOG,
+    Meta.WindowType.MODAL_DIALOG,
+    Meta.WindowType.UTILITY,
+];
+
+/** Leaves out the menus and other popups that the shell also counts as windows of an app. */
+export function filterTaskbarWindows(windows) {
+    return windows.filter(w => TASKBAR_WINDOW_TYPES.includes(w.get_window_type()));
+}
 
 export default class WorkspaceFilter {
     static filterWindows(windows) {

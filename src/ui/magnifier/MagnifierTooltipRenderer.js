@@ -28,7 +28,7 @@ import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
 import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
-import WorkspaceFilter from '../../core/WorkspaceFilter.js';
+import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
@@ -242,7 +242,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
     let windows = [];
     if (btn._delegate && btn._delegate.app && btn._delegate.app.get_windows) {
-        windows = btn._delegate.app.get_windows() || [];
+        windows = filterTaskbarWindows(btn._delegate.app.get_windows() || []);
 
         if (windows.length > 0) {
             if (Settings.isolateMonitors && dockActor._dockUI) {

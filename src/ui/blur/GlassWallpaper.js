@@ -50,12 +50,23 @@ function rebuild() {
     }));
 }
 
+// The copy is going away: drop what was built in it, while its wallpapers are still alive.
+//
+// This is not only the end of our own release. A shell that shuts down does not disable its
+// extensions first: it destroys every actor, and it reaches this copy before the glass that
+// still uses it. The release that follows must then find nothing left to destroy.
+function onGroupDestroyed() {
+    destroyManagers();
+    group = null;
+}
+
 // Returns the actor to clone. Every call must be matched by one releaseGlassWallpaper().
 export function acquireGlassWallpaper() {
     if (!group) {
         group = new Clutter.Actor({ name: 'TareDockGlassWallpaper', visible: false, reactive: false });
         Main.layoutManager.uiGroup.insert_child_below(group, null);
         Main.layoutManager.connectObject('monitors-changed', rebuild, group);
+        group.connect('destroy', onGroupDestroyed);
         rebuild();
     }
     userCount++;
@@ -65,10 +76,8 @@ export function acquireGlassWallpaper() {
 export function releaseGlassWallpaper() {
     if (userCount === 0) return;
     userCount--;
-    if (userCount > 0) return;
+    if (userCount > 0 || !group) return;
 
     Main.layoutManager.disconnectObject(group);
-    destroyManagers();
     group.destroy();
-    group = null;
 }

@@ -36,6 +36,7 @@ import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 import { animateMinimize, animateRestore, restoreInstantly } from '../effects/WindowEffects.js';
 import { isActorAlive, setBoxVertical, getBoxVertical, hexToRgba } from '../../core/Utils.js';
 import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const ARROW_HEIGHT = 12;
@@ -75,6 +76,7 @@ export function createWindowControl(iconName, rgbColor, onClick, bindObj) {
 }
 
 export function createTooltipActor(dockActor, settings) {
+    const state = dockState(dockActor);
     const tooltip = new St.Widget({
         layout_manager: new Clutter.BinLayout(),
         visible: false,
@@ -93,14 +95,14 @@ export function createTooltipActor(dockActor, settings) {
 
     if (dockActor) {
         tooltip.connectObject('leave-event', () => {
-            if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
-            if (dockActor._tooltipLeaveIdleId) {
-                dockActor._magTimers.remove(dockActor._tooltipLeaveIdleId);
-                dockActor._tooltipLeaveIdleId = 0;
+            if (!state.timers) state.timers = new TimeoutTracker();
+            if (state.tooltipLeaveIdleId) {
+                state.timers.remove(state.tooltipLeaveIdleId);
+                state.tooltipLeaveIdleId = 0;
             }
-            dockActor._tooltipLeaveIdleId = dockActor._magTimers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
-                dockActor._tooltipLeaveIdleId = 0;
-                if (!isActorAlive(dockActor) || !dockActor._magTooltip || !dockActor._magTooltip.visible) {
+            state.tooltipLeaveIdleId = state.timers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                state.tooltipLeaveIdleId = 0;
+                if (!isActorAlive(dockActor) || !state.tooltip || !state.tooltip.visible) {
                     return GLib.SOURCE_REMOVE;
                 }
                 const [cx, cy] = global.get_pointer();
@@ -162,11 +164,12 @@ function applyTooltipCairoDrawing(tooltipBg, settings) {
 }
 
 export function populateTooltipContent(dockActor, btn, appName, settings) {
+    const state = dockState(dockActor);
     if (Perf.enabled) Perf.count('tooltip.populated');
-    dockActor._magTooltipBox.destroy_all_children();
+    state.tooltipBox.destroy_all_children();
 
     const isBlur = Settings.blurEnabled;
-    const tFg = dockActor._tooltipFg || '#ffffff';
+    const tFg = state.tooltipFgColor || '#ffffff';
     const sWidth = Math.max(1, Settings.strokeWidth || 1);
     const sOpacity = (Settings.strokeOpacity || 20) / 100.0;
     const sColor = Settings.strokeColor || '#ffffff';
@@ -176,26 +179,26 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         const basePad = 2;
         const insets = { top: basePad, bottom: basePad, left: basePad, right: basePad };
 
-        if (!dockActor._magTooltipBlur) {
+        if (!state.tooltipBlur) {
             if (Perf.enabled) Perf.gauge('tooltip.blurs', 1);
-            dockActor._magTooltipBlur = new BlurPanel(
-                dockActor._magTooltip,
+            state.tooltipBlur = new BlurPanel(
+                state.tooltip,
                 settings,
                 CORNER_RADIUS - basePad,
-                dockActor._magTooltip,
+                state.tooltip,
                 insets
             );
-            dockActor._magTooltipBlur.basePad = basePad;
-            dockActor._magTooltipBlur.contentActor = dockActor._magTooltipBox;
+            state.tooltipBlur.basePad = basePad;
+            state.tooltipBlur.contentActor = state.tooltipBox;
         } else {
-            dockActor._magTooltipBlur.basePad = basePad;
-            dockActor._magTooltipBlur.contentActor = dockActor._magTooltipBox;
-            dockActor._magTooltipBlur.setCustomInsets(insets);
+            state.tooltipBlur.basePad = basePad;
+            state.tooltipBlur.contentActor = state.tooltipBox;
+            state.tooltipBlur.setCustomInsets(insets);
         }
-    } else if (dockActor._magTooltipBlur) {
+    } else if (state.tooltipBlur) {
         if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
-        dockActor._magTooltipBlur.destroy();
-        dockActor._magTooltipBlur = null;
+        state.tooltipBlur.destroy();
+        state.tooltipBlur = null;
     }
 
     let bgRgba = 'rgba(20, 20, 22, 0.92)';
@@ -203,7 +206,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         bgRgba = 'rgba(0, 0, 0, 0)';
     } else {
         const themeId = Settings.dockTheme || 'default';
-        const tBg = dockActor._tooltipBg || '';
+        const tBg = state.tooltipBgCss || '';
 
         let match = tBg.match(/background-gradient-start:\s*([^;]+)/i);
         if (!match) match = tBg.match(/background-color:\s*([^;]+)/i);
@@ -222,10 +225,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
     const strokeRgba = hexToRgba(sColor, sOpacity);
 
-    dockActor._magTooltipBg._bgRgba = bgRgba;
-    dockActor._magTooltipBg._strokeRgba = strokeRgba;
-    dockActor._magTooltipBg._sWidth = sWidth;
-    applyTooltipCairoDrawing(dockActor._magTooltipBg, settings);
+    state.tooltipBg._bgRgba = bgRgba;
+    state.tooltipBg._strokeRgba = strokeRgba;
+    state.tooltipBg._sWidth = sWidth;
+    applyTooltipCairoDrawing(state.tooltipBg, settings);
 
     let padBottom = 12;
     let padTop = 12;
@@ -236,9 +239,9 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     else if (dockPos === 'LEFT') padLeft += ARROW_HEIGHT;
     else if (dockPos === 'RIGHT') padRight += ARROW_HEIGHT;
 
-    dockActor._magTooltipBox.set_style(`color: ${tFg}; padding: ${padTop}px ${padRight}px ${padBottom}px ${padLeft}px; background-color: transparent; border: none; box-shadow: none;`);
+    state.tooltipBox.set_style(`color: ${tFg}; padding: ${padTop}px ${padRight}px ${padBottom}px ${padLeft}px; background-color: transparent; border: none; box-shadow: none;`);
     const titleLbl = new St.Label({ text: appName, style: `font-weight: bold; text-align: center; color: ${tFg};` });
-    dockActor._magTooltipBox.add_child(titleLbl);
+    state.tooltipBox.add_child(titleLbl);
 
     let windows = [];
     if (btn._delegate && btn._delegate.app && btn._delegate.app.get_windows) {
@@ -335,10 +338,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                     onComplete: () => {
                         if (thumbContainer) thumbContainer.destroy();
                         if (parentBox && parentBox.get_children().length === 0) hideTooltip(dockActor);
-                        else dockActor._lastTooltipState = null;
+                        else state.lastTooltipState = null;
                     }
                 });
-                if (dockActor._magPeekManager) dockActor._magPeekManager.stopPeek();
+                if (state.peekManager) state.peekManager.stopPeek();
             };
 
             const closeBtn = createWindowControl('window-close-symbolic', '255, 59, 48', handleClose, thumbContainer);
@@ -361,7 +364,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 controlsBox.ease({ opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK });
                 winTitleLbl.ease({ opacity: 0, duration: 150 });
                 // A tooltip that is closing still gets enter events while it fades out.
-                if (dockActor._tooltipReady && dockActor._magPeekManager) dockActor._magPeekManager.startPeek(win);
+                if (state.tooltipReady && state.peekManager) state.peekManager.startPeek(win);
                 return Clutter.EVENT_PROPAGATE;
             }, thumbContainer);
 
@@ -369,12 +372,12 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 thumbBtn.set_style('border-radius: 8px; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); transition-duration: 150ms;');
                 controlsBox.ease({ opacity: 0, duration: 150, mode: Clutter.AnimationMode.EASE_IN_QUAD });
                 winTitleLbl.ease({ opacity: 255, duration: 150 });
-                if (dockActor._magPeekManager) dockActor._magPeekManager.stopPeek();
+                if (state.peekManager) state.peekManager.stopPeek();
                 return Clutter.EVENT_PROPAGATE;
             }, thumbContainer);
 
             thumbBtn.connectObject('clicked', () => {
-                const peekManager = dockActor._magPeekManager;
+                const peekManager = state.peekManager;
                 const hadPreview = Boolean(peekManager) && peekManager.handOff(win);
                 if (win.minimized) {
                     if (hadPreview) restoreInstantly(win);
@@ -430,35 +433,35 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 return Clutter.EVENT_PROPAGATE;
             }, scroll);
             scroll.add_child(thumbBox);
-            dockActor._magTooltipBox.add_child(scroll);
+            state.tooltipBox.add_child(scroll);
         } else {
-            dockActor._magTooltipBox.add_child(thumbBox);
+            state.tooltipBox.add_child(thumbBox);
         }
     }
 
-    dockActor._lastTooltipState = null;
+    state.lastTooltipState = null;
 
-    if (!dockActor._tooltipDestroyHooked && dockActor._magTooltip) {
-        dockActor._tooltipDestroyHooked = true;
+    if (!state.tooltipDestroyHooked && state.tooltip) {
+        state.tooltipDestroyHooked = true;
         dockActor.connectObject('destroy', () => {
-            if (dockActor._tooltipLeaveIdleId && dockActor._magTimers) {
-                dockActor._magTimers.remove(dockActor._tooltipLeaveIdleId);
-                dockActor._tooltipLeaveIdleId = 0;
+            if (state.tooltipLeaveIdleId && state.timers) {
+                state.timers.remove(state.tooltipLeaveIdleId);
+                state.tooltipLeaveIdleId = 0;
             }
-            if (dockActor._tooltipTicker) {
-                dockActor._tooltipTicker.destroy();
-                dockActor._tooltipTicker = null;
+            if (state.tooltipTicker) {
+                state.tooltipTicker.destroy();
+                state.tooltipTicker = null;
             }
-            if (dockActor._magTooltipBlur) {
+            if (state.tooltipBlur) {
                 if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
-                dockActor._magTooltipBlur.destroy();
-                dockActor._magTooltipBlur = null;
+                state.tooltipBlur.destroy();
+                state.tooltipBlur = null;
             }
-        }, dockActor._magTooltip);
+        }, state.tooltip);
     }
     
     const trackPos = () => {
-        if (!isActorAlive(dockActor) || !isActorAlive(dockActor._magTooltip) || !dockActor._magTooltip.visible) return false;
+        if (!isActorAlive(dockActor) || !isActorAlive(state.tooltip) || !state.tooltip.visible) return false;
 
         if (!isActorAlive(btn) || !btn.get_parent()) {
             if (dockActor.boxActor) {
@@ -475,15 +478,15 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             }
         }
 
-        const [, tw] = dockActor._magTooltipBox.get_preferred_width(-1);
-        const [, th] = dockActor._magTooltipBox.get_preferred_height(-1);
+        const [, tw] = state.tooltipBox.get_preferred_width(-1);
+        const [, th] = state.tooltipBox.get_preferred_height(-1);
 
         const [bx, by] = btn.get_transformed_position();
         const [bw, bh] = btn.get_transformed_size();
 
         if (Number.isNaN(bx) || Number.isNaN(by) || bw <= 0 || (bx === 0 && by === 0 && !btn.get_parent())) return true;
 
-        const last = dockActor._lastTooltipState;
+        const last = state.lastTooltipState;
         if (last && last.bx === bx && last.by === by && last.bw === bw && last.tw === tw && last.th === th) return true;
         if (last) {
             last.bx = bx;
@@ -492,7 +495,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             last.tw = tw;
             last.th = th;
         } else {
-            dockActor._lastTooltipState = { bx, by, bw, tw, th };
+            state.lastTooltipState = { bx, by, bw, tw, th };
         }
 
         const dockPosStr = Settings.dockPosition || 'BOTTOM';
@@ -518,28 +521,29 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             ? Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)))
             : Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
 
-        dockActor._magTooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
-        if (dockActor._magTooltipBg._arrowCenter !== arrowCenter) {
-            dockActor._magTooltipBg._arrowCenter = arrowCenter;
-            dockActor._magTooltipBg.queue_repaint();
+        state.tooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        if (state.tooltipBg._arrowCenter !== arrowCenter) {
+            state.tooltipBg._arrowCenter = arrowCenter;
+            state.tooltipBg.queue_repaint();
         }
 
-        if (dockActor._magTooltipBlur) {
-            const blur = dockActor._magTooltipBlur;
+        if (state.tooltipBlur) {
+            const blur = state.tooltipBlur;
             const basePad = blur.basePad;
             blur.setCustomInsets({ top: basePad, bottom: basePad, left: basePad, right: basePad });
-            blur.setArrow({ side: dockPosStr, center: dockActor._magTooltipBg._arrowCenter, width: ARROW_WIDTH, height: ARROW_HEIGHT });
+            blur.setArrow({ side: dockPosStr, center: state.tooltipBg._arrowCenter, width: ARROW_WIDTH, height: ARROW_HEIGHT });
             blur.syncGeometry();
         }
         
         return true;
     };
 
-    if (dockActor._tooltipTicker) dockActor._tooltipTicker.setCallback(trackPos);
-    else dockActor._tooltipTicker = new StageFrameWatcher(trackPos);
-    dockActor._tooltipTicker.start();
+    if (state.tooltipTicker) state.tooltipTicker.setCallback(trackPos);
+    else state.tooltipTicker = new StageFrameWatcher(trackPos);
+    state.tooltipTicker.start();
 }
 
 export function resumeTooltipTracking(dockActor) {
-    if (dockActor._tooltipTicker) dockActor._tooltipTicker.start();
+    const state = dockState(dockActor);
+    if (state.tooltipTicker) state.tooltipTicker.start();
 }

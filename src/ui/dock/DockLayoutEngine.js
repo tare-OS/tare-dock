@@ -29,6 +29,7 @@ import { calculateScale, calculatePivot, calculateBackgroundBounds } from './Doc
 import { placeBackground } from './BackgroundPlacement.js';
 import { settleBackgroundAfterReset } from './DockLayoutSettle.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const DEFAULT_BOX_SIZE = 10;
@@ -109,14 +110,14 @@ function _settleBackgroundAfterReset(dockUI, x, y, width, height) {
 export function updateLayout(dockUI) {
     if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor) || !dockUI.actor.is_mapped()) return;
 
-    if (dockUI._wasDragging && !dockUI.actor._isDragging) {
+    if (dockUI._wasDragging && !dockState(dockUI.actor).isDragging) {
         dockUI._wasDragging = false;
         if (dockUI.actor._wasRealDrag) {
             dockUI.actor._wasRealDrag = false;
             dockUI.triggerPostDragSettle();
         }
     }
-    if (dockUI.actor._isDragging) dockUI._wasDragging = true;
+    if (dockState(dockUI.actor).isDragging) dockUI._wasDragging = true;
 
     const isHybrid = Settings.hybridPanelMode;
     const isDynamicPanel = isDynamicPanelLayout();
@@ -542,7 +543,7 @@ export function updateLayout(dockUI) {
 
     dockUI.boxActor.set_position(contentX, contentY);
     _syncPanelSeparator(dockUI, isVertical, contentX, contentY, boxW, boxH);
-    dockUI.actor._isFullWidth = isFullWidth;
+    dockState(dockUI.actor).isFullWidth = isFullWidth;
     dockUI.bgActor._baseX = bgX;
     dockUI.bgActor._baseY = bgY;
     dockUI.bgActor._baseW = bgW;
@@ -550,7 +551,7 @@ export function updateLayout(dockUI) {
 
     if (!isFullWidth && dockUI.bgActor._isMagResetting) {
         _settleBackgroundAfterReset(dockUI, bgX, bgY, bgW, bgH);
-    } else if (!dockUI.actor._isZoomActive || isFullWidth) {
+    } else if (!dockState(dockUI.actor).isZoomActive || isFullWidth) {
         placeBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     }
 
@@ -587,10 +588,10 @@ export function updateLayout(dockUI) {
         }
     }
 
-    if (dockUI.actor._fixedSlots && !dockUI.actor._isDragging && !dockUI.actor._isZoomActive) {
-        dockUI.actor._fixedSlots = null;
+    if (dockState(dockUI.actor).fixedSlots && !dockState(dockUI.actor).isDragging && !dockState(dockUI.actor).isZoomActive) {
+        dockState(dockUI.actor).fixedSlots = null;
     }
 
-    dockUI.actor._cachedW = actorW;
-    dockUI.actor._cachedH = actorH;
+    dockState(dockUI.actor).cachedW = actorW;
+    dockState(dockUI.actor).cachedH = actorH;
 }

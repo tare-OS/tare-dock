@@ -37,6 +37,7 @@ import { getDockButtons, getFixedSlots, isStaticItem, axisSpan, getPanelSideActo
 import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 import { STAGE_EDGE_MARGIN, zoomFromSettings, clusterEnvelopeAt, panelRoom, createSceneBuffers, computeScene } from './MagnifierScene.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const PANEL_CORRIDOR_GAP = 8;
@@ -103,10 +104,11 @@ function isPointerOnMusicPill(dockActor, cx, cy) {
 
 /** Follows the pointer's speed, which the jelly style leans with. Returns the time since the frame before, kept between 8 and 60 ms. */
 function trackPointer(dockActor, cx, cy, tFrame) {
-    if (!dockActor._pointerState) {
-        dockActor._pointerState = { x: cx, y: cy, t: tFrame, smoothVx: 0, smoothVy: 0 };
+    const state = dockState(dockActor);
+    if (!state.pointerState) {
+        state.pointerState = { x: cx, y: cy, t: tFrame, smoothVx: 0, smoothVy: 0 };
     }
-    const ps = dockActor._pointerState;
+    const ps = state.pointerState;
     const dt = Math.max(8, Math.min(60, tFrame - ps.t));
     const instVx = (cx - ps.x) / dt;
     const instVy = (cy - ps.y) / dt;
@@ -167,41 +169,46 @@ function isAnyButtonZoomed(btns) {
 }
 
 function onMagnifierTick(dockActor) {
-    if (!isActorAlive(dockActor) || dockActor._isDragging) return false;
+    const state = dockState(dockActor);
+    if (!isActorAlive(dockActor) || state.isDragging) return false;
 
-    const fromMotion = dockActor._magMotionPending;
-    dockActor._magMotionPending = false;
-    if (!fromMotion && (!dockActor._magNeedsFrames || dockActor._isResetting)) return false;
-    dockActor._magNeedsFrames = false;
+    const fromMotion = state.motionPending;
+    state.motionPending = false;
+    if (!fromMotion && (!state.needsFrames || state.isResetting)) return false;
+    state.needsFrames = false;
 
-    let px = dockActor._magMotionX;
-    let py = dockActor._magMotionY;
+    let px = state.motionX;
+    let py = state.motionY;
     if (!fromMotion) [px, py] = global.get_pointer();
 
-    applyRealtimeFrame(dockActor, px, py, dockActor._magTickVertical, dockActor._magTickSettings, Date.now());
-    return dockActor._magNeedsFrames || dockActor._magMotionPending;
+    applyRealtimeFrame(dockActor, px, py, state.tickVertical, state.tickSettings, Date.now());
+    return state.needsFrames || state.motionPending;
 }
 
 function ensureMagnifierTicker(dockActor, isVertical, settings) {
-    dockActor._magTickVertical = isVertical;
-    dockActor._magTickSettings = settings;
-    if (!dockActor._magTicker) dockActor._magTicker = new FrameTicker(dockActor, () => onMagnifierTick(dockActor));
-    dockActor._magTicker.start();
+    const state = dockState(dockActor);
+    state.tickVertical = isVertical;
+    state.tickSettings = settings;
+    if (!state.ticker) state.ticker = new FrameTicker(dockActor, () => onMagnifierTick(dockActor));
+    state.ticker.start();
 }
 
 export function queueMagnifierMotion(dockActor, x, y, isVertical, settings) {
-    dockActor._magMotionX = x;
-    dockActor._magMotionY = y;
-    dockActor._magMotionPending = true;
+    const state = dockState(dockActor);
+    state.motionX = x;
+    state.motionY = y;
+    state.motionPending = true;
     ensureMagnifierTicker(dockActor, isVertical, settings);
 }
 
 export function cancelMagnifierMotion(dockActor) {
-    dockActor._magMotionPending = false;
+    const state = dockState(dockActor);
+    state.motionPending = false;
 }
 
 export function hasPendingMagnifierMotion(dockActor) {
-    return Boolean(dockActor._magMotionPending);
+    const state = dockState(dockActor);
+    return Boolean(state.motionPending);
 }
 
 export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now = null) {
@@ -218,24 +225,25 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 }
 
 function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
-    if (!isActorAlive(dockActor) || !dockActor.visible || dockActor._suppressZoom) {
+    const state = dockState(dockActor);
+    if (!isActorAlive(dockActor) || !dockActor.visible || state.suppressZoom) {
         hideTooltip(dockActor);
         return;
     }
 
-    if (dockActor._flipAnimating) return;
+    if (state.flipAnimating) return;
 
-    if (dockActor._structureChanged) {
-        dockActor._fixedSlots = null;
-        dockActor._magBuffers = null;
-        dockActor._structureChanged = false;
+    if (state.structureChanged) {
+        state.fixedSlots = null;
+        state.buffers = null;
+        state.structureChanged = false;
     }
 
     if (isPointerOnMusicPill(dockActor, cx, cy)) {
         hideTooltip(dockActor);
-        if (!dockActor._isResetting) {
+        if (!state.isResetting) {
             resetMagnification(dockActor, 160, false);
-            dockActor._isResetting = true;
+            state.isResetting = true;
         }
         return;
     }
@@ -251,7 +259,7 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     if (isStartMenu || isMenu) {
         hideTooltip(dockActor);
-        if (isStartMenu && !dockActor._isExternalDragging) return;
+        if (isStartMenu && !state.isExternalDragging) return;
     }
 
     const zoom = zoomFromSettings(Settings, isStartMenu);
@@ -262,20 +270,20 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
     const scaleFactor = isVertical ? dockActor.scale_y : dockActor.scale_x;
     const localCursor = (isVertical ? cy - dy : cx - dx) / scaleFactor;
 
-    const dockThickness = isVertical ? (dockActor._cachedW || dockActor.width || 64) : (dockActor._cachedH || dockActor.height || 64);
+    const dockThickness = isVertical ? (state.cachedW || dockActor.width || 64) : (state.cachedH || dockActor.height || 64);
     const crossCursor = isVertical ? cx - dx : cy - dy;
 
     if (crossCursor < -10 || crossCursor > dockThickness + 10) {
         if (isInsideTooltip(dockActor, cx, cy, 0) || isPointerInDockTooltipBridge(dockActor, cx, cy, settings)) return;
-        if (!dockActor._isDragging && !isContextMenuOpen() && !dockActor._isResetting) {
+        if (!state.isDragging && !isContextMenuOpen() && !state.isResetting) {
             resetMagnification(dockActor, 180, false);
-            dockActor._isResetting = true;
+            state.isResetting = true;
         }
         return;
     }
 
-    if (dockActor._isResetting) {
-        dockActor._isResetting = false;
+    if (state.isResetting) {
+        state.isResetting = false;
     }
 
     const tFrame = now || Date.now();
@@ -286,8 +294,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     let clusterEnvelope = clusterEnvelopeAt(localCursor, slotModel.orderedSlots[0], slotModel.orderedSlots[n - 1], zoom.iconSize);
 
-    if (!dockActor._magBuffers || dockActor._magBuffers.count !== n) dockActor._magBuffers = createSceneBuffers(n);
-    const buffers = dockActor._magBuffers;
+    if (!state.buffers || state.buffers.count !== n) state.buffers = createSceneBuffers(n);
+    const buffers = state.buffers;
     readButtons(buffers, btns, traits, isVertical);
 
     const pointerOnClock = isPointerOnClock(btns, traits, cx, cy, isVertical);
@@ -296,8 +304,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         hideTooltip(dockActor);
 
         if (!isAnyButtonZoomed(btns)) {
-            if (!dockActor._isMagnifierResetDone) {
-                dockActor._isMagnifierResetDone = true;
+            if (!state.isResetDone) {
+                state.isResetDone = true;
                 resetMagnification(dockActor, 0, false);
             }
             return;
@@ -306,8 +314,8 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         clusterEnvelope = 0.0;
     }
 
-    if (dockActor._isMagnifierResetDone && clusterEnvelope > 0.001) {
-        dockActor._isMagnifierResetDone = false;
+    if (state.isResetDone && clusterEnvelope > 0.001) {
+        state.isResetDone = false;
         for (let i = 0; i < btns.length; i++) {
             const b = btns[i];
             if (isActorAlive(b)) b.remove_all_transitions();
@@ -323,15 +331,15 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
         isVertical,
         dockPosition: Settings.dockPosition || 'BOTTOM',
         cursor: localCursor,
-        previousShift: dockActor._clusterShift || 0,
+        previousShift: state.clusterShift || 0,
         envelope: clusterEnvelope,
         pointerOnClock,
-        axisVelocity: isVertical ? dockActor._pointerState.smoothVy : dockActor._pointerState.smoothVx,
+        axisVelocity: isVertical ? state.pointerState.smoothVy : state.pointerState.smoothVx,
         dt,
         now: tFrame,
-        isDragging: Boolean(dockActor._isDragging),
-        gapSpread: dockActor._gapSpread,
-        gapSpreadTarget: dockActor._gapSpreadTarget,
+        isDragging: Boolean(state.isDragging),
+        gapSpread: state.gapSpread,
+        gapSpreadTarget: state.gapSpreadTarget,
         zoom,
         slots: slotModel,
         origin,
@@ -345,14 +353,14 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
     const scene = computeScene(frame, buffers);
     if (!scene) return;
 
-    dockActor._gapSpread = scene.gapSpread;
-    dockActor._clusterShift = scene.clusterShift;
-    dockActor._isZoomActive = scene.isZoomActive;
+    state.gapSpread = scene.gapSpread;
+    state.clusterShift = scene.clusterShift;
+    state.isZoomActive = scene.isZoomActive;
 
     const needsMoreFrames = writeScene(dockActor, btns, frame, buffers, scene);
 
-    dockActor._magNeedsFrames = needsMoreFrames && !dockActor._isResetting && !dockActor._isDragging;
-    if (dockActor._magNeedsFrames) ensureMagnifierTicker(dockActor, isVertical, settings);
+    state.needsFrames = needsMoreFrames && !state.isResetting && !state.isDragging;
+    if (state.needsFrames) ensureMagnifierTicker(dockActor, isVertical, settings);
 
     if (isStartMenu || isMenu || !Settings.showAppsPreview) {
         hideTooltip(dockActor);

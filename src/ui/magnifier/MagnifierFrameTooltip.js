@@ -31,6 +31,7 @@ import { Settings } from '../../core/SettingsManager.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
 import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const TOOLTIP_DELAY_MS = 600;
@@ -52,6 +53,7 @@ function updateArrowCenter(bg, value) {
  * settles on an icon, and one more frame then places it.
  */
 export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings, refreshFrame) {
+    const state = dockState(dockActor);
     let closestIndex = -1;
     let minDiff = Infinity;
     let tbx = 0;
@@ -105,23 +107,23 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
         else if (btn.get_child && btn.get_child() && btn.get_child().has_style_class_name && btn.get_child().has_style_class_name('dock-grid-icon')) appName = _('Applications');
 
         if (appName) {
-            if (dockActor._tooltipHoveredIndex !== closestIndex) {
+            if (state.tooltipHoveredIndex !== closestIndex) {
                 clearTooltipDelay(dockActor);
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
+                if (state.tooltip) {
+                    state.tooltip.remove_all_transitions();
+                    state.tooltip.opacity = 0;
+                    state.tooltip.hide();
                 }
-                dockActor._tooltipHoveredIndex = closestIndex;
-                dockActor._magTooltipAppId = null;
+                state.tooltipHoveredIndex = closestIndex;
+                state.tooltipAppId = null;
 
-                if (dockActor._tooltipDelayId && dockActor._magTimers) {
-                    dockActor._magTimers.remove(dockActor._tooltipDelayId);
+                if (state.tooltipDelayId && state.timers) {
+                    state.timers.remove(state.tooltipDelayId);
                 }
 
                 const showTooltip = () => {
-                    dockActor._tooltipDelayId = null;
-                    dockActor._tooltipReady = true;
+                    state.tooltipDelayId = null;
+                    state.tooltipReady = true;
                     const ptrCoords = global.get_pointer();
                     const pcx = ptrCoords[0];
                     const pcy = ptrCoords[1];
@@ -129,21 +131,21 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
                     return GLib.SOURCE_REMOVE;
                 };
 
-                if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
-                dockActor._tooltipDelayId = dockActor._magTimers.addTimeout(GLib.PRIORITY_DEFAULT, TOOLTIP_DELAY_MS, showTooltip);
+                if (!state.timers) state.timers = new TimeoutTracker();
+                state.tooltipDelayId = state.timers.addTimeout(GLib.PRIORITY_DEFAULT, TOOLTIP_DELAY_MS, showTooltip);
             }
 
-            if (!dockActor._magTooltip) {
+            if (!state.tooltip) {
                 const tooltipActors = createTooltipActor(dockActor, settings);
-                dockActor._magTooltip = tooltipActors.tooltip;
-                dockActor._magTooltipBg = tooltipActors.tooltipBg;
-                dockActor._magTooltipBox = tooltipActors.tooltipBox;
+                state.tooltip = tooltipActors.tooltip;
+                state.tooltipBg = tooltipActors.tooltipBg;
+                state.tooltipBox = tooltipActors.tooltipBox;
 
-                Main.layoutManager.uiGroup.add_child(dockActor._magTooltip);
+                Main.layoutManager.uiGroup.add_child(state.tooltip);
             }
 
-            if (!dockActor._magPeekManager && dockActor._dockUI) {
-                dockActor._magPeekManager = new PeekManager(dockActor._dockUI, Main.layoutManager.uiGroup);
+            if (!state.peekManager && dockActor._dockUI) {
+                state.peekManager = new PeekManager(dockActor._dockUI, Main.layoutManager.uiGroup);
             }
 
             const delegate = btn._delegate || {};
@@ -156,28 +158,28 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
                 appId = appName;
             }
 
-            if (dockActor._tooltipReady && dockActor._magTooltipAppId !== appId) {
-                dockActor._magTooltipAppId = appId;
+            if (state.tooltipReady && state.tooltipAppId !== appId) {
+                state.tooltipAppId = appId;
                 populateTooltipContent(dockActor, btn, appName, settings);
             }
 
-            if (!isActorAlive(btn) || !isActorAlive(dockActor._magTooltip) || !isActorAlive(dockActor._magTooltipBox)) {
+            if (!isActorAlive(btn) || !isActorAlive(state.tooltip) || !isActorAlive(state.tooltipBox)) {
                 return;
             }
 
-            if (dockActor._tooltipReady && (!dockActor._magTooltip.visible || dockActor._magTooltip.opacity === 0)) {
-                dockActor._magTooltipBox.queue_relayout();
-                const twPref = dockActor._magTooltipBox.get_preferred_width(-1);
-                const thPref = dockActor._magTooltipBox.get_preferred_height(-1);
+            if (state.tooltipReady && (!state.tooltip.visible || state.tooltip.opacity === 0)) {
+                state.tooltipBox.queue_relayout();
+                const twPref = state.tooltipBox.get_preferred_width(-1);
+                const thPref = state.tooltipBox.get_preferred_height(-1);
                 let tw = twPref[1] || 0;
                 let th = thPref[1] || 0;
 
                 if (tw < 48 || th < 28) {
-                    tw = dockActor._lastTooltipW || Math.max(120, Settings.iconSize * 2);
-                    th = dockActor._lastTooltipH || 56;
+                    tw = state.lastTooltipW || Math.max(120, Settings.iconSize * 2);
+                    th = state.lastTooltipH || 56;
                 }
-                dockActor._lastTooltipW = tw;
-                dockActor._lastTooltipH = th;
+                state.lastTooltipW = tw;
+                state.lastTooltipH = th;
 
                 const btnPos = btn.get_transformed_position();
                 const bx = btnPos[0];
@@ -196,19 +198,19 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
                 if (currentDockPos === 'BOTTOM') {
                     tx = iconCenterX - tw / 2;
                     ty = by - th - gap;
-                    dockActor._magTooltip.set_pivot_point(0.5, 1.0);
+                    state.tooltip.set_pivot_point(0.5, 1.0);
                 } else if (currentDockPos === 'TOP') {
                     tx = iconCenterX - tw / 2;
                     ty = by + bh + gap;
-                    dockActor._magTooltip.set_pivot_point(0.5, 0.0);
+                    state.tooltip.set_pivot_point(0.5, 0.0);
                 } else if (currentDockPos === 'LEFT') {
                     tx = bx + bw + gap;
                     ty = iconCenterY - th / 2;
-                    dockActor._magTooltip.set_pivot_point(0.0, 0.5);
+                    state.tooltip.set_pivot_point(0.0, 0.5);
                 } else if (currentDockPos === 'RIGHT') {
                     tx = bx - tw - gap;
                     ty = iconCenterY - th / 2;
-                    dockActor._magTooltip.set_pivot_point(1.0, 0.5);
+                    state.tooltip.set_pivot_point(1.0, 0.5);
                 }
 
                 if (tx < 10) tx = 10;
@@ -216,45 +218,45 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
                 if (ty < 10) ty = 10;
                 if (ty + th > global.stage.height - 10) ty = global.stage.height - th - 10;
 
-                if (isActorAlive(dockActor._magTooltipBg)) {
+                if (isActorAlive(state.tooltipBg)) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING));
+                        state.tooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING));
                     } else {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING));
+                        state.tooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING));
                     }
-                    dockActor._magTooltipBg.queue_repaint();
+                    state.tooltipBg.queue_repaint();
                 }
 
-                dockActor._magTooltip.set_size(tw, th);
-                dockActor._magTooltip.set_position(tx, ty);
-                dockActor._magTooltip.show();
+                state.tooltip.set_size(tw, th);
+                state.tooltip.set_position(tx, ty);
+                state.tooltip.show();
 
-                const parent = dockActor._magTooltip.get_parent();
+                const parent = state.tooltip.get_parent();
                 if (parent && dockActor._dockUI && dockActor._dockUI.actor) {
                     const sibling = dockActor._dockUI.actor;
                     if (sibling && sibling.get_parent && sibling.get_parent() === parent) {
-                        parent.set_child_below_sibling(dockActor._magTooltip, sibling);
+                        parent.set_child_below_sibling(state.tooltip, sibling);
                     }
                 }
 
-                dockActor._magTooltip.remove_all_transitions();
-                dockActor._magTooltip.ease({
+                state.tooltip.remove_all_transitions();
+                state.tooltip.ease({
                     opacity: 255,
                     duration: 220,
                     mode: Clutter.AnimationMode.EASE_OUT_QUAD
                 });
                 resumeTooltipTracking(dockActor);
-            } else if (dockActor._tooltipReady && dockActor._magTooltip.visible && isActorAlive(dockActor._magTooltipBg)) {
+            } else if (state.tooltipReady && state.tooltip.visible && isActorAlive(state.tooltipBg)) {
                 const btnPos = btn.get_transformed_position();
                 const bx = btnPos[0];
                 const by = btnPos[1];
                 const btnSize = btn.get_transformed_size();
                 const bw = btnSize[0];
                 const bh = btnSize[1];
-                const tipPos = dockActor._magTooltip.get_transformed_position();
+                const tipPos = state.tooltip.get_transformed_position();
                 const tx = tipPos[0];
                 const ty = tipPos[1];
-                const tipSize = dockActor._magTooltip.get_transformed_size();
+                const tipSize = state.tooltip.get_transformed_size();
                 const tw = tipSize[0];
                 const th = tipSize[1];
                 const currentDockPos = Settings.dockPosition || 'BOTTOM';
@@ -262,10 +264,10 @@ export function updateFrameTooltip(dockActor, btns, cx, cy, isVertical, settings
                 if (tw > 0 && th > 0) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
                         const iconCenterX = bx + bw / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)));
+                        updateArrowCenter(state.tooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)));
                     } else {
                         const iconCenterY = by + bh / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
+                        updateArrowCenter(state.tooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
                     }
                 }
                 resumeTooltipTracking(dockActor);

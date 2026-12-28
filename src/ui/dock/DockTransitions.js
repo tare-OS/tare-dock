@@ -26,6 +26,7 @@ import { isActorAlive, markActorDisposed } from '../../core/Utils.js';
 import { setEdgePivot } from './DockButtonBase.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { queueMagnifierMotion } from '../magnifier/MagnifierFrameEngine.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const MOVE_MS = 300;
@@ -80,7 +81,7 @@ function dockLocalRect(actor, dockActor) {
 
 function visualSlot(actor, dockActor) {
     const slot = dockLocalRect(actor, dockActor);
-    if (slot && !dockActor._isZoomActive) {
+    if (slot && !dockState(dockActor).isZoomActive) {
         slot.x += actor.translation_x;
         slot.y += actor.translation_y;
     }
@@ -98,7 +99,7 @@ function baseBackgroundRect(bg) {
 
 function visualBackgroundRect(dockUI) {
     const bg = dockUI.bgActor;
-    if (dockUI.actor._isZoomActive) return baseBackgroundRect(bg);
+    if (dockState(dockUI.actor).isZoomActive) return baseBackgroundRect(bg);
     return { x: bg.x, y: bg.y, w: bg.width, h: bg.height };
 }
 
@@ -211,7 +212,7 @@ export function playDockTransition(dockUI, transition) {
         if (transition.rects.has(key)) {
             const oldSlot = transition.slots.get(key);
             if (canSlide && oldSlot && playSlide(entry.actor, dockUI.actor, oldSlot, shiftX, shiftY)) isAnimating = true;
-            if (canSlide && !dockUI.actor._isZoomActive) resumePose(entry.actor, transition.actors.get(key).pose, dockUI.dockPosition);
+            if (canSlide && !dockState(dockUI.actor).isZoomActive) resumePose(entry.actor, transition.actors.get(key).pose, dockUI.dockPosition);
             if (entry.isRunning && !transition.actors.get(key).isRunning) playIndicatorPop(entry.actor, dockUI);
         } else if (!transition.keys.has(key) && ENTER_TYPES.includes(entry.type)) {
             playEnter(entry.actor, dockUI.dockPosition);
@@ -219,7 +220,7 @@ export function playDockTransition(dockUI, transition) {
         }
     }
 
-    const canResizeBackground = canSlide && !dockUI.actor._isZoomActive;
+    const canResizeBackground = canSlide && !dockState(dockUI.actor).isZoomActive;
     if (canResizeBackground && playBackgroundResize(dockUI, transition.bgRect, shiftX, shiftY)) isAnimating = true;
     if (playPendingAttention(dockUI)) isAnimating = true;
 
@@ -292,7 +293,7 @@ function playIndicatorPop(actor, dockUI) {
     const indicator = actor._indicatorActor;
     if (!indicator) return;
 
-    const isZoomed = dockUI.actor._isZoomActive;
+    const isZoomed = dockState(dockUI.actor).isZoomActive;
     const targetX = isZoomed ? 1.0 / Math.max(0.01, actor.scale_x) : 1.0;
     const targetY = isZoomed ? 1.0 / Math.max(0.01, actor.scale_y) : 1.0;
 
@@ -373,12 +374,12 @@ function holdMagnifier(dockUI, isAnimating) {
         dockUI._transitionHoldId = null;
     }
 
-    dockUI.actor._flipAnimating = isAnimating;
+    dockState(dockUI.actor).flipAnimating = isAnimating;
     if (!isAnimating) return;
 
     dockUI._transitionHoldId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, Math.max(ENTER_MS, ATTENTION_MS), () => {
         dockUI._transitionHoldId = null;
-        dockUI.actor._flipAnimating = false;
+        dockState(dockUI.actor).flipAnimating = false;
         resumeMagnifier(dockUI);
         return GLib.SOURCE_REMOVE;
     });

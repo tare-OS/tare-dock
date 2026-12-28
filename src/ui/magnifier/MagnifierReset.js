@@ -27,35 +27,37 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { setCrispIconHiRes } from '../dock/DockButtonBase.js';
 import { clearTooltipDelay, hideTooltip } from './MagnifierTooltip.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 export function resetMagnification(dockActor, duration = 200, lockEngine = false) {
+    const state = dockState(dockActor);
     if (!isActorAlive(dockActor)) return;
     if (Perf.enabled) Perf.count('zoom.resets');
 
-    dockActor._isZoomActive = false;
-    dockActor._magNeedsFrames = false;
-    dockActor._magMotionPending = false;
+    state.isZoomActive = false;
+    state.needsFrames = false;
+    state.motionPending = false;
 
     hideTooltip(dockActor);
     clearTooltipDelay(dockActor);
 
     if (lockEngine) {
-        dockActor._suppressZoom = true;
-        if (dockActor._suppressTimerId && dockActor._magTimers) {
-            dockActor._magTimers.remove(dockActor._suppressTimerId);
+        state.suppressZoom = true;
+        if (state.suppressTimerId && state.timers) {
+            state.timers.remove(state.suppressTimerId);
         }
-        if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
-        dockActor._suppressTimerId = dockActor._magTimers.addTimeout(GLib.PRIORITY_DEFAULT, duration + 80, () => {
-            dockActor._suppressTimerId = null;
-            dockActor._suppressZoom = false;
+        if (!state.timers) state.timers = new TimeoutTracker();
+        state.suppressTimerId = state.timers.addTimeout(GLib.PRIORITY_DEFAULT, duration + 80, () => {
+            state.suppressTimerId = null;
+            state.suppressZoom = false;
             return GLib.SOURCE_REMOVE;
         });
     }
 
-    dockActor._magBuffers = null;
-    dockActor._pointerState = null;
-    dockActor._prevPointerPos = null;
+    state.buffers = null;
+    state.pointerState = null;
+    state.prevPointerPos = null;
 
     const btns = (dockActor._dockUI && dockActor._dockUI._actorRegistry && dockActor._dockUI._actorRegistry.size > 0)
         ? Array.from(dockActor._dockUI._actorRegistry.values()).map(e => e.actor).filter(Boolean)
@@ -177,44 +179,45 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
         dockActor.bgActor.translation_y = 0;
     }
 
-    dockActor._structureChanged = false;
+    state.structureChanged = false;
 }
 
 export function teardownMagnification(dockActor) {
+    const state = dockState(dockActor);
     if (isActorAlive(dockActor)) {
-        dockActor._suppressZoom = false;
+        state.suppressZoom = false;
         resetMagnification(dockActor, 0, false);
 
-        if (dockActor._magTimers) {
-            if (dockActor._leaveCheckId) dockActor._magTimers.remove(dockActor._leaveCheckId);
-            if (dockActor._postClickTimerId) dockActor._magTimers.remove(dockActor._postClickTimerId);
-            if (dockActor._suppressTimerId) dockActor._magTimers.remove(dockActor._suppressTimerId);
-            if (dockActor._tooltipWatchId) dockActor._magTimers.remove(dockActor._tooltipWatchId);
-            if (dockActor._tooltipDelayId) dockActor._magTimers.remove(dockActor._tooltipDelayId);
-            if (dockActor._tooltipLeaveIdleId) dockActor._magTimers.remove(dockActor._tooltipLeaveIdleId);
+        if (state.timers) {
+            if (state.leaveCheckId) state.timers.remove(state.leaveCheckId);
+            if (state.postClickTimerId) state.timers.remove(state.postClickTimerId);
+            if (state.suppressTimerId) state.timers.remove(state.suppressTimerId);
+            if (state.tooltipWatchId) state.timers.remove(state.tooltipWatchId);
+            if (state.tooltipDelayId) state.timers.remove(state.tooltipDelayId);
+            if (state.tooltipLeaveIdleId) state.timers.remove(state.tooltipLeaveIdleId);
 
-            dockActor._magTimers.destroy();
-            dockActor._magTimers = null;
+            state.timers.destroy();
+            state.timers = null;
         }
 
-        dockActor._leaveCheckId = 0;
-        dockActor._postClickTimerId = 0;
-        dockActor._suppressTimerId = 0;
-        dockActor._tooltipWatchId = 0;
-        dockActor._tooltipDelayId = 0;
-        dockActor._tooltipLeaveIdleId = 0;
+        state.leaveCheckId = 0;
+        state.postClickTimerId = 0;
+        state.suppressTimerId = 0;
+        state.tooltipWatchId = 0;
+        state.tooltipDelayId = 0;
+        state.tooltipLeaveIdleId = 0;
 
-        if (dockActor._magTicker) {
-            dockActor._magTicker.destroy();
-            dockActor._magTicker = null;
+        if (state.ticker) {
+            state.ticker.destroy();
+            state.ticker = null;
         }
-        if (dockActor._tooltipTicker) {
-            dockActor._tooltipTicker.destroy();
-            dockActor._tooltipTicker = null;
+        if (state.tooltipTicker) {
+            state.tooltipTicker.destroy();
+            state.tooltipTicker = null;
         }
-        if (dockActor._dragTicker) {
-            dockActor._dragTicker.destroy();
-            dockActor._dragTicker = null;
+        if (state.dragTicker) {
+            state.dragTicker.destroy();
+            state.dragTicker = null;
         }
 
         global.stage.disconnectObject(dockActor);
@@ -230,20 +233,20 @@ export function teardownMagnification(dockActor) {
         }
 
         // The blur belongs to this tooltip; a new tooltip must not find it.
-        if (dockActor._magTooltipBlur) {
+        if (state.tooltipBlur) {
             if (Perf.enabled) Perf.gauge('tooltip.blurs', -1);
-            dockActor._magTooltipBlur.destroy();
-            dockActor._magTooltipBlur = null;
+            state.tooltipBlur.destroy();
+            state.tooltipBlur = null;
         }
 
-        if (isActorAlive(dockActor._magTooltip)) dockActor._magTooltip.destroy();
-        dockActor._magTooltip = null;
-        dockActor._magTooltipBg = null;
-        dockActor._magTooltipBox = null;
+        if (isActorAlive(state.tooltip)) state.tooltip.destroy();
+        state.tooltip = null;
+        state.tooltipBg = null;
+        state.tooltipBox = null;
 
-        if (dockActor._magPeekManager) {
-            dockActor._magPeekManager.destroy();
-            dockActor._magPeekManager = null;
+        if (state.peekManager) {
+            state.peekManager.destroy();
+            state.peekManager = null;
         }
     }
 }

@@ -40,6 +40,7 @@ import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { deleteCustomFolderIcon } from '../folder-menu/FolderIconFiles.js';
 import { createIconMenuItem, createMenuItem, addSeparator } from './ContextMenuItems.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const DEFAULT_PANEL_WIDTH = 280;
@@ -417,7 +418,7 @@ export default class AppContextMenu {
             this.panel.add_child(createMenuItem(windows.length > 1 ? _('Close All Windows') : (this.app.is_module ? _('Close Folder') : _('Quit')), () => {
                 this._addAppToIgnoreList(this.app);
                 if (this.app.request_quit) this.app.request_quit();
-                if (this.dockUI.actor) this.dockUI.actor._lastIconClickTime = 0;
+                if (this.dockUI.actor) dockState(this.dockUI.actor).lastIconClickTime = 0;
                 this.dockUI.queueRender('incremental');
                 this.hide();
             }, true, this));

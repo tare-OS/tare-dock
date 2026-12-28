@@ -46,6 +46,7 @@ import { getIndicatorProps, filterActiveWindows } from '../dock/DockRenderer.js'
 import { buildDesktopButtonModule, toggleDesktop } from './DesktopButtonModule.js';
 import { createIndicatorBox, attachHoverBackground, attachCrispIcon } from '../dock/DockButtonBase.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const EMOJI_TEXTURE_SIZE = 128;
@@ -348,12 +349,12 @@ export function buildModules(dockUI, iconSize) {
 
         btn._activateCallback = (buttonNum, state = 0) => {
             if (buttonNum === 1) {
-                dockUI.actor._lastIconClickTime = Date.now();
+                dockState(dockUI.actor).lastIconClickTime = Date.now();
                 animateIconClick(iconBin, Settings.clickEffect);
                 clickAction(btn);
 
                 if (dockUI.actor) {
-                    dockUI.actor._suppressZoom = false;
+                    dockState(dockUI.actor).suppressZoom = false;
                     setMagnifierPauseState(dockUI.actor, 'app-launch', false);
                 }
             } else if (buttonNum === 3) {

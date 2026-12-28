@@ -39,6 +39,7 @@ import { hexToRgba, isActorAlive, setBoxVertical, captureActorRect } from '../..
 import {
     createBaseButtonContainer, createIndicatorBox, attachHoverBackground, stripIndicatorSize, syncDynamicIndicator, attachCrispIcon,
 } from './DockButtonBase.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const DRAG_CANCEL_DELTA_PX = 15;
@@ -120,7 +121,7 @@ function setupCommonEvents(btn, dockUI) {
                 btn._wasDragged = false;
                 return Clutter.EVENT_STOP;
             }
-            if (button === 1) dockUI.actor._lastIconClickTime = Date.now();
+            if (button === 1) dockState(dockUI.actor).lastIconClickTime = Date.now();
             btn._activateCallback(button, state);
             return Clutter.EVENT_STOP;
         }

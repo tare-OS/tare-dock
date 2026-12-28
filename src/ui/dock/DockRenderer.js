@@ -43,6 +43,7 @@ import { isActorAlive, markActorDisposed, extractIconDominantColor } from '../..
 import { captureDockTransition, releaseRemovedItems, playDockTransition } from './DockTransitions.js';
 import { createSeparator, separatorPrefix, buildAppButton, buildFolderButton } from './DockItemBuilder.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const POST_CLICK_DELAY_MS = 860;
@@ -658,7 +659,7 @@ export function syncOverflowWithPanel(dockUI) {
 
 function _captureMagnifierVisuals(dockUI) {
     const visuals = new Map();
-    if (!Settings.hoverZoom || !dockUI.actor._isZoomActive) return visuals;
+    if (!Settings.hoverZoom || !dockState(dockUI.actor).isZoomActive) return visuals;
 
     const remember = actor => {
         const id = extractActorId(actor);
@@ -906,8 +907,8 @@ function _renderDockFull(dockUI, transition) {
     _cacheItemSpans(dockUI);
 
     if (dockUI.actor) {
-        dockUI.actor._structureChanged = true;
-        dockUI.actor._fixedSlots = null;
+        dockState(dockUI.actor).structureChanged = true;
+        dockState(dockUI.actor).fixedSlots = null;
     }
 }
 
@@ -956,7 +957,7 @@ function _syncMagnifierAndPivots(dockUI) {
 
             setupMagnification(dockUI.actor, dockUI.settings, () => dockUI.dockPosition);
             dockUI.actor._isMagSetup = true;
-            dockUI.actor._fixedSlots = null;
+            dockState(dockUI.actor).fixedSlots = null;
 
             _applyMagnifierFrameOrReset(dockUI, isVerticalDock, true);
             return GLib.SOURCE_REMOVE;
@@ -975,13 +976,13 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
     }
     dockUI._initialRenderDone = true;
 
-    if (dockUI.actor._isDragging || dockUI._dropSettling) {
+    if (dockState(dockUI.actor).isDragging || dockUI._dropSettling) {
         dockUI._pendingRender = true;
         return;
     }
 
-    if (mode !== 'full' && dockUI.actor._lastIconClickTime) {
-        const elapsed = Date.now() - dockUI.actor._lastIconClickTime;
+    if (mode !== 'full' && dockState(dockUI.actor).lastIconClickTime) {
+        const elapsed = Date.now() - dockState(dockUI.actor).lastIconClickTime;
         const model = elapsed < POST_CLICK_DELAY_MS ? _computeDesiredState(dockUI) : null;
         if (model && isDockLayoutUnchanged(dockUI, model)) {
             dockUI._pendingRender = false;
@@ -1016,11 +1017,11 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
     const t0 = Perf.enabled ? Perf.begin('dock.render') : 0;
     const transition = mode === 'full' ? null : captureDockTransition(dockUI);
     _renderDockFull(dockUI, transition);
-    if (transition) dockUI.actor._flipAnimating = true;
+    if (transition) dockState(dockUI.actor).flipAnimating = true;
 
-    dockUI.actor._fixedSlots = null;
-    dockUI.actor._tooltipHoveredIndex = -1;
-    dockUI.actor._magTooltipAppId = null;
+    dockState(dockUI.actor).fixedSlots = null;
+    dockState(dockUI.actor).tooltipHoveredIndex = -1;
+    dockState(dockUI.actor).tooltipAppId = null;
 
     applyDynamicStyles(dockUI);
     updateLayout(dockUI);

@@ -29,6 +29,7 @@ import { isPanelOrFullWidth } from '../core/LayoutMode.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { startDragLoop, stopDragLoop } from './magnifier/MagnifierDragLoop.js';
+import { dockState } from '../core/DockState.js';
 
 
 const SHRINK_DURATION_MS = 160;
@@ -243,9 +244,9 @@ class ExternalDrop {
     _begin(isVertical) {
         const actor = this._dockUI.actor;
         this._active = true;
-        actor._isExternalDragging = true;
-        actor._isDragging = true;
-        actor._fixedSlots = null;
+        dockState(actor).isExternalDragging = true;
+        dockState(actor).isDragging = true;
+        dockState(actor).fixedSlots = null;
         if (Settings.hoverZoom) startDragLoop(actor, isVertical, this._dockUI.settings);
     }
 
@@ -287,7 +288,7 @@ class ExternalDrop {
         const lastSlot = slots[slots.length - 1];
         const anchor = target < slots.length ? model.btnToOrder[slots[target]] : model.btnToOrder[lastSlot] + 1;
 
-        this._dockUI.actor._gapSpreadTarget = half;
+        dockState(this._dockUI.actor).gapSpreadTarget = half;
         buttons.forEach((btn, i) => {
             btn._gapTarget = model.btnToOrder[i] >= anchor ? half : -half;
         });
@@ -330,10 +331,10 @@ class ExternalDrop {
 
             const actor = this._dockUI ? this._dockUI.actor : null;
             if (isActorAlive(actor)) {
-                actor._isExternalDragging = false;
-                actor._isDragging = false;
-                actor._gapSpreadTarget = 0;
-                actor._gapSpread = 0;
+                dockState(actor).isExternalDragging = false;
+                dockState(actor).isDragging = false;
+                dockState(actor).gapSpreadTarget = 0;
+                dockState(actor).gapSpread = 0;
                 getDockButtons(actor).forEach(btn => {
                     btn._gapTarget = 0;
                     btn._gapOffset = 0;

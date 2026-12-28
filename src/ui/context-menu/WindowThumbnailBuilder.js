@@ -26,6 +26,7 @@ import { Settings } from '../../core/SettingsManager.js';
 import { createWindowControl } from './ContextMenuItems.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { animateMinimize, animateRestore, restoreInstantly } from '../effects/WindowEffects.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const THUMB_SPACING = 12;
@@ -239,7 +240,7 @@ export function createThumbnailScroll(menu, app, windows, customSize) {
             currentWindowsList = currentWindowsList.filter(w => w !== win);
             if (currentWindowsList.length === 0) {
                 menu._addAppToIgnoreList(app);
-                if (menu.dockUI.actor) menu.dockUI.actor._lastIconClickTime = 0;
+                if (menu.dockUI.actor) dockState(menu.dockUI.actor).lastIconClickTime = 0;
                 menu.dockUI.render();
                 menu.hide();
             }

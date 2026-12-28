@@ -29,6 +29,7 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { connectEscape, isActorAlive, setBoxVertical } from '../../core/Utils.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { dropDelegate, dropButton, dropAppId, applyThemeStyle } from './FolderMenuStyle.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const POSITION_GAP = 20;
@@ -351,7 +352,7 @@ export default class FolderMenu {
                 }
 
                 this.dockUI.actor.connectObject('button-release-event', (_actor, event) => {
-                    if (event.get_button() === Clutter.BUTTON_PRIMARY && !this.dockUI.actor._isDragging) {
+                    if (event.get_button() === Clutter.BUTTON_PRIMARY && !dockState(this.dockUI.actor).isDragging) {
                         this.hide();
                     }
                     return Clutter.EVENT_PROPAGATE;

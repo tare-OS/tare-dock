@@ -23,23 +23,26 @@ import { isActorAlive } from '../../core/Utils.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
 import { applyRealtimeFrame } from './MagnifierFrameEngine.js';
 import { getDockButtons, isPointerWithinDockBounds } from './MagnifierMath.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const RESET_DURATION_MS = 200;
 
 export function stopDragLoop(dockActor) {
-    if (dockActor && dockActor._dragTicker) {
-        dockActor._dragTicker.destroy();
-        dockActor._dragTicker = null;
+    const state = dockState(dockActor);
+    if (dockActor && state.dragTicker) {
+        state.dragTicker.destroy();
+        state.dragTicker = null;
     }
 }
 
 export function startDragLoop(dockActor, isVertical, settings) {
+    const state = dockState(dockActor);
     stopDragLoop(dockActor);
     let dragWasOutside = false;
 
     const loopTick = () => {
-        if (!isActorAlive(dockActor) || !dockActor._isDragging) return false;
+        if (!isActorAlive(dockActor) || !state.isDragging) return false;
 
         const [cx, cy] = global.get_pointer();
         const isInsideDock = isPointerWithinDockBounds(dockActor, cx, cy, isVertical, settings);
@@ -56,7 +59,7 @@ export function startDragLoop(dockActor, isVertical, settings) {
                         mode: Clutter.AnimationMode.EASE_OUT_QUAD,
                     });
                 });
-                if (dockActor.bgActor && !dockActor._isFullWidth) {
+                if (dockActor.bgActor && !state.isFullWidth) {
                     const baseX = dockActor.bgActor._baseX !== undefined ? dockActor.bgActor._baseX : dockActor.bgActor.x;
                     const baseY = dockActor.bgActor._baseY !== undefined ? dockActor.bgActor._baseY : dockActor.bgActor.y;
                     const baseW = dockActor.bgActor._baseW || dockActor.bgActor.width;
@@ -76,7 +79,7 @@ export function startDragLoop(dockActor, isVertical, settings) {
         }
 
         if (dragWasOutside) {
-            dockActor._fixedSlots = null;
+            state.fixedSlots = null;
             dragWasOutside = false;
         }
 
@@ -84,6 +87,6 @@ export function startDragLoop(dockActor, isVertical, settings) {
         return true;
     };
 
-    dockActor._dragTicker = new FrameTicker(dockActor, loopTick);
-    dockActor._dragTicker.start();
+    state.dragTicker = new FrameTicker(dockActor, loopTick);
+    state.dragTicker.start();
 }

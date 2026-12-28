@@ -20,6 +20,7 @@
 import { isActorAlive } from '../../core/ActorState.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isDynamicPanelLayout, isPanelOrFullWidth } from '../../core/LayoutMode.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const CORRIDOR_BOX_PAD = 15;
@@ -183,7 +184,8 @@ export function syncPanelSidesToBackground(dockActor) {
 }
 
 export function getFixedSlots(dockActor, isVertical, btns) {
-    const cached = dockActor ? dockActor._fixedSlots : null;
+    const state = dockState(dockActor);
+    const cached = dockActor ? state.fixedSlots : null;
     const boxX = dockActor.boxActor ? dockActor.boxActor.x : 0;
     const boxY = dockActor.boxActor ? dockActor.boxActor.y : 0;
 
@@ -233,7 +235,7 @@ export function getFixedSlots(dockActor, isVertical, btns) {
     };
 
     if (dockActor) {
-        dockActor._fixedSlots = model;
+        state.fixedSlots = model;
     }
     return model;
 }
@@ -323,19 +325,22 @@ export function isPointerWithinDockBounds(dockActor, px, py, isVertical, setting
 // the dock, the reach found last is remembered, so most of that motion costs a comparison and
 // asks the dock nothing.
 export function rememberAwayReach(dockActor, reach, nowMs) {
-    dockActor._awayReach = reach;
-    dockActor._awayReachAt = nowMs;
+    const state = dockState(dockActor);
+    state.awayReach = reach;
+    state.awayReachAt = nowMs;
 }
 
 export function forgetAwayReach(dockActor) {
-    dockActor._awayReach = null;
+    const state = dockState(dockActor);
+    state.awayReach = null;
 }
 
 export function isPointerKnownAway(dockActor, px, py, nowMs) {
-    const reach = dockActor._awayReach;
+    const state = dockState(dockActor);
+    const reach = state.awayReach;
     if (!reach) return false;
 
-    const age = nowMs - dockActor._awayReachAt;
+    const age = nowMs - state.awayReachAt;
     if (age < 0 || age > AWAY_REACH_TTL_MS) return false;
 
     return !isInsideReach(reach, px, py);

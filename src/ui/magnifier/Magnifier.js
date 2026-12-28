@@ -32,6 +32,7 @@ import {
 import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
 import { clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const TOOLTIP_EXIT_PAD = 4;
@@ -39,15 +40,16 @@ const TOOLTIP_WATCH_MS = 50;
 
 
 function _watchTooltipPointer(dockActor, settings) {
-    if (dockActor._tooltipWatchId) return;
-    if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
+    const state = dockState(dockActor);
+    if (state.tooltipWatchId) return;
+    if (!state.timers) state.timers = new TimeoutTracker();
 
-    dockActor._tooltipWatchId = dockActor._magTimers.addTimeout(GLib.PRIORITY_DEFAULT, TOOLTIP_WATCH_MS, () => {
+    state.tooltipWatchId = state.timers.addTimeout(GLib.PRIORITY_DEFAULT, TOOLTIP_WATCH_MS, () => {
         if (!isActorAlive(dockActor)) {
-            dockActor._tooltipWatchId = null;
+            state.tooltipWatchId = null;
             return GLib.SOURCE_REMOVE;
         }
-        if (dockActor._isDragging || isContextMenuOpen()) return GLib.SOURCE_CONTINUE;
+        if (state.isDragging || isContextMenuOpen()) return GLib.SOURCE_CONTINUE;
 
         const [px, py] = global.get_pointer();
         const isVertical = getBoxVertical(dockActor.boxActor);
@@ -55,15 +57,15 @@ function _watchTooltipPointer(dockActor, settings) {
         const isNear = onDock ||
             isInsideTooltip(dockActor, px, py, TOOLTIP_EXIT_PAD) ||
             isPointerInDockTooltipBridge(dockActor, px, py, settings);
-        const tooltipShown = Boolean(dockActor._magTooltip && dockActor._magTooltip.visible);
+        const tooltipShown = Boolean(state.tooltip && state.tooltip.visible);
         if (isNear && tooltipShown) return GLib.SOURCE_CONTINUE;
 
-        dockActor._tooltipWatchId = null;
+        state.tooltipWatchId = null;
         if (onDock) return GLib.SOURCE_REMOVE;
 
         hideTooltip(dockActor);
-        if (!dockActor._isResetting) {
-            dockActor._isResetting = true;
+        if (!state.isResetting) {
+            state.isResetting = true;
             resetMagnification(dockActor, 180);
         }
         return GLib.SOURCE_REMOVE;
@@ -72,12 +74,13 @@ function _watchTooltipPointer(dockActor, settings) {
 
 
 function _checkPointerLeave(dockActor, settings) {
-    if (dockActor._leaveCheckId && dockActor._magTimers) {
-        dockActor._magTimers.remove(dockActor._leaveCheckId);
-        dockActor._leaveCheckId = null;
+    const state = dockState(dockActor);
+    if (state.leaveCheckId && state.timers) {
+        state.timers.remove(state.leaveCheckId);
+        state.leaveCheckId = null;
     }
 
-    if (dockActor._isResetting) return;
+    if (state.isResetting) return;
 
     const isVertical = getBoxVertical(dockActor.boxActor);
     const coords = global.get_pointer();
@@ -88,7 +91,7 @@ function _checkPointerLeave(dockActor, settings) {
     const insideBridge = isPointerInDockTooltipBridge(dockActor, px, py, settings);
 
     if (!onDock && !insideTooltip && !insideBridge) {
-        dockActor._isResetting = true;
+        state.isResetting = true;
         resetMagnification(dockActor, 180);
         return;
     }
@@ -96,12 +99,12 @@ function _checkPointerLeave(dockActor, settings) {
     let attempts = 0;
     const checkLeave = () => {
         if (!isActorAlive(dockActor)) {
-            dockActor._leaveCheckId = null;
+            state.leaveCheckId = null;
             return GLib.SOURCE_REMOVE;
         }
 
-        if (isContextMenuOpen() || dockActor._isDragging || dockActor._launchingApp) {
-            dockActor._leaveCheckId = null;
+        if (isContextMenuOpen() || state.isDragging || state.launchingApp) {
+            state.leaveCheckId = null;
             return GLib.SOURCE_REMOVE;
         }
 
@@ -113,9 +116,9 @@ function _checkPointerLeave(dockActor, settings) {
         const stillInsideBridge = isPointerInDockTooltipBridge(dockActor, cx, cy, settings);
 
         if (!stillInside && !stillInsideTooltip && !stillInsideBridge) {
-            dockActor._leaveCheckId = null;
-            if (!dockActor._isResetting) {
-                dockActor._isResetting = true;
+            state.leaveCheckId = null;
+            if (!state.isResetting) {
+                state.isResetting = true;
                 resetMagnification(dockActor, 180);
             }
             return GLib.SOURCE_REMOVE;
@@ -123,21 +126,22 @@ function _checkPointerLeave(dockActor, settings) {
 
         attempts++;
         if (attempts > 12) {
-            dockActor._leaveCheckId = null;
+            state.leaveCheckId = null;
             return GLib.SOURCE_REMOVE;
         }
 
         return GLib.SOURCE_CONTINUE;
     };
 
-    if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
-    dockActor._leaveCheckId = dockActor._magTimers.addTimeout(GLib.PRIORITY_DEFAULT, 16, checkLeave);
+    if (!state.timers) state.timers = new TimeoutTracker();
+    state.leaveCheckId = state.timers.addTimeout(GLib.PRIORITY_DEFAULT, 16, checkLeave);
 }
 
 export function setupMagnification(dockActor, settings, dockPositionGetter) {
+    const state = dockState(dockActor);
     if (!isActorAlive(dockActor)) return;
     teardownMagnification(dockActor);
-    dockActor._tooltipWatchId = null;
+    state.tooltipWatchId = null;
     if (!isActorAlive(dockActor)) return;
 
     const dockPos = dockPositionGetter();
@@ -194,7 +198,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
         if (!isActorAlive(dockActor)) return Clutter.EVENT_PROPAGATE;
 
         if (evType === Clutter.EventType.MOTION) {
-            if (dockActor._isDragging) return Clutter.EVENT_PROPAGATE;
+            if (state.isDragging) return Clutter.EVENT_PROPAGATE;
             if ((event.get_state() & Clutter.ModifierType.BUTTON1_MASK) !== 0) return Clutter.EVENT_PROPAGATE;
 
             cancelMagnifierMotion(dockActor);
@@ -208,54 +212,54 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
 
             const insideTooltip = isInsideTooltip(dockActor, ex, ey, TOOLTIP_EXIT_PAD);
             const insideBridge = isPointerInDockTooltipBridge(dockActor, ex, ey, settings);
-            const isTooltipShown = Boolean(dockActor._magTooltip && dockActor._magTooltip.visible);
+            const isTooltipShown = Boolean(state.tooltip && state.tooltip.visible);
             if (isTooltipShown) _watchTooltipPointer(dockActor, settings);
 
             if (!onDock && !insideTooltip && !insideBridge) {
                 // A preview that is still on screen has a reach of its own, so nothing is remembered until it is gone.
                 if (!isTooltipShown) rememberAwayReach(dockActor, reach, Date.now());
-                if (dockActor._isPointerAway) return Clutter.EVENT_PROPAGATE;
-                dockActor._isPointerAway = true;
-                dockActor._tooltipBridgeActive = false;
+                if (state.isPointerAway) return Clutter.EVENT_PROPAGATE;
+                state.isPointerAway = true;
+                state.tooltipBridgeActive = false;
                 hideTooltip(dockActor);
                 _checkPointerLeave(dockActor, settings);
                 return Clutter.EVENT_PROPAGATE;
             }
-            dockActor._isPointerAway = false;
+            state.isPointerAway = false;
             forgetAwayReach(dockActor);
 
             if (insideTooltip || insideBridge) {
-                dockActor._tooltipBridgeActive = true;
+                state.tooltipBridgeActive = true;
                 return Clutter.EVENT_PROPAGATE;
             }
 
             const pos = Settings.dockPosition || 'BOTTOM';
-            if (pos === 'BOTTOM' && onDock && dockActor._tooltipBridgeActive && dockActor._magTooltip && dockActor._magTooltip.visible) {
+            if (pos === 'BOTTOM' && onDock && state.tooltipBridgeActive && state.tooltip && state.tooltip.visible) {
                 hideTooltip(dockActor);
                 return Clutter.EVENT_PROPAGATE;
             }
-            dockActor._tooltipBridgeActive = false;
+            state.tooltipBridgeActive = false;
 
             if (isContextMenuOpen() || isStartMenuOpen()) {
                 clearTooltipDelay(dockActor);
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
+                if (state.tooltip) {
+                    state.tooltip.remove_all_transitions();
+                    state.tooltip.opacity = 0;
+                    state.tooltip.hide();
                 }
                 return Clutter.EVENT_PROPAGATE;
             }
 
             if (!isPointerInIconCorridor(dockActor, ex, ey, isVertical)) {
                 hideTooltip(dockActor);
-                if (!dockActor._isMagnifierResetDone) {
-                    dockActor._isMagnifierResetDone = true;
+                if (!state.isResetDone) {
+                    state.isResetDone = true;
                     resetMagnification(dockActor, 180, false);
                 }
                 return Clutter.EVENT_PROPAGATE;
             }
 
-            dockActor._isMagnifierResetDone = false;
+            state.isResetDone = false;
             queueMagnifierMotion(dockActor, ex, ey, isVertical, settings);
             return Clutter.EVENT_PROPAGATE;
         }
@@ -264,18 +268,18 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             const pressCoords = event.get_coords();
             const px = pressCoords[0];
             const py = pressCoords[1];
-            dockActor._globalPressX = px;
-            dockActor._globalPressY = py;
-            dockActor._lastIconClickTime = Date.now();
-            dockActor._pressStartedOnDock = isPointerWithinDockBounds(dockActor, px, py, getBoxVertical(dockActor.boxActor), settings);
+            state.globalPressX = px;
+            state.globalPressY = py;
+            state.lastIconClickTime = Date.now();
+            state.pressStartedOnDock = isPointerWithinDockBounds(dockActor, px, py, getBoxVertical(dockActor.boxActor), settings);
 
             if (!isInsideTooltip(dockActor, px, py, 20)) {
                 clearTooltipDelay(dockActor);
-                dockActor._tooltipHoveredIndex = -1;
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
+                state.tooltipHoveredIndex = -1;
+                if (state.tooltip) {
+                    state.tooltip.remove_all_transitions();
+                    state.tooltip.opacity = 0;
+                    state.tooltip.hide();
                 }
             }
             return Clutter.EVENT_PROPAGATE;
@@ -283,11 +287,11 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
 
         if (evType !== Clutter.EventType.BUTTON_RELEASE) return Clutter.EVENT_PROPAGATE;
 
-        const pressStartedOnDock = dockActor._pressStartedOnDock;
-        dockActor._pressStartedOnDock = false;
+        const pressStartedOnDock = state.pressStartedOnDock;
+        state.pressStartedOnDock = false;
 
         if (!pressStartedOnDock) return Clutter.EVENT_PROPAGATE;
-        if (dockActor._isDragging || isStartMenuOpen() || isContextMenuOpen()) return Clutter.EVENT_PROPAGATE;
+        if (state.isDragging || isStartMenuOpen() || isContextMenuOpen()) return Clutter.EVENT_PROPAGATE;
         if (!Settings.hoverZoom) return Clutter.EVENT_PROPAGATE;
 
         const releaseCoords = event.get_coords();
@@ -323,19 +327,19 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             }
 
             if (Settings.lockIcons) {
-                const pressX = dockActor._globalPressX || ex;
-                const pressY = dockActor._globalPressY || ey;
+                const pressX = state.globalPressX || ex;
+                const pressY = state.globalPressY || ey;
                 const dx = Math.abs(ex - pressX);
                 const dy = Math.abs(ey - pressY);
                 if (dx > 15 || dy > 15) return true;
             }
 
-            dockActor._lastIconClickTime = Date.now();
+            state.lastIconClickTime = Date.now();
             clearTooltipDelay(dockActor);
-            if (dockActor._magTooltip) {
-                dockActor._magTooltip.remove_all_transitions();
-                dockActor._magTooltip.opacity = 0;
-                dockActor._magTooltip.hide();
+            if (state.tooltip) {
+                state.tooltip.remove_all_transitions();
+                state.tooltip.opacity = 0;
+                state.tooltip.hide();
             }
 
             targetBtn._activateCallback(buttonNum, event.get_state());
@@ -344,18 +348,18 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
                 resetMagnification(dockActor, 320, true);
             }
 
-            if (dockActor._postClickTimerId && dockActor._magTimers) {
-                dockActor._magTimers.remove(dockActor._postClickTimerId);
+            if (state.postClickTimerId && state.timers) {
+                state.timers.remove(state.postClickTimerId);
             }
 
             const postClick = () => {
-                dockActor._postClickTimerId = null;
+                state.postClickTimerId = null;
                 if (isStartMenuOpen()) resetMagnification(dockActor, 150, true);
                 return GLib.SOURCE_REMOVE;
             };
 
-            if (!dockActor._magTimers) dockActor._magTimers = new TimeoutTracker();
-            dockActor._postClickTimerId = dockActor._magTimers.addTimeout(GLib.PRIORITY_DEFAULT, 150, postClick);
+            if (!state.timers) state.timers = new TimeoutTracker();
+            state.postClickTimerId = state.timers.addTimeout(GLib.PRIORITY_DEFAULT, 150, postClick);
             return true;
         };
 

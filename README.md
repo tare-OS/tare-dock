@@ -298,7 +298,7 @@ Everything is done with `make` from the project folder:
 | --- | --- |
 | `make build` | Collect the files that ship in `build/` and compile the translations |
 | `make install` | Install your local copy into GNOME Shell |
-| `make lint` | Check that the build runner has every library the tests load, and that no file imports across a boundary |
+| `make lint` | Check that the build runner has every library the tests load, that no file imports across a boundary, and that the code asks the dock's state only for fields it has |
 | `make test` | Run the unit tests |
 | `make pack` | Run lint and the tests, then build the extension zip in `build/` |
 | `make uninstall` | Remove the local install |
@@ -330,6 +330,8 @@ To add a test, create a `tests/Something.test.js` file and import it in `tests/r
 The numbers of the hover zoom are kept in `tests/fixtures/magnifier-scenes.json`, one set for each case in `tests/lib/sceneCases.js`. A test fails when one of them changes. When the change is meant, write them anew with `gjs -m tests/update-scene-fixture.js`.
 
 `make lint` also checks which file imports which. The dock and the settings window are two programs: a file of one may not load the other's files or libraries, apart from the few files listed as shared. `src/core` may not import from `src/ui`, and the files listed as free of GNOME Shell may not reach a shell library through anything they import. The lists are in `tests/lint-imports.js`.
+
+What a dock remembers between frames (where the pointer is, what the hover zoom and the preview are doing, whether a drag is going on) is one object for each dock, in `src/core/DockState.js`, and not fields on the dock's actor. Get it with `dockState(actor)`. A new field must be added to the list in that file: the object refuses a write to any other name, and `make lint` reports a name that is only read.
 
 </details>
 <br>

@@ -52,6 +52,7 @@ import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
 import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const RENDER_DEBOUNCE_MS = 5;
@@ -260,8 +261,8 @@ export default class DockUI {
             this.activeTrayMenu ||
             (this.overflowMenu && this.overflowMenu.isOpen) ||
             (this.startMenu && this.startMenu.isOpen) ||
-            this.actor._isDragging ||
-            (this.actor._magTooltip && this.actor._magTooltip.visible) ||
+            dockState(this.actor).isDragging ||
+            (dockState(this.actor).tooltip && dockState(this.actor).tooltip.visible) ||
             (this.panelIntegrator && this.panelIntegrator.hasOpenPopupOrDrag())
         );
     }
@@ -353,7 +354,7 @@ export default class DockUI {
 
         global.window_manager.connectObject(
             'destroy', () => {
-                this.actor._lastIconClickTime = 0;
+                dockState(this.actor).lastIconClickTime = 0;
                 this._refreshNowAndSoon('_wmDestroyRenderId');
             },
             'map', (_wm, actor) => this._onWindowMapped(actor),
@@ -366,10 +367,10 @@ export default class DockUI {
     }
 
     _onWindowMapped(windowActor) {
-        this.actor._lastIconClickTime = 0;
-        this.actor._fixedSlots = null;
-        this.actor._tooltipHoveredIndex = -1;
-        this.actor._magTooltipAppId = null;
+        dockState(this.actor).lastIconClickTime = 0;
+        dockState(this.actor).fixedSlots = null;
+        dockState(this.actor).tooltipHoveredIndex = -1;
+        dockState(this.actor).tooltipAppId = null;
         this._refreshNowAndSoon('_wmMapRenderId');
 
         if (Settings.isolateMonitors) {
@@ -422,7 +423,7 @@ export default class DockUI {
 
         global.workspace_manager.connectObject('active-workspace-changed', () => {
             if (!Settings.isolateWorkspaces) return;
-            this.actor._lastIconClickTime = 0;
+            dockState(this.actor).lastIconClickTime = 0;
             this._refreshForWindows(false);
         }, this);
     }
@@ -567,7 +568,7 @@ export default class DockUI {
         if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor)) {
             const model = computeDockModel(this);
             if (isDockLayoutUnchanged(this, model)) {
-                this.actor._magTooltipAppId = null;
+                dockState(this.actor).tooltipAppId = null;
                 this.updateRunningStatesFast(model);
                 return;
             }
@@ -601,7 +602,7 @@ export default class DockUI {
     updateRunningStatesFast(model = null) {
         if (!isActorAlive(this.boxActor)) return;
         syncRunningStates(this, false, model);
-        if (!this.actor._isZoomActive) return;
+        if (!dockState(this.actor).isZoomActive) return;
 
         for (const { actor } of this._actorRegistry.values()) {
             if (!isActorAlive(actor)) continue;

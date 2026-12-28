@@ -83,23 +83,25 @@ function readButton(button) {
     return values;
 }
 
-function readTooltip(dock) {
-    const tooltip = dock._magTooltip;
+function readTooltip(dock, dockState) {
+    const state = dockState(dock);
+    const tooltip = state.tooltip;
     if (!tooltip || !tooltip.visible) return null;
-    return { rect: rectOf(tooltip), opacity: tooltip.opacity, arrow: dock._magTooltipBg?._arrowCenter ?? null };
+    return { rect: rectOf(tooltip), opacity: tooltip.opacity, arrow: state.tooltipBg?._arrowCenter ?? null };
 }
 
-function readScene(dockUI, getDockButtons) {
+function readScene(dockUI, getDockButtons, dockState) {
     const dock = dockUI.actor;
+    const state = dockState(dock);
     const background = dock.bgActor;
     return {
         dock: {
-            clusterShift: dock._clusterShift ?? 0,
-            gapSpread: dock._gapSpread ?? 0,
-            isZoomActive: Boolean(dock._isZoomActive),
-            needsFrames: Boolean(dock._magNeedsFrames),
-            isResetting: Boolean(dock._isResetting),
-            hoveredIndex: dock._tooltipHoveredIndex ?? -1,
+            clusterShift: state.clusterShift ?? 0,
+            gapSpread: state.gapSpread ?? 0,
+            isZoomActive: Boolean(state.isZoomActive),
+            needsFrames: Boolean(state.needsFrames),
+            isResetting: Boolean(state.isResetting),
+            hoveredIndex: state.tooltipHoveredIndex ?? -1,
         },
         background: background ? [background.x, background.y, background.width, background.height] : null,
         buttons: getDockButtons(dock).map(readButton),
@@ -176,6 +178,7 @@ export default class TareDockProbe extends Extension {
         const dockUI = await this._firstDock();
         const { applyRealtimeFrame } = await this._dockFile('src/ui/magnifier/MagnifierFrameEngine.js');
         const { getDockButtons } = await this._dockFile('src/ui/magnifier/MagnifierMath.js');
+        const { dockState } = await this._dockFile('src/core/DockState.js');
 
         const isVertical = isVerticalDock(dockUI);
         const frames = [];
@@ -184,7 +187,7 @@ export default class TareDockProbe extends Extension {
             const x = from[0] + (to[0] - from[0]) * progress;
             const y = from[1] + (to[1] - from[1]) * progress;
             applyRealtimeFrame(dockUI.actor, x, y, isVertical, dockUI.settings, SCRIPT_START_MS + index * stepMs);
-            frames.push({ x, y, ...readScene(dockUI, getDockButtons) });
+            frames.push({ x, y, ...readScene(dockUI, getDockButtons, dockState) });
         }
 
         // One more frame from the middle of the screen, which no dock reaches: the dock starts
@@ -192,7 +195,7 @@ export default class TareDockProbe extends Extension {
         const x = global.stage.width / 2;
         const y = global.stage.height / 2;
         applyRealtimeFrame(dockUI.actor, x, y, isVertical, dockUI.settings, SCRIPT_START_MS + (steps + hold) * stepMs);
-        frames.push({ x, y, ...readScene(dockUI, getDockButtons) });
+        frames.push({ x, y, ...readScene(dockUI, getDockButtons, dockState) });
 
         GLib.file_set_contents(out, JSON.stringify({ dockRect: rectOf(dockUI.actor), frames }));
         return { frames: frames.length };
@@ -202,6 +205,7 @@ export default class TareDockProbe extends Extension {
         const dockUI = await this._firstDock();
         const { applyRealtimeFrame } = await this._dockFile('src/ui/magnifier/MagnifierFrameEngine.js');
         const { getDockButtons } = await this._dockFile('src/ui/magnifier/MagnifierMath.js');
+        const { dockState } = await this._dockFile('src/core/DockState.js');
 
         // The dock stops animating a little short of where it is going, and how short depends on
         // the frames it happened to get. Scripted frames under the pointer take it all the way,
@@ -216,8 +220,8 @@ export default class TareDockProbe extends Extension {
             return GLib.SOURCE_REMOVE;
         }));
 
-        const scene = readScene(dockUI, getDockButtons);
-        scene.tooltip = readTooltip(dockUI.actor);
+        const scene = readScene(dockUI, getDockButtons, dockState);
+        scene.tooltip = readTooltip(dockUI.actor, dockState);
         scene.dockRect = rectOf(dockUI.actor);
         scene.ignore = changingRects();
 

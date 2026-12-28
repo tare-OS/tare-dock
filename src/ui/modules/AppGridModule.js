@@ -32,6 +32,7 @@ import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
 import { getHoverBgRadius, hoverBgStyle, setHoverBgExpanded, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const OVERVIEW_APPS_EASE_DURATION_MS = 250;
@@ -197,7 +198,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
 
             if (isStartMenuEnabled()) {
                 dockUI.toggleStartMenu();
-                if (dockUI.actor) dockUI.actor._suppressZoom = true;
+                if (dockUI.actor) dockState(dockUI.actor).suppressZoom = true;
                 return;
             }
 
@@ -220,7 +221,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
                 Main.overview.hide();
             }
 
-            if (dockUI.actor) dockUI.actor._suppressZoom = true;
+            if (dockUI.actor) dockState(dockUI.actor).suppressZoom = true;
         } else if (buttonNum === 3) {
             const isCtrl = (state & Clutter.ModifierType.CONTROL_MASK) !== 0;
             if (dockUI.activeContextMenu) {
@@ -253,8 +254,8 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
         const state = event.get_state();
 
         if (button === 1) {
-            if (dockUI.actor && dockUI.actor._lastIconClickTime !== undefined) {
-                dockUI.actor._lastIconClickTime = Date.now();
+            if (dockUI.actor && dockState(dockUI.actor).lastIconClickTime !== undefined) {
+                dockState(dockUI.actor).lastIconClickTime = Date.now();
             }
             gridModule._activateCallback(1, state);
             return Clutter.EVENT_STOP;

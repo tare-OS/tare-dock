@@ -21,6 +21,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { resetMagnification } from './MagnifierReset.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const OVERLAY_SIGNAL_OWNER = {};
@@ -85,19 +86,20 @@ export function resetMagnifierState() {
 
 export function setMagnifierPauseState(dockActor, reason, isPaused) {
     if (!dockActor) return;
+    const state = dockState(dockActor);
 
-    if (!dockActor._magPauseReasons) {
-        dockActor._magPauseReasons = new Set();
+    if (!state.pauseReasons) {
+        state.pauseReasons = new Set();
     }
 
     if (isPaused) {
-        dockActor._magPauseReasons.add(reason);
-        dockActor._suppressZoom = true;
+        state.pauseReasons.add(reason);
+        state.suppressZoom = true;
         resetMagnification(dockActor);
     } else {
-        dockActor._magPauseReasons.delete(reason);
-        if (dockActor._magPauseReasons.size === 0) {
-            dockActor._suppressZoom = false;
+        state.pauseReasons.delete(reason);
+        if (state.pauseReasons.size === 0) {
+            state.suppressZoom = false;
         }
     }
 }

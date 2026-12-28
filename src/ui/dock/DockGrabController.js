@@ -24,6 +24,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { isActorAlive } from '../../core/Utils.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const GRAB_WATCH_INTERVAL_MS = 25;
@@ -122,8 +123,8 @@ export default class DockGrabController {
         const monResult = this._lockedMonitor || this.dockUI.monitorManager.getCurrentMonitor();
         const mon = monResult ? monResult.monitor : null;
 
-        const dockW = (actor._cachedW || actor.width || FALLBACK_DOCK_SIZE_PX) * (actor.scale_x || 1.0);
-        const dockH = (actor._cachedH || actor.height || FALLBACK_DOCK_SIZE_PX) * (actor.scale_y || 1.0);
+        const dockW = (dockState(actor).cachedW || actor.width || FALLBACK_DOCK_SIZE_PX) * (actor.scale_x || 1.0);
+        const dockH = (dockState(actor).cachedH || actor.height || FALLBACK_DOCK_SIZE_PX) * (actor.scale_y || 1.0);
 
         const bounds = {
             left: actor.x - CURSOR_TOLERANCE_PX,

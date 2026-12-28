@@ -45,6 +45,7 @@ const RULES = {
     // Arithmetic that decides what the dock shows. It must stay loadable without GNOME Shell,
     // with everything it imports, so that the tests can check every number it gives.
     shellFree: [
+        'src/core/DockState.js',
         'src/ui/magnifier/MagnifierMath.js',
         'src/ui/magnifier/MagnifierScene.js',
     ],

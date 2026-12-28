@@ -138,6 +138,7 @@ export default class DockUI {
         };
         this._isRendering = false;
         this._pendingRender = false;
+        this._isQueuedRenderDone = false;
         this._previousIconCount = undefined;
 
 
@@ -180,6 +181,10 @@ export default class DockUI {
         this.isActorAlive = isActorAlive;
 
         const executeScheduledRender = this._executeScheduledRender = debounce(() => {
+            if (this._isQueuedRenderDone) {
+                this._isQueuedRenderDone = false;
+                return;
+            }
             if (this.render) {
                 const state = this._pendingRenderState || { mode: 'incremental', force: false };
                 const modeToRun = state.mode || 'incremental';
@@ -194,7 +199,29 @@ export default class DockUI {
             }
         }, RENDER_DEBOUNCE_MS);
 
+        // Renders at once, together with whatever is waiting in the queue, so that the queue
+        // does not draw the same dock again a moment later. For a change that must not show
+        // a frame of the old dock; everything else goes through queueRender.
+        this.renderNow = (mode = 'incremental', force = false) => {
+            const queued = this._pendingRenderState;
+            const isFull = mode === 'full' || (queued && queued.mode === 'full');
+            const isForced = force || Boolean(queued && queued.force);
+
+            this.render(isFull ? 'full' : mode, isForced);
+            // A dock that was busy has put the render off, and the queue still has to run it.
+            if (this._pendingRender) return;
+
+            this._isQueuedRenderDone = true;
+            if (queued) {
+                queued.mode = 'incremental';
+                queued.force = false;
+                queued.reason = '';
+                queued.dirtyKeys.clear();
+            }
+        };
+
         this.queueRender = (mode = 'incremental', force = false, reason = '') => {
+            this._isQueuedRenderDone = false;
             if (!this._pendingRenderState) {
                 this._pendingRenderState = { mode: 'incremental', force: false, reason: '', dirtyKeys: new Set() };
             }

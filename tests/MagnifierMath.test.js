@@ -57,7 +57,20 @@ function withSettings(values, fn) {
 }
 
 function button(x, width, y = 0, height = 48) {
-    return { x, y, width, height };
+    return {
+        x, y, width, height,
+        has_allocation: () => true,
+    };
+}
+
+// What Clutter answers for an icon that was at (x, y) and now waits for a layout pass: 0 for
+// where it is, and its last place only when asked for that.
+function waitingButton(x, width, y = 0, height = 48) {
+    return {
+        x: 0, y: 0, width, height,
+        has_allocation: () => false,
+        allocation: { x1: x, y1: y, x2: x + width, y2: y + height },
+    };
 }
 
 test('easeOutCirc: starts at 0, ends at 1, eases out', () => {
@@ -132,6 +145,27 @@ test('getFixedSlots: vertical docks use the y axis', () => {
     const btns = [button(0, 48, 0, 40), button(0, 48, 50, 40)];
     const slots = getFixedSlots({ boxActor: { x: 0, y: 200 } }, true, btns);
     assertDeepEqual(slots.centersByBtn, [220, 270]);
+});
+
+test('getFixedSlots: an icon that waits for layout keeps its last place', () => {
+    const btns = [button(0, 40), waitingButton(50, 40), button(100, 40)];
+    const slots = getFixedSlots({ boxActor: { x: 10, y: 0 } }, false, btns);
+    assertDeepEqual(slots.centersByBtn, [30, 80, 130]);
+    assertDeepEqual(slots.orderToBtn, [0, 1, 2]);
+});
+
+test('getFixedSlots: on a vertical dock too', () => {
+    const btns = [button(0, 48, 0, 40), waitingButton(0, 48, 50, 40)];
+    const slots = getFixedSlots({ boxActor: { x: 0, y: 200 } }, true, btns);
+    assertDeepEqual(slots.centersByBtn, [220, 270]);
+});
+
+test('getFixedSlots: the cache outlasts an icon that waits for layout', () => {
+    const dock = { boxActor: { x: 0, y: 0 } };
+    const btns = [button(0, 40), button(50, 40)];
+    const first = getFixedSlots(dock, false, btns);
+    Object.assign(btns[1], waitingButton(50, 40));
+    assertTrue(getFixedSlots(dock, false, btns) === first, 'cache reused:');
 });
 
 test('getFixedSlots: reuses the cache until a button moves more than 2px', () => {

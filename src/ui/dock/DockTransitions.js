@@ -25,7 +25,7 @@ import { Settings } from '../../core/SettingsManager.js';
 import { isActorAlive, markActorDisposed } from '../../core/Utils.js';
 import { setEdgePivot } from './DockButtonBase.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
-import { queueMagnifierMotion } from '../magnifier/MagnifierFrameEngine.js';
+import { queueMagnifierMotion, restartMagnifierClock } from '../magnifier/MagnifierFrameEngine.js';
 import { dockState } from '../../core/DockState.js';
 
 
@@ -380,6 +380,9 @@ function holdMagnifier(dockUI, isAnimating) {
     dockUI._transitionHoldId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, Math.max(ENTER_MS, ATTENTION_MS), () => {
         dockUI._transitionHoldId = null;
         dockState(dockUI.actor).flipAnimating = false;
+        // No frame ran while the zoom was held. Without this the first one counts the hold as
+        // a frame that came late, and takes an icon two thirds of its way in one step.
+        restartMagnifierClock(dockUI.actor);
         resumeMagnifier(dockUI);
         return GLib.SOURCE_REMOVE;
     });

@@ -183,6 +183,19 @@ export function syncPanelSidesToBackground(dockActor) {
     });
 }
 
+// Clutter answers x and y from an icon's place in the layout only while that place is up to
+// date. An icon that waits for a layout pass, as one does when its sharper picture arrives,
+// answers 0, which is the start of the dock. Its last place is where it still is on screen.
+function restPosition(b, isVertical) {
+    if (b.has_allocation()) return isVertical ? b.y : b.x;
+    return isVertical ? b.allocation.y1 : b.allocation.x1;
+}
+
+function centerOf(b, isVertical, boxX, boxY) {
+    const position = restPosition(b, isVertical);
+    return isVertical ? (position + boxY) + b.height / 2 : (position + boxX) + b.width / 2;
+}
+
 export function getFixedSlots(dockActor, isVertical, btns) {
     const state = dockState(dockActor);
     const cached = dockActor ? state.fixedSlots : null;
@@ -198,7 +211,7 @@ export function getFixedSlots(dockActor, isVertical, btns) {
             }
 
             const b = btns[i];
-            const livePos = isVertical ? (b.y + boxY) + b.height / 2 : (b.x + boxX) + b.width / 2;
+            const livePos = centerOf(b, isVertical, boxX, boxY);
             if (Math.abs(livePos - cached.centersByBtn[i]) > 2) {
                 sameButtons = false;
                 break;
@@ -207,11 +220,7 @@ export function getFixedSlots(dockActor, isVertical, btns) {
         if (sameButtons) return cached;
     }
 
-    const centersByBtn = btns.map(b => {
-        const localX = b.x + boxX;
-        const localY = b.y + boxY;
-        return isVertical ? localY + b.height / 2 : localX + b.width / 2;
-    });
+    const centersByBtn = btns.map(b => centerOf(b, isVertical, boxX, boxY));
 
     const ordered = centersByBtn
         .map((center, btnIndex) => ({ center, btnIndex }))

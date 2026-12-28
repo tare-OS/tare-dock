@@ -201,6 +201,14 @@ export function queueMagnifierMotion(dockActor, x, y, isVertical, settings) {
     ensureMagnifierTicker(dockActor, isVertical, settings);
 }
 
+/**
+ * Forgets when the last frame was. The frame after a pause then starts as the first frame of
+ * a hover does, and not with the long step of a frame that came late.
+ */
+export function restartMagnifierClock(dockActor) {
+    dockState(dockActor).pointerState = null;
+}
+
 export function cancelMagnifierMotion(dockActor) {
     const state = dockState(dockActor);
     state.motionPending = false;

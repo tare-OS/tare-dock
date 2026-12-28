@@ -57,6 +57,7 @@ import './LyricsQuery.test.js';
 import './HeldEffects.test.js';
 import './TrayIndicatorId.test.js';
 import './LoginOverview.test.js';
+import './ImportRules.test.js';
 
 
 System.exit(await runAll({ verbose: System.programArgs.includes('--verbose') }) > 0 ? 1 : 0);

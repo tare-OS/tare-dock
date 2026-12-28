@@ -298,7 +298,7 @@ Everything is done with `make` from the project folder:
 | --- | --- |
 | `make build` | Collect the files that ship in `build/` and compile the translations |
 | `make install` | Install your local copy into GNOME Shell |
-| `make lint` | Check that the build runner has every library the tests load |
+| `make lint` | Check that the build runner has every library the tests load, and that no file imports across a boundary |
 | `make test` | Run the unit tests |
 | `make pack` | Run lint and the tests, then build the extension zip in `build/` |
 | `make uninstall` | Remove the local install |
@@ -326,6 +326,8 @@ make test
 `pack` runs `make lint` and the tests first, and stops if either fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
 
 To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`. If a test loads a new library, add its `gir1.2-` package to `.github/scripts/install-build-tools.sh`. `make lint` tells you when one is missing.
+
+`make lint` also checks which file imports which. The dock and the settings window are two programs: a file of one may not load the other's files or libraries, apart from the few files listed as shared. `src/core` may not import from `src/ui`, and the files listed as free of GNOME Shell may not reach a shell library through anything they import. The lists are in `tests/lint-imports.js`.
 
 </details>
 <br>

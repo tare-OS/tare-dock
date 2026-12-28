@@ -57,7 +57,6 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
 
     state.buffers = null;
     state.pointerState = null;
-    state.prevPointerPos = null;
 
     const btns = (dockActor._dockUI && dockActor._dockUI._actorRegistry && dockActor._dockUI._actorRegistry.size > 0)
         ? Array.from(dockActor._dockUI._actorRegistry.values()).map(e => e.actor).filter(Boolean)

@@ -103,7 +103,7 @@ function _checkPointerLeave(dockActor, settings) {
             return GLib.SOURCE_REMOVE;
         }
 
-        if (isContextMenuOpen() || state.isDragging || state.launchingApp) {
+        if (isContextMenuOpen() || state.isDragging) {
             state.leaveCheckId = null;
             return GLib.SOURCE_REMOVE;
         }

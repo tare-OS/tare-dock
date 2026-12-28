@@ -31,7 +31,6 @@ function createDockState() {
     return Object.seal({
         // ---- The pointer and the mouse buttons
         pointerState: undefined,        // { x, y, t, smoothVx, smoothVy } of the last frame
-        prevPointerPos: undefined,
         isPointerAway: undefined,       // the pointer is known to be out of the dock's reach
         awayReach: undefined,           // the reach it was last measured against, and when
         awayReachAt: undefined,
@@ -71,7 +70,6 @@ function createDockState() {
         cachedH: undefined,
         isFullWidth: undefined,
         flipAnimating: undefined,       // icons are sliding to new places
-        launchingApp: undefined,
 
         // ---- Dragging
         isDragging: undefined,

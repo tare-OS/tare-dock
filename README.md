@@ -309,7 +309,7 @@ Each command prints a `✓` or `✗` for every step it runs. The tests name only
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 
-To measure what a change costs in CPU, memory and redraws, see [tools](tools/README.md).
+To measure what a change costs in CPU, memory and redraws, and to check that the hover zoom still looks the same after one, see [tools](tools/README.md).
 
 The translations are in `po/`, one file for each of the 38 languages. Many of them were made by a machine and carry the comment `Machine translation, not reviewed.`: when you correct one, remove its comment. The texts that GNOME already had were written by its translators, and their comment names where they come from.
 

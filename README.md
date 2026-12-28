@@ -327,6 +327,8 @@ make test
 
 To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`. If a test loads a new library, add its `gir1.2-` package to `.github/scripts/install-build-tools.sh`. `make lint` tells you when one is missing.
 
+The numbers of the hover zoom are kept in `tests/fixtures/magnifier-scenes.json`, one set for each case in `tests/lib/sceneCases.js`. A test fails when one of them changes. When the change is meant, write them anew with `gjs -m tests/update-scene-fixture.js`.
+
 `make lint` also checks which file imports which. The dock and the settings window are two programs: a file of one may not load the other's files or libraries, apart from the few files listed as shared. `src/core` may not import from `src/ui`, and the files listed as free of GNOME Shell may not reach a shell library through anything they import. The lists are in `tests/lint-imports.js`.
 
 </details>

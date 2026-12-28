@@ -46,6 +46,7 @@ const RULES = {
     // with everything it imports, so that the tests can check every number it gives.
     shellFree: [
         'src/ui/magnifier/MagnifierMath.js',
+        'src/ui/magnifier/MagnifierScene.js',
     ],
 };
 

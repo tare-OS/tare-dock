@@ -53,16 +53,7 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
         });
     }
 
-    dockActor._scalesCache = null;
-    dockActor._scalesYCache = null;
-    dockActor._scaledCentersCache = null;
-    dockActor._riseOffsetsCache = null;
-    dockActor._orderedScalesCache = null;
-    dockActor._orderedCentersCache = null;
-    dockActor._angleZCache = null;
-    dockActor._angleYCache = null;
-    dockActor._angleXCache = null;
-    dockActor._magOffsetsCache = null;
+    dockActor._magBuffers = null;
     dockActor._pointerState = null;
     dockActor._prevPointerPos = null;
 

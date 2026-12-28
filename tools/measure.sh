@@ -849,14 +849,27 @@ cmd_inside() {
 	"scenario_${fn}"
 
 	shot end
+
+	local seconds perf cpu wakeups pss errors warnings criticals_end criticals_shutdown
+	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
+	perf=$(perf_request snapshot)
+	cpu=$(($(proc_cpu_ms) - cpu_before))
+	wakeups=$(($(proc_wakeups) - wakeups_before))
+	pss=$(proc_pss_kb)
+	errors=$(($(log_count 'JS ERROR') - errors_before))
+	warnings=$(($(log_count 'accounting') - warnings_before))
+	criticals_end=$(log_count "${GJS_CRITICAL}")
+
+	# The shell is stopped before the result is written, so that what it logs on its way out
+	# is counted too. A shell that shuts down does not disable its extensions first: it
+	# destroys every actor, the dock's included, and the dock's own cleanup runs inside that.
+	stop_shell
+	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end))
+
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then
 		cp "${PERF_WORK}/shell.log" "${PERF_KEEP_LOG}"
 	fi
-
-	local seconds perf
-	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
-	perf=$(perf_request snapshot)
 
 	jq -n \
 		--arg scenario "${scenario}" \
@@ -865,13 +878,14 @@ cmd_inside() {
 		--arg shell "$(gnome-shell --version)" \
 		--arg date "$(date -Is)" \
 		--argjson seconds "${seconds}" \
-		--argjson cpu "$(($(proc_cpu_ms) - cpu_before))" \
-		--argjson wakeups "$(($(proc_wakeups) - wakeups_before))" \
-		--argjson pss "$(proc_pss_kb)" \
+		--argjson cpu "${cpu}" \
+		--argjson wakeups "${wakeups}" \
+		--argjson pss "${pss}" \
 		--argjson pss_before "${pss_before}" \
-		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
-		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
-		--argjson criticals "$(($(log_count "${GJS_CRITICAL}") - criticals_before))" \
+		--argjson errors "${errors}" \
+		--argjson warnings "${warnings}" \
+		--argjson criticals "$((criticals_end - criticals_before))" \
+		--argjson criticals_shutdown "${criticals_shutdown}" \
 		--argjson clashes "$(log_count 'Overwriting existing binding')" \
 		--argjson perf "${perf}" '
         def round2: (. * 100 | round) / 100;
@@ -885,8 +899,9 @@ cmd_inside() {
                 pss_growth_kb: ($pss - $pss_before)
             },
             log: {
-                js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings,
-                keybinding_clashes: $clashes
+                js_errors: $errors, gjs_criticals: $criticals,
+                gjs_criticals_at_shutdown: $criticals_shutdown,
+                wm_accounting_warnings: $warnings, keybinding_clashes: $clashes
             },
             counters: $perf.counters,
             timers: $perf.timers,

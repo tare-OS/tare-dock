@@ -40,12 +40,17 @@ parking the pointer in the top-left corner does not open the overview.
 | Group | Source | Notes |
 |---|---|---|
 | `process` | `/proc` of the shell | CPU time, main-thread wake-ups, memory. Depends on the machine and on what else is running. |
-| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. |
+| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. `gjs_criticals_at_shutdown` counts the critical warnings logged after the scenario, while the test windows close and the shell shuts down; it must be 0. |
 | `counters`, `timers`, `gauges` | the extension itself (`src/core/Perf.js`) | Exact counts. The same code gives the same counts on any machine. |
 | `per_call` | derived | Average time of each timed section, and counts per call of that section. |
 
 A counter written as `zoom.frame>settings.reads` is the part of
 `settings.reads` that happened inside the timed section `zoom.frame`.
+
+A shell that shuts down does not disable its extensions first. It destroys
+every actor, the dock's included, so the dock's cleanup runs in an order it
+never sees otherwise; `gjs_criticals_at_shutdown` is the only number that
+covers it.
 
 Prefer the counts when judging a change. Times in microseconds include the
 cost of the counters themselves and vary from run to run.
@@ -83,7 +88,7 @@ cost of the counters themselves and vary from run to run.
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
-log, which is otherwise deleted with the session.
+log, shutdown included, which is otherwise deleted with the session.
 
 `PERF_SHOTS=<folder>` saves a picture of the screen as `end.png` when the
 scenario is over, so the result can be looked at and not only counted. Inside

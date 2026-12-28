@@ -22,11 +22,10 @@
 
 import { Perf } from '../../core/Perf.js';
 import { approach, needsAnotherFrame, growBackground } from './MagnifierScene.js';
-import { setEdgePivot, counterScaleIndicator, setActorTranslation, setCrispIconHiRes } from '../dock/DockButtonBase.js';
+import { setEdgePivot, counterScaleIndicator, setActorTranslation, sharpenForScale } from '../dock/DockButtonBase.js';
 
 
 const DOCK_BG_BUFFER = 16;
-const CRISP_HIRES_SCALE = 1.01;
 
 /**
  * Moves every icon one step toward where the scene wants it, then sizes the background to hold them.
@@ -114,7 +113,7 @@ export function writeScene(dockActor, btns, frame, buffers, scene) {
             if (smoothAngleZ !== curAngleZ) { b.rotation_angle_z = smoothAngleZ; written++; }
             if (smoothAngleY !== curAngleY) { b.rotation_angle_y = smoothAngleY; written++; }
             if (smoothAngleX !== curAngleX) { b.rotation_angle_x = smoothAngleX; written++; }
-            setCrispIconHiRes(b, smoothScaleX > CRISP_HIRES_SCALE || smoothScaleY > CRISP_HIRES_SCALE);
+            sharpenForScale(b, smoothScaleX, smoothScaleY);
         }
 
         if (Math.fround(smoothLateral) !== curLateral) { b[lateralAxis] = smoothLateral; written++; }

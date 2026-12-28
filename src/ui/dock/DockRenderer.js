@@ -36,7 +36,7 @@ import { buildMinimizedWindowButton } from './MinimizedWindowButton.js';
 import { applyRealtimeFrame } from '../magnifier/MagnifierFrameEngine.js';
 import { isPointerWithinDockBounds } from '../magnifier/MagnifierMath.js';
 import { DockOverflowMenu, OVERFLOW_BUTTON_KEY } from './DockOverflowMenu.js';
-import { setEdgePivot, counterScaleButtonIndicators } from './DockButtonBase.js';
+import { setEdgePivot, counterScaleButtonIndicators, sharpenForScale } from './DockButtonBase.js';
 import { isDynamicPanelLayout, isPanelOrFullWidth } from '../../core/LayoutMode.js';
 import { resetMagnification, teardownMagnification } from '../magnifier/MagnifierReset.js';
 import { isActorAlive, markActorDisposed, extractIconDominantColor } from '../../core/Utils.js';
@@ -882,6 +882,9 @@ function _renderDockFull(dockUI, transition) {
             if (Math.abs(sx - 1.0) > 0.001 || Math.abs(sy - 1.0) > 0.001) {
                 counterScaleButtonIndicators(actor, dockUI.dockPosition);
             }
+            // The zoom gives an icon its sharper picture, and no frame of it runs while a
+            // new icon comes in: without this a zoomed icon is drawn soft until it resumes.
+            sharpenForScale(actor, sx, sy);
         }
         actor.opacity = 255;
 

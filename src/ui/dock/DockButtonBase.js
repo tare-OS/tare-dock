@@ -125,6 +125,14 @@ export function setCrispIconHiRes(btn, hiRes) {
     btn._crispIcon.set_icon_size(hiRes ? btn._crispZoomSize : btn._crispRestSize);
 }
 
+// An icon drawn larger than this gets its sharper picture.
+const CRISP_HIRES_SCALE = 1.01;
+
+/** Gives the icon the picture that suits the size its button is drawn at. */
+export function sharpenForScale(btn, scaleX, scaleY) {
+    setCrispIconHiRes(btn, scaleX > CRISP_HIRES_SCALE || scaleY > CRISP_HIRES_SCALE);
+}
+
 const EDGE_PIVOTS = {
     BOTTOM: [0.5, 1.0],
     TOP: [0.5, 0.0],

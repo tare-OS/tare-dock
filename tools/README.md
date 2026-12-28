@@ -7,6 +7,7 @@ numbers, so a change can be judged by a before and an after.
 tools/measure.sh list
 tools/measure.sh run <scenario> [label]
 tools/measure.sh compare <scenario> <before-label> <after-label>
+tools/measure.sh replay-diff <before-label> <after-label>
 ```
 
 A typical round for one fix:
@@ -29,22 +30,32 @@ GNOME Shell that has its own D-Bus session, settings, home and runtime folders.
 Your own session is not touched and you do not need to log out. The shell
 starts with the settings a fresh install has (the defaults in
 `schemas/10_tare-dock.gschema.override`), plus whatever the scenario sets.
+Drives are the exception: they are kept off the dock (`show-mounts` is off),
+because the headless shell sees the drives mounted on your computer and a run
+would otherwise depend on what is plugged in.
 
 The scenario is then played with injected pointer and keyboard input
 (`driver.js`) and plain test windows (`window.js`). The hot corner is off, so
 parking the pointer in the top-left corner does not open the overview.
+A drag is a `press:left`, a `sweep` and a `release:left` in one `driver.js`
+call; a press in one call and its release in the next do not make a drag.
 
 ## What the numbers are
 
 | Group | Source | Notes |
 |---|---|---|
 | `process` | `/proc` of the shell | CPU time, main-thread wake-ups, memory. Depends on the machine and on what else is running. |
-| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. |
+| `log` | the shell's output | JavaScript errors, critical warnings (such as use of a destroyed object) and window-manager "accounting" warnings during the scenario. `gjs_criticals_at_shutdown` counts the critical warnings logged after the scenario, while the test windows close and the shell shuts down; it must be 0. |
 | `counters`, `timers`, `gauges` | the extension itself (`src/core/Perf.js`) | Exact counts. The same code gives the same counts on any machine. |
 | `per_call` | derived | Average time of each timed section, and counts per call of that section. |
 
 A counter written as `zoom.frame>settings.reads` is the part of
 `settings.reads` that happened inside the timed section `zoom.frame`.
+
+A shell that shuts down does not disable its extensions first. It destroys
+every actor, the dock's included, so the dock's cleanup runs in an order it
+never sees otherwise; `gjs_criticals_at_shutdown` is the only number that
+covers it.
 
 Prefer the counts when judging a change. Times in microseconds include the
 cost of the counters themselves and vary from run to run.
@@ -62,9 +73,10 @@ cost of the counters themselves and vary from run to run.
 | `minimize-monitor` | two monitors, a window on the second one minimized and restored | `wm.effects.wrong.monitor` must be 0: effects that flew to an icon in another monitor's dock; `wm.minimize.completed` and `wm.unminimize.completed` must be 1 |
 | `dock-toggle` | a window raised, then minimized and restored, through its dock icon (Super+1) | `wm.animations.blocked`: 2 is right, one for the minimize and one for the restore; `quicklaunch.keys` must be 3 or the hotkey did not act |
 | `quick-launch` | Super+1 pressed 6 times with the shell's own Super+1 shortcut left on | `quicklaunch.keys` must be 6; `log / keybinding_clashes` counts Mutter's "Overwriting existing binding" warnings for the whole session, startup included |
-| `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened |
+| `module-launch` | the Trash opened through its dock icon (Super+1), with a stand-in file manager | `timers / launch.call`: how long the click holds up the shell; the run fails if the Trash was never opened, or if the dock's icons were rebuilt after the click: the stand-in opens no window, so `dock.renders` must be 0 |
 | `panel-hover` | top-bar items on a dock that is not full width; the icons are hovered and left 6 times, and after each leave 6 layout requests arrive while the background is still settling | `bg.settle.eases` should be one per leave (`zoom.resets`), not one per layout request; `log / js_errors` must be 0 |
 | `preview-close` | an icon hovered until its preview shows, then left, 5 times | `tooltip.fade.starts` must equal `tooltip.populated` (5): one fade-out per preview, however often the close is asked for; `log / js_errors` must be 0 |
+| `preview-rest` | an icon hovered until its preview shows, then nothing for 15 seconds | the wake-ups printed for those 15 seconds: a few dozen is right, and about 900 means something runs on every frame while the preview is up; `log / js_errors` must be 0 |
 | `preview-toggle` | a preview shown, hover zoom and previews switched off, previews switched back on, two icons hovered | `log / js_errors` must be 0; `tooltip.populated` must be 3, one preview before the switches and two after; `gauges / tooltip.blurs` peak must stay 1 |
 | `peek` | an open window's icon hovered, then its thumbnail until the window shows full size, then left, 3 times | `gauges / peek.clones`: peak must be 1, so the previews were really shown, and current must be 0; `log / js_errors` must be 0 |
 | `window-move` | 12 windows open, one of them moved with the keyboard across the dock and back | `per_call / autohide.window.scans per autohide.check` (at most 3: menus, covering windows, visible windows), `per_call / autohide.check avg us` |
@@ -76,11 +88,13 @@ cost of the counters themselves and vary from run to run.
 | `covers` | a player changes song every second for 40 seconds, each with a 640 px cover of its own; the shell draws in software, so the covers it keeps count as its memory | the memory printed before, after 20 and after 40 songs: it must stay about level. At full size every cover adds 1.6 MB |
 | `overview` | the overview opened and closed on an empty desktop, then again with a maximized window | the pictures `PERF_SHOTS` saves: the dock must be the same glass in `desktop`, `overview`, `after` and `overview-window`, never a black pill; `log / js_errors` must be 0 |
 | `login` | the shell started, then the overview opened and closed | printed and counted from the shell's start: `login.overview.frames`, the frames drawn with the overview on screen between the dock being enabled and the end of GNOME's start-up. `PERF_SETTINGS="show-overview-at-login=true"` shows GNOME's own start for comparison. Frames drawn before the dock is enabled are not counted. In the `PERF_SHOTS` pictures the overview must still open; `log / js_errors` must be 0 |
+| `zoom-replay` | the same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode | nothing in the result itself: the run saves a recording next to it, for `replay-diff` (see below); `log / js_errors` must be 0 |
+| `app-drop` | an app dragged from the app grid and dropped between two dock icons, with the hover zoom on and again with it off | printed for each drop, and counted in whole pixels from the first frame that has the new icon: `drop.zoom.bg.dip.px` and `drop.plain.bg.dip.px`, by how much the background got shorter and grew back; `drop.zoom.bg.jump.px` and `drop.plain.bg.jump.px`, the most its start moved between two frames. All four must be 0 or 1. A drop that closes the gap first gives a dip of over 100 with the zoom and a jump of 26, half a slot, without it; a zoom that resumes with a jerk after the new icon has come in gives a dip of 8. In the `PERF_SHOTS` pictures `dropped-zoom` and `dropped-plain` the app must be in the dock under the pointer; `log / js_errors` must be 0 |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
-log, which is otherwise deleted with the session.
+log, shutdown included, which is otherwise deleted with the session.
 
 `PERF_SHOTS=<folder>` saves a picture of the screen as `end.png` when the
 scenario is over, so the result can be looked at and not only counted. Inside
@@ -98,6 +112,54 @@ the scenario's own, for a one-off variant. Give such a run its own label:
 ```
 PERF_SETTINGS="clock-position=END full-width=false" tools/measure.sh run clock clock-at-end
 ```
+
+## Checking that the zoom looks the same
+
+The numbers above say what a change costs. `zoom-replay` says whether it changed
+what the dock shows. Run it before and after a change that should leave the hover
+zoom alone, then compare the two recordings:
+
+```
+tools/measure.sh run zoom-replay before
+# ...make the change...
+tools/measure.sh run zoom-replay after
+tools/measure.sh replay-diff before after
+```
+
+A recording is the folder `tools/results/zoom-replay/<label>.replay`. It holds
+two kinds of files:
+
+- `frames-<name>.json`: scripted zoom frames. The pointer is moved along the
+  dock in numbers only, with a clock of its own, and after every frame the size,
+  place and angle of each icon, its indicator and the background are written
+  down. The screen is laid out before each frame, as the shell does before every
+  frame it draws. The same dock gives the same numbers on every run and every
+  machine.
+- `pose-<name>.json` and `pose-<name>.png`: the real pointer is put on an icon,
+  the zoom and the preview are left to finish, and the same values are written
+  down with the place of the preview and a picture of the screen.
+
+`replay-diff` prints one line for each file and ends with `The two recordings
+are the same.` when every value and every pixel matches. Two runs of the same
+code do match, so any difference comes from the change, or from the machine:
+
+- The clock and the status icons are left out of the pictures.
+- The Trash icon is drawn full when a trash folder on the machine has something
+  in it. If that changed between the two runs, a few hundred pixels differ at
+  that icon in every picture, the one of the dock at rest included.
+- In panel mode the status icons are part of the dock. If one came or went
+  (Bluetooth does), the dock has another width and the panel files are reported
+  as `LAYOUT`.
+
+In both cases run the two again, one right after the other. `--values=N` and
+`--pixels=N` accept differences up to N, for a change that is meant to move
+things slightly.
+
+The scripted frames need a second extension, `tools/probe`, which `measure.sh`
+loads next to the dock for this scenario and for `app-drop`, where it finds an
+app-grid icon to drag and watches the dock's background frame by frame. It
+calls the dock's own frame function and reads the dock's actors; it is not part
+of the extension and is never packed.
 
 ## Adding a scenario
 
@@ -120,6 +182,8 @@ paths.
   come from GNOME Shell itself, when the driver's first key press arrives: a
   headless shell with no extension at all prints them too, and it prints none
   when no key is sent. They are not counted in `log / gjs_criticals`.
+- `zoom-replay` covers the hover zoom: icons, indicators, background and the
+  preview's place. Drags, the music pill and the context menu are not in it.
 - The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
   When they are on, the extension answers requests written to
   `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written

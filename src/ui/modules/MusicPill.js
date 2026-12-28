@@ -41,6 +41,7 @@ import { Perf } from '../../core/Perf.js';
 import { nextPlaybackTickMs } from './music/PlaybackTick.js';
 import { acquireCoverDownloader, releaseCoverDownloader } from './music/CoverDownloader.js';
 import { artFilesToPrune } from './music/ArtCopies.js';
+import { dockState } from '../../core/DockState.js';
 
 
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
@@ -153,10 +154,10 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 const dockActor = this._dockUI && this._dockUI.actor;
                 if (dockActor) {
                     if (this._isHovered) {
-                        dockActor._suppressZoom = true;
+                        dockState(dockActor).suppressZoom = true;
                         resetMagnification(dockActor, 160, false);
                     } else {
-                        dockActor._suppressZoom = false;
+                        dockState(dockActor).suppressZoom = false;
                         const [cx, cy] = global.get_pointer();
                         const isVert = this._dockUI.dockPosition === 'LEFT' || this._dockUI.dockPosition === 'RIGHT';
                         if (!isPointerWithinDockBounds(dockActor, cx, cy, isVert, this._settings)) {
@@ -754,6 +755,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 const hadTrack = this._hasValidTrack;
                 this._hasValidTrack = false;
                 this._stopLyricsSyncLoop();
+                if (!hasPlayer || !isAllowed) this._popup.hide();
                 if (this.visible) {
                     this.hide();
                     if (this._dockUI) {

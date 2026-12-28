@@ -52,6 +52,7 @@ import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
 import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const RENDER_DEBOUNCE_MS = 5;
@@ -137,6 +138,7 @@ export default class DockUI {
         };
         this._isRendering = false;
         this._pendingRender = false;
+        this._isQueuedRenderDone = false;
         this._previousIconCount = undefined;
 
 
@@ -179,6 +181,10 @@ export default class DockUI {
         this.isActorAlive = isActorAlive;
 
         const executeScheduledRender = this._executeScheduledRender = debounce(() => {
+            if (this._isQueuedRenderDone) {
+                this._isQueuedRenderDone = false;
+                return;
+            }
             if (this.render) {
                 const state = this._pendingRenderState || { mode: 'incremental', force: false };
                 const modeToRun = state.mode || 'incremental';
@@ -193,7 +199,29 @@ export default class DockUI {
             }
         }, RENDER_DEBOUNCE_MS);
 
+        // Renders at once, together with whatever is waiting in the queue, so that the queue
+        // does not draw the same dock again a moment later. For a change that must not show
+        // a frame of the old dock; everything else goes through queueRender.
+        this.renderNow = (mode = 'incremental', force = false) => {
+            const queued = this._pendingRenderState;
+            const isFull = mode === 'full' || (queued && queued.mode === 'full');
+            const isForced = force || Boolean(queued && queued.force);
+
+            this.render(isFull ? 'full' : mode, isForced);
+            // A dock that was busy has put the render off, and the queue still has to run it.
+            if (this._pendingRender) return;
+
+            this._isQueuedRenderDone = true;
+            if (queued) {
+                queued.mode = 'incremental';
+                queued.force = false;
+                queued.reason = '';
+                queued.dirtyKeys.clear();
+            }
+        };
+
         this.queueRender = (mode = 'incremental', force = false, reason = '') => {
+            this._isQueuedRenderDone = false;
             if (!this._pendingRenderState) {
                 this._pendingRenderState = { mode: 'incremental', force: false, reason: '', dirtyKeys: new Set() };
             }
@@ -260,8 +288,8 @@ export default class DockUI {
             this.activeTrayMenu ||
             (this.overflowMenu && this.overflowMenu.isOpen) ||
             (this.startMenu && this.startMenu.isOpen) ||
-            this.actor._isDragging ||
-            (this.actor._magTooltip && this.actor._magTooltip.visible) ||
+            dockState(this.actor).isDragging ||
+            (dockState(this.actor).tooltip && dockState(this.actor).tooltip.visible) ||
             (this.panelIntegrator && this.panelIntegrator.hasOpenPopupOrDrag())
         );
     }
@@ -333,17 +361,17 @@ export default class DockUI {
     _bindAppEvents() {
         this.appManager.appSystem.connectObject(
             'installed-changed', () => this.queueRender('incremental'),
-            'app-state-changed', () => this._refreshForWindows(false),
+            'app-state-changed', () => this.refreshForWindows(false),
             this
         );
     }
 
     _refreshNowAndSoon(timerKey) {
-        this._refreshForWindows(true);
+        this.refreshForWindows(true);
         this.registry.remove(this[timerKey]);
         this[timerKey] = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, WINDOW_SETTLE_REFRESH_MS, () => {
             this[timerKey] = 0;
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -353,7 +381,7 @@ export default class DockUI {
 
         global.window_manager.connectObject(
             'destroy', () => {
-                this.actor._lastIconClickTime = 0;
+                dockState(this.actor).lastIconClickTime = 0;
                 this._refreshNowAndSoon('_wmDestroyRenderId');
             },
             'map', (_wm, actor) => this._onWindowMapped(actor),
@@ -366,17 +394,17 @@ export default class DockUI {
     }
 
     _onWindowMapped(windowActor) {
-        this.actor._lastIconClickTime = 0;
-        this.actor._fixedSlots = null;
-        this.actor._tooltipHoveredIndex = -1;
-        this.actor._magTooltipAppId = null;
+        dockState(this.actor).lastIconClickTime = 0;
+        dockState(this.actor).fixedSlots = null;
+        dockState(this.actor).tooltipHoveredIndex = -1;
+        dockState(this.actor).tooltipAppId = null;
         this._refreshNowAndSoon('_wmMapRenderId');
 
         if (Settings.isolateMonitors) {
             this.registry.remove(this._isolateMonitorRenderDelayId);
             this._isolateMonitorRenderDelayId = this.registry.addTimeout(GLib.PRIORITY_DEFAULT, ISOLATE_MONITOR_RENDER_DELAY_MS, () => {
                 this._isolateMonitorRenderDelayId = 0;
-                this._refreshForWindows(false);
+                this.refreshForWindows(false);
                 return GLib.SOURCE_REMOVE;
             });
         }
@@ -407,7 +435,7 @@ export default class DockUI {
         // A window that changes monitor or workspace changes which windows count for this dock.
         // Most of the time the same icons stay and only their dots change, which needs no rebuild.
         const refreshIfIsolated = () => {
-            if (!this.isWindowGrabbed && Settings.isolateMonitors) this._refreshForWindows(false);
+            if (!this.isWindowGrabbed && Settings.isolateMonitors) this.refreshForWindows(false);
         };
 
         global.display.connectObject(
@@ -422,8 +450,8 @@ export default class DockUI {
 
         global.workspace_manager.connectObject('active-workspace-changed', () => {
             if (!Settings.isolateWorkspaces) return;
-            this.actor._lastIconClickTime = 0;
-            this._refreshForWindows(false);
+            dockState(this.actor).lastIconClickTime = 0;
+            this.refreshForWindows(false);
         }, this);
     }
 
@@ -433,7 +461,7 @@ export default class DockUI {
 
         const overflowClosed = !this.overflowMenu || !this.overflowMenu.isOpen;
         if (Settings.hybridPanelMode && this._overflowKeys && overflowClosed && global.display.get_focus_window()) {
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
         }
     }
 
@@ -563,11 +591,12 @@ export default class DockUI {
         });
     }
 
-    _refreshForWindows(force) {
+    /** Windows or running apps may have changed: updates the icons' state, and rebuilds them only when one has come or gone. */
+    refreshForWindows(force) {
         if (this._initialLayoutDone && !this._isRendering && isActorAlive(this.actor)) {
             const model = computeDockModel(this);
             if (isDockLayoutUnchanged(this, model)) {
-                this.actor._magTooltipAppId = null;
+                dockState(this.actor).tooltipAppId = null;
                 this.updateRunningStatesFast(model);
                 return;
             }
@@ -592,7 +621,7 @@ export default class DockUI {
         this._ignoreTimers.set(appId, this.registry.addTimeout(GLib.PRIORITY_DEFAULT, IGNORE_APP_EXPIRY_MS, () => {
             this._ignoreTimers.delete(appId);
             this.ignoredAppIds.delete(appId);
-            this._refreshForWindows(true);
+            this.refreshForWindows(true);
             return GLib.SOURCE_REMOVE;
         }));
     }
@@ -601,7 +630,7 @@ export default class DockUI {
     updateRunningStatesFast(model = null) {
         if (!isActorAlive(this.boxActor)) return;
         syncRunningStates(this, false, model);
-        if (!this.actor._isZoomActive) return;
+        if (!dockState(this.actor).isZoomActive) return;
 
         for (const { actor } of this._actorRegistry.values()) {
             if (!isActorAlive(actor)) continue;

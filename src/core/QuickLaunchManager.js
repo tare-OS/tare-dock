@@ -27,6 +27,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { clashingBindings } from './KeybindingClash.js';
 import { Perf } from './Perf.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
+import { dockState } from './DockState.js';
 
 
 const QUICK_LAUNCH_KEY_NAMES = [
@@ -239,7 +240,7 @@ export default class QuickLaunchManager {
 
     _launchTarget(dock, target) {
         if (Perf.enabled) Perf.count('quicklaunch.activations');
-        dock.actor._lastIconClickTime = Date.now();
+        dockState(dock.actor).lastIconClickTime = Date.now();
         target._activateCallback(1, 0);
     }
 

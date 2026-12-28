@@ -24,12 +24,14 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
+import { SlotKind, isRunningAreaDrop } from '../core/DropZone.js';
 import { playTrashEffect } from './effects/TrashEffect.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { applyRealtimeFrame } from './magnifier/MagnifierFrameEngine.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { stopDragLoop, startDragLoop } from './magnifier/MagnifierDragLoop.js';
-import { ensureExternalDrop, dockOrderKeys, isSlotButton, saveDockLayout, sourceDelegate } from './ExternalDrop.js';
+import { ensureExternalDrop, dockOrderKeys, dockSlots, isSlotButton, saveDockLayout, sourceDelegate } from './ExternalDrop.js';
+import { dockState } from '../core/DockState.js';
 
 
 const DRAG_SWAP_THROTTLE_MS = 60;
@@ -143,6 +145,23 @@ function _clearMergeHint(btn, dockUI) {
         mainActor._mergeDropActive = false;
         mainActor._mergeTargetButton = null;
     }
+}
+
+function _keepInRunningArea(app, btn, dockUI) {
+    if (btn._isFolder || app.get_state() !== Shell.AppState.RUNNING) return false;
+
+    const { appManager } = dockUI;
+    const appId = app.get_id();
+    const slots = dockSlots(dockUI);
+    const movedIndex = slots.findIndex(slot => slot.key === appId);
+    const kinds = slots.map(slot => slot.kind);
+    if (!isRunningAreaDrop(kinds, movedIndex, appManager.hasApp(app), appManager.isPinnedByDrag(app))) return false;
+
+    const runningOrder = slots
+        .filter(slot => slot.key === appId || slot.kind === SlotKind.RUNNING)
+        .map(slot => slot.key);
+    appManager.moveToRunningArea(app, runningOrder);
+    return true;
 }
 
 export function applyIconFilter(actor) {
@@ -273,8 +292,8 @@ export function setupDragAndDrop(btn, app, dockUI) {
             if (realTargetIndex !== -1) {
                 if (hoverZoom) dockUI.boxActor.set_child_at_index(draggedBtn, realTargetIndex);
                 else moveWithSlide(dockUI.boxActor, draggedBtn, realTargetIndex, isVertical);
-                mainActor._fixedSlots = null;
-                mainActor._structureChanged = true;
+                dockState(mainActor).fixedSlots = null;
+                dockState(mainActor).structureChanged = true;
             }
             lastSwapTime = now;
 
@@ -299,7 +318,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         btn._wasDragged = true;
         btn.opacity = 0;
         const mainActor = dockUI.actor;
-        mainActor._isDragging = true;
+        dockState(mainActor).isDragging = true;
         mainActor._mergeDropActive = false;
         mainActor._mergeTargetButton = null;
 
@@ -310,7 +329,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         const isVertical = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
         const allBtns = getDockButtons(mainActor);
 
-        mainActor._fixedSlots = null;
+        dockState(mainActor).fixedSlots = null;
         getFixedSlots(mainActor, isVertical, allBtns);
 
         allBtns.forEach(b => {
@@ -334,8 +353,8 @@ export function setupDragAndDrop(btn, app, dockUI) {
         dragFinished = true;
 
         const mainActor = dockUI.actor;
-        mainActor._isDragging = false;
-        mainActor._lastIconClickTime = Date.now();
+        dockState(mainActor).isDragging = false;
+        dockState(mainActor).lastIconClickTime = Date.now();
 
         if (mainActor._mergeTargetButton) {
             _clearMergeHint(mainActor._mergeTargetButton, dockUI);
@@ -391,9 +410,9 @@ export function setupDragAndDrop(btn, app, dockUI) {
                 playTrashEffect(app, px, py, Settings.iconSize);
             }
 
-            mainActor._lastIconClickTime = 0;
-            mainActor._structureChanged = true;
-            mainActor._fixedSlots = null;
+            dockState(mainActor).lastIconClickTime = 0;
+            dockState(mainActor).structureChanged = true;
+            dockState(mainActor).fixedSlots = null;
 
             resetMagnification(mainActor, 150, true);
 
@@ -411,14 +430,15 @@ export function setupDragAndDrop(btn, app, dockUI) {
         btn.rotation_angle_x = 0;
         btn._wasDragged = false;
 
-        if (isInsideMain && entityId && !btn._isFolder && !dockUI.appManager.hasApp(app)) {
-            dockUI.appManager.addApp(app);
+        if (!_keepInRunningArea(app, btn, dockUI)) {
+            if (isInsideMain && entityId && !btn._isFolder && !dockUI.appManager.hasApp(app)) {
+                dockUI.appManager.pinByDrag(app);
+            }
+            saveDockLayout(dockUI, dockOrderKeys(dockUI.boxActor), entityKey);
         }
 
-        saveDockLayout(dockUI, dockOrderKeys(dockUI.boxActor), entityKey);
-
-        mainActor._fixedSlots = null;
-        mainActor._structureChanged = true;
+        dockState(mainActor).fixedSlots = null;
+        dockState(mainActor).structureChanged = true;
 
         if (!isInsideMain) {
             resetMagnification(mainActor, 180, false);

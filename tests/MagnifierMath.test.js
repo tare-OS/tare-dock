@@ -30,6 +30,11 @@ import {
     getPanelSideActors,
     isPointerInIconCorridor,
     isPointerWithinDockBounds,
+    getDockReachRect,
+    rememberAwayReach,
+    forgetAwayReach,
+    isPointerKnownAway,
+    AWAY_REACH_TTL_MS,
     getZoomTextureSize,
 } from '../src/ui/magnifier/MagnifierMath.js';
 
@@ -52,7 +57,20 @@ function withSettings(values, fn) {
 }
 
 function button(x, width, y = 0, height = 48) {
-    return { x, y, width, height };
+    return {
+        x, y, width, height,
+        has_allocation: () => true,
+    };
+}
+
+// What Clutter answers for an icon that was at (x, y) and now waits for a layout pass: 0 for
+// where it is, and its last place only when asked for that.
+function waitingButton(x, width, y = 0, height = 48) {
+    return {
+        x: 0, y: 0, width, height,
+        has_allocation: () => false,
+        allocation: { x1: x, y1: y, x2: x + width, y2: y + height },
+    };
 }
 
 test('easeOutCirc: starts at 0, ends at 1, eases out', () => {
@@ -129,6 +147,27 @@ test('getFixedSlots: vertical docks use the y axis', () => {
     assertDeepEqual(slots.centersByBtn, [220, 270]);
 });
 
+test('getFixedSlots: an icon that waits for layout keeps its last place', () => {
+    const btns = [button(0, 40), waitingButton(50, 40), button(100, 40)];
+    const slots = getFixedSlots({ boxActor: { x: 10, y: 0 } }, false, btns);
+    assertDeepEqual(slots.centersByBtn, [30, 80, 130]);
+    assertDeepEqual(slots.orderToBtn, [0, 1, 2]);
+});
+
+test('getFixedSlots: on a vertical dock too', () => {
+    const btns = [button(0, 48, 0, 40), waitingButton(0, 48, 50, 40)];
+    const slots = getFixedSlots({ boxActor: { x: 0, y: 200 } }, true, btns);
+    assertDeepEqual(slots.centersByBtn, [220, 270]);
+});
+
+test('getFixedSlots: the cache outlasts an icon that waits for layout', () => {
+    const dock = { boxActor: { x: 0, y: 0 } };
+    const btns = [button(0, 40), button(50, 40)];
+    const first = getFixedSlots(dock, false, btns);
+    Object.assign(btns[1], waitingButton(50, 40));
+    assertTrue(getFixedSlots(dock, false, btns) === first, 'cache reused:');
+});
+
 test('getFixedSlots: reuses the cache until a button moves more than 2px', () => {
     const dock = { boxActor: { x: 0, y: 0 } };
     const btns = [button(0, 40), button(50, 40)];
@@ -171,6 +210,56 @@ test('isPointerWithinDockBounds: panel mode reaches past the icon box by the zoo
     assertTrue(isPointerWithinDockBounds(dock, 1234, 1050, false, true));
     assertFalse(isPointerWithinDockBounds(dock, 1235, 1050, false, true));
 }));
+
+test('getDockReachRect: the padded rectangle the pointer is tested against', () => withSettings({}, () => {
+    const dock = { get_transformed_position: () => [500, 1000], get_transformed_size: () => [400, 80] };
+    assertDeepEqual(getDockReachRect(dock, false, true), { left: 482, right: 918, top: 994, bottom: 1105 });
+}));
+
+test('getDockReachRect: a left dock pads more toward the screen edge on its left', () => withSettings({ 'dock-position': 'LEFT' }, () => {
+    const dock = { get_transformed_position: () => [10, 300], get_transformed_size: () => [80, 400] };
+    assertDeepEqual(getDockReachRect(dock, true, true), { left: -15, right: 96, top: 282, bottom: 718 });
+}));
+
+test('isPointerKnownAway: nothing is known before a reach is remembered', () => {
+    assertFalse(isPointerKnownAway({}, 0, 0, 1000));
+});
+
+test('isPointerKnownAway: a pointer outside the remembered reach is away', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertTrue(isPointerKnownAway(dock, 300, 200, 1001), 'far away');
+    assertTrue(isPointerKnownAway(dock, 481, 1040, 1001), 'one pixel left of the reach');
+    assertTrue(isPointerKnownAway(dock, 700, 993, 1001), 'one pixel above the reach');
+});
+
+test('isPointerKnownAway: a pointer inside the remembered reach is not known to be away', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertFalse(isPointerKnownAway(dock, 482, 1040, 1001), 'on the left edge');
+    assertFalse(isPointerKnownAway(dock, 700, 994, 1001), 'on the top edge');
+    assertFalse(isPointerKnownAway(dock, 918, 1105, 1001), 'on the far corner');
+});
+
+test('isPointerKnownAway: the reach is trusted only for a short while', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertTrue(isPointerKnownAway(dock, 300, 200, 1000 + AWAY_REACH_TTL_MS), 'still fresh');
+    assertFalse(isPointerKnownAway(dock, 300, 200, 1001 + AWAY_REACH_TTL_MS), 'too old');
+});
+
+test('isPointerKnownAway: a clock that went backwards does not keep an old reach alive', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    assertFalse(isPointerKnownAway(dock, 300, 200, 999));
+});
+
+test('isPointerKnownAway: a forgotten reach is not used', () => {
+    const dock = {};
+    rememberAwayReach(dock, { left: 482, right: 918, top: 994, bottom: 1105 }, 1000);
+    forgetAwayReach(dock);
+    assertFalse(isPointerKnownAway(dock, 300, 200, 1001));
+});
 
 test('isPointerInIconCorridor: floating docks have no corridor limit', () => withSettings({}, () => {
     assertTrue(isPointerInIconCorridor(new FakeActor(), 0, 0, false));

@@ -54,9 +54,11 @@ need-%:
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-lint: need-gjs ## Check that the build runner has every library the tests load
-	@$(SAY) "$(CYAN)🔎 Checking the libraries the tests load...$(RESET)"
+lint: need-gjs ## Check the libraries the tests load, which file imports which and the dock state's fields
+	@$(SAY) "$(CYAN)🔎 Checking the imports...$(RESET)"
 	$(call step,Library check,gjs -m tests/lint-libraries.js)
+	$(call step,Import boundaries,gjs -m tests/lint-imports.js)
+	$(call step,Dock state fields,gjs -m tests/lint-state.js)
 
 test: need-gjs ## Run the unit tests
 	@$(SAY) "$(CYAN)🧪 Running the unit tests...$(RESET)"

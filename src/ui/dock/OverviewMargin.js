@@ -21,6 +21,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../../core/Utils.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { dockState } from '../../core/DockState.js';
 
 
 export function applyOverviewDockMargin(dockUI) {
@@ -34,7 +35,7 @@ export function applyOverviewDockMargin(dockUI) {
     const pos = dockUI.dockPosition;
     if (pos !== 'BOTTOM') return;
 
-    let dockH = dockUI.actor._cachedH || dockUI.actor.height || 0;
+    let dockH = dockState(dockUI.actor).cachedH || dockUI.actor.height || 0;
     if (dockUI.actor.is_mapped()) {
         const [, th] = dockUI.actor.get_transformed_size();
         dockH = Math.max(dockH, Math.round(th || 0));

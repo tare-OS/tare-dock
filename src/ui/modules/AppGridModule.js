@@ -31,7 +31,8 @@ import { getOverviewStateAdjustment, resetOverviewSearch } from '../../core/Comp
 import { getZoomTextureSize } from '../magnifier/MagnifierMath.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
-import { getHoverBgRadius, hoverBgStyle, setHoverBgLength, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { getHoverBgRadius, hoverBgStyle, setHoverBgExpanded, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const OVERVIEW_APPS_EASE_DURATION_MS = 250;
@@ -124,13 +125,11 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     appBox.set_pivot_point(0.5, 0.5);
 
     const isVerticalDock = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
-    const compactExpanded = iconSize + 4;
-    const compactCollapsed = iconSize;
     const tightCross = iconSize + 4;
     const radius = getHoverBgRadius(iconSize);
 
-    const targetW = isVerticalDock ? tightCross : compactCollapsed;
-    const targetH = isVerticalDock ? compactCollapsed : tightCross;
+    const targetW = isVerticalDock ? tightCross : iconSize;
+    const targetH = isVerticalDock ? iconSize : tightCross;
 
     const hoverBg = new St.Widget({
         style_class: 'dock-hover-bg',
@@ -168,9 +167,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     gridModule.connectObject('notify::hover', () => {
         if (Settings.hoverZoom) return;
 
-        if (Settings.hoverAnimation) {
-            setHoverBgLength(hoverBg, isVerticalDock, gridModule.hover ? compactExpanded : compactCollapsed);
-        }
+        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, isVerticalDock, gridModule.hover);
 
         const curRadius = getHoverBgRadius(iconSize);
         if (gridModule.hover) {
@@ -185,11 +182,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     const resetGridHoverBg = () => {
         const curRadius = getHoverBgRadius(iconSize);
         hoverBg.remove_all_transitions();
-        if (isVerticalDock) {
-            hoverBg.set_height(compactCollapsed);
-        } else {
-            hoverBg.set_width(compactCollapsed);
-        }
+        scaleHoverBg(hoverBg);
         hoverBg.set_style(
             'background-color: transparent; ' +
             'border-radius: ' + curRadius + 'px; ' +
@@ -205,7 +198,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
 
             if (isStartMenuEnabled()) {
                 dockUI.toggleStartMenu();
-                if (dockUI.actor) dockUI.actor._suppressZoom = true;
+                if (dockUI.actor) dockState(dockUI.actor).suppressZoom = true;
                 return;
             }
 
@@ -228,7 +221,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
                 Main.overview.hide();
             }
 
-            if (dockUI.actor) dockUI.actor._suppressZoom = true;
+            if (dockUI.actor) dockState(dockUI.actor).suppressZoom = true;
         } else if (buttonNum === 3) {
             const isCtrl = (state & Clutter.ModifierType.CONTROL_MASK) !== 0;
             if (dockUI.activeContextMenu) {
@@ -261,8 +254,8 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
         const state = event.get_state();
 
         if (button === 1) {
-            if (dockUI.actor && dockUI.actor._lastIconClickTime !== undefined) {
-                dockUI.actor._lastIconClickTime = Date.now();
+            if (dockUI.actor && dockState(dockUI.actor).lastIconClickTime !== undefined) {
+                dockState(dockUI.actor).lastIconClickTime = Date.now();
             }
             gridModule._activateCallback(1, state);
             return Clutter.EVENT_STOP;

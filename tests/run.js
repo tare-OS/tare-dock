@@ -27,11 +27,16 @@ import './AutoHideGeometry.test.js';
 import './DockGeometryCalculator.test.js';
 import './Color.test.js';
 import './MagnifierMath.test.js';
+import './MagnifierScene.test.js';
+import './MagnifierSceneFixture.test.js';
 import './DockLayoutSettle.test.js';
+import './BackgroundPlacement.test.js';
 import './TooltipFade.test.js';
 import './LaunchMatcher.test.js';
 import './GpuLaunch.test.js';
 import './Presets.test.js';
+import './DropZone.test.js';
+import './StageFrameWatcher.test.js';
 import './Mounts.test.js';
 import './DriveActions.test.js';
 import './KeybindingClash.test.js';
@@ -55,6 +60,9 @@ import './LyricsQuery.test.js';
 import './HeldEffects.test.js';
 import './TrayIndicatorId.test.js';
 import './LoginOverview.test.js';
+import './ImportRules.test.js';
+import './DockState.test.js';
+import './DropFrames.test.js';
 
 
 System.exit(await runAll({ verbose: System.programArgs.includes('--verbose') }) > 0 ? 1 : 0);

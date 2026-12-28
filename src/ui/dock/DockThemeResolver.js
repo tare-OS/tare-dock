@@ -24,6 +24,7 @@ import { isFullBarLayout } from '../../core/LayoutMode.js';
 import { hexToRgba, isActorAlive } from '../../core/Utils.js';
 import { menuGlassFill } from '../shared/MenuGlass.js';
 import { DockThemes, applyDockTheme, extractWallpaperDominantColor, getChameleonAccentColor } from '../Themes.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const DEFAULT_CHAMELEON_BG = { r: 30, g: 30, b: 45 };
@@ -172,8 +173,8 @@ export function applyDynamicStyles(dockUI) {
     dockUI.boxActor.set_style(`background-color: transparent; padding: ${boxPad}; spacing: ${gap}px;`);
 
     const tooltipColors = resolveTooltipColors(dockUI, currentTheme);
-    dockUI.actor._tooltipBg = tooltipColors.css;
-    dockUI.actor._tooltipFg = tooltipColors.fg;
+    dockState(dockUI.actor).tooltipBgCss = tooltipColors.css;
+    dockState(dockUI.actor).tooltipFgColor = tooltipColors.fg;
     dockUI.actor._clockFg = tooltipColors.fg;
 
     if (isActorAlive(dockUI.boxActor)) {

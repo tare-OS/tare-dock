@@ -46,6 +46,7 @@ import { getIndicatorProps, filterActiveWindows } from '../dock/DockRenderer.js'
 import { buildDesktopButtonModule, toggleDesktop } from './DesktopButtonModule.js';
 import { createIndicatorBox, attachHoverBackground, attachCrispIcon } from '../dock/DockButtonBase.js';
 import { Perf } from '../../core/Perf.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const EMOJI_TEXTURE_SIZE = 128;
@@ -54,13 +55,15 @@ const APP_LAUNCH_RENDER_DELAYS = [300, 600, 1100];
 
 const launchRenderTimers = new WeakMap();
 
+// A launch may bring a window, and with it an icon. The dock looks again a few times while
+// the program starts, and rebuilds its icons only when one has come or gone.
 function scheduleLaunchRenders(dockUI) {
     const previous = launchRenderTimers.get(dockUI) || [];
     previous.forEach(id => dockUI.registry.remove(id));
 
     launchRenderTimers.set(dockUI, APP_LAUNCH_RENDER_DELAYS.map(delay =>
         dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, delay, () => {
-            dockUI.queueRender();
+            dockUI.refreshForWindows(false);
             return GLib.SOURCE_REMOVE;
         })
     ));
@@ -256,10 +259,6 @@ export function buildModules(dockUI, iconSize) {
             return filterActiveWindows(dockUI, wins.filter(w => isWindowForFolder(w, folderPath, tooltipName)));
         };
 
-        const dockHeightPad = Settings.dockHeight || 6;
-        const pad = Math.max(dockHeightPad, 4);
-        const expandedDim = iconSize + pad * 2;
-        const collapsedDim = iconSize + 2;
 
         const activeWins = getMatchingWindows();
         const isRunning = activeWins.length > 0;
@@ -279,7 +278,7 @@ export function buildModules(dockUI, iconSize) {
                 isVertical,
                 indProps,
                 count,
-                expandedDim,
+                iconSize,
                 isFocused
             );
             appBox.add_child(dotBox);
@@ -306,7 +305,7 @@ export function buildModules(dockUI, iconSize) {
         btn._indicatorActor = dotBox;
         attachCrispIcon(btn, iconActor, modIconSize, renderSize);
 
-        const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock: isVertical };
+        const dims = { iconSize, isVerticalDock: isVertical };
         btn._dims = dims;
 
         attachHoverBackground(dockUI, btn, appBox, isRunning && Settings.showRunningIndicators, indProps, dims);
@@ -352,12 +351,12 @@ export function buildModules(dockUI, iconSize) {
 
         btn._activateCallback = (buttonNum, state = 0) => {
             if (buttonNum === 1) {
-                dockUI.actor._lastIconClickTime = Date.now();
+                dockState(dockUI.actor).lastIconClickTime = Date.now();
                 animateIconClick(iconBin, Settings.clickEffect);
                 clickAction(btn);
 
                 if (dockUI.actor) {
-                    dockUI.actor._suppressZoom = false;
+                    dockState(dockUI.actor).suppressZoom = false;
                     setMagnifierPauseState(dockUI.actor, 'app-launch', false);
                 }
             } else if (buttonNum === 3) {

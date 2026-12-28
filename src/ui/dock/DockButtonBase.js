@@ -28,6 +28,7 @@ import { Perf } from '../../core/Perf.js';
 const DEFAULT_HOVER_DURATION_MS = 200;
 const INDICATOR_EASE_MS = 160;
 const HOVER_BG_SCALE = 1.12;
+const HOVER_BG_GROWTH = 4;
 const INDICATOR_SIZE_RE = /width:\s*\d+px;\s*height:\s*\d+px;\s*/i;
 
 export function hoverBgStyle(color, radius) {
@@ -35,14 +36,12 @@ export function hoverBgStyle(color, radius) {
     return 'background-color: ' + color + '; border-radius: ' + radius + 'px; transition-duration: ' + duration + 'ms;';
 }
 
-export function setHoverBgLength(hoverBg, isVerticalDock, length) {
-    const prop = isVerticalDock ? 'height' : 'width';
-    hoverBg.remove_transition(prop);
-    if (Settings.hoverAnimation) {
-        hoverBg.ease({ [prop]: length, duration: DEFAULT_HOVER_DURATION_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
-    } else {
-        hoverBg[prop] = length;
-    }
+export function setHoverBgExpanded(hoverBg, isVerticalDock, isExpanded) {
+    const prop = isVerticalDock ? 'scale_y' : 'scale_x';
+    const length = isVerticalDock ? hoverBg.height : hoverBg.width;
+    const scale = isExpanded ? HOVER_BG_SCALE * (length + HOVER_BG_GROWTH) / length : HOVER_BG_SCALE;
+    const duration = Settings.hoverAnimation ? DEFAULT_HOVER_DURATION_MS : 0;
+    hoverBg.ease({ [prop]: scale, duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
 }
 
 export function scaleHoverBg(hoverBg) {
@@ -126,6 +125,14 @@ export function setCrispIconHiRes(btn, hiRes) {
     btn._crispIcon.set_icon_size(hiRes ? btn._crispZoomSize : btn._crispRestSize);
 }
 
+// An icon drawn larger than this gets its sharper picture.
+const CRISP_HIRES_SCALE = 1.01;
+
+/** Gives the icon the picture that suits the size its button is drawn at. */
+export function sharpenForScale(btn, scaleX, scaleY) {
+    setCrispIconHiRes(btn, scaleX > CRISP_HIRES_SCALE || scaleY > CRISP_HIRES_SCALE);
+}
+
 const EDGE_PIVOTS = {
     BOTTOM: [0.5, 1.0],
     TOP: [0.5, 0.0],
@@ -170,7 +177,7 @@ export function counterScaleButtonIndicators(btn, dockPosition) {
     }
 }
 
-export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, expandedDim, isFocused = false) {
+export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, iconSize, isFocused = false) {
     let dotX = Clutter.ActorAlign.CENTER;
     let dotY = Clutter.ActorAlign.CENTER;
     if (dockPosition === 'BOTTOM') dotY = Clutter.ActorAlign.END;
@@ -192,7 +199,7 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     }
 
     const dotSize = isVerticalDock ? dh : dw;
-    const maxDots = Math.max(1, Math.floor((expandedDim + 4) / (dotSize + 4)));
+    const maxDots = Math.max(1, Math.floor((iconSize + 4) / (dotSize + 4)));
     const numDots = Math.max(1, Math.min(count, maxDots));
 
     const dotBox = new St.BoxLayout({
@@ -225,10 +232,7 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
 export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, indProps, dims) {
     const { iconSize, isVerticalDock } = dims;
 
-    const compactExpanded = iconSize + 4;
-    const compactCollapsed = iconSize;
     const tightCross = iconSize + 4;
-
     const hoverZoom = Boolean(Settings.hoverZoom);
     const radius = getHoverBgRadius(iconSize);
 
@@ -237,11 +241,8 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
         baseBg = previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
     }
 
-    const isExpanded = isIndicatorActive && !hoverZoom;
-    const currentDim = isExpanded ? compactExpanded : compactCollapsed;
-
-    const targetW = isVerticalDock ? tightCross : currentDim;
-    const targetH = isVerticalDock ? currentDim : tightCross;
+    const targetW = isVerticalDock ? tightCross : iconSize;
+    const targetH = isVerticalDock ? iconSize : tightCross;
 
     const hoverBg = new St.Widget({
         style_class: 'dock-hover-bg',
@@ -262,9 +263,6 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
     btn._baseBg = baseBg;
     btn._hoverBg = hoverBg;
     btn._indProps = indProps;
-    btn._compactExpanded = compactExpanded;
-    btn._compactCollapsed = compactCollapsed;
-    btn._tightCross = tightCross;
 
     btn.connectObject('notify::hover', () => {
         if (btn.hover) dockUI.hoveredAppButton = btn;
@@ -272,9 +270,7 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
 
         if (Settings.hoverZoom) return;
 
-        if (Settings.hoverAnimation) {
-            setHoverBgLength(hoverBg, isVerticalDock, (btn._hasRunningIndicator || btn.hover) ? btn._compactExpanded : btn._compactCollapsed);
-        }
+        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, isVerticalDock, btn.hover);
 
         const activeIndProps = btn._indProps || indProps;
         const curRadius = getHoverBgRadius(iconSize);
@@ -306,21 +302,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     const appBox = btn._appBox || btn.get_child();
     if (!appBox || !isActorAlive(appBox)) return;
 
-    const dims = btn._dims || {
-        iconSize: Settings.iconSize,
-        pad: Math.max(Settings.dockHeight || 6, 4),
-        expandedDim: (Settings.iconSize || 48) + 4,
-        collapsedDim: Settings.iconSize || 48,
-        isVerticalDock
-    };
-
-    const compactExpanded = dims.iconSize + 4;
-    const compactCollapsed = dims.iconSize;
-    const tightCross = dims.iconSize + 4;
-
-    btn._compactExpanded = compactExpanded;
-    btn._compactCollapsed = compactCollapsed;
-    btn._tightCross = tightCross;
+    const { iconSize } = btn._dims;
 
     if (isIndicatorActive && indStyle === 'windows' && btn._indicatorActor && isActorAlive(btn._indicatorActor)) {
         syncDynamicIndicator(btn._indicatorActor, indProps, isVerticalDock, isFocused);
@@ -334,7 +316,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
         if (isIndicatorActive) {
             const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
             if (Perf.enabled) Perf.count('indicator.rebuilds');
-            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, compactExpanded, isFocused);
+            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused);
             appBox.add_child(dotBox);
             btn._indicatorActor = dotBox;
         }
@@ -347,20 +329,11 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     btn._baseBg = baseBg;
 
     if (btn._hoverBg && isActorAlive(btn._hoverBg)) {
-        const curRadius = getHoverBgRadius(dims.iconSize);
-
-        if (isVerticalDock) {
-            btn._hoverBg.width = tightCross;
-        } else {
-            btn._hoverBg.height = tightCross;
-        }
+        const curRadius = getHoverBgRadius(iconSize);
 
         if (!btn.hover) {
             btn._hoverBg.set_style(hoverBgStyle(baseBg, curRadius));
         }
-        if (!hoverZoom) {
-            const isHoverExpanded = btn.hover && Settings.hoverAnimation;
-            setHoverBgLength(btn._hoverBg, isVerticalDock, (isIndicatorActive || isHoverExpanded) ? compactExpanded : compactCollapsed);
-        }
+        if (!hoverZoom) setHoverBgExpanded(btn._hoverBg, isVerticalDock, btn.hover && Settings.hoverAnimation);
     }
 };

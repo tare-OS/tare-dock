@@ -20,6 +20,7 @@
 import { isActorAlive } from '../../core/ActorState.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isDynamicPanelLayout, isPanelOrFullWidth } from '../../core/LayoutMode.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const CORRIDOR_BOX_PAD = 15;
@@ -182,8 +183,22 @@ export function syncPanelSidesToBackground(dockActor) {
     });
 }
 
+// Clutter answers x and y from an icon's place in the layout only while that place is up to
+// date. An icon that waits for a layout pass, as one does when its sharper picture arrives,
+// answers 0, which is the start of the dock. Its last place is where it still is on screen.
+function restPosition(b, isVertical) {
+    if (b.has_allocation()) return isVertical ? b.y : b.x;
+    return isVertical ? b.allocation.y1 : b.allocation.x1;
+}
+
+function centerOf(b, isVertical, boxX, boxY) {
+    const position = restPosition(b, isVertical);
+    return isVertical ? (position + boxY) + b.height / 2 : (position + boxX) + b.width / 2;
+}
+
 export function getFixedSlots(dockActor, isVertical, btns) {
-    const cached = dockActor ? dockActor._fixedSlots : null;
+    const state = dockState(dockActor);
+    const cached = dockActor ? state.fixedSlots : null;
     const boxX = dockActor.boxActor ? dockActor.boxActor.x : 0;
     const boxY = dockActor.boxActor ? dockActor.boxActor.y : 0;
 
@@ -196,7 +211,7 @@ export function getFixedSlots(dockActor, isVertical, btns) {
             }
 
             const b = btns[i];
-            const livePos = isVertical ? (b.y + boxY) + b.height / 2 : (b.x + boxX) + b.width / 2;
+            const livePos = centerOf(b, isVertical, boxX, boxY);
             if (Math.abs(livePos - cached.centersByBtn[i]) > 2) {
                 sameButtons = false;
                 break;
@@ -205,11 +220,7 @@ export function getFixedSlots(dockActor, isVertical, btns) {
         if (sameButtons) return cached;
     }
 
-    const centersByBtn = btns.map(b => {
-        const localX = b.x + boxX;
-        const localY = b.y + boxY;
-        return isVertical ? localY + b.height / 2 : localX + b.width / 2;
-    });
+    const centersByBtn = btns.map(b => centerOf(b, isVertical, boxX, boxY));
 
     const ordered = centersByBtn
         .map((center, btnIndex) => ({ center, btnIndex }))
@@ -233,12 +244,18 @@ export function getFixedSlots(dockActor, isVertical, btns) {
     };
 
     if (dockActor) {
-        dockActor._fixedSlots = model;
+        state.fixedSlots = model;
     }
     return model;
 }
 
-export function isPointerWithinDockBounds(dockActor, px, py, isVertical, settings) {
+// How long a remembered reach is trusted. Short, so that a dock that moved for a reason nobody
+// told the magnifier about is looked at again within a quarter of a second.
+export const AWAY_REACH_TTL_MS = 250;
+
+// The rectangle in which the pointer counts as being on the dock: the dock and its background,
+// and a little more on every side, most of it toward the screen edge.
+export function getDockReachRect(dockActor, isVertical, settings) {
     const isPanelOrFull = isPanelOrFullWidth();
 
     let boundsLeft, boundsRight, boundsTop, boundsBottom;
@@ -297,8 +314,43 @@ export function isPointerWithinDockBounds(dockActor, px, py, isVertical, setting
         padRight = padScreenEdge;
     }
 
-    return px >= (boundsLeft - padLeft) &&
-           px <= (boundsRight + padRight) &&
-           py >= (boundsTop - padTop) &&
-           py <= (boundsBottom + padBottom);
+    return {
+        left: boundsLeft - padLeft,
+        right: boundsRight + padRight,
+        top: boundsTop - padTop,
+        bottom: boundsBottom + padBottom,
+    };
+}
+
+export function isInsideReach(reach, px, py) {
+    return px >= reach.left && px <= reach.right && py >= reach.top && py <= reach.bottom;
+}
+
+export function isPointerWithinDockBounds(dockActor, px, py, isVertical, settings) {
+    return isInsideReach(getDockReachRect(dockActor, isVertical, settings), px, py);
+}
+
+// Pointer motion anywhere on the screen reaches the magnifier. While the pointer stays away from
+// the dock, the reach found last is remembered, so most of that motion costs a comparison and
+// asks the dock nothing.
+export function rememberAwayReach(dockActor, reach, nowMs) {
+    const state = dockState(dockActor);
+    state.awayReach = reach;
+    state.awayReachAt = nowMs;
+}
+
+export function forgetAwayReach(dockActor) {
+    const state = dockState(dockActor);
+    state.awayReach = null;
+}
+
+export function isPointerKnownAway(dockActor, px, py, nowMs) {
+    const state = dockState(dockActor);
+    const reach = state.awayReach;
+    if (!reach) return false;
+
+    const age = nowMs - state.awayReachAt;
+    if (age < 0 || age > AWAY_REACH_TTL_MS) return false;
+
+    return !isInsideReach(reach, px, py);
 }

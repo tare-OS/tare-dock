@@ -5,6 +5,7 @@
 #   tools/measure.sh list
 #   tools/measure.sh run <scenario> [label]
 #   tools/measure.sh compare <scenario> <before-label> <after-label>
+#   tools/measure.sh replay-diff <before-label> <after-label>
 #
 # "run" copies the working tree into a temporary folder and loads it in a
 # headless GNOME Shell with its own D-Bus session, settings, home and runtime
@@ -20,6 +21,9 @@
 #   counters, timers, gauges
 #             what the extension counted itself (src/core/Perf.js); these are
 #             exact and do not depend on how busy the machine is
+#
+# The "zoom-replay" scenario also saves, next to its result, every value the dock
+# showed and pictures of it; "replay-diff" compares two such recordings exactly.
 #
 # Needs: gnome-shell, dbus-run-session, gsettings, glib-compile-schemas, gjs, jq
 # ==============================================================================
@@ -44,6 +48,13 @@ NOTIFYING_APP="org.gnome.TextEditor.desktop"
 GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
+# A second extension that reads what the dock shows (tools/probe). A scenario's
+# settings_<name> sets WITH_PROBE to 1 to have it loaded; no other scenario runs with it.
+PROBE_UUID="tare-dock-probe@tare-os"
+WITH_PROBE=0
+# Where the scenario that records the dock puts its files; set for each run.
+REPLAY_DIR=""
+
 # Top-level names that are not part of the running extension.
 NOT_STAGED=(tests media po tools build node_modules "*.zip" "*.md" Makefile LICENSE)
 
@@ -60,6 +71,7 @@ SCENARIOS=(
 	"module-launch:The Trash opened through its dock icon: how long the launch call holds up the shell"
 	"panel-hover:Top-bar items on a dock that is not full width, icons hovered and left 6 times with 6 layout requests after each leave: starts of the background's settle animation"
 	"preview-close:A preview shown and left 5 times: starts of its fade-out"
+	"preview-rest:A preview shown and the pointer left on its icon for 15 seconds: wake-ups while nothing moves"
 	"preview-toggle:A preview shown, hover zoom and previews switched off, previews switched back on, icons hovered again: errors and preview blurs left behind"
 	"peek:A window preview hovered until the window itself shows, then left, 3 times: window clones left attached"
 	"window-move:12 windows open and one of them moved with the keyboard across the dock and back: cost of each auto-hide check"
@@ -71,7 +83,9 @@ SCENARIOS=(
 	"covers:40 songs with a cover each, one a second: memory the shell keeps for the covers"
 	"overview:The overview opened and closed, empty and with a maximized window: the dock's glass in the overview"
 	"login:The shell started, then the overview opened and closed: frames in which the overview shows during login"
+	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
+	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
 )
 
 SHELL_PID=""
@@ -406,6 +420,10 @@ settings_module_launch() {
 scenario_module_launch() {
 	drive key:Super_L+1 sleep:3000
 	grep -q '^trash:' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || die "the Trash was never opened"
+	# The stand-in opens no window, so the click leaves the dock's icons as they were.
+	local renders
+	renders=$(perf_request snapshot | jq -r '.counters["dock.renders"] // 0')
+	[ "${renders}" = 0 ] || die "the dock was rebuilt ${renders} times after the click, though no icon changed"
 }
 
 settings_panel_hover() {
@@ -435,6 +453,17 @@ scenario_preview_close() {
 	for ((count = 0; count < 5; count++)); do
 		drive home move:900,1045 sleep:1500 move:0,-500 sleep:1200
 	done
+}
+
+# The pointer does not move after the first second and a half, so every wake-up
+# in the rest is the dock's own doing.
+scenario_preview_rest() {
+	local before
+	drive home move:900,1045 sleep:1500
+	shot 1-preview
+	before=$(proc_wakeups)
+	sleep 15
+	echo "    wake-ups in 15 seconds with the preview up: $(($(proc_wakeups) - before))"
 }
 
 scenario_preview_toggle() {
@@ -576,6 +605,119 @@ scenario_fullscreen_bypass() {
 	drive move:0,-600 sleep:2000
 }
 
+settings_app_drop() {
+	WITH_PROBE=1
+	ext_set hover-zoom true
+}
+
+# drop_app <label>: opens the app grid, drags the first app that is not on the dock to the
+# middle of the dock and lets it go there. The probe finds the app, so the scenario does not
+# depend on which apps this machine has, and watches the dock's background from before the
+# drag until three seconds after the drop.
+drop_app() {
+	local from x y result
+	probe_request show-apps
+	sleep 2
+	from=$(probe_value grid-app '"\(.x) \(.y)"')
+	read -r x y <<<"${from}"
+	probe_request watch-dock
+	drive home "move:${x},${y}" sleep:500 press:left sleep:300 \
+		"sweep:$((DROP_X - x)),$((DROP_Y - y)),60,15" sleep:600 release:left sleep:3000
+	result=$(probe_value "drop-result $1" '"shrank and grew back by \(.dip) px, largest move between two frames \(.jump) px, over \(.frames) frames"')
+	echo "    background after the drop, $1: ${result}"
+	shot "dropped-$1"
+	drive key:Escape sleep:800 key:Escape sleep:1200
+}
+
+# The middle of the dock on the bottom edge of the 1920x1080 monitor.
+DROP_X=960
+DROP_Y=1040
+
+scenario_app_drop() {
+	drop_app zoom
+	ext_set hover-zoom false
+	sleep 1
+	drop_app plain
+}
+
+settings_zoom_replay() {
+	WITH_PROBE=1
+	ext_set hover-zoom true
+	ext_set show-apps-preview true
+}
+
+# frames <name> <x0>,<y0> <x1>,<y1> <steps> <ms> <hold>
+# Plays zoom frames as if the pointer went from one point to the other in <steps>
+# frames <ms> apart and stayed for <hold> more, and saves what the dock showed after
+# each one. The frames carry their own clock, so the numbers do not depend on how busy
+# the machine is. The last frame is far from the dock; the pause lets it come to rest.
+frames() {
+	probe_request "frames ${REPLAY_DIR}/frames-$1.json $2 $3 $4 $5 $6"
+	sleep 1.2
+}
+
+# pose <name>: saves what the dock shows now, as numbers and as a picture.
+pose() {
+	probe_request "scene ${REPLAY_DIR}/pose-$1.json"
+	PERF_SHOTS="${REPLAY_DIR}" shot "pose-$1"
+}
+
+# The dock is about 580 pixels wide in the middle of the bottom edge, so x runs from before
+# its first icon to after its last one. Poses use the real pointer and wait for the
+# zoom and the preview to finish.
+scenario_zoom_replay() {
+	local style
+	# A running app, so that one icon has an indicator under it.
+	open_window "replay"
+	drive home sleep:1500
+	pose rest
+
+	frames sweep 560,1045 1360,1045 80 16 30
+	frames slow 700,1045 1200,1045 60 4 0
+	frames fast 700,1045 1200,1045 10 50 20
+	frames cross 960,1090 960,990 40 16 0
+	drive move:900,1045 sleep:1500
+	pose hover
+	drive move:300,0 sleep:1500
+	pose hover-end
+	drive home sleep:1200
+
+	for style in domino cylinder magnetic jelly coverflow; do
+		ext_set hover-zoom-style "${style}"
+		sleep 1
+		frames "style-${style}" 560,1045 1360,1045 60 16 20
+		drive move:900,1045 sleep:1500
+		pose "style-${style}"
+		drive home sleep:1200
+	done
+	ext_set hover-zoom-style fluid
+
+	ext_set hover-zoom-width false
+	sleep 1
+	frames no-width 560,1045 1360,1045 60 16 20
+	ext_set hover-zoom-width true
+	ext_set hover-zoom false
+	sleep 1
+	frames no-zoom 560,1045 1360,1045 60 16 20
+	ext_set hover-zoom true
+
+	ext_set dock-position LEFT
+	sleep 2
+	frames left 40,150 40,930 80 16 20
+	drive move:40,540 sleep:1500
+	pose left
+	drive home sleep:1200
+	ext_set dock-position BOTTOM
+
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	sleep 2
+	frames panel 560,1045 1360,1045 80 16 20
+	drive move:780,1045 sleep:1500
+	pose panel
+	drive home sleep:1200
+}
+
 # ------------------------------------------------------------------------------
 # Sampling
 # ------------------------------------------------------------------------------
@@ -624,7 +766,26 @@ shot() {
 
 # Asks the extension for its counters: "reset" starts a new window, "snapshot" reads it.
 perf_request() {
-	local command="$1" dir="${XDG_RUNTIME_DIR}/tare-dock-perf" id="$$-${RANDOM}${RANDOM}" _
+	ask tare-dock-perf "$1"
+}
+
+# Asks the probe to write down what the dock shows.
+probe_request() {
+	probe_value "$1" empty
+}
+
+# probe_value <request> <jq filter>: asks the probe and prints that part of its answer.
+probe_value() {
+	local answer
+	answer=$(ask tare-dock-probe "$1")
+	[ "$(jq -r '.error // empty' <<<"${answer}")" = "" ] || die "the probe could not answer: $(jq -r '.error' <<<"${answer}")"
+	jq -r "$2" <<<"${answer}"
+}
+
+# ask <folder> <command>: sends one request to the extension that watches
+# $XDG_RUNTIME_DIR/<folder> and prints its answer.
+ask() {
+	local dir="${XDG_RUNTIME_DIR}/$1" command="$2" id="$$-${RANDOM}${RANDOM}" _
 	printf '%s %s\n' "${id}" "${command}" >"${dir}/request"
 	for _ in {1..50}; do
 		if [ -f "${dir}/reply" ] && [ "$(jq -r '.id' "${dir}/reply" 2>/dev/null)" = "${id}" ]; then
@@ -677,7 +838,8 @@ start_shell() {
 	for _ in {1..150}; do
 		kill -0 "${SHELL_PID}" 2>/dev/null || die "GNOME Shell exited; see ${PERF_WORK}/shell.log"
 		if grep -q 'GNOME Shell started' "${PERF_WORK}/shell.log" &&
-			[ -d "${XDG_RUNTIME_DIR}/tare-dock-perf" ]; then
+			[ -d "${XDG_RUNTIME_DIR}/tare-dock-perf" ] &&
+			{ [ "${WITH_PROBE}" != 1 ] || [ -d "${XDG_RUNTIME_DIR}/tare-dock-probe" ]; }; then
 			return 0
 		fi
 		sleep 0.2
@@ -696,6 +858,10 @@ cmd_inside() {
 	gsettings set org.gnome.desktop.session idle-delay 0
 	# The driver parks the pointer in the top-left corner, which would open the overview.
 	gsettings set org.gnome.desktop.interface enable-hot-corners false
+	# The headless shell sees the drives mounted on this computer, and the dock
+	# shows each as an icon ahead of the Trash. A run must not depend on what is
+	# plugged in.
+	ext_set show-mounts false
 	if declare -F "settings_${fn}" >/dev/null; then
 		"settings_${fn}"
 	fi
@@ -704,6 +870,12 @@ cmd_inside() {
 	for pair in ${PERF_SETTINGS:-}; do
 		ext_set "${pair%%=*}" "${pair#*=}"
 	done
+	if [ "${WITH_PROBE}" = 1 ]; then
+		gsettings set org.gnome.shell enabled-extensions "['${UUID}', '${PROBE_UUID}']"
+		REPLAY_DIR="${out%.json}.replay"
+		rm -rf "${REPLAY_DIR}"
+		mkdir -p "${REPLAY_DIR}"
+	fi
 
 	trap stop_shell EXIT
 	start_shell
@@ -727,14 +899,27 @@ cmd_inside() {
 	"scenario_${fn}"
 
 	shot end
+
+	local seconds perf cpu wakeups pss errors warnings criticals_end criticals_shutdown
+	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
+	perf=$(perf_request snapshot)
+	cpu=$(($(proc_cpu_ms) - cpu_before))
+	wakeups=$(($(proc_wakeups) - wakeups_before))
+	pss=$(proc_pss_kb)
+	errors=$(($(log_count 'JS ERROR') - errors_before))
+	warnings=$(($(log_count 'accounting') - warnings_before))
+	criticals_end=$(log_count "${GJS_CRITICAL}")
+
+	# The shell is stopped before the result is written, so that what it logs on its way out
+	# is counted too. A shell that shuts down does not disable its extensions first: it
+	# destroys every actor, the dock's included, and the dock's own cleanup runs inside that.
+	stop_shell
+	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end))
+
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then
 		cp "${PERF_WORK}/shell.log" "${PERF_KEEP_LOG}"
 	fi
-
-	local seconds perf
-	seconds=$(jq -n --arg a "${started}" --arg b "${EPOCHREALTIME/,/.}" '($b | tonumber) - ($a | tonumber)')
-	perf=$(perf_request snapshot)
 
 	jq -n \
 		--arg scenario "${scenario}" \
@@ -743,13 +928,14 @@ cmd_inside() {
 		--arg shell "$(gnome-shell --version)" \
 		--arg date "$(date -Is)" \
 		--argjson seconds "${seconds}" \
-		--argjson cpu "$(($(proc_cpu_ms) - cpu_before))" \
-		--argjson wakeups "$(($(proc_wakeups) - wakeups_before))" \
-		--argjson pss "$(proc_pss_kb)" \
+		--argjson cpu "${cpu}" \
+		--argjson wakeups "${wakeups}" \
+		--argjson pss "${pss}" \
 		--argjson pss_before "${pss_before}" \
-		--argjson errors "$(($(log_count 'JS ERROR') - errors_before))" \
-		--argjson warnings "$(($(log_count 'accounting') - warnings_before))" \
-		--argjson criticals "$(($(log_count "${GJS_CRITICAL}") - criticals_before))" \
+		--argjson errors "${errors}" \
+		--argjson warnings "${warnings}" \
+		--argjson criticals "$((criticals_end - criticals_before))" \
+		--argjson criticals_shutdown "${criticals_shutdown}" \
 		--argjson clashes "$(log_count 'Overwriting existing binding')" \
 		--argjson perf "${perf}" '
         def round2: (. * 100 | round) / 100;
@@ -763,8 +949,9 @@ cmd_inside() {
                 pss_growth_kb: ($pss - $pss_before)
             },
             log: {
-                js_errors: $errors, gjs_criticals: $criticals, wm_accounting_warnings: $warnings,
-                keybinding_clashes: $clashes
+                js_errors: $errors, gjs_criticals: $criticals,
+                gjs_criticals_at_shutdown: $criticals_shutdown,
+                wm_accounting_warnings: $warnings, keybinding_clashes: $clashes
             },
             counters: $perf.counters,
             timers: $perf.timers,
@@ -822,6 +1009,7 @@ cmd_run() {
 
 	echo "--> Staging the working tree and starting an isolated headless GNOME Shell..."
 	stage_extension "${work}/data/gnome-shell/extensions/${UUID}"
+	cp -R "${HERE}/probe" "${work}/data/gnome-shell/extensions/${PROBE_UUID}"
 
 	if ! env -u WAYLAND_DISPLAY -u DISPLAY \
 		HOME="${work}/home" \
@@ -834,6 +1022,8 @@ cmd_run() {
 		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
 		echo "--- last lines of the shell log ---" >&2
 		tail -n 20 "${work}/shell.log" >&2 || true
+		# What the scenario itself gave as the reason.
+		grep '^Error: ' "${work}/session.log" >&2 || true
 		die "the scenario did not complete."
 	fi
 
@@ -868,6 +1058,16 @@ cmd_compare() {
 	} | print_table
 }
 
+cmd_replay_diff() {
+	local before="${1:-}" after="${2:-}"
+	[ -n "${after}" ] || die "usage: $0 replay-diff <before-label> <after-label> [--values=N] [--pixels=N]"
+	shift 2
+	local a="${RESULTS_DIR}/zoom-replay/${before}.replay" b="${RESULTS_DIR}/zoom-replay/${after}.replay"
+	[ -d "${a}" ] || die "no recording at ${a}"
+	[ -d "${b}" ] || die "no recording at ${b}"
+	gjs -m "${HERE}/replay-diff.js" "${a}" "${b}" "$@"
+}
+
 UUID=$(jq -r '.uuid' "${REPO}/metadata.json")
 SCHEMA_ID=$(jq -r '."settings-schema"' "${REPO}/metadata.json")
 EXT_DIR="${XDG_DATA_HOME:-}/gnome-shell/extensions/${UUID}"
@@ -879,9 +1079,10 @@ case "${ACTION}" in
 list) cmd_list ;;
 run) cmd_run "$@" ;;
 compare) cmd_compare "$@" ;;
+replay-diff) cmd_replay_diff "$@" ;;
 __inside) cmd_inside "$@" ;;
 *)
-	echo "Usage: $0 list | run <scenario> [label] | compare <scenario> <before-label> <after-label>" >&2
+	echo "Usage: $0 list | run <scenario> [label] | compare <scenario> <before-label> <after-label> | replay-diff <before-label> <after-label>" >&2
 	exit 1
 	;;
 esac

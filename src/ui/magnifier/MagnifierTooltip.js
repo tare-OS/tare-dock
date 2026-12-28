@@ -22,6 +22,7 @@ import Clutter from 'gi://Clutter';
 import { Settings } from '../../core/SettingsManager.js';
 import { Perf } from '../../core/Perf.js';
 import { fadeOutOnce } from './TooltipFade.js';
+import { dockState } from '../../core/DockState.js';
 
 
 const HIDE_ANIMATION_MS = 180;
@@ -32,34 +33,36 @@ export const TOOLTIP_GAP = 24;
 
 export function clearTooltipDelay(dockActor) {
     if (!dockActor) return;
-    if (dockActor._tooltipDelayId && dockActor._magTimers) {
-        dockActor._magTimers.remove(dockActor._tooltipDelayId);
-        dockActor._tooltipDelayId = 0;
+    const state = dockState(dockActor);
+    if (state.tooltipDelayId && state.timers) {
+        state.timers.remove(state.tooltipDelayId);
+        state.tooltipDelayId = 0;
     }
-    dockActor._tooltipReady = false;
+    state.tooltipReady = false;
 }
 
 export function hideTooltip(dockActor) {
+    const state = dockState(dockActor);
     clearTooltipDelay(dockActor);
     if (!dockActor) return;
-    if (dockActor._tooltipLeaveIdleId && dockActor._magTimers) {
-        dockActor._magTimers.remove(dockActor._tooltipLeaveIdleId);
-        dockActor._tooltipLeaveIdleId = 0;
+    if (state.tooltipLeaveIdleId && state.timers) {
+        state.timers.remove(state.tooltipLeaveIdleId);
+        state.tooltipLeaveIdleId = 0;
     }
-    dockActor._tooltipHoveredIndex = -1;
-    dockActor._tooltipBridgeActive = false;
+    state.tooltipHoveredIndex = -1;
+    state.tooltipBridgeActive = false;
     
-    if (dockActor._magPeekManager && dockActor._magPeekManager.stopPeek) {
-        dockActor._magPeekManager.stopPeek();
+    if (state.peekManager && state.peekManager.stopPeek) {
+        state.peekManager.stopPeek();
     }
 
     // The blur follows the tooltip's opacity and goes when the fade ends.
-    if (dockActor._magTooltip && dockActor._magTooltip.visible) {
-        const started = fadeOutOnce(dockActor._magTooltip, {
+    if (state.tooltip && state.tooltip.visible) {
+        const started = fadeOutOnce(state.tooltip, {
             duration: HIDE_ANIMATION_MS,
             mode: Clutter.AnimationMode.EASE_IN_QUAD,
             onDone: () => {
-                if (dockActor._magTooltip) dockActor._magTooltip.hide();
+                if (state.tooltip) state.tooltip.hide();
                 const dockUI = dockActor._dockUI;
                 if (dockUI && dockUI.autoHideManager) dockUI.autoHideManager.scheduleCheck(0);
             },
@@ -69,15 +72,17 @@ export function hideTooltip(dockActor) {
 }
 
 export function isInsideTooltip(dockActor, px, py, pad = DEFAULT_TOOLTIP_PADDING) {
-    if (!dockActor || !dockActor._magTooltip || !dockActor._magTooltip.visible) return false;
-    const [tx, ty] = dockActor._magTooltip.get_transformed_position();
-    const [tw, th] = dockActor._magTooltip.get_transformed_size();
+    const state = dockState(dockActor);
+    if (!dockActor || !state.tooltip || !state.tooltip.visible) return false;
+    const [tx, ty] = state.tooltip.get_transformed_position();
+    const [tw, th] = state.tooltip.get_transformed_size();
     if (tw <= 0 || th <= 0) return false;
     return px >= tx - pad && px <= tx + tw + pad && py >= ty - pad && py <= ty + th + pad;
 }
 
 export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
-    if (!dockActor || !dockActor._magTooltip || !dockActor._magTooltip.visible) return false;
+    const state = dockState(dockActor);
+    if (!dockActor || !state.tooltip || !state.tooltip.visible) return false;
 
     const iconSize = Settings.iconSize || 48;
     const lateralPad = Math.max(14, Math.min(26, Math.round(iconSize * 0.28)));
@@ -86,8 +91,8 @@ export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
     const dockPos = Settings.dockPosition || 'BOTTOM';
     const [dax, day] = dockActor.get_transformed_position();
     const [daw, dah] = dockActor.get_transformed_size();
-    const [tx, ty] = dockActor._magTooltip.get_transformed_position();
-    const [tw, th] = dockActor._magTooltip.get_transformed_size();
+    const [tx, ty] = state.tooltip.get_transformed_position();
+    const [tw, th] = state.tooltip.get_transformed_size();
     if (daw <= 0 || dah <= 0 || tw <= 0 || th <= 0) return false;
 
     let left = 0;

@@ -21,6 +21,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from './SettingsManager.js';
+import { dockState } from './DockState.js';
 
 
 function scrollStep(event) {
@@ -43,7 +44,7 @@ function cycleAppWindows(windows, step) {
 export default class ScrollManager {
     static setupDockScroll(dockUI) {
         dockUI.actor.connectObject('scroll-event', (actor, event) => {
-            actor._lastIconClickTime = Date.now();
+            dockState(actor).lastIconClickTime = Date.now();
 
             const step = scrollStep(event);
             if (!Settings.scrollActionDock || step === 0) return Clutter.EVENT_PROPAGATE;
@@ -66,7 +67,7 @@ export default class ScrollManager {
 
             const parent = actor.get_parent();
             const mainDockActor = parent ? parent.get_parent() : null;
-            if (mainDockActor) mainDockActor._lastIconClickTime = Date.now();
+            if (mainDockActor) dockState(mainDockActor).lastIconClickTime = Date.now();
 
             cycleAppWindows(getWindowsFn(), step);
             return Clutter.EVENT_STOP;

@@ -24,10 +24,12 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
+import { SlotKind } from '../core/DropZone.js';
 import { isPanelOrFullWidth } from '../core/LayoutMode.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { startDragLoop, stopDragLoop } from './magnifier/MagnifierDragLoop.js';
+import { dockState } from '../core/DockState.js';
 
 
 const SHRINK_DURATION_MS = 160;
@@ -35,6 +37,11 @@ const DOCK_EDGE_MARGIN = 10;
 const DEFAULT_ICON_SPACING = 6;
 const GAP_SLOTS = 1.0;
 const GAP_SLIDE_MS = 180;
+// An icon that is less than this from where it was on screen is where it was.
+const MIN_SHIFT_PX = 0.5;
+const BACKGROUND = Symbol('background');
+
+export const RUNNING_SEPARATOR_KEY = 'dhruva-sep-running';
 
 export function sourceDelegate(source) {
     return (source && source._delegate) || source || {};
@@ -60,6 +67,20 @@ function buttonKey(btn) {
 
 export function dockOrderKeys(boxActor) {
     return boxActor.get_children().map(buttonKey).filter(key => key !== null);
+}
+
+export function dockSlots(dockUI) {
+    const slots = [];
+    dockUI.boxActor.get_children().forEach(btn => {
+        const key = buttonKey(btn);
+        if (btn._sepId === RUNNING_SEPARATOR_KEY) {
+            slots.push({ key, kind: SlotKind.SEPARATOR });
+        } else if (key !== null) {
+            const isPinned = key.startsWith('folder:') || dockUI.appManager.hasApp(key);
+            slots.push({ key, kind: isPinned ? SlotKind.PINNED : SlotKind.RUNNING });
+        }
+    });
+    return slots;
 }
 
 function mergeHiddenKeys(fullOrder, visibleKeys, movedKey) {
@@ -226,9 +247,9 @@ class ExternalDrop {
     _begin(isVertical) {
         const actor = this._dockUI.actor;
         this._active = true;
-        actor._isExternalDragging = true;
-        actor._isDragging = true;
-        actor._fixedSlots = null;
+        dockState(actor).isExternalDragging = true;
+        dockState(actor).isDragging = true;
+        dockState(actor).fixedSlots = null;
         if (Settings.hoverZoom) startDragLoop(actor, isVertical, this._dockUI.settings);
     }
 
@@ -270,7 +291,7 @@ class ExternalDrop {
         const lastSlot = slots[slots.length - 1];
         const anchor = target < slots.length ? model.btnToOrder[slots[target]] : model.btnToOrder[lastSlot] + 1;
 
-        this._dockUI.actor._gapSpreadTarget = half;
+        dockState(this._dockUI.actor).gapSpreadTarget = half;
         buttons.forEach((btn, i) => {
             btn._gapTarget = model.btnToOrder[i] >= anchor ? half : -half;
         });
@@ -306,27 +327,115 @@ class ExternalDrop {
         });
     }
 
+    // The drag is over and nothing holds a gap open any more. What is on screen stays as it
+    // is: _end() puts it back for a drag that left nothing, _land() for one that left an icon.
+    // Returns the dock's actor when there was a drag to leave.
+    _leave() {
+        if (!this._active) return null;
+        this._active = false;
+        this._bgSpread = 0;
+
+        const actor = this._dockUI ? this._dockUI.actor : null;
+        if (!isActorAlive(actor)) return null;
+
+        dockState(actor).isExternalDragging = false;
+        dockState(actor).isDragging = false;
+        dockState(actor).gapSpreadTarget = 0;
+        dockState(actor).gapSpread = 0;
+        getDockButtons(actor).forEach(btn => {
+            btn._gapTarget = 0;
+            btn._gapOffset = 0;
+            btn._gapSlideTarget = 0;
+        });
+
+        stopDragLoop(actor);
+        return actor;
+    }
+
     _end() {
-        if (this._active) {
-            this._active = false;
-            this._bgSpread = 0;
+        const actor = this._leave();
+        if (actor) resetMagnification(actor, 180, false);
+    }
 
-            const actor = this._dockUI ? this._dockUI.actor : null;
-            if (isActorAlive(actor)) {
-                actor._isExternalDragging = false;
-                actor._isDragging = false;
-                actor._gapSpreadTarget = 0;
-                actor._gapSpread = 0;
-                getDockButtons(actor).forEach(btn => {
-                    btn._gapTarget = 0;
-                    btn._gapOffset = 0;
-                    btn._gapSlideTarget = 0;
-                });
+    // The app has become an icon. It takes the room the gap kept open for it, so nothing that
+    // is on screen should move: the dock is drawn with the new icon at once, and everything
+    // else is kept in its place.
+    //
+    // Closing the gap first, as for a drag that left nothing, made the dock shrink back to
+    // rest and grow again around the new icon.
+    _land() {
+        const dockUI = this._dockUI;
+        const places = this._active ? this._screenPlaces() : null;
+        const actor = this._leave();
 
-                stopDragLoop(actor);
-                resetMagnification(actor, 180, false);
-            }
+        if (!actor || !places) {
+            dockUI.queueRender('incremental', true);
+            return;
         }
+
+        // The gap slides open with an animation of its own when the hover zoom is off.
+        getDockButtons(actor).forEach(btn => {
+            btn.remove_transition('translation-x');
+            btn.remove_transition('translation-y');
+        });
+
+        // Adding the app has queued a render of its own. This one stands in for it: a second
+        // one a moment later would build every icon again and cut the new one's entrance short.
+        dockUI.renderNow('incremental', true);
+        if (dockUI._pendingRender) {
+            // The dock is busy and draws the icon later, when nothing here can follow it.
+            resetMagnification(actor, 180, false);
+            return;
+        }
+        this._restorePlaces(places);
+    }
+
+    /** Where each icon and the background are on screen. A render builds new icons, so by id. */
+    _screenPlaces() {
+        const { actor, bgActor } = this._dockUI;
+        const places = new Map();
+        getDockButtons(actor).forEach(btn => {
+            if (btn._entityId) places.set(btn._entityId, btn.get_transformed_position());
+        });
+        if (isActorAlive(bgActor)) places.set(BACKGROUND, bgActor.get_transformed_position());
+        return places;
+    }
+
+    // With the hover zoom running, the render hands each new icon the offset its old one had.
+    // That offset still holds the gap open, and it was measured from where the dock started
+    // before it grew by one icon, so every icon would be drawn half a slot away from where it
+    // was. Each one gets back the place it had on screen, and the zoom takes over from there
+    // once the new icon is in. The new icon is left alone.
+    //
+    // Without the zoom the render slides the icons from where they were, and nothing is left
+    // to do here.
+    _restorePlaces(places) {
+        const { actor, boxActor, bgActor, dockBlur } = this._dockUI;
+        if (!dockState(actor).isZoomActive) return;
+        if (!(actor.scale_x > 0) || !(actor.scale_y > 0)) return;
+
+        boxActor.get_allocation_box();
+
+        const offsetFrom = (target, was) => {
+            if (!was) return null;
+            const [x, y] = target.get_transformed_position();
+            const dx = (was[0] - x) / actor.scale_x;
+            const dy = (was[1] - y) / actor.scale_y;
+            return Math.abs(dx) < MIN_SHIFT_PX && Math.abs(dy) < MIN_SHIFT_PX ? null : [dx, dy];
+        };
+
+        getDockButtons(actor).forEach(btn => {
+            const offset = offsetFrom(btn, places.get(btn._entityId));
+            if (!offset) return;
+            btn.translation_x += offset[0];
+            btn.translation_y += offset[1];
+        });
+
+        if (!isActorAlive(bgActor)) return;
+        const offset = offsetFrom(bgActor, places.get(BACKGROUND));
+        if (!offset) return;
+        bgActor.set_position(bgActor.x + offset[0], bgActor.y + offset[1]);
+        if (dockBlur) dockBlur.syncGeometry();
     }
 
     _drop(source) {
@@ -339,8 +448,10 @@ class ExternalDrop {
 
         const [x, y] = global.get_pointer();
         const spot = this._locate(x, y, this._isVertical());
-        this._end();
-        if (!spot) return false;
+        if (!spot) {
+            this._end();
+            return false;
+        }
 
         const keys = [];
         let insertAt = 0;
@@ -356,7 +467,7 @@ class ExternalDrop {
 
         appManager.addApp(app);
         saveDockLayout(this._dockUI, keys, appId);
-        this._dockUI.queueRender('incremental', true);
+        this._land();
         return true;
     }
 }

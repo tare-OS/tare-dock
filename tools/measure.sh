@@ -854,6 +854,10 @@ cmd_inside() {
 	gsettings set org.gnome.desktop.session idle-delay 0
 	# The driver parks the pointer in the top-left corner, which would open the overview.
 	gsettings set org.gnome.desktop.interface enable-hot-corners false
+	# The headless shell sees the drives mounted on this computer, and the dock
+	# shows each as an icon ahead of the Trash. A run must not depend on what is
+	# plugged in.
+	ext_set show-mounts false
 	if declare -F "settings_${fn}" >/dev/null; then
 		"settings_${fn}"
 	fi
@@ -1014,6 +1018,8 @@ cmd_run() {
 		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
 		echo "--- last lines of the shell log ---" >&2
 		tail -n 20 "${work}/shell.log" >&2 || true
+		# What the scenario itself gave as the reason.
+		grep '^Error: ' "${work}/session.log" >&2 || true
 		die "the scenario did not complete."
 	fi
 

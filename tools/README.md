@@ -30,6 +30,9 @@ GNOME Shell that has its own D-Bus session, settings, home and runtime folders.
 Your own session is not touched and you do not need to log out. The shell
 starts with the settings a fresh install has (the defaults in
 `schemas/10_tare-dock.gschema.override`), plus whatever the scenario sets.
+Drives are the exception: they are kept off the dock (`show-mounts` is off),
+because the headless shell sees the drives mounted on your computer and a run
+would otherwise depend on what is plugged in.
 
 The scenario is then played with injected pointer and keyboard input
 (`driver.js`) and plain test windows (`window.js`). The hot corner is off, so

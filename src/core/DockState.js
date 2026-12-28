@@ -62,7 +62,7 @@ function createDockState() {
         isResetDone: undefined,
         clusterShift: undefined,
         gapSpread: undefined,
-        gapSpreadTarget: undefined,     // the gap a dragged file opens between two icons
+        gapSpreadTarget: undefined,     // the gap an app dragged from the app grid opens
         fixedSlots: undefined,          // where the icons rest, measured once for a hover
         structureChanged: undefined,    // icons were added, removed or moved: measure again
 
@@ -75,7 +75,7 @@ function createDockState() {
 
         // ---- Dragging
         isDragging: undefined,
-        isExternalDragging: undefined,  // a file from another program
+        isExternalDragging: undefined,  // an app from the app grid is over the dock
         dragTicker: undefined,
 
         // ---- The label and the window preview above an icon

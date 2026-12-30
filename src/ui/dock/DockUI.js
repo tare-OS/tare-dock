@@ -53,7 +53,7 @@ import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from '.
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
-import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
+import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel, refreshForMusicPill, insertMusicPill } from './DockRenderer.js';
 import { dockState } from '../../core/DockState.js';
 
 
@@ -167,6 +167,7 @@ export default class DockUI {
     _bindMethods() {
         this.render = (mode = 'incremental', force = false) => renderDock(this, mode, force);
         this.updateLayout = () => updateLayout(this);
+        this.refreshForMusicPill = () => refreshForMusicPill(this);
 
         this.checkPanelOverflow = debounce(() => syncOverflowWithPanel(this), PANEL_OVERFLOW_DEBOUNCE_MS);
         this.refreshIndicatorColors = debounce(() => syncRunningStates(this, true), INDICATOR_REFRESH_DEBOUNCE_MS);
@@ -983,7 +984,7 @@ export default class DockUI {
             .catch(e => console.error('[Tare Dock] Start menu could not be opened:', e));
     }
 
-    // Loads the Music Pill when there is a media player, and draws the dock again to put it in.
+    // Loads the Music Pill when there is a media player, and puts it in the dock.
     _watchForMusic() {
         this._stopMusicWatch();
         // A dock on the left or right edge has no Music Pill.
@@ -993,7 +994,7 @@ export default class DockUI {
         this._musicWatchStop = watchForMediaPlayer(Gio.DBus.session, () => {
             this._musicWatchStop = null;
             loadMusicPill().then(() => {
-                if (isActorAlive(this.actor)) this.queueRender('incremental', true);
+                if (isActorAlive(this.actor)) insertMusicPill(this);
             }).catch(e => console.error('[Tare Dock] Music Pill could not be loaded:', e));
         });
     }

@@ -224,6 +224,10 @@ settings_music() {
 scenario_music() {
 	gjs -m "${HERE}/player.js" 20 20
 	sleep 20
+	# The pill is loaded, shown and hidden again. Only the space it takes changes, no icon does.
+	local renders
+	renders=$(perf_request snapshot | jq -r '.counters["dock.renders"] // 0')
+	[ "${renders}" = 0 ] || die "the dock was rebuilt ${renders} times for the Music Pill, though no icon changed"
 }
 
 # The lyrics come from a cache file written here, so nothing is fetched.

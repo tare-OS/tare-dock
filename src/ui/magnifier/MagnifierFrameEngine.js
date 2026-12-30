@@ -33,7 +33,7 @@ import { writeScene } from './MagnifierSceneWriter.js';
 import { updateFrameTooltip } from './MagnifierFrameTooltip.js';
 import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
 import { isDynamicPanelLayout, isFullBarLayout } from '../../core/LayoutMode.js';
-import { getDockButtons, getFixedSlots, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
+import { getDockButtons, getFixedSlots, hasEveryPlace, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
 import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 import { STAGE_EDGE_MARGIN, zoomFromSettings, clusterEnvelopeAt, panelRoom, createSceneBuffers, computeScene } from './MagnifierScene.js';
 import { Perf } from '../../core/Perf.js';
@@ -193,6 +193,16 @@ function ensureMagnifierTicker(dockActor, isVertical, settings) {
     state.ticker.start();
 }
 
+/**
+ * For a frame that finds icons without a place, as those are that were just built or shown.
+ * They stay as they are, and the zoom goes on in the next frame, once they are laid out.
+ */
+function waitForLayout(dockActor, isVertical, settings) {
+    const state = dockState(dockActor);
+    state.needsFrames = !state.isDragging && dockActor.is_mapped();
+    if (state.needsFrames) ensureMagnifierTicker(dockActor, isVertical, settings);
+}
+
 export function queueMagnifierMotion(dockActor, x, y, isVertical, settings) {
     const state = dockState(dockActor);
     state.motionX = x;
@@ -260,7 +270,10 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
     const btns = getDockButtons(dockActor, traits);
     const n = btns.length;
     if (!n || btns[0].width === 0) return;
-    if (n > 1 && btns[0].x === btns[n - 1].x && btns[0].y === btns[n - 1].y) return;
+    if (n > 1 && btns[0].x === btns[n - 1].x && btns[0].y === btns[n - 1].y) {
+        waitForLayout(dockActor, isVertical, settings);
+        return;
+    }
 
     const isStartMenu = isStartMenuOpen();
     const isMenu = isContextMenuOpen();
@@ -299,6 +312,10 @@ function _applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now) {
 
     const slotModel = getFixedSlots(dockActor, isVertical, btns);
     if (!slotModel || !slotModel.orderedSlots || slotModel.orderedSlots.length !== n) return;
+    if (!hasEveryPlace(slotModel)) {
+        waitForLayout(dockActor, isVertical, settings);
+        return;
+    }
 
     let clusterEnvelope = clusterEnvelopeAt(localCursor, slotModel.orderedSlots[0], slotModel.orderedSlots[n - 1], zoom.iconSize);
 

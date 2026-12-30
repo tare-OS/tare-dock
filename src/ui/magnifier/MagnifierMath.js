@@ -249,6 +249,14 @@ export function getFixedSlots(dockActor, isVertical, btns) {
     return model;
 }
 
+/**
+ * Whether every icon has a place to be zoomed from. One that was just shown has none until the
+ * next layout pass: Clutter then answers infinity, which the slots keep as the last in the row.
+ */
+export function hasEveryPlace(slots) {
+    return Number.isFinite(slots.orderedSlots[slots.count - 1]);
+}
+
 // How long a remembered reach is trusted. Short, so that a dock that moved for a reason nobody
 // told the magnifier about is looked at again within a quarter of a second.
 export const AWAY_REACH_TTL_MS = 250;

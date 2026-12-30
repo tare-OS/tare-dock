@@ -27,6 +27,7 @@ import {
     getDockButtons,
     getStyleTraits,
     getFixedSlots,
+    hasEveryPlace,
     getPanelSideActors,
     isPointerInIconCorridor,
     isPointerWithinDockBounds,
@@ -166,6 +167,20 @@ test('getFixedSlots: the cache outlasts an icon that waits for layout', () => {
     const first = getFixedSlots(dock, false, btns);
     Object.assign(btns[1], waitingButton(50, 40));
     assertTrue(getFixedSlots(dock, false, btns) === first, 'cache reused:');
+});
+
+test('hasEveryPlace: not while an icon that was just shown waits for its first layout', () => {
+    const dock = { boxActor: { x: 0, y: 0 } };
+    // What Clutter answers for an actor that was never laid out.
+    const shown = { ...waitingButton(0, 40), allocation: { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity } };
+    const btns = [shown, button(50, 40)];
+    assertFalse(hasEveryPlace(getFixedSlots(dock, true, btns)), 'vertical:');
+    assertFalse(hasEveryPlace(getFixedSlots(dock, false, btns)), 'horizontal:');
+
+    Object.assign(shown, button(0, 40));
+    const slots = getFixedSlots(dock, false, btns);
+    assertTrue(hasEveryPlace(slots), 'after the layout:');
+    assertDeepEqual(slots.centersByBtn, [20, 70]);
 });
 
 test('getFixedSlots: reuses the cache until a button moves more than 2px', () => {

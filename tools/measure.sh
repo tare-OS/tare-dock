@@ -86,6 +86,7 @@ SCENARIOS=(
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
+	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
 SHELL_PID=""
@@ -224,6 +225,10 @@ settings_music() {
 scenario_music() {
 	gjs -m "${HERE}/player.js" 20 20
 	sleep 20
+	# The pill is loaded, shown and hidden again. Only the space it takes changes, no icon does.
+	local renders
+	renders=$(perf_request snapshot | jq -r '.counters["dock.renders"] // 0')
+	[ "${renders}" = 0 ] || die "the dock was rebuilt ${renders} times for the Music Pill, though no icon changed"
 }
 
 # The lyrics come from a cache file written here, so nothing is fetched.
@@ -300,7 +305,12 @@ settings_login() {
 
 # The overview is opened afterwards to show that closing it during login leaves it working.
 scenario_login() {
-	echo "    overview frames during login: $(perf_request snapshot | jq '.counters["login.overview.frames"] // 0')"
+	local counters renders
+	counters=$(perf_request snapshot | jq '.counters')
+	echo "    overview frames during login: $(jq '.["login.overview.frames"] // 0' <<<"${counters}")"
+	# No icon changes here, also not when GNOME says a few seconds later that the installed apps did.
+	renders=$(jq -r '.["dock.renders"] // 0' <<<"${counters}")
+	[ "${renders}" = 1 ] || die "the dock was drawn ${renders} times during login, and once is enough"
 	shot login-desktop
 	drive key:Super_L sleep:1500
 	shot login-overview
@@ -638,6 +648,24 @@ scenario_app_drop() {
 	ext_set hover-zoom false
 	sleep 1
 	drop_app plain
+}
+
+# None of these changes an icon: they are read when they are used, or they change only the
+# layout, the badges or the previews.
+scenario_settings() {
+	local pair renders
+	for pair in click-effect=magic-lamp context-menu-size=200 minimize-effect=snake window-effect-speed=400 \
+		autohide-animation-speed=300 show-independent-in-overview=true show-panel-separator=false \
+		panel-separator-width=2 panel-separator-height=50 panel-separator-color=#ff0000 panel-separator-opacity=40 \
+		dock-padding=6 show-notification-badges=true notification-badge-color-mode=custom \
+		notification-badge-color=#00ff00 show-apps-preview=true; do
+		ext_set "${pair%%=*}" "${pair#*=}"
+		sleep 0.2
+	done
+	sleep 1
+	shot settings
+	renders=$(perf_request snapshot | jq -r '.counters["dock.renders"] // 0')
+	[ "${renders}" = 0 ] || die "the dock was rebuilt ${renders} times for settings that change no icon"
 }
 
 settings_zoom_replay() {

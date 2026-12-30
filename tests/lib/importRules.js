@@ -61,14 +61,14 @@ function isSettingsOnly(target) {
     return target.startsWith(SETTINGS_RESOURCES) || SETTINGS_LIBRARIES.includes(libraryName(target));
 }
 
-/** The chain of imports from a file to the first shell-only target it can reach, or null. */
-function findShellChain(graph, start) {
+/** The chain of imports from a file to the first target it can reach that `isWanted` accepts, or null. */
+function findChain(graph, start, isWanted) {
     const seen = new Set([start]);
     const queue = [[start]];
     while (queue.length > 0) {
         const chain = queue.shift();
         for (const target of graph.get(chain[chain.length - 1]) ?? []) {
-            if (isShellOnly(target)) return [...chain, target];
+            if (isWanted(target)) return [...chain, target];
             if (!isLocal(target) || seen.has(target)) continue;
             seen.add(target);
             queue.push([...chain, target]);
@@ -85,6 +85,8 @@ function findShellChain(graph, start) {
  * rules.shared: files that both programs load.
  * rules.coreToUi: "file -> file" imports from src/core into src/ui that are allowed to stay.
  * rules.shellFree: files that can be loaded, with everything they import, without GNOME Shell.
+ * rules.onDemand: files that the dock loads with import(), and only when they are needed. One static
+ *        import anywhere on the way from "extension.js" would load them at every login again.
  */
 export function findViolations(graph, rules) {
     const violations = [];
@@ -126,9 +128,19 @@ export function findViolations(graph, rules) {
             violations.push(`${file} is listed as free of GNOME Shell, but there is no such file.`);
             continue;
         }
-        const chain = findShellChain(graph, file);
+        const chain = findChain(graph, file, isShellOnly);
         if (chain)
             violations.push(`${file} must load without GNOME Shell, but reaches a shell library: ${chain.join(' -> ')}`);
+    }
+
+    for (const file of rules.onDemand) {
+        if (!graph.has(file)) {
+            violations.push(`${file} is listed as loaded only when needed, but there is no such file.`);
+            continue;
+        }
+        const chain = findChain(graph, 'extension.js', target => target === file);
+        if (chain)
+            violations.push(`${file} must be loaded only when needed, with import(), but is loaded at login: ${chain.join(' -> ')}`);
     }
 
     return violations;

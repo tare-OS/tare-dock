@@ -29,6 +29,10 @@ import { Perf } from './Perf.js';
  * It must not be closed before GNOME has laid it out for the first time. GNOME's start-up waits
  * for that layout, a hidden overview is never laid out, and the session would then never start.
  *
+ * GNOME's start-up also waits for the overview's entrance to finish playing, which takes a second
+ * more on an overview nobody can see. Until then clicks and shortcuts are ignored, and the other
+ * monitors have neither wallpaper nor windows. So the entrance is ended with the overview.
+ *
  * Returns a function that calls off a close that is still waiting, or nothing if none is.
  */
 export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment, controls, owner }) {
@@ -40,6 +44,7 @@ export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment,
         // The overview counts as hidden once this transition stops, whether or not it got to the end.
         stateAdjustment.remove_transition('value');
         stateAdjustment.value = stateAdjustment.lower;
+        endStartupAnimations(controls);
     };
 
     if (overview.visible && controls?.has_allocation?.()) {
@@ -62,6 +67,28 @@ export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment,
     return () => {
         waiting = false;
     };
+}
+
+/**
+ * Ends what is left of the overview's entrance: it fades in, its search bar drops from the top
+ * and its dash rises from the bottom. Each is put where it was heading, or the overview would
+ * next open see-through and with its dash off the screen.
+ *
+ * Only an animation that is running is touched. If GNOME has not begun one, or a later GNOME no
+ * longer has it, the start-up ends when GNOME ends it, as it did before.
+ */
+function endStartupAnimations(controls) {
+    const animations = [
+        [controls, 'opacity', 255],
+        [controls?._searchEntryBin, 'translation_y', 0],
+        [controls?.dash, 'translation_y', 0],
+    ];
+    for (const [actor, property, end] of animations) {
+        const transition = property.replace('_', '-');
+        if (!actor?.get_transition?.(transition)) continue;
+        actor.remove_transition(transition);
+        actor[property] = end;
+    }
 }
 
 /** Counts the frames in which the overview is on screen while the shell starts. */

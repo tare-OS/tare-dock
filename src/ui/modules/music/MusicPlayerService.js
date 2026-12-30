@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import GObject from 'gi://GObject';
 
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
+import { MPRIS_NAMESPACE, MPRIS_PREFIX, isMediaPlayer } from '../../../core/MediaPlayerWatch.js';
 import { animateMinimize, animateRestore } from '../../effects/WindowEffects.js';
 import { Perf } from '../../../core/Perf.js';
 import { SharedInstance } from '../../../core/SharedInstance.js';
@@ -30,10 +31,7 @@ import { Settings } from '../../../core/SettingsManager.js';
 
 
 const MPRIS_PATH = '/org/mpris/MediaPlayer2';
-const MPRIS_NAMESPACE = 'org.mpris.MediaPlayer2';
-const MPRIS_PREFIX = `${MPRIS_NAMESPACE}.`;
 const MPRIS_INTERFACE = `${MPRIS_NAMESPACE}.Player`;
-const IGNORED_PLAYERS = [`${MPRIS_PREFIX}playerctld`];
 const METADATA_RETRY_MS = 250;
 const METADATA_MAX_RETRIES = 8;
 const EMPTY_META = { trackId: '', title: '', artist: '', album: '', artUrl: '', duration: 0, changed: false };
@@ -143,7 +141,7 @@ export const MusicPlayerService = GObject.registerClass({
         }
 
         _addPlayer(busName) {
-            if (!this._cancellable || !busName.startsWith(MPRIS_PREFIX) || IGNORED_PLAYERS.includes(busName) || this._players.has(busName)) return;
+            if (!this._cancellable || !isMediaPlayer(busName) || this._players.has(busName)) return;
 
             const entry = { busName, proxy: null, root: null, app: null, name: busName.slice(MPRIS_PREFIX.length).split('.')[0] };
             this._players.set(busName, entry);

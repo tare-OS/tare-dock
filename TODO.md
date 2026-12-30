@@ -22,6 +22,7 @@ Tick an item when it is done and delete it once it is released.
 
 - [ ] **Dock ignores favourites changed outside it** (PR #183, reproduced). Pinning or reordering from GNOME's overview, an extension or `gsettings` does not show until the dock redraws for another reason. Fix: 4 files, +99 −11, one new shell-free module with tests; only the `tests/run.js` import line conflicts. Decide first whether pinned apps should follow the favourites order, which comes with it.
 - [ ] **Hot corner stays dead in Panel Mode when Tare Topbar is on** (reproduced, 3 runs). Tare Topbar sizes the corner from the top bar's height, which is 0 in Panel Mode, and overrides the dock's fix each time it shows or hides the bar. The fix belongs in Tare Topbar's hiding code (`src/hide/panelVisibilityManager.js`, `_updateHotCorner`); not sized.
+- [ ] **Overview stays open when the dock is enabled just after start-up** (reproduced every time in the no-GPU VM). `closeOverviewAtLogin` in `src/core/LoginOverview.js` does nothing once GNOME's start-up has completed. Fix: when the dock is enabled just after that and the overview is still the untouched start-up one, close it; an overview the user opened must stay open. 1 file plus tests; verify in the same VM.
 
 ### Same code here, fault not seen
 
@@ -67,7 +68,7 @@ Large pieces, for after the release. Reusing icons touches the render core and i
 
 - [ ] **One frame clock per dock.** Per-frame work is driven from several places today: `src/core/FrameTicker.js` and `src/core/StageFrameWatcher.js`, used by the magnifier engine, tooltip renderer, drag loop, context menu, folder menu and music pill.
 - [ ] **One animation system for icons.** Icon motion is spread over direct `ease()` calls (147 calls in 34 files across the whole extension), the magnifier's own per-frame engine, and the layout settle code.
-- [ ] **Reuse unchanged icons on a redraw.** A dock whose icons changed rebuilds every icon: 113 renders, median 10.5 ms, over 21 scenarios. A further 54 of 167 renders rebuilt icons with nothing changed, 45 of them the two at shell start; the rest came from a music player starting or stopping and from settings changes. The Trash and folder click case is fixed (`b887532`).
+- [ ] **Reuse unchanged icons on a redraw.** A dock whose icons changed rebuilds every icon: 113 renders, median 10.5 ms, over 21 scenarios. A further 54 of 167 renders rebuilt icons with nothing changed, 45 of them the two at shell start; the rest came from a music player starting or stopping and from settings changes. The Trash and folder click case is fixed (`b887532`), and so are the two at shell start and the ones for the Music Pill, except while the pointer is on the dock. Of the 56 settings that rebuilt the dock, the 16 that no icon is built from no longer do; the other 40 change how icons are built.
 
 ## Upstream watch
 

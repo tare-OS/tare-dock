@@ -759,11 +759,11 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 if (this.visible) {
                     this.hide();
                     if (this._dockUI) {
-                        if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
+                        if (this._dockUI.refreshForMusicPill) this._dockUI.refreshForMusicPill();
                         if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
                     }
                 } else if (hadTrack && this._dockUI) {
-                    if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
+                    if (this._dockUI.refreshForMusicPill) this._dockUI.refreshForMusicPill();
                     if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
                 }
                 return;
@@ -820,7 +820,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
             if (!this.visible || wasNotValid) {
                 this.show();
                 if (this._dockUI) {
-                    if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
+                    if (this._dockUI.refreshForMusicPill) this._dockUI.refreshForMusicPill();
                     if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
                 }
             }
@@ -1033,11 +1033,16 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 const isShown = visible && isEnabled;
                 const shownOpacity = canSkip ? 255 : UNAVAILABLE_BTN_OPACITY;
 
-                btn.remove_all_transitions();
                 // A button that cannot skip stays reactive, so that a click on it does not fall through to the pill.
                 btn.reactive = isShown;
                 btn.track_hover = canSkip;
 
+                // A hidden button takes no room, but hiding it again would start from the room it asks
+                // for and make a pill that just came up shrink.
+                if (!isShown && !btn._isShown) continue;
+                btn._isShown = isShown;
+
+                btn.remove_all_transitions();
                 btn.ease({
                     opacity: isShown ? shownOpacity : 0,
                     width: isShown ? 24 : 0,

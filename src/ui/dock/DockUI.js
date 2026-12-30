@@ -26,10 +26,12 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
-import { StartMenu } from '../startmenu/StartMenu.js';
 import DockManager from '../../core/DockManager.js';
+import { haveAppsChanged } from './ShownApps.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import ScrollManager from '../../core/ScrollManager.js';
+import { watchForMediaPlayer } from '../../core/MediaPlayerWatch.js';
+import { getMusicPillClass, loadMusicPill } from '../modules/MusicPillLoader.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout, isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { destroyExternalDrop } from '../ExternalDrop.js';
@@ -51,7 +53,7 @@ import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from '.
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
-import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel } from './DockRenderer.js';
+import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel, refreshForMusicPill, insertMusicPill, syncMagnifier } from './DockRenderer.js';
 import { dockState } from '../../core/DockState.js';
 
 
@@ -81,27 +83,37 @@ const BLUR_SETTING_KEYS = [
     'blur-tint-opacity'
 ];
 
+// Settings the icons are built from, so that a change rebuilds them. A setting that is read
+// only when it is used needs no entry anywhere: the click and minimize effects, the speed of
+// the window and auto-hide animations, the size of the previews, and whether the dock shows in
+// the overview.
 const WATCHED_SETTINGS = [
     'icon-size', 'show-running-indicators', 'hover-zoom', 'hover-zoom-factor',
-    'lock-icons', 'show-apps-preview', 'click-effect', 'show-clock', 'use-24h-clock',
-    'clock-position', 'clock-font-size', 'show-desktop-button', 'context-menu-size',
-    'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
+    'lock-icons', 'show-clock', 'use-24h-clock',
+    'clock-position', 'clock-font-size', 'show-desktop-button',
+    'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
     'indicator-size', 'indicator-glow', 'isolate-workspaces',
-    'isolate-monitors', 'show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color', 'show-app-separator', 'separator-width',
-    'show-module-separator', 'separator-height', 'dock-padding', 'dock-height', 'tooltip-opacity',
+    'isolate-monitors', 'show-app-separator', 'separator-width',
+    'show-module-separator', 'separator-height', 'dock-height', 'tooltip-opacity',
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
-    'running-separator-color', 'running-separator-opacity', 'show-panel-separator', 'panel-separator-width',
-    'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
+    'running-separator-color', 'running-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
     'custom-grid-icon-scale', 'use-old-grid-icon', 'app-folders', 'show-unpinned-apps',
-    'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color', 'show-independent-in-overview',
-    'indicator-color-mode', 'autohide-animation-speed', 'window-effect-speed'
+    'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color',
+    'indicator-color-mode'
 ];
 
 const STYLE_SETTINGS = [
     'background-color', 'background-opacity', 'context-menu-opacity', 'border-radius', 'stroke-color', 'stroke-opacity',
-    'icon-spacing', 'dock-theme', 'use-gradient', 'background-gradient-color',
+    'icon-spacing', 'dock-padding', 'dock-theme', 'use-gradient', 'background-gradient-color',
     'gradient-direction', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-icon-alignment'
 ];
+
+// The line between the dock and the panel's own items is drawn by the layout.
+const PANEL_SEPARATOR_SETTINGS = [
+    'show-panel-separator', 'panel-separator-width', 'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity'
+];
+
+const BADGE_SETTINGS = ['show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color'];
 
 export default class DockUI {
     static _instances = null;
@@ -126,8 +138,10 @@ export default class DockUI {
         this._separatorRegistry = new Map();
         this._currentOrder = [];
         this._itemSpans = new Map();
+        this._shownApps = new Map();
         this.overflowMenu = null;
         this.startMenu = null;
+        this._musicWatchStop = null;
         this._overflowKeys = '';
         this._panelSyncLaterId = 0;
         this._pendingRenderState = {
@@ -154,6 +168,7 @@ export default class DockUI {
         this._bindMethods();
         this._connectSignals();
         this._preloadStartMenu();
+        this._watchForMusic();
 
         if (!DockUI._instances) DockUI._instances = new Set();
         DockUI._instances.add(this);
@@ -162,6 +177,7 @@ export default class DockUI {
     _bindMethods() {
         this.render = (mode = 'incremental', force = false) => renderDock(this, mode, force);
         this.updateLayout = () => updateLayout(this);
+        this.refreshForMusicPill = () => refreshForMusicPill(this);
 
         this.checkPanelOverflow = debounce(() => syncOverflowWithPanel(this), PANEL_OVERFLOW_DEBOUNCE_MS);
         this.refreshIndicatorColors = debounce(() => syncRunningStates(this, true), INDICATOR_REFRESH_DEBOUNCE_MS);
@@ -360,7 +376,7 @@ export default class DockUI {
 
     _bindAppEvents() {
         this.appManager.appSystem.connectObject(
-            'installed-changed', () => this.queueRender('incremental'),
+            'installed-changed', () => this._refreshForInstalledApps(),
             'app-state-changed', () => this.refreshForWindows(false),
             this
         );
@@ -491,6 +507,10 @@ export default class DockUI {
             this._repaintOpenMenus();
         });
 
+        this._connectSettings(PANEL_SEPARATOR_SETTINGS, () => this.updateLayout());
+        this._connectSettings(BADGE_SETTINGS, () => this.refreshBadges());
+        this._connectSettings(['show-apps-preview'], () => syncMagnifier(this));
+
         this._connectSettings(BLUR_SETTING_KEYS, () => {
             this.dockBlur.syncSettings();
             this.dockBlur.syncGeometry();
@@ -521,6 +541,7 @@ export default class DockUI {
                 this.musicPill = null;
             }
 
+            this._watchForMusic();
             this.queueRender('full', true);
             this.registry.remove(this._musicPillIdleId);
             this._musicPillIdleId = this.registry.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
@@ -602,6 +623,12 @@ export default class DockUI {
             }
         }
         this.queueRender('incremental', force);
+    }
+
+    /** Apps were installed, updated or removed: the icons are rebuilt only when an app on the dock is one of them. */
+    _refreshForInstalledApps() {
+        if (haveAppsChanged(this._shownApps, computeDockModel(this))) this.queueRender('incremental');
+        else this.refreshForWindows(false);
     }
 
     /** Notifications change nothing on the dock but the badges, so no icon is rebuilt for them. */
@@ -826,7 +853,6 @@ export default class DockUI {
                     this.dockBlur.syncSettings();
                     this.dockBlur.queueCapture(true);
                 }
-                this.queueRender('full', true);
             }
             return GLib.SOURCE_REMOVE;
         });
@@ -949,14 +975,48 @@ export default class DockUI {
     _preloadStartMenu() {
         if (!isStartMenuEnabled()) return;
         this.registry.addIdle(GLib.PRIORITY_LOW, () => {
-            if (!this.startMenu && isActorAlive(this.actor)) this.startMenu = new StartMenu(this);
+            this._loadStartMenu().catch(e => console.error('[Tare Dock] Start menu could not be loaded:', e));
             return GLib.SOURCE_REMOVE;
         });
     }
 
+    // Imported here and not at the top of the file, so that its code is only loaded when it is turned on.
+    async _loadStartMenu() {
+        const { StartMenu } = await import('../startmenu/StartMenu.js');
+        // The dock can be destroyed, or another call can make the menu, while the import runs.
+        if (!this.startMenu && isActorAlive(this.actor)) this.startMenu = new StartMenu(this);
+        return this.startMenu;
+    }
+
     toggleStartMenu() {
-        if (!this.startMenu) this.startMenu = new StartMenu(this);
-        this.startMenu.toggle();
+        if (this.startMenu) {
+            this.startMenu.toggle();
+            return;
+        }
+        this._loadStartMenu()
+            .then(startMenu => startMenu?.toggle())
+            .catch(e => console.error('[Tare Dock] Start menu could not be opened:', e));
+    }
+
+    // Loads the Music Pill when there is a media player, and puts it in the dock.
+    _watchForMusic() {
+        this._stopMusicWatch();
+        // A dock on the left or right edge has no Music Pill.
+        const isVertical = this.dockPosition === 'LEFT' || this.dockPosition === 'RIGHT';
+        if (!Settings.showMusicPill || isVertical || getMusicPillClass()) return;
+
+        this._musicWatchStop = watchForMediaPlayer(Gio.DBus.session, () => {
+            this._musicWatchStop = null;
+            loadMusicPill().then(() => {
+                if (isActorAlive(this.actor)) insertMusicPill(this);
+            }).catch(e => console.error('[Tare Dock] Music Pill could not be loaded:', e));
+        });
+    }
+
+    _stopMusicWatch() {
+        if (!this._musicWatchStop) return;
+        this._musicWatchStop();
+        this._musicWatchStop = null;
     }
 
     destroy() {
@@ -1064,6 +1124,7 @@ export default class DockUI {
             this.startMenu.destroy();
             this.startMenu = null;
         }
+        this._stopMusicWatch();
         if (this.musicPill) {
             this.musicPill.destroy();
             this.musicPill = null;

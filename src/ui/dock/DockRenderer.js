@@ -21,7 +21,8 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 
-import { MusicPill } from '../modules/MusicPill.js';
+import { getMusicPillClass } from '../modules/MusicPillLoader.js';
+import { rememberApps } from './ShownApps.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
@@ -212,7 +213,7 @@ function _computeDesiredStateImpl(dockUI) {
 
     const extractClock = isPanelOrFull && clockPos === 'RIGHT_END';
 
-    const showMusicPill = Settings.showMusicPill;
+    const showMusicPill = Settings.showMusicPill && getMusicPillClass() !== null;
     const musicPillPos = Settings.musicPillPosition || 'START';
 
     const desiredState = [];
@@ -772,6 +773,7 @@ function _buildItemActor(dockUI, item, iconSize, isVerticalDock, modsContext) {
             return _resolveModuleActor(item, modsContext.sysModulesMap);
         case 'music-pill':
             if (!dockUI.musicPill) {
+                const MusicPill = getMusicPillClass();
                 dockUI.musicPill = new MusicPill(dockUI, dockUI.settings);
             }
             dockUI.musicPill._isStatic = true;
@@ -784,7 +786,9 @@ function _buildItemActor(dockUI, item, iconSize, isVerticalDock, modsContext) {
 
 function _renderDockFull(dockUI, transition) {
     if (Perf.enabled) Perf.count('dock.renders');
-    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, _computeDesiredState(dockUI));
+    const desiredState = _computeDesiredState(dockUI);
+    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, desiredState);
+    dockUI._shownApps = rememberApps(desiredState);
     if (transition) releaseRemovedItems(dockUI, transition, new Set(normalItems.map(item => item.key)));
     dockUI._draggedOutKey = null;
 
@@ -970,6 +974,102 @@ function _syncMagnifierAndPivots(dockUI) {
     }
 }
 
+/**
+ * Sets the hover zoom and the previews up, or takes them down, after the previews were switched
+ * on or off. No icon is built from that setting, so the icons stay.
+ */
+export function syncMagnifier(dockUI) {
+    if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor)) return;
+    const state = dockState(dockUI.actor);
+    if (!dockUI._initialLayoutDone || dockUI._isRendering || state.isDragging || dockUI._dropSettling) {
+        dockUI.queueRender('full', true);
+        return;
+    }
+
+    state.tooltipHoveredIndex = -1;
+    state.tooltipAppId = null;
+    _syncMagnifierAndPivots(dockUI);
+    if (dockUI.actor._isMagSetup || dockUI._magnifierSetupIdleId) return;
+
+    // With both off, an icon turns around its middle again, as one does that was just built.
+    for (const { actor, type } of dockUI._actorRegistry.values()) {
+        if (type !== 'music-pill' && actor._edgePivot) {
+            actor.set_pivot_point(0.5, 0.5);
+            actor._edgePivot = null;
+        }
+    }
+}
+
+/** Fits the dock to the items it holds now: its size and place, and where the zoom takes each icon to rest. */
+function _layOutItems(dockUI) {
+    dockState(dockUI.actor).fixedSlots = null;
+    dockState(dockUI.actor).tooltipHoveredIndex = -1;
+    dockState(dockUI.actor).tooltipAppId = null;
+
+    applyDynamicStyles(dockUI);
+    updateLayout(dockUI);
+    if (dockUI.dockManager) dockUI.dockManager.updatePosition();
+    _syncMagnifierAndPivots(dockUI);
+}
+
+function _canChangeInPlace(dockUI) {
+    if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor) || !dockUI._initialLayoutDone) return false;
+    const state = dockState(dockUI.actor);
+    if (dockUI._isRendering || state.isDragging || dockUI._dropSettling || state.isZoomActive) return false;
+
+    // With the pointer on the dock the zoom draws a frame at once, and an actor that was just
+    // shown has no place yet for it to work with.
+    const [x, y] = global.get_pointer();
+    return !isPointerWithinDockBounds(dockUI.actor, x, y, _isVerticalDock(dockUI), dockUI.settings);
+}
+
+/**
+ * Makes room for the Music Pill after it was shown, or closes the gap after it was hidden. The
+ * icons around it stay as they are, unless in Panel Mode some must go to the overflow menu or
+ * come back from it, or the dock is being used and has to be drawn again.
+ */
+export function refreshForMusicPill(dockUI) {
+    // A pill that is still being built is laid out by whoever builds it.
+    if (!dockUI.musicPill) return;
+    if (!_canChangeInPlace(dockUI) || !isDockLayoutUnchanged(dockUI)) {
+        dockUI.queueRender('full', true);
+        return;
+    }
+    dockState(dockUI.actor).structureChanged = true;
+    _cacheItemSpans(dockUI);
+    _layOutItems(dockUI);
+}
+
+/** Puts the Music Pill in a dock that was drawn before its code was loaded. It is hidden until a track plays. */
+export function insertMusicPill(dockUI) {
+    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, _computeDesiredState(dockUI));
+    const index = normalItems.findIndex(item => item.type === 'music-pill');
+    if (index < 0) return;
+
+    const isRestUnchanged = _keysOf(normalItems.filter(item => item.type !== 'music-pill')) === dockUI._currentOrder.join('|') &&
+        _keysOf(overflowItems) === dockUI._overflowKeys;
+    if (!_canChangeInPlace(dockUI) || dockUI.musicPill || !isRestUnchanged) {
+        dockUI.queueRender('incremental', true);
+        return;
+    }
+
+    const { key, type, entity } = normalItems[index];
+    const entries = [...dockUI._actorRegistry];
+    const next = entries.findIndex(([other]) => other === normalItems[index + 1]?.key);
+    const pill = _buildItemActor(dockUI, normalItems[index], Settings.iconSize, _isVerticalDock(dockUI), {});
+    pill._entityId = key;
+    if (next < 0) dockUI.boxActor.add_child(pill);
+    else dockUI.boxActor.insert_child_below(pill, entries[next][1].actor);
+
+    entries.splice(next < 0 ? entries.length : next, 0, [key, { actor: pill, type, entity }]);
+    dockUI._actorRegistry.clear();
+    for (const [other, entry] of entries) dockUI._actorRegistry.set(other, entry);
+    dockUI._currentOrder = normalItems.map(item => item.key);
+    // Hidden, it takes no room, so there is nothing to lay out until it shows.
+    dockState(dockUI.actor).structureChanged = true;
+    _cacheItemSpans(dockUI);
+}
+
 export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
     if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor)) return;
 
@@ -1021,15 +1121,7 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
     const transition = mode === 'full' ? null : captureDockTransition(dockUI);
     _renderDockFull(dockUI, transition);
     if (transition) dockState(dockUI.actor).flipAnimating = true;
-
-    dockState(dockUI.actor).fixedSlots = null;
-    dockState(dockUI.actor).tooltipHoveredIndex = -1;
-    dockState(dockUI.actor).tooltipAppId = null;
-
-    applyDynamicStyles(dockUI);
-    updateLayout(dockUI);
-    if (dockUI.dockManager) dockUI.dockManager.updatePosition();
-    _syncMagnifierAndPivots(dockUI);
+    _layOutItems(dockUI);
     if (transition) playDockTransition(dockUI, transition);
     if (Perf.enabled) Perf.end('dock.render', t0);
 

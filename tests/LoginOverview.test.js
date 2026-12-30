@@ -18,13 +18,32 @@
 
 
 import { closeOverviewAtLogin } from '../src/core/LoginOverview.js';
-import { test, assertDeepEqual, assertEqual, assertFalse } from './lib/assert.js';
+import { test, assertDeepEqual, assertEqual, assertFalse, assertTrue } from './lib/assert.js';
 
 
 const HIDDEN = 0;
 const WINDOW_PICKER = 1;
 
-function createShell({ startingUp = true, overviewVisible = true, laidOut = true } = {}) {
+// An actor part of the way through one of GNOME's start-up animations. Stopping the animation
+// leaves the value where it had got to.
+function createActor(property, value, animating) {
+    const transition = property.replace('_', '-');
+    const actor = {
+        [property]: value,
+        animating,
+        get_transition: name => (actor.animating && name === transition ? {} : null),
+        remove_transition: name => {
+            if (name === transition) actor.animating = false;
+        },
+    };
+    return actor;
+}
+
+function isAnimating({ controls }) {
+    return [controls, controls._searchEntryBin, controls.dash].map(actor => actor.animating);
+}
+
+function createShell({ startingUp = true, overviewVisible = true, laidOut = true, animating = true } = {}) {
     const calls = [];
     const handlers = [];
     const layoutWaiters = [];
@@ -36,12 +55,15 @@ function createShell({ startingUp = true, overviewVisible = true, laidOut = true
             layoutWaiters.splice(0).forEach(resolve => resolve());
             await null;
         },
-        controls: {
+        // The overview fades in while its search bar drops from the top and its dash rises from the bottom.
+        controls: Object.assign(createActor('opacity', 120, animating), {
+            _searchEntryBin: createActor('translation_y', -40, animating),
+            dash: createActor('translation_y', 96, animating),
             has_allocation: () => laidOut,
             layout_manager: {
                 ensureAllocation: () => new Promise(resolve => layoutWaiters.push(resolve)),
             },
-        },
+        }),
         layoutManager: {
             _startingUp: startingUp,
             connectObject: (signal, handler, owner) => handlers.push({ signal, handler, owner }),
@@ -150,6 +172,7 @@ test('LoginOverview: a dock disabled while the layout is awaited closes nothing'
     cancel();
     await shell.finishLayout();
     assertDeepEqual(shell.calls, []);
+    assertDeepEqual(isAnimating(shell), [true, true, true]);
 });
 
 test('LoginOverview: a layout that only comes once the start-up is over closes nothing', async () => {
@@ -158,4 +181,39 @@ test('LoginOverview: a layout that only comes once the start-up is over closes n
     shell.layoutManager._startingUp = false;
     await shell.finishLayout();
     assertDeepEqual(shell.calls, []);
+});
+
+test('LoginOverview: the start-up animations GNOME still waits for end when the overview is closed', () => {
+    const shell = createShell();
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    // GNOME's start-up is over only when these are, a second after the overview is already hidden.
+    assertDeepEqual(isAnimating(shell), [false, false, false]);
+});
+
+test('LoginOverview: a start-up animation that is ended leaves the overview as the animation would have', () => {
+    const shell = createShell();
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    // Left where they were stopped, the overview would open see-through, with its dash off the screen.
+    assertEqual(shell.controls.opacity, 255);
+    assertEqual(shell.controls._searchEntryBin.translation_y, 0);
+    assertEqual(shell.controls.dash.translation_y, 0);
+});
+
+test('LoginOverview: the start-up animations run on until an awaited layout closes the overview', async () => {
+    const shell = createShell({ laidOut: false });
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    assertDeepEqual(isAnimating(shell), [true, true, true]);
+
+    await shell.finishLayout();
+    assertDeepEqual(isAnimating(shell), [false, false, false]);
+    assertEqual(shell.controls.dash.translation_y, 0);
+});
+
+test('LoginOverview: what GNOME is not animating is left where it is', () => {
+    const shell = createShell({ animating: false });
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    assertTrue(shell.calls.includes('hide'));
+    assertEqual(shell.controls.opacity, 120);
+    assertEqual(shell.controls._searchEntryBin.translation_y, -40);
+    assertEqual(shell.controls.dash.translation_y, 96);
 });

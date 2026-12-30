@@ -33,6 +33,9 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "${HERE}/.." && pwd)
 RESULTS_DIR="${PERF_RESULTS_DIR:-${HERE}/results}"
 MONITOR="1920x1080"
+# PERF_SCALE=2 runs a scenario on a screen with twice the pixels, scaled so that everything keeps
+# its place and size and only gets sharper.
+SCALE="${PERF_SCALE:-1}"
 # Monitors laid out side by side, each with its own dock. A scenario's settings_<name>
 # may ask for more; PERF_MONITORS sets it for any scenario.
 MONITOR_COUNT="${PERF_MONITORS:-1}"
@@ -52,6 +55,15 @@ IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 # settings_<name> sets WITH_PROBE to 1 to have it loaded; no other scenario runs with it.
 PROBE_UUID="tare-dock-probe@tare-os"
 WITH_PROBE=0
+# Another extension with a top-bar icon (tools/bystander), switched on before the dock. A
+# scenario's settings_<name> sets WITH_BYSTANDER to 1 to have it loaded.
+BYSTANDER_UUID="tare-dock-bystander@tare-os"
+WITH_BYSTANDER=0
+# A scenario's settings_<name> sets this to 1 to have the dock switched on only once GNOME's
+# start-up is over. The overview the shell starts in is then left as it is.
+LATE_DOCK=0
+# How many checks of the scenario did not hold, see expect.
+WRONG_CHECKS=0
 # Where the scenario that records the dock puts its files; set for each run.
 REPLAY_DIR=""
 
@@ -86,6 +98,10 @@ SCENARIOS=(
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
+	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
+	"drag-cancel:An icon dragged off the dock and along it, each time called off with Escape: pinned apps and their order"
+	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
+	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -145,6 +161,51 @@ ext_set() {
 open_window() {
 	gjs -m "${HERE}/window.js" "$@" >/dev/null 2>&1 &
 	WINDOW_PIDS+=("$!")
+}
+
+# stand_in_apps <count>: makes that many apps of its own and pins them to the dock, up to 5. They
+# open a plain window, so a scenario neither depends on what is installed nor starts a real app.
+stand_in_apps() {
+	local pictures=(aurora sunset cyberpunk minimal abstract-dark) ids="" i
+	mkdir -p "${XDG_DATA_HOME}/applications"
+	for ((i = 1; i <= $1; i++)); do
+		printf '[Desktop Entry]\nType=Application\nName=Stand-in %s\nIcon=%s\nExec=gjs -m "%s" "Stand-in %s" --app=tare-app-%s\n' \
+			"${i}" "${REPO}/icons/glass-preset-${pictures[i - 1]}.svg" "${HERE}/window.js" "${i}" "${i}" \
+			>"${XDG_DATA_HOME}/applications/tare-app-${i}.desktop"
+		ids="${ids:+${ids}, }'tare-app-${i}.desktop'"
+	done
+	gsettings set org.gnome.shell favorite-apps "[${ids}]"
+}
+
+# expect <what> <wanted> <found>: notes whether a check held. The scenario goes on, so that one
+# run shows everything that is wrong, and the run fails at the end.
+expect() {
+	if [ "$2" = "$3" ]; then
+		echo "    ok     $1"
+	else
+		echo "    WRONG  $1: should be '$2', is '$3'"
+		WRONG_CHECKS=$((WRONG_CHECKS + 1))
+	fi
+}
+
+# state <jq filter>: a part of what the dock and the shell show now (tools/probe/inspect.js).
+state() {
+	probe_value state "$1"
+}
+
+# film <name> <x>,<y> <width>x<height> <every-ms>: films a part of the screen until film_stop,
+# into <label>.replay/<name> next to the result.
+film() {
+	probe_request "film ${REPLAY_DIR}/$1 $2 $3 $4"
+}
+
+# filmed <name> <jq filter>: a part of what a film saw, to check what happened on the way.
+filmed() {
+	jq -r "$2" "${REPLAY_DIR}/$1/film.json"
+}
+
+film_stop() {
+	echo "    filmed $(probe_value film-stop '"\(.frames) pictures in \(.ms) ms"')"
 }
 
 close_windows() {
@@ -650,6 +711,140 @@ scenario_app_drop() {
 	drop_app plain
 }
 
+settings_tools_check() {
+	WITH_PROBE=1
+	stand_in_apps 4
+	WITH_BYSTANDER=1
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu true
+}
+
+# Uses every tool once and checks what comes back, so a scenario that fails can be trusted to
+# have found something in the dock and not in the tools.
+scenario_tools_check() {
+	local first second x y x2 y2
+	first=$(state '.icons[0].id')
+	second=$(state '.icons[1].id')
+	expect "the state lists the pinned apps" "true" "$(state '(.favorites | length > 1) and (.favorites - [.icons[].id] == [])')"
+
+	# The film runs in the shell, so it goes on while the driver holds the button.
+	read -r x y <<<"$(state '.icons[0] | "\(.cx) \(.cy)"')"
+	read -r x2 y2 <<<"$(state '.icons[1] | "\(.cx) \(.cy)"')"
+	film ctrl-drag 400,840 1120x240 60
+	drive home "move:${x},${y}" sleep:500 press:left sleep:300 "sweep:0,-60,8,15" hold:Control_L \
+		"sweep:$((x2 - x)),$((y2 - y + 60)),20,20" sleep:500 release:left sleep:300 free:Control_L sleep:1200
+	film_stop
+	expect "the film saw the drag" "true" "$(filmed ctrl-drag 'any(.frames[]; .state.dock.isDragging)')"
+	expect "a drag with Ctrl makes a folder of the two" "${first} ${second}" \
+		"$(state '[.folders[0].apps // [] | .[]] | sort_by(. != "'"${first}"'") | join(" ")')"
+
+	read -r x y <<<"$(state '.icons[] | select(.id | startswith("folder:")) | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1200
+	expect "a click opens the folder" "true" "$(state '.open.folder != null')"
+	shot 1-folder
+	drive key:Escape sleep:600
+
+	read -r x y <<<"$(state '.icons[] | select(.id == "app-grid") | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1800
+	expect "the start menu opens" "true" "$(state '.open.start != null')"
+	drive "type:12*(3+4)" sleep:1500
+	expect "typed text reaches the search" "true" "$(probe_value 'find 84' '.found | length > 0')"
+	shot 2-typed
+	drive key:Escape sleep:500 key:Escape sleep:800
+
+	read -r x y <<<"$(state '.icons[] | select(.id == "tare-app-3.desktop") | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:2500 home sleep:500
+	expect "a stand-in app opens its window" "Stand-in 3" "$(state '.windows | map(.title) | join(" ")')"
+	expect "the window belongs to its app" "4" "$(state '[.icons[].id | select(startswith("tare-app") or startswith("folder:"))] | length + 1')"
+
+	probe_request "applet add stand-in right CPU"
+	sleep 2
+	expect "a stand-in icon is shown" "true" "$(state '.applets["stand-in"].isShown')"
+	probe_request "applet text stand-in CPU at 100 per cent"
+	sleep 1
+	shot 3-applet
+	read -r x y <<<"$(state '.trayArrow | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:600 click:left sleep:1500
+	expect "the tray opens" "true" "$(state '.open.tray != null')"
+	shot 4-tray
+	drive "move:0,-500" sleep:200 click:left sleep:800
+
+	film bystander-off 400,960 1120x120 40
+	gsettings set org.gnome.shell enabled-extensions "['${UUID}', '${PROBE_UUID}']"
+	sleep 2
+	# GNOME switched the probe off and on as well, and the film ended with it.
+	expect "the dock is back after another extension went" "true" "$(state '.dock.opacity == 255')"
+}
+
+settings_drag_cancel() {
+	WITH_PROBE=1
+	stand_in_apps 4
+}
+
+# cancel_drag <label> <dx> <dy>: drags the first icon that far, presses Escape, lets it go, and
+# checks that the dock and the favourites are as they were and that no app was started.
+cancel_drag() {
+	local x y icons favorites
+	icons=$(state '[.icons[].id] | join(" ")')
+	favorites=$(state '.favorites | join(" ")')
+	read -r x y <<<"$(state '.icons[0] | "\(.cx) \(.cy)"')"
+	film "$1" 560,540 800x540 60
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 "sweep:$2,$3,40,15" sleep:400 \
+		key:Escape sleep:500 release:left sleep:1500
+	film_stop
+	expect "$1: the drag began" "true" "$(filmed "$1" 'any(.frames[]; .state.dock.isDragging)')"
+	expect "$1: apps started" "0" "$(state '.windows | length')"
+	expect "$1: the icons on the dock" "${icons}" "$(state '[.icons[].id] | join(" ")')"
+	expect "$1: GNOME's favourites" "${favorites}" "$(state '.favorites | join(" ")')"
+	shot "$1"
+}
+
+# Along the dock comes last: an app started by letting go there would cover the dock.
+scenario_drag_cancel() {
+	cancel_drag off-the-dock 0 -450
+	cancel_drag along-the-dock 130 0
+}
+
+COVER_PORT=18930
+
+settings_cover_switch() {
+	WITH_PROBE=1
+	settings_music
+}
+
+# Two songs, the second with a cover that takes three seconds, and back to the first before it is there.
+scenario_cover_switch() {
+	local base="http://127.0.0.1:${COVER_PORT}" server player
+	gjs -m "${HERE}/coverServer.js" "${COVER_PORT}" &
+	server=$!
+	sleep 1
+	gjs -m "${HERE}/player.js" 11 1 \
+		"--tracks=First|${base}/2050e0/0/a.png|3000,Second|${base}/e03020/3000/b.png|1000,First|${base}/2050e0/0/a.png|0" &
+	player=$!
+	sleep 2.5
+	expect "the first song shows its cover" "${base}/2050e0/0/a.png" "$(state .cover)"
+	sleep 6
+	expect "back on the first song, its cover is still there" "${base}/2050e0/0/a.png" "$(state .cover)"
+	shot 1-first-again
+	wait "${player}"
+	kill "${server}" 2>/dev/null || true
+}
+
+settings_late_dock() {
+	WITH_PROBE=1
+	LATE_DOCK=1
+}
+
+scenario_late_dock() {
+	expect "the overview nobody asked for is closed" "false" "$(state '.isOverviewOpen')"
+	shot 1-after-start
+	drive key:Super_L sleep:1500
+	expect "Super opens the overview" "true" "$(state '.isOverviewOpen')"
+	drive key:Super_L sleep:1500
+	expect "Super closes it" "false" "$(state '.isOverviewOpen')"
+}
+
 # None of these changes an icon: they are read when they are used, or they change only the
 # layout, the badges or the previews.
 scenario_settings() {
@@ -855,13 +1050,22 @@ stop_shell() {
 }
 
 start_shell() {
-	local _ count monitors=()
+	local _ count monitors=() size="${MONITOR}"
+	[ "${SCALE}" = 1 ] || size="$((${MONITOR%x*} * SCALE))x$((${MONITOR#*x} * SCALE))"
 	for ((count = 0; count < MONITOR_COUNT; count++)); do
-		monitors+=(--virtual-monitor "${MONITOR}")
+		monitors+=(--virtual-monitor "${size}")
 	done
 	gnome-shell --headless "${monitors[@]}" --wayland-display "${WAYLAND_NAME}" \
 		>"${PERF_WORK}/shell.log" 2>&1 &
 	SHELL_PID=$!
+
+	if [ "${LATE_DOCK}" = 1 ]; then
+		for _ in {1..150}; do
+			! grep -q 'GNOME Shell started' "${PERF_WORK}/shell.log" || break
+			sleep 0.05
+		done
+		gsettings set org.gnome.shell enabled-extensions "${ENABLED_EXTENSIONS}"
+	fi
 
 	for _ in {1..150}; do
 		kill -0 "${SHELL_PID}" 2>/dev/null || die "GNOME Shell exited; see ${PERF_WORK}/shell.log"
@@ -881,7 +1085,6 @@ cmd_inside() {
 	local fn="${scenario//-/_}"
 
 	gsettings set org.gnome.shell disable-user-extensions false
-	gsettings set org.gnome.shell enabled-extensions "['${UUID}']"
 	gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
 	gsettings set org.gnome.desktop.session idle-delay 0
 	# The driver parks the pointer in the top-left corner, which would open the overview.
@@ -898,8 +1101,16 @@ cmd_inside() {
 	for pair in ${PERF_SETTINGS:-}; do
 		ext_set "${pair%%=*}" "${pair#*=}"
 	done
+	ENABLED_EXTENSIONS="'${UUID}'"
+	[ "${WITH_BYSTANDER}" != 1 ] || ENABLED_EXTENSIONS="'${BYSTANDER_UUID}', ${ENABLED_EXTENSIONS}"
+	[ "${WITH_PROBE}" != 1 ] || ENABLED_EXTENSIONS="${ENABLED_EXTENSIONS}, '${PROBE_UUID}'"
+	ENABLED_EXTENSIONS="[${ENABLED_EXTENSIONS}]"
+	if [ "${LATE_DOCK}" = 1 ]; then
+		gsettings set org.gnome.shell enabled-extensions "[]"
+	else
+		gsettings set org.gnome.shell enabled-extensions "${ENABLED_EXTENSIONS}"
+	fi
 	if [ "${WITH_PROBE}" = 1 ]; then
-		gsettings set org.gnome.shell enabled-extensions "['${UUID}', '${PROBE_UUID}']"
 		REPLAY_DIR="${out%.json}.replay"
 		rm -rf "${REPLAY_DIR}"
 		mkdir -p "${REPLAY_DIR}"
@@ -908,9 +1119,13 @@ cmd_inside() {
 	trap stop_shell EXIT
 	start_shell
 	export WAYLAND_DISPLAY="${WAYLAND_NAME}" GDK_BACKEND=wayland
+	if [ "${SCALE}" != 1 ]; then
+		[ "${MONITOR_COUNT}" = 1 ] || die "PERF_SCALE works with one monitor only."
+		gdctl set --logical-monitor --primary --scale "${SCALE}" --monitor Meta-0 >/dev/null
+	fi
 
 	# The shell starts in the overview; leave it and let the dock settle.
-	drive key:Escape
+	[ "${LATE_DOCK}" = 1 ] || drive key:Escape
 	sleep "${SETTLE_SECONDS}"
 
 	local cpu_before wakeups_before pss_before errors_before warnings_before criticals_before started
@@ -996,6 +1211,8 @@ cmd_inside() {
                     | .value = (.value / $perf.timers[$section].calls | round2)))
             )
         }' >"${out}"
+
+	[ "${WRONG_CHECKS}" -eq 0 ] || die "${WRONG_CHECKS} of the checks did not hold; they are marked WRONG above."
 }
 
 # ------------------------------------------------------------------------------
@@ -1038,6 +1255,7 @@ cmd_run() {
 	echo "--> Staging the working tree and starting an isolated headless GNOME Shell..."
 	stage_extension "${work}/data/gnome-shell/extensions/${UUID}"
 	cp -R "${HERE}/probe" "${work}/data/gnome-shell/extensions/${PROBE_UUID}"
+	cp -R "${HERE}/bystander" "${work}/data/gnome-shell/extensions/${BYSTANDER_UUID}"
 
 	if ! env -u WAYLAND_DISPLAY -u DISPLAY \
 		HOME="${work}/home" \
@@ -1052,7 +1270,7 @@ cmd_run() {
 		tail -n 20 "${work}/shell.log" >&2 || true
 		# What the scenario itself gave as the reason.
 		grep '^Error: ' "${work}/session.log" >&2 || true
-		die "the scenario did not complete."
+		die "the scenario did not complete, or a check in it did not hold."
 	fi
 
 	echo "--> Saved ${out#"${REPO}"/}"

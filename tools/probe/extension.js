@@ -50,23 +50,53 @@
  *       dock got one icon more: { dip, jump, frames }, see "dropFrames.js". The two numbers
  *       are also added to the dock's counters, as drop.<label>.bg.dip.px and
  *       drop.<label>.bg.jump.px, so that they are saved with the run.
+ *
+ *   <id> state
+ *       Answers with what the dock and the shell show now, see "inspect.js".
+ *
+ *   <id> find <words>
+ *       Answers with the places on the screen that show these words, as { found: [...] }.
+ *
+ *   <id> film <folder> <x>,<y> <width>x<height> <every-ms>
+ *   <id> film-stop
+ *       Saves a picture of that part of the screen again and again, with the state at that
+ *       moment, until the second request, which answers with { frames, ms }. See "film.js".
+ *
+ *   <id> slow <factor>
+ *       Makes the shell's animations that many times slower, so that a film gets more of each.
+ *       Timers and the hover zoom keep their own pace.
+ *
+ *   <id> applet add <name> <left|right> <text>
+ *   <id> applet text <name> <text>
+ *   <id> applet remove <name>
+ *       Puts a stand-in for another extension's icon in the top bar, changes its text, takes it
+ *       away. Its state is in the answer to "state", as applets.<name>. See "applets.js".
  */
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { Applets } from './applets.js';
 import { measureDrop } from './dropFrames.js';
+import { Film } from './film.js';
+import { findText, readState } from './inspect.js';
 
 
 const DOCK_UUID = 'tare-dock@tare-os';
 const DIR_NAME = 'tare-dock-probe';
 const FRAMES_REQUEST = /^(\S+) frames (\/\S+\.json) (-?\d+),(-?\d+) (-?\d+),(-?\d+) (\d+) (\d+) (\d+)\s*$/;
 const SCENE_REQUEST = /^(\S+) scene (\/\S+\.json)\s*$/;
-const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|watch-dock)\s*$/;
+const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|watch-dock|state|film-stop)\s*$/;
 const DROP_RESULT_REQUEST = /^(\S+) drop-result ([a-z]+)\s*$/;
+const FIND_REQUEST = /^\S+ find (.+?)\s*$/;
+const FILM_REQUEST = /^\S+ film (\/\S+) (\d+),(\d+) (\d+)x(\d+) (\d+)\s*$/;
+const SLOW_REQUEST = /^\S+ slow (\d+(?:\.\d+)?)\s*$/;
+const APPLET_REQUEST = /^\S+ applet (add|text|remove) (\S+)(?: (.+?))?\s*$/;
+const APPLET_PLACE = /^(left|right) (.+)$/;
 
 // The scripted clock starts later than any real one. The dock limits the time between two
 // frames to 60 ms, so a frame from the real clock on either side of a script counts the same
@@ -148,6 +178,14 @@ function changingRects() {
 
 export default class TareDockProbe extends Extension {
     enable() {
+        this._applets = new Applets();
+        // GNOME shows an icon while the driver is connected. In panel mode it widens the dock, so an
+        // icon would no longer be where the scenario read it a moment before.
+        this._sharingIcon = Main.panel.statusArea.screenSharing;
+        const hideSharingIcon = () => {
+            if (this._sharingIcon.visible) this._sharingIcon.visible = false;
+        };
+        this._sharingIcon?.connectObject('notify::visible', hideSharingIcon, this);
         const dirPath = GLib.build_filenamev([GLib.get_user_runtime_dir(), DIR_NAME]);
         GLib.mkdir_with_parents(dirPath, 0o700);
         const request = Gio.File.new_for_path(GLib.build_filenamev([dirPath, 'request']));
@@ -166,6 +204,13 @@ export default class TareDockProbe extends Extension {
 
     disable() {
         this._stopWatching();
+        this._film?.cancel();
+        this._film = null;
+        this._sharingIcon?.disconnectObject(this);
+        this._sharingIcon = null;
+        this._applets?.destroy();
+        this._applets = null;
+        St.Settings.get().slow_down_factor = 1;
         this._monitor?.cancel();
         this._monitor = null;
         this._reply = null;
@@ -187,9 +232,60 @@ export default class TareDockProbe extends Extension {
         if (plain && plain[2] === 'show-apps') return this._showApps();
         if (plain && plain[2] === 'grid-app') return this._gridApp();
         if (plain && plain[2] === 'watch-dock') return this._watchDock();
+        if (plain && plain[2] === 'state') return this._state();
+        if (plain && plain[2] === 'film-stop') return this._stopFilm();
+        const find = FIND_REQUEST.exec(text);
+        if (find) return { found: findText(find[1]) };
+        const film = FILM_REQUEST.exec(text);
+        if (film) return this._startFilm(film[1], film.slice(2).map(Number));
+        const slow = SLOW_REQUEST.exec(text);
+        if (slow) {
+            St.Settings.get().slow_down_factor = Number(slow[1]);
+            return { slow: Number(slow[1]) };
+        }
+        const applet = APPLET_REQUEST.exec(text);
+        if (applet) return this._changeApplet(applet[1], applet[2], applet[3] ?? '');
         const dropResult = DROP_RESULT_REQUEST.exec(text);
         if (dropResult) return this._dropResult(dropResult[2]);
         throw new Error(`the probe does not know this request: ${text.trim()}`);
+    }
+
+    async _state() {
+        const { dockState } = await this._dockFile('src/core/DockState.js');
+        return { ...readState(await this._firstDock(), dockState), applets: this._applets.read() };
+    }
+
+    async _startFilm(dirPath, [x, y, width, height, everyMs]) {
+        if (this._film) throw new Error('a film is running already');
+        // The dock is asked for again in every frame: it is another one after it was switched off and on.
+        await this._firstDock();
+        const { dockState } = await this._dockFile('src/core/DockState.js');
+        const docks = () => Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
+        this._film = new Film(dirPath, { x, y, width, height }, everyMs, () => {
+            const [dockUI] = docks();
+            return dockUI ? { ...readState(dockUI, dockState), applets: this._applets.read() } : null;
+        });
+        return { filming: true };
+    }
+
+    async _stopFilm() {
+        const film = this._film;
+        if (!film) throw new Error('no film is running');
+        this._film = null;
+        return film.stop();
+    }
+
+    _changeApplet(change, name, rest) {
+        if (change === 'add') {
+            const place = APPLET_PLACE.exec(rest);
+            if (!place) throw new Error('an applet needs a side, left or right, and a text');
+            this._applets.add(name, place[1], place[2]);
+        } else if (change === 'text') {
+            this._applets.setText(name, rest);
+        } else {
+            this._applets.remove(name);
+        }
+        return { applet: name };
     }
 
     /** The dock's own copy of one of its files. Loading it by the address the shell used gives the copy that is running. */

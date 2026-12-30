@@ -1,0 +1,165 @@
+/*
+* Dhruva GNOME Extension
+* Copyright (C) 2026 NarkAgni
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+/**
+ * Reads what the dock and the shell show at this moment, in plain values a scenario can check:
+ * the icons and their places, the pinned apps and folders, which menus are open, whether the
+ * dock is hidden, and the windows.
+ */
+
+import Meta from 'gi://Meta';
+import St from 'gi://St';
+
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
+
+const MAX_FOUND = 20;
+
+function isAlive(actor) {
+    try {
+        return Boolean(actor?.get_stage?.());
+    } catch {
+        return false;
+    }
+}
+
+function roundedRect(actor) {
+    const [x, y] = actor.get_transformed_position();
+    const [width, height] = actor.get_transformed_size();
+    return { x: Math.round(x), y: Math.round(y), width: Math.round(width), height: Math.round(height) };
+}
+
+/**
+ * Whether someone looking at the screen can see an actor. In panel mode the dock keeps GNOME's top
+ * bar alive but see-through and off the screen, so an icon left in it is mapped all the same.
+ */
+export function isSeen(actor) {
+    if (!isAlive(actor) || !actor.mapped || actor.get_paint_opacity() === 0) return false;
+    const { x, y, width, height } = roundedRect(actor);
+    return width > 0 && height > 0 && x < global.stage.width && y < global.stage.height && x + width > 0 && y + height > 0;
+}
+
+/** Where an actor is on the screen, or null when it is not shown. */
+function shownRect(actor) {
+    return isSeen(actor) ? withMiddle(roundedRect(actor)) : null;
+}
+
+function withMiddle(rect) {
+    return { ...rect, cx: Math.round(rect.x + rect.width / 2), cy: Math.round(rect.y + rect.height / 2) };
+}
+
+function iconName(button) {
+    if (button._isFolder) return `folder:${button._folderData?.id}`;
+    if (button._isGridBtn) return 'app-grid';
+    if (button._isMusicPill) return 'music-pill';
+    return button._delegate?.app?.get_id?.() ?? button._modType ?? null;
+}
+
+function readIcons(dockUI) {
+    const icons = [];
+    for (const button of dockUI.boxActor.get_children()) {
+        const id = iconName(button);
+        if (!id || !button.visible) continue;
+        icons.push({ id, opacity: button.opacity, ...withMiddle(roundedRect(button)) });
+    }
+    return icons;
+}
+
+function readWindows() {
+    const windows = [];
+    for (const actor of global.get_window_actors()) {
+        const window = actor.meta_window;
+        if (window?.get_window_type() !== Meta.WindowType.NORMAL) continue;
+        const { x, y, width, height } = window.get_frame_rect();
+        windows.push({
+            title: window.get_title(),
+            isMinimized: window.minimized,
+            isMaximized: window.is_maximized(),
+            isFullscreen: window.is_fullscreen(),
+            isFocused: window.has_focus(),
+            isShown: actor.visible,
+            opacity: actor.opacity,
+            effects: actor.get_effects().length,
+            x, y, width, height,
+        });
+    }
+    return windows;
+}
+
+function readPanelItems() {
+    const items = {};
+    for (const [name, item] of Object.entries(Main.panel.statusArea)) items[name] = isSeen(item);
+    return items;
+}
+
+export function readState(dockUI, dockState) {
+    const { actor, autoHideManager: autoHide } = dockUI;
+    const { appManager } = dockUI;
+    const monitor = Main.layoutManager.primaryMonitor;
+    const workArea = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
+    const startMenu = dockUI.startMenu;
+    return {
+        dock: {
+            ...roundedRect(actor),
+            opacity: actor.opacity,
+            isHidden: Boolean(autoHide?.isHidden),
+            isAnimating: Boolean(autoHide?.isAnimating),
+            isDragging: Boolean(dockState(actor).isDragging),
+            offset: [Math.round(actor.translation_x), Math.round(actor.translation_y)],
+        },
+        background: shownRect(dockUI.bgActor),
+        workArea: { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height },
+        icons: readIcons(dockUI),
+        favorites: appManager.favManager.getFavorites().map(app => app.get_id()),
+        folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps })),
+        open: {
+            folder: shownRect(dockUI.activeFolderMenu?.menuContainer),
+            context: shownRect(dockUI.activeContextMenu?.menuContainer),
+            tray: shownRect(dockUI.activeTrayMenu?.menuContainer),
+            start: startMenu?.isOpen ? shownRect(startMenu._box) : null,
+        },
+        cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
+        panelItems: readPanelItems(),
+        trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
+        windows: readWindows(),
+        isOverviewOpen: Main.overview.visible,
+    };
+}
+
+function* walk(actor) {
+    if (!actor.visible || actor.opacity === 0) return;
+    yield actor;
+    for (const child of actor.get_children()) yield* walk(child);
+}
+
+/**
+ * The parts of the screen whose text, or name for screen readers, has the words in it, topmost
+ * last. This finds a menu entry or a button without knowing how the menu is built.
+ */
+export function findText(words) {
+    const wanted = words.toLowerCase();
+    const found = [];
+    for (const actor of walk(global.stage)) {
+        if (!isSeen(actor)) continue;
+        const isLabel = actor instanceof St.Label || actor instanceof St.Entry;
+        const text = (isLabel ? actor.text : actor.accessible_name) || '';
+        if (!text.toLowerCase().includes(wanted)) continue;
+        found.push({ text, type: actor.constructor.name, ...withMiddle(roundedRect(actor)) });
+    }
+    return found.slice(-MAX_FOUND);
+}

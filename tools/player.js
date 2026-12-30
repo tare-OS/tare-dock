@@ -23,7 +23,10 @@
  * second brings a new song with a cover of its own, 640 px like the ones the
  * streaming services send. Nothing is fetched from the network.
  *
- *   gjs -m player.js <playing-seconds> <paused-seconds> [title] [cover-folder]
+ *   gjs -m player.js <playing-seconds> <paused-seconds> [title] [cover-folder] [--tracks=LIST]
+ *
+ * LIST is "title|cover address|milliseconds" for each song, separated by commas: the songs are
+ * played in that order for that long, and the last one stays. See coverServer.js for the addresses.
  */
 
 import Gio from 'gi://Gio';
@@ -66,9 +69,12 @@ const PLAYER_XML = `<node><interface name="org.mpris.MediaPlayer2.Player">
   <property name="CanControl" type="b" access="read"/>
 </interface></node>`;
 
-const [playingSeconds, pausedSeconds] = ARGV.slice(0, 2).map(Number);
-const title = ARGV[2] || 'Perf Track';
-const coverDir = ARGV[3] || '';
+const given = ARGV.filter(arg => !arg.startsWith('--'));
+const [playingSeconds, pausedSeconds] = given.slice(0, 2).map(Number);
+const title = given[2] || 'Perf Track';
+const coverDir = given[3] || '';
+const tracks = (ARGV.find(arg => arg.startsWith('--tracks='))?.slice('--tracks='.length).split(',') ?? [])
+    .map(track => track.split('|'));
 if (!(playingSeconds >= 0) || !(pausedSeconds >= 0)) {
     printerr('usage: gjs -m player.js <playing-seconds> <paused-seconds> [title] [cover-folder]');
     imports.system.exit(1);
@@ -82,6 +88,7 @@ let positionAt = GLib.get_monotonic_time();
 
 // The cover of the current song; it is made the first time, unless the folder already has it.
 function coverFields() {
+    if (tracks.length > 0) return { 'mpris:artUrl': new GLib.Variant('s', tracks[song - 1][1]) };
     if (!coverDir) return {};
     const path = GLib.build_filenamev([coverDir, `${song}.png`]);
     if (!GLib.file_test(path, GLib.FileTest.EXISTS)) {
@@ -113,10 +120,11 @@ const player = {
         return status;
     },
     get Metadata() {
+        const listed = tracks[song - 1]?.[0];
         return {
-            'mpris:trackid': new GLib.Variant('o', '/org/mpris/MediaPlayer2/Track/1'),
+            'mpris:trackid': new GLib.Variant('o', `/org/mpris/MediaPlayer2/Track/${listed ? song : 1}`),
             'mpris:length': new GLib.Variant('x', TRACK_LENGTH_US),
-            'xesam:title': new GLib.Variant('s', coverDir ? `${title} ${song}` : title),
+            'xesam:title': new GLib.Variant('s', listed ?? (coverDir ? `${title} ${song}` : title)),
             ...coverFields(),
             'xesam:artist': new GLib.Variant('as', ['Perf Artist']),
             'xesam:album': new GLib.Variant('s', 'Perf Album'),
@@ -153,6 +161,17 @@ if (coverDir) {
         return GLib.SOURCE_CONTINUE;
     });
 }
+
+function playNextTrack() {
+    if (song >= tracks.length) return;
+    GLib.timeout_add(GLib.PRIORITY_DEFAULT, Number(tracks[song - 1][2]), () => {
+        song++;
+        playerExport.emit_property_changed('Metadata', new GLib.Variant('a{sv}', player.Metadata));
+        playNextTrack();
+        return GLib.SOURCE_REMOVE;
+    });
+}
+playNextTrack();
 
 GLib.timeout_add(GLib.PRIORITY_DEFAULT, playingSeconds * 1000, () => {
     positionUs = player.Position;

@@ -19,12 +19,14 @@
 /**
  * Compares two recordings of the "zoom-replay" scenario, file by file.
  *
- *   gjs -m replay-diff.js <before-folder> <after-folder> [--values=N] [--pixels=N]
+ *   gjs -m replay-diff.js <before-folder> <after-folder> [--values=N] [--pixels=N] [--ignore=X,Y,W,H]...
  *
  * A .json file holds numbers the dock was showing: two of them differ when they are more
  * than --values apart (0 unless given). A .png file is a picture of the screen: two pixels
  * differ when one of their colour channels is more than --pixels apart (0 unless given).
- * The parts of the screen that the .json next to a picture lists under "ignore" are left out.
+ * The parts of the screen that the .json next to a picture lists under "ignore" are left out, and
+ * so are the ones given with --ignore, such as the top bar with its clock. That way two folders
+ * of PERF_SHOTS pictures can be compared too.
  *
  * Two files in which the dock has another size cannot be compared and are reported as LAYOUT.
  * That is what happens in panel mode when a status icon of the machine came or went.
@@ -50,6 +52,9 @@ if (folders.length !== 2) {
 const [beforeDir, afterDir] = folders.map(path => Gio.File.new_for_path(path));
 const valueTolerance = option('values', 0);
 const pixelTolerance = option('pixels', 0);
+const alwaysIgnored = ARGV
+    .filter(arg => arg.startsWith('--ignore='))
+    .map(arg => arg.slice('--ignore='.length).split(',').map(Number));
 
 function listNames(dir) {
     const names = [];
@@ -174,7 +179,8 @@ for (const name of beforeNames) {
         const sceneName = name.replace(/\.png$/, '.json');
         const ignored = [beforeDir, afterDir]
             .map(dir => dir.get_child(sceneName))
-            .flatMap(scene => scene.query_exists(null) ? readJson(scene).ignore ?? [] : []);
+            .flatMap(scene => scene.query_exists(null) ? readJson(scene).ignore ?? [] : [])
+            .concat(alwaysIgnored);
         const result = comparePictures(beforeFile, afterFile, ignored);
         if (result.different === 0) {
             print(`same     ${name}`);

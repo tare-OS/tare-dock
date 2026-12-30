@@ -28,9 +28,12 @@
  *   move:DX,DY               move the pointer by DX,DY pixels
  *   sweep:DX,DY,STEPS,MS     move by DX,DY in STEPS steps, MS apart
  *   key:NAME[+NAME...]       press the keys in order, release them in reverse
- *   click:left|right         press and release a pointer button
- *   press:left|right         press a pointer button and keep it down
- *   release:left|right       let it go. Keep a drag in one call: press, the moves,
+ *   hold:NAME                press a key and keep it down, for a drag with Ctrl
+ *   free:NAME                let it go
+ *   type:TEXT                type a text, one character after the other
+ *   click:left|middle|right  press and release a pointer button
+ *   press:left|middle|right  press a pointer button and keep it down
+ *   release:left|middle|right  let it go. Keep a drag in one call: press, the moves,
  *                            release. A press in one call with its release in the
  *                            next did not work.
  *   sleep:MS                 wait
@@ -48,10 +51,18 @@ const SESSION_IFACE = 'org.gnome.Mutter.RemoteDesktop.Session';
 // home is walked in steps shorter than a monitor, one direction at a time.
 const HOME_STEP_PX = 1000;
 const HOME_STEPS = 12;
+const TYPE_GAP_MS = 60;
 
 const KEYSYMS = {
     Super_L: 0xffeb,
     Alt_L: 0xffe9,
+    Control_L: 0xffe3,
+    Shift_L: 0xffe1,
+    BackSpace: 0xff08,
+    Left: 0xff51,
+    Right: 0xff53,
+    F10: 0xffc7,
+    F11: 0xffc8,
     Tab: 0xff09,
     Escape: 0xff1b,
     h: 0x68,
@@ -64,7 +75,7 @@ const KEYSYMS = {
 };
 
 // Linux input event codes.
-const BUTTONS = { left: 0x110, right: 0x111 };
+const BUTTONS = { left: 0x110, right: 0x111, middle: 0x112 };
 
 const bus = Gio.DBus.session;
 
@@ -83,6 +94,17 @@ function numbers(text, count, action) {
     return parts;
 }
 
+/** The key that gives a character: its own code in Latin-1, and its Unicode number beyond. */
+function keysymOf(character) {
+    const code = character.codePointAt(0);
+    return code < 0x100 ? code : 0x01000000 + code;
+}
+
+function named(table, name, action) {
+    if (!(name in table)) throw new Error(`unknown name "${name}" in "${action}"`);
+    return table[name];
+}
+
 const [sessionPath] = call(MANAGER_PATH, BUS_NAME, 'CreateSession').deepUnpack();
 const session = (method, params = null) => call(sessionPath, SESSION_IFACE, method, params);
 const moveBy = (dx, dy) => session('NotifyPointerMotionRelative', new GLib.Variant('(dd)', [dx, dy]));
@@ -93,7 +115,9 @@ let exitCode = 0;
 session('Start');
 try {
     for (const action of ARGV) {
-        const [name, args = ''] = action.split(':');
+        const colon = action.indexOf(':');
+        const name = colon < 0 ? action : action.slice(0, colon);
+        const args = colon < 0 ? '' : action.slice(colon + 1);
         if (name === 'home') {
             for (let i = 0; i < HOME_STEPS; i++) {
                 moveBy(-HOME_STEP_PX, 0);
@@ -109,21 +133,25 @@ try {
                 sleepMs(ms);
             }
         } else if (name === 'key') {
-            const keysyms = args.split('+').map(keyName => {
-                if (!(keyName in KEYSYMS)) throw new Error(`unknown key "${keyName}" in "${action}"`);
-                return KEYSYMS[keyName];
-            });
+            const keysyms = args.split('+').map(keyName => named(KEYSYMS, keyName, action));
             for (const keysym of keysyms) key(keysym, true);
             sleepMs(30);
             for (const keysym of keysyms.reverse()) key(keysym, false);
+        } else if (name === 'hold' || name === 'free') {
+            key(named(KEYSYMS, args, action), name === 'hold');
+        } else if (name === 'type') {
+            for (const character of args) {
+                key(keysymOf(character), true);
+                key(keysymOf(character), false);
+                sleepMs(TYPE_GAP_MS);
+            }
         } else if (name === 'click') {
-            if (!(args in BUTTONS)) throw new Error(`unknown button in "${action}"`);
-            button(BUTTONS[args], true);
+            const code = named(BUTTONS, args, action);
+            button(code, true);
             sleepMs(30);
-            button(BUTTONS[args], false);
+            button(code, false);
         } else if (name === 'press' || name === 'release') {
-            if (!(args in BUTTONS)) throw new Error(`unknown button in "${action}"`);
-            button(BUTTONS[args], name === 'press');
+            button(named(BUTTONS, args, action), name === 'press');
         } else if (name === 'sleep') {
             sleepMs(numbers(args, 1, action)[0]);
         } else {

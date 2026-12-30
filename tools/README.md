@@ -92,6 +92,10 @@ cost of the counters themselves and vary from run to run.
 | `app-drop` | an app dragged from the app grid and dropped between two dock icons, with the hover zoom on and again with it off | printed for each drop, and counted in whole pixels from the first frame that has the new icon: `drop.zoom.bg.dip.px` and `drop.plain.bg.dip.px`, by how much the background got shorter and grew back; `drop.zoom.bg.jump.px` and `drop.plain.bg.jump.px`, the most its start moved between two frames. All four must be 0 or 1. A drop that closes the gap first gives a dip of over 100 with the zoom and a jump of 26, half a slot, without it; a zoom that resumes with a jerk after the new icon has come in gives a dip of 8. In the `PERF_SHOTS` pictures `dropped-zoom` and `dropped-plain` the app must be in the dock under the pointer; `log / js_errors` must be 0 |
 | `settings` | 16 settings that no icon is built from are changed one after the other: effects and animation speeds, the preview size, the panel separator, the padding, the badges and the previews | `dock.renders` must be 0, or the run stops with an error: only a setting the icons are built from rebuilds them |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
+| `tools-check` | every test tool used once: typing, a drag with Ctrl, a film, stand-in apps and icons, another extension switched off | all checks `ok`. Run it first when another scenario fails in a way that makes no sense |
+| `drag-cancel` | an icon dragged off the dock, then one dragged along it, each called off with Escape | all checks `ok`: the icons, their order and GNOME's favourites are as before, and no app was started |
+| `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
+| `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
@@ -106,6 +110,10 @@ a scenario, `shot <name>` saves one at that moment as `<name>.png`; without
 `PERF_MONITORS=2 tools/measure.sh run music two-docks`. Compare it with a
 one-monitor run to see what a second dock adds; `gauges / music.services` must
 stay 1.
+
+`PERF_SCALE=2` runs a scenario on a screen with twice the pixels at twice the
+scale: everything keeps its place and size, so the scenarios work as they are,
+and the pictures show whether icons and text are sharp. One monitor only.
 
 `PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
 the scenario's own, for a one-off variant. Give such a run its own label:
@@ -162,6 +170,47 @@ app-grid icon to drag and watches the dock's background frame by frame. It
 calls the dock's own frame function and reads the dock's actors; it is not part
 of the extension and is never packed.
 
+## Checking what the dock does
+
+Some scenarios check the result themselves. They print `ok` or `WRONG` for each
+check, go on to the end, and the run fails if anything was wrong. These helpers
+in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
+
+| Helper | What it does |
+|---|---|
+| `expect <what> <wanted> <found>` | one check |
+| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
+| `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text |
+| `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
+| `filmed <name> <jq filter>` | reads what a film saw |
+| `probe_request 'slow <factor>'` | slows the shell's animations, for a film with more of each |
+| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar (`probe/applets.js`) |
+| `stand_in_apps <count>` | in `settings_<name>`: apps that open a plain window, pinned to the dock, so that no real app is started |
+
+`WITH_BYSTANDER=1` loads another extension (`bystander`) before the dock, to be
+switched off and on, and `LATE_DOCK=1` switches the dock on only once GNOME has
+started.
+
+A check can hold because nothing happened at all. Check first that the action
+took place, as `drag-cancel` does with `the drag began`.
+
+## Looking at the pictures
+
+`sheet.js` puts pictures next to each other in one: all of a film, or a before
+and an after.
+
+```
+gjs -m tools/sheet.js drag.png --columns=4 --most=12 tools/results/drag-cancel/fix.replay/off-the-dock
+gjs -m tools/sheet.js dock.png --columns=2 --crop=400,900,1120,180 before/end.png after/end.png
+```
+
+`replay-diff.js` also compares two folders of `PERF_SHOTS` pictures. Leave out
+the top bar, which has the clock and the status icons:
+
+```
+gjs -m tools/replay-diff.js before after --ignore=0,0,1920,32
+```
+
 ## Adding a scenario
 
 In `measure.sh`, add a line to `SCENARIOS` and a function `scenario_<name>`
@@ -183,8 +232,13 @@ paths.
   come from GNOME Shell itself, when the driver's first key press arrives: a
   headless shell with no extension at all prints them too, and it prints none
   when no key is sent. They are not counted in `log / gjs_criticals`.
+- Only the GNOME version of this computer is tested, and there is no touch input.
+- The real status icons of the computer show in panel mode, so two pictures of
+  the panel are comparable only when the same ones are there.
+- GNOME shows a sharing icon while the driver is connected. The probe hides it,
+  because in panel mode it moves every icon; without the probe it is there.
 - `zoom-replay` covers the hover zoom: icons, indicators, background and the
-  preview's place. Drags, the music pill and the context menu are not in it.
+  preview's place. Drags, the music pill and the context menu are not in it; film those.
 - The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
   When they are on, the extension answers requests written to
   `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written

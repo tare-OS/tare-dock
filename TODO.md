@@ -22,6 +22,7 @@ Tick an item when it is done and delete it once it is released.
 
 - [ ] **Dock ignores favourites changed outside it** (PR #183, reproduced). Pinning or reordering from GNOME's overview, an extension or `gsettings` does not show until the dock redraws for another reason. Fix: 4 files, +99 −11, one new shell-free module with tests; only the `tests/run.js` import line conflicts. Decide first whether pinned apps should follow the favourites order, which comes with it.
 - [ ] **Hot corner stays dead in Panel Mode when Tare Topbar is on** (reproduced, 3 runs). Tare Topbar sizes the corner from the top bar's height, which is 0 in Panel Mode, and overrides the dock's fix each time it shows or hides the bar. The fix belongs in Tare Topbar's hiding code (`src/hide/panelVisibilityManager.js`, `_updateHotCorner`); not sized.
+- [ ] **Overview stays open when the dock is enabled just after start-up** (reproduced every time in the no-GPU VM). `closeOverviewAtLogin` in `src/core/LoginOverview.js` does nothing once GNOME's start-up has completed. Fix: when the dock is enabled just after that and the overview is still the untouched start-up one, close it; an overview the user opened must stay open. 1 file plus tests; verify in the same VM.
 
 ### Same code here, fault not seen
 

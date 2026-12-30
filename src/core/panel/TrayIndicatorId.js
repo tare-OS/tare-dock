@@ -29,6 +29,22 @@ export function getTrayPreferenceKey(name, indicator) {
     return key;
 }
 
+/** Whether a key still names the same icon after its app was closed. A panel role with a D-Bus address or a PID does not. */
+function isLastingKey(key) {
+    return !key.startsWith('appindicator-') || key.startsWith('appindicator-id:') || key.startsWith('appindicator-title:');
+}
+
+/**
+ * A saved order of icons, with the ones that are there now under the key they are saved by, and
+ * without the keys that can never come back.
+ */
+export function savedOrder(keys, items) {
+    const keyByName = new Map(items.map(({ name, preferenceKey }) => [name, preferenceKey]));
+    const present = new Set(keyByName.values());
+    const order = keys.map(key => keyByName.get(key) ?? key);
+    return [...new Set(order)].filter(key => present.has(key) || isLastingKey(key));
+}
+
 function stableKey(name, indicator) {
     // The AppIndicator panel role can contain a D-Bus address or a PID.
     // Prefer the app's StatusNotifierItem Id, which survives reconnection.

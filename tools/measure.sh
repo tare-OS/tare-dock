@@ -100,6 +100,14 @@ SCENARIOS=(
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
 	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
 	"drag-cancel:An icon dragged off the dock and along it, each time called off with Escape: pinned apps and their order"
+	"drag-fast:An icon dragged along the dock faster than the icons make room, with hover zoom on and off: where it lands"
+	"folder-cancel:Apps dragged inside a folder, out of it and off the dock with it, each time called off with Escape: the folder, the dock and the favourites"
+	"folder-drag:An app moved inside a folder and one taken out of it, then the folder dropped off the dock, with an app in it that is not installed"
+	"missing-apps:Icons moved, unpinned and pinned while one favourite is not installed, which then is installed again: its place"
+	"own-apps:Icons moved and unpinned on a dock with a list of apps of its own, one of them not installed: that list, and GNOME's, which stays as it is"
+	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
+	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
+	"applet-order:Icons of other extensions moved on the panel and in the tray while one of them is away, which then is back: its place"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
@@ -789,21 +797,419 @@ cancel_drag() {
 	icons=$(state '[.icons[].id] | join(" ")')
 	favorites=$(state '.favorites | join(" ")')
 	read -r x y <<<"$(state '.icons[0] | "\(.cx) \(.cy)"')"
+	# Slowed down, so that the film gets enough of what comes after Escape.
+	probe_request "slow 3"
 	film "$1" 560,540 800x540 60
 	drive home "move:${x},${y}" sleep:600 press:left sleep:300 "sweep:$2,$3,40,15" sleep:400 \
 		key:Escape sleep:500 release:left sleep:1500
 	film_stop
+	probe_request "slow 1"
 	expect "$1: the drag began" "true" "$(filmed "$1" 'any(.frames[]; .state.dock.isDragging)')"
+	expect "$1: a copy of the icon followed the pointer" "true" "$(filmed "$1" 'any(.frames[].state; .dock.isDragging and .dragCopies > 0)')"
+	expect "$1: the copy is gone with the drag" "false" "$(filmed "$1" 'any(.frames[].state; (.dock.isDragging | not) and .dragCopies > 0)')"
 	expect "$1: apps started" "0" "$(state '.windows | length')"
 	expect "$1: the icons on the dock" "${icons}" "$(state '[.icons[].id] | join(" ")')"
 	expect "$1: GNOME's favourites" "${favorites}" "$(state '.favorites | join(" ")')"
 	shot "$1"
 }
 
-# Along the dock comes last: an app started by letting go there would cover the dock.
+# Along the dock comes after off the dock: an app started by letting go there would cover the dock.
 scenario_drag_cancel() {
+	local x y
 	cancel_drag off-the-dock 0 -450
 	cancel_drag along-the-dock 130 0
+	# Letting go after Escape is no click, but the one after that is.
+	drive home sleep:800
+	read -r x y <<<"$(icon 2)"
+	drive home "move:${x},${y}" sleep:600 click:left sleep:2500
+	expect "the next click starts its app" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+# drag_icon <from-x> <from-y> <to-x> <to-y> [last step...]: drags with the left button, slowly
+# enough for every icon on the way to make room. It lets go, unless there are other last steps,
+# and takes the pointer away, which would zoom the icons and move the ones a scenario reads next.
+drag_icon() {
+	local x="$1" y="$2" dx=$(($3 - $1)) dy=$(($4 - $2))
+	shift 4
+	[ $# -gt 0 ] || set -- release:left sleep:1500
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 "sweep:${dx},${dy},50,15" sleep:400 "$@" home sleep:600
+}
+
+# place <jq filter>: the middle of the thing the filter picks from the state, as "x y".
+place() {
+	state "$1"' | "\(.cx) \(.cy)"'
+}
+
+# icon <number>: the middle of the icon of that stand-in app on the dock, as "x y".
+icon() {
+	place '.icons[] | select(.id == "tare-app-'"$1"'.desktop")'
+}
+
+# in_folder <number>: the same for an app in the dock folder that is open.
+in_folder() {
+	place '.folderIcons[] | select(.id == "tare-app-'"$1"'.desktop")'
+}
+
+# short <jq filter>: a list of apps from the state without the part every name has: "1 gone 2".
+short() {
+	state "$1"' | map(sub("^tare-(app-)?"; "") | sub("[.]desktop$"; "")) | join(" ")'
+}
+
+on_dock() {
+	short '[.icons[].id | select(startswith("tare-") or startswith("folder:"))]'
+}
+
+settings_drag_fast() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	ext_set show-grid-button false
+}
+
+# fast_drag <label>: flings the first icon onto the last one in 40 ms and lets it go at once,
+# then drags it back the same way but holds it there.
+fast_drag() {
+	local x y x2 y2
+	read -r x y <<<"$(icon 1)"
+	read -r x2 y2 <<<"$(icon 5)"
+	film "$1" 560,840 800x240 40
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 sweep:0,-12,3,20 sleep:300 \
+		"sweep:$((x2 - x)),$((y2 - y + 12)),5,8" release:left sleep:1500 home sleep:600
+	film_stop
+	expect "$1: the drag began" "true" "$(filmed "$1" 'any(.frames[]; .state.dock.isDragging)')"
+	expect "$1: let go at once, it is where the pointer was" "2 3 4 5 1" "$(on_dock)"
+	shot "$1-1-let-go"
+	read -r x y <<<"$(icon 1)"
+	read -r x2 y2 <<<"$(icon 2)"
+	film "$1-held" 560,840 800x240 40
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 sweep:0,-12,3,20 sleep:300 \
+		"sweep:$((x2 - x)),$((y2 - y + 12)),5,8" sleep:900 release:left sleep:1500 home sleep:600
+	film_stop
+	expect "$1: held still, it goes there before it is let go" "tare-app-1.desktop" \
+		"$(filmed "$1-held" '[.frames[].state | select(.dock.isDragging)] | last | [.icons[].id | select(startswith("tare-"))] | first')"
+	expect "$1: held still and let go" "1 2 3 4 5" "$(on_dock)"
+	shot "$1-2-held"
+}
+
+scenario_drag_fast() {
+	ext_set hover-zoom false
+	sleep 1
+	fast_drag plain
+	ext_set hover-zoom true
+	sleep 1
+	fast_drag zoom
+}
+
+STAND_IN_FOLDER='{"id":"stand-ins","name":"Stand-ins","icon":"folder","apps":["tare-app-1.desktop","tare-gone.desktop","tare-app-2.desktop","tare-app-3.desktop"]}'
+
+settings_folder_cancel() {
+	settings_folder_drag
+}
+
+settings_folder_drag() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	ext_set app-folders "[${STAND_IN_FOLDER}]"
+	gsettings set org.gnome.shell favorite-apps \
+		"['tare-app-4.desktop', 'tare-app-5.desktop', 'tare-app-1.desktop', 'tare-gone.desktop', 'tare-app-2.desktop', 'tare-app-3.desktop']"
+}
+
+open_folder() {
+	local x y
+	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1200
+}
+
+# check_folder <label> <apps in the folder> <icons on the dock> <favourites>
+check_folder() {
+	expect "$1: apps started" "0" "$(state '.windows | length')"
+	expect "$1: apps in the folder" "$2" "$(short '.folders[0].apps // []')"
+	expect "$1: icons on the dock" "$3" "$(on_dock)"
+	expect "$1: GNOME's favourites" "$4" "$(short .savedFavorites)"
+	shot "$1"
+}
+
+scenario_folder_cancel() {
+	local x y x2 y2 apps="1 gone 2 3" icons="4 5 folder:stand-ins" favorites="4 5 1 gone 2 3"
+	# A copy of the dragged icon while the icon itself is back.
+	local late_copy='any(.frames[].state; (.folderIcons | length > 0 and all(.opacity == 255)) and .dragCopies > 0)'
+	open_folder
+	read -r x y <<<"$(in_folder 1)"
+	read -r x2 y2 <<<"$(in_folder 3)"
+	film inside 560,440 800x640 60
+	drag_icon "${x}" "${y}" "${x2}" "${y2}" key:Escape sleep:500 release:left sleep:1500
+	film_stop
+	expect "inside: the drag began" "true" \
+		"$(filmed inside 'any(.frames[].state.folderIcons[]; .id == "tare-app-1.desktop" and .opacity == 0)')"
+	expect "inside: the copy is gone with the drag" "false" "$(filmed inside "${late_copy}")"
+	check_folder inside "${apps}" "${icons}" "${favorites}"
+	expect "inside: the folder is still open" "1 2 3" "$(short '[.folderIcons[].id]')"
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(in_folder 1)"
+	film outside 560,240 800x840 60
+	drag_icon "${x}" "${y}" "$((x - 100))" "$((y - 500))" key:Escape sleep:500 release:left sleep:1500
+	film_stop
+	expect "outside: the drag began" "true" \
+		"$(filmed outside 'any(.frames[].state.folderIcons[]; .id == "tare-app-1.desktop" and .opacity == 0)')"
+	expect "outside: the copy is gone with the drag" "false" "$(filmed outside "${late_copy}")"
+	check_folder outside "${apps}" "${icons}" "${favorites}"
+
+	drive key:Escape sleep:600
+	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
+	film folder-itself 560,440 800x640 60
+	drag_icon "${x}" "${y}" "${x}" "$((y - 500))" key:Escape sleep:500 release:left sleep:1500
+	film_stop
+	expect "folder-itself: the drag began" "true" "$(filmed folder-itself 'any(.frames[]; .state.dock.isDragging)')"
+	check_folder folder-itself "${apps}" "${icons}" "${favorites}"
+	expect "folder-itself: the folder stays closed" "null" "$(state .open.folder)"
+}
+
+scenario_folder_drag() {
+	local x y x2 y2
+	open_folder
+	expect "the folder shows its installed apps" "1 2 3" "$(short '[.folderIcons[].id]')"
+	read -r x y <<<"$(in_folder 1)"
+	read -r x2 y2 <<<"$(in_folder 3)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	check_folder moved-inside "gone 2 3 1" "4 5 folder:stand-ins" "4 5 gone 2 3 1"
+	expect "moved-inside: what the folder shows" "2 3 1" "$(short '[.folderIcons[].id]')"
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(in_folder 2)"
+	drag_icon "${x}" "${y}" "$((x - 100))" "$((y - 500))"
+	check_folder taken-out "gone 3 1" "4 5 folder:stand-ins 2" "4 5 2 gone 3 1"
+	drive key:Escape sleep:600
+
+	# Off the dock and let go there, the folder goes and its apps take its place.
+	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
+	drag_icon "${x}" "${y}" "${x}" "$((y - 500))"
+	check_folder folder-removed "" "4 5 3 1 2" "4 5 gone 3 1 2"
+}
+
+settings_missing_apps() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	gsettings set org.gnome.shell favorite-apps \
+		"['tare-app-1.desktop', 'tare-gone.desktop', 'tare-app-2.desktop', 'tare-app-3.desktop', 'tare-app-4.desktop']"
+}
+
+scenario_missing_apps() {
+	local x y x2 y2 _
+	expect "the missing app is not on the dock" "1 2 3 4" "$(on_dock)"
+	read -r x y <<<"$(icon 1)"
+	read -r x2 y2 <<<"$(icon 2)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "moved: icons on the dock" "2 1 3 4" "$(on_dock)"
+	expect "moved: GNOME's favourites" "gone 2 1 3 4" "$(short .savedFavorites)"
+
+	read -r x y <<<"$(icon 4)"
+	drag_icon "${x}" "${y}" "${x}" "$((y - 450))"
+	expect "unpinned: icons on the dock" "2 1 3" "$(on_dock)"
+	expect "unpinned: GNOME's favourites" "gone 2 1 3" "$(short .savedFavorites)"
+
+	gtk-launch tare-app-5.desktop >/dev/null 2>&1 &
+	sleep 3
+	expect "the app to pin runs" "Stand-in 5" "$(state '.windows | map(.title) | join(" ")')"
+	read -r x y <<<"$(icon 5)"
+	read -r x2 y2 <<<"$(icon 1)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "pinned: icons on the dock" "2 5 1 3" "$(on_dock)"
+	expect "pinned: GNOME's favourites" "gone 2 5 1 3" "$(short .savedFavorites)"
+	shot 1-pinned
+
+	sed 's/Stand-in 4/Back again/' "${XDG_DATA_HOME}/applications/tare-app-4.desktop" \
+		>"${XDG_DATA_HOME}/applications/tare-gone.desktop"
+	# GNOME looks for new apps only every few seconds.
+	for _ in {1..20}; do
+		[ "$(state '.favorites | index("tare-gone.desktop") != null')" != "true" ] || break
+		sleep 0.5
+	done
+	sleep 1
+	expect "installed again: icons on the dock" "gone 2 5 1 3" "$(on_dock)"
+	shot 2-back
+}
+
+settings_own_apps() {
+	settings_missing_apps
+	ext_set independent-dock true
+	mkdir -p "${XDG_CONFIG_HOME}/${UUID}"
+	echo '{"apps":["tare-app-4.desktop","tare-gone.desktop","tare-app-3.desktop","tare-app-2.desktop"],"order":[],"folders":[]}' \
+		>"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-items.json"
+}
+
+own_apps() {
+	jq -r '.apps | map(sub("^tare-(app-)?"; "") | sub("[.]desktop$"; "")) | join(" ")' \
+		"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-items.json"
+}
+
+scenario_own_apps() {
+	local x y x2 y2
+	expect "the dock shows its own apps" "4 3 2" "$(on_dock)"
+	read -r x y <<<"$(icon 4)"
+	read -r x2 y2 <<<"$(icon 3)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "moved: icons on the dock" "3 4 2" "$(on_dock)"
+	expect "moved: the dock's own list" "gone 3 4 2" "$(own_apps)"
+	read -r x y <<<"$(icon 2)"
+	drag_icon "${x}" "${y}" "${x}" "$((y - 450))"
+	expect "unpinned: icons on the dock" "3 4" "$(on_dock)"
+	expect "unpinned: the dock's own list" "gone 3 4" "$(own_apps)"
+	favorites 4 3 2 1
+	expect "GNOME's favourites changed: icons on the dock" "3 4" "$(on_dock)"
+	expect "GNOME's favourites are left alone" "4 3 2 1" "$(short .savedFavorites)"
+}
+
+settings_favorites_outside() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	ext_set app-folders '[{"id":"stand-ins","name":"Stand-ins","icon":"folder","apps":["tare-app-4.desktop","tare-app-5.desktop"]}]'
+}
+
+# favorites <number...>: sets GNOME's list, as its own dash or another program does.
+favorites() {
+	local id ids=""
+	for id in "$@"; do
+		ids="${ids:+${ids}, }'tare-app-${id}.desktop'"
+	done
+	gsettings set org.gnome.shell favorite-apps "[${ids}]"
+	sleep 1.5
+}
+
+scenario_favorites_outside() {
+	local x y x2 y2
+	expect "at the start" "1 2 3 folder:stand-ins" "$(on_dock)"
+	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
+	read -r x2 y2 <<<"$(icon 2)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "the folder moved" "1 folder:stand-ins 2 3" "$(on_dock)"
+	drive move:0,-400 sleep:300
+
+	film reordered 560,840 800x240 40
+	favorites 3 1 2 4 5
+	film_stop
+	expect "reordered: the folder keeps its place" "3 folder:stand-ins 1 2" "$(on_dock)"
+	shot 1-reordered
+	favorites 3 1 4 5
+	expect "unpinned" "3 folder:stand-ins 1" "$(on_dock)"
+	favorites 2 3 1 4 5
+	expect "pinned in the first place" "2 folder:stand-ins 3 1" "$(on_dock)"
+	shot 2-pinned
+
+	read -r x y <<<"$(icon 2)"
+	read -r x2 y2 <<<"$(icon 3)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "then moved on the dock: icons" "folder:stand-ins 3 2 1" "$(on_dock)"
+	expect "then moved on the dock: GNOME's favourites" "3 2 1 4 5" "$(short .savedFavorites)"
+}
+
+settings_start_order() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu-pinned "['tare-app-1.desktop', 'tare-gone.desktop', 'tare-app-2.desktop', 'tare-app-3.desktop', 'smfolder:stand-ins']"
+	ext_set start-menu-folders '[{"id":"stand-ins","name":"Stand-ins","apps":["tare-app-4.desktop","tare-gone.desktop","tare-app-5.desktop","tare-app-3.desktop"]}]'
+}
+
+# start_menu <number|name>: the middle of an app or folder in the start menu that is open, as "x y".
+start_menu() {
+	probe_value "find $1" '.found | map(select(.y < 940)) | last | "\(.cx) \(.cy)"'
+}
+
+start_pins() {
+	gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" start-menu-pinned | tr -d "[],'" | sed 's/tare-app-//g; s/tare-//g; s/[.]desktop//g'
+}
+
+start_folder() {
+	gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" start-menu-folders | sed "s/^'//; s/'$//" |
+		jq -r '.[0].apps | map(sub("^tare-(app-)?"; "") | sub("[.]desktop$"; "")) | join(" ")'
+}
+
+scenario_start_order() {
+	local x y x2 y2
+	read -r x y <<<"$(place '.icons[] | select(.id == "app-grid")')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1800
+	expect "the start menu opens" "true" "$(state '.open.start != null')"
+	shot 1-start-menu
+	read -r x y <<<"$(start_menu 'Stand-in 1')"
+	read -r x2 y2 <<<"$(start_menu 'Stand-in 2')"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}" key:Escape sleep:500 release:left sleep:1000
+	expect "called off with Escape: the pins" "1 gone 2 3 smfolder:stand-ins" "$(start_pins)"
+	expect "called off with Escape: apps started" "0" "$(state '.windows | length')"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "moved: the pins" "gone 2 1 3 smfolder:stand-ins" "$(start_pins)"
+	shot 2-moved
+
+	read -r x y <<<"$(start_menu 'Stand-ins')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1500
+	shot 3-folder
+	read -r x y <<<"$(start_menu 'Stand-in 4')"
+	read -r x2 y2 <<<"$(start_menu 'Stand-in 5')"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "moved: the folder" "gone 5 4 3" "$(start_folder)"
+	shot 4-folder-moved
+}
+
+settings_applet_order() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set panel-applet-order "['one', 'two', 'three', 'appindicator-:1.18@/Item']"
+	ext_set tray-order "['six', 'four', 'five', 'appindicator-:1.18@/Item']"
+}
+
+# applets <name...>: the ones that are shown, from left to right.
+applets() {
+	state '[.applets | to_entries[] | select(.value.isShown and (.key | IN('"$(printf '"%s",' "$@" | sed 's/,$//')"')))] | sort_by(.value.x, .value.y) | map(.key) | join(" ")'
+}
+
+applet() {
+	place ".applets.$1"
+}
+
+saved_order() {
+	gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" "$1" | tr -d "[],'"
+}
+
+scenario_applet_order() {
+	local x y x2 y2 name
+	for name in three two one; do
+		probe_request "applet add ${name} right The icon ${name}"
+	done
+	sleep 2
+	expect "the panel keeps the saved order" "one two three" "$(applets one two three)"
+	shot 1-panel
+	probe_request "applet remove one"
+	sleep 1.5
+	read -r x y <<<"$(applet three)"
+	read -r x2 y2 <<<"$(applet two)"
+	drive home "move:${x},${y}" sleep:500 hold:Control_L sleep:100 press:left sleep:200 \
+		"sweep:$((x2 - x - 30)),0,30,15" sleep:300 release:left sleep:100 free:Control_L sleep:1200
+	expect "moved on the panel" "three two" "$(applets two three)"
+	expect "moved on the panel: the saved order" "three one two" "$(saved_order panel-applet-order | grep -oE 'one|two|three|:1[.]18' | tr '\n' ' ' | sed 's/ $//')"
+	probe_request "applet add one right The icon one"
+	sleep 2
+	expect "back on the panel" "three one two" "$(applets one two three)"
+	shot 2-panel-back
+
+	# An icon without a text goes to the tray.
+	for name in six five four; do
+		probe_request "applet add ${name} right icon:face-smile-symbolic"
+	done
+	probe_request "applet remove six"
+	sleep 2
+	read -r x y <<<"$(place .trayArrow)"
+	drive home "move:${x},${y}" sleep:600 click:left sleep:1500
+	expect "the tray opens" "true" "$(state '.open.tray != null')"
+	expect "the tray keeps the saved order" "four five" "$(applets four five)"
+	shot 3-tray
+	read -r x y <<<"$(applet five)"
+	read -r x2 y2 <<<"$(applet four)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "moved in the tray: the saved order" "five six four" \
+		"$(saved_order tray-order | grep -oE 'four|five|six|:1[.]18' | tr '\n' ' ' | sed 's/ $//')"
+	shot 4-tray-moved
 }
 
 COVER_PORT=18930
@@ -1237,6 +1643,17 @@ cmd_list() {
 	done | print_table
 }
 
+# clean_up <folder>: deletes a run's folder. A service of the session that has just ended may still
+# hold a mount in it for a moment, which must not make a good run fail.
+clean_up() {
+	local _
+	for _ in {1..10}; do
+		! rm -rf "$1" 2>/dev/null || return 0
+		sleep 0.5
+	done
+	echo "    could not delete $1" >&2
+}
+
 cmd_run() {
 	local scenario="${1:-}" label="${2:-}"
 	[ -n "${scenario}" ] || die "which scenario? Try: $0 list"
@@ -1247,7 +1664,7 @@ cmd_run() {
 	local work out
 	work=$(mktemp -d "${TMPDIR:-/tmp}/tare-dock-perf.XXXXXX")
 	# shellcheck disable=SC2064
-	trap "rm -rf '${work}'" EXIT
+	trap "clean_up '${work}'" EXIT
 	mkdir -p "${work}/home" "${work}/config" "${work}/cache" "${work}/run" "${RESULTS_DIR}/${scenario}"
 	chmod 700 "${work}/run"
 	out="${RESULTS_DIR}/${scenario}/${label}.json"

@@ -448,7 +448,7 @@ export class StartMenu {
             this._folderReorder = new GridReorder({
                 order: () => order,
                 cell: id => cells.get(id),
-                commit: newOrder => this.data.setFolderApps(item.folder.id, newOrder),
+                commit: (newOrder, movedId) => this.data.setFolderApps(item.folder.id, newOrder, movedId),
             });
         }
 

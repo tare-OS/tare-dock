@@ -93,7 +93,15 @@ cost of the counters themselves and vary from run to run.
 | `settings` | 16 settings that no icon is built from are changed one after the other: effects and animation speeds, the preview size, the panel separator, the padding, the badges and the previews | `dock.renders` must be 0, or the run stops with an error: only a setting the icons are built from rebuilds them |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
 | `tools-check` | every test tool used once: typing, a drag with Ctrl, a film, stand-in apps and icons, another extension switched off | all checks `ok`. Run it first when another scenario fails in a way that makes no sense |
-| `drag-cancel` | an icon dragged off the dock, then one dragged along it, each called off with Escape | all checks `ok`: the icons, their order and GNOME's favourites are as before, and no app was started |
+| `drag-cancel` | an icon dragged off the dock, then one dragged along it, each called off with Escape before the button is let go; then an ordinary click | all checks `ok`: the icons, their order and GNOME's favourites are as before, no copy of the icon stays on the screen, and only the click starts an app |
+| `drag-fast` | an icon flung from the first place to the last in 40 ms and let go at once, then flung back and held still; with the hover zoom off and on | all checks `ok`: it is where the pointer was, and when held still it goes there before it is let go |
+| `folder-cancel` | an app dragged inside a folder, one dragged out of it and the folder itself dragged off the dock, each called off with Escape | all checks `ok`: the folder, the dock and GNOME's favourites are as before |
+| `folder-drag` | an app moved inside a folder, one taken out of it, then the folder dropped off the dock; one app in the folder is not installed | all checks `ok`: every app is where it was put, and the one that is not installed is still in the lists |
+| `missing-apps` | icons moved, unpinned and pinned while one favourite is not installed, which then is installed again | all checks `ok`: that app keeps its place in GNOME's favourites and comes back to it on the dock |
+| `own-apps` | the same on a dock with a list of apps of its own (`independent-dock`) | all checks `ok`: the dock's list keeps the app, and GNOME's favourites are left alone |
+| `favorites-outside` | GNOME's favourites reordered, unpinned and pinned with `gsettings`, with a folder between the icons, then an icon moved on the dock | all checks `ok`: the dock follows at once, the folder keeps its place, and both lists agree afterwards |
+| `start-order` | apps moved among the start menu's pins and in one of its folders while one of them is not installed; one drag called off with Escape | all checks `ok`: the saved order still has that app |
+| `applet-order` | icons of other extensions moved on the panel and in the tray while one of them is away, which then is back | all checks `ok`: the icon comes back to its place |
 | `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
@@ -184,7 +192,9 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
 | `filmed <name> <jq filter>` | reads what a film saw |
 | `probe_request 'slow <factor>'` | slows the shell's animations, for a film with more of each |
-| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar (`probe/applets.js`) |
+| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar, with a text or, as `icon:<name>`, an icon (`probe/applets.js`) |
+| `drag_icon <x> <y> <to-x> <to-y> [last step...]` | a slow drag that is let go at the end, or ends with the steps given; `icon <n>` and `in_folder <n>` give the place of a stand-in app |
+| `on_dock`, `short <jq filter>` | the order of the stand-in apps on the dock, or in any list of the state, as `1 2 gone 3` |
 | `stand_in_apps <count>` | in `settings_<name>`: apps that open a plain window, pinned to the dock, so that no real app is started |
 
 `WITH_BYSTANDER=1` loads another extension (`bystander`) before the dock, to be

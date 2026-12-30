@@ -20,7 +20,8 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../Utils.js';
-import { getTrayPreferenceKey } from './TrayIndicatorId.js';
+import { mergeHiddenKeys } from '../DockOrder.js';
+import { getTrayPreferenceKey, savedOrder } from './TrayIndicatorId.js';
 
 
 const SYSTEM_INDICATORS = [
@@ -228,6 +229,7 @@ export default class TrayManager {
         const [moved] = names.splice(fromIndex, 1);
         names.splice(toIndex, 0, moved);
         const wideNames = trayItems.filter(item => !item.isIconLike).map(item => item.preferenceKey);
-        this._settings.set_strv(ORDER_KEY, [...names, ...wideNames]);
+        const saved = savedOrder(this._settings.get_strv(ORDER_KEY), trayItems);
+        this._settings.set_strv(ORDER_KEY, mergeHiddenKeys(saved, [...names, ...wideNames], moved));
     }
 }

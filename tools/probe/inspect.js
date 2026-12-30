@@ -22,6 +22,7 @@
  * dock is hidden, and the windows.
  */
 
+import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 
@@ -101,6 +102,21 @@ function readWindows() {
     return windows;
 }
 
+/** The apps in the dock folder that is open, in the order they are shown. */
+function readFolderIcons(dockUI) {
+    const grid = dockUI.activeFolderMenu?.gridMasterBox;
+    if (!isSeen(grid)) return [];
+    return grid.get_children()
+        .flatMap(row => row.get_children())
+        .filter(button => button._appId)
+        .map(button => ({ id: button._appId, opacity: button.opacity, ...withMiddle(roundedRect(button)) }));
+}
+
+/** How many copies of an icon are on the screen that a drag carries, or that fly back after it. */
+function countDragCopies() {
+    return Main.uiGroup.get_children().filter(child => child instanceof Clutter.Clone && isSeen(child)).length;
+}
+
 function readPanelItems() {
     const items = {};
     for (const [name, item] of Object.entries(Main.panel.statusArea)) items[name] = isSeen(item);
@@ -126,6 +142,8 @@ export function readState(dockUI, dockState) {
         workArea: { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height },
         icons: readIcons(dockUI),
         favorites: appManager.favManager.getFavorites().map(app => app.get_id()),
+        // GNOME's own list, which also has the apps that are not installed now.
+        savedFavorites: global.settings.get_strv('favorite-apps'),
         folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps })),
         open: {
             folder: shownRect(dockUI.activeFolderMenu?.menuContainer),
@@ -133,7 +151,9 @@ export function readState(dockUI, dockState) {
             tray: shownRect(dockUI.activeTrayMenu?.menuContainer),
             start: startMenu?.isOpen ? shownRect(startMenu._box) : null,
         },
+        folderIcons: readFolderIcons(dockUI),
         cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
+        dragCopies: countDragCopies(),
         panelItems: readPanelItems(),
         trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
         windows: readWindows(),

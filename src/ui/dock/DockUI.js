@@ -125,6 +125,7 @@ export default class DockUI {
 
         this.registry = new TimeoutTracker();
         this._launchUnpause = {};
+        this._releaseGuard = {};
         this.activeContextMenu = null;
         this.pendingLaunches = [];
         this.ignoredAppIds = new Set();
@@ -1023,6 +1024,7 @@ export default class DockUI {
         this._grabController.destroy();
         global.stage.disconnectObject(this);
         global.stage.disconnectObject(this._launchUnpause);
+        global.stage.disconnectObject(this._releaseGuard);
         global.display.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
         global.window_manager.disconnectObject(this);

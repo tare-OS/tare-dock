@@ -25,8 +25,10 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
+import { mergeHiddenKeys } from '../DockOrder.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { savedOrder } from './TrayIndicatorId.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox } from '../Compat.js';
 import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
@@ -59,7 +61,7 @@ export default class ExtensionAppletsManager {
 
         this.box = null;
         this.leftBox = null;
-        this._reorder = new AppletReorder(() => this._saveOrder(), this.dockUI);
+        this._reorder = new AppletReorder(movedActor => this._saveOrder(movedActor), this.dockUI);
         this._state = new NativeActorState();
         this._applets = [];
         this._trayMenu = null;
@@ -214,21 +216,22 @@ export default class ExtensionAppletsManager {
 
     _collectApplets() {
         const order = this.dockUI.settings.get_strv(ORDER_KEY);
-        const rank = name => {
-            const index = order.indexOf(name);
+        const rank = ({ preferenceKey, name }) => {
+            const index = order.findIndex(key => key === preferenceKey || key === name);
             return index === -1 ? order.length : index;
         };
         return this.trayManager.getPanelApplets()
             .filter(item => isActorAlive(item.actor))
-            .sort((a, b) => rank(a.name) - rank(b.name));
+            .sort((a, b) => rank(a) - rank(b));
     }
 
-    _saveOrder() {
-        const names = new Map(this._applets.map(item => [item.actor, item.name]));
+    _saveOrder(movedActor) {
+        const keys = new Map(this._applets.map(item => [item.actor, item.preferenceKey]));
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
-            .map(actor => names.get(actor))
+            .map(actor => keys.get(actor))
             .filter(Boolean);
-        this.dockUI.settings.set_strv(ORDER_KEY, order);
+        const saved = savedOrder(this.dockUI.settings.get_strv(ORDER_KEY), this._applets);
+        this.dockUI.settings.set_strv(ORDER_KEY, mergeHiddenKeys(saved, order, keys.get(movedActor)));
     }
 
     _populate() {

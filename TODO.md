@@ -1,6 +1,6 @@
 # Tare Dock to-do
 
-Working list for branch `dev/v1.3.0`, written on 2026-12-28. Upstream is [NarkAgni/dhruva](https://github.com/NarkAgni/dhruva), checked at `c02fc8d` (v5.3.0). "PR #n" and short hashes refer to upstream.
+Working list for branch `dev/v1.5.0`, updated on 2026-12-30. Upstream is [NarkAgni/dhruva](https://github.com/NarkAgni/dhruva), checked at `6eed1f6` (v5.3.13). "PR #n" and short hashes refer to upstream.
 
 Each item says how sure we are:
 
@@ -13,21 +13,57 @@ Tick an item when it is done and delete it once it is released.
 ## Before the release
 
 - [ ] Try the app drop in a live session: drag an app from the app grid onto the dock with hover zoom on and off, and cancel one drag. Only measured headless so far (`18005b4`).
-- [ ] Try today's ports in a live session: hot corner in Panel Mode (`0532d47`), open animation with the effect set to None (`8f0b9ed`), first preview fade (`ce04378`).
-- [ ] Release v1.3.0 through gh-release-flow (`open-pr`, then merge).
+- [ ] Try the v1.5.0 drag fixes in a live session: drag an icon and press Escape, on the dock and in a folder; drag one quickly; change the favourites in GNOME's overview.
+- [ ] Try the v1.3.0 ports in a live session: hot corner in Panel Mode (`0532d47`), open animation with the effect set to None (`8f0b9ed`), first preview fade (`ce04378`).
+- [ ] Release v1.5.0 through gh-release-flow (`open-pr`, then merge). Bug fixes only.
 
-## Bugs
+## Bugs, in the order they are being fixed
 
-### Confirmed here
+A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that shows the fault.
 
-- [ ] **Dock ignores favourites changed outside it** (PR #183, reproduced). Pinning or reordering from GNOME's overview, an extension or `gsettings` does not show until the dock redraws for another reason. Fix: 4 files, +99 −11, one new shell-free module with tests; only the `tests/run.js` import line conflicts. Decide first whether pinned apps should follow the favourites order, which comes with it.
-- [ ] **Hot corner stays dead in Panel Mode when Tare Topbar is on** (reproduced, 3 runs). Tare Topbar sizes the corner from the top bar's height, which is 0 in Panel Mode, and overrides the dock's fix each time it shows or hides the bar. The fix belongs in Tare Topbar's hiding code (`src/hide/panelVisibilityManager.js`, `_updateHotCorner`); not sized.
-- [ ] **Overview stays open when the dock is enabled just after start-up** (reproduced every time in the no-GPU VM). `closeOverviewAtLogin` in `src/core/LoginOverview.js` does nothing once GNOME's start-up has completed. Fix: when the dock is enabled just after that and the overview is still the untouched start-up one, close it; an overview the user opened must stay open. 1 file plus tests; verify in the same VM.
+### 1. Dragging and lost apps
 
-### Same code here, fault not seen
+- [x] **Escape during a drag removes or moves the app**, on the dock and in folders, and letting go of the button starts one (`f863f73`, reproduced: `drag-cancel`, `folder-cancel`).
+- [x] **A fast drag lands early** (`f863f73`, reproduced: `drag-fast`).
+- [x] **Moving an icon drops or misplaces apps that are not installed at that moment**: GNOME's favourites, dock folders, the start menu's pins and folders, the panel's and the tray's icons (reproduced: `missing-apps`, `folder-drag`, `start-order`, `applet-order`).
+- [x] **Dock ignores favourites changed outside it** (PR #183, reproduced: `favorites-outside`). Pinned apps now follow the order of GNOME's favourites; folders keep their place.
 
+### 2. Hiding, fullscreen and windows
+
+- [ ] **Dock does not hide while a window is dragged over it** (by reading). `checkVisibility` calls off the pending hide on every check.
+- [ ] **Dock stays out after a folder or context menu closes** (by reading). Nothing checks again.
+- [ ] **Fullscreen handling** (PR #185, by reading).
 - [ ] **Maximized windows slip behind an always-visible dock after fullscreen** (PR #176, by reading). Not reproduced in 3 fullscreen-then-maximize rounds; tare-OS defaults to intelligent hide. 2 files, +17 −3.
+- [ ] **Leftovers of the minimize effect and the previews** (`90dc4a8`, by reading).
 - [ ] **Zoom stays stuck after the pointer leaves** (PR #141, by reading). The same guards are in `src/ui/magnifier/Magnifier.js`. 2 files, +34 −6, needs adapting to the dock state object.
+- [ ] **Overview stays open when the dock is enabled just after start-up** (reproduced: `late-dock`). `closeOverviewAtLogin` in `src/core/LoginOverview.js` does nothing once GNOME's start-up has completed. Fix: when the dock is enabled just after that and the overview is still the untouched start-up one, close it; an overview the user opened must stay open. 1 file plus tests.
+
+### 3. Panel and tray
+
+- [ ] **Keyboard layout icon missing in Panel Mode** (PR #192, reproduced).
+- [ ] **Text of another extension's icon is cut** when it gets longer (reproduced).
+- [ ] **"Show on panel" closes the tray**, and a menu another extension opened closes by itself (by reading, `ExtensionAppletsManager.js`).
+- [ ] **Icons on the left get no space** (by reading, `DockLayoutEngine.js`: a size that is never reset).
+- [ ] **Workspace dots** (by reading).
+- [ ] **Tray clicks** (by reading, `TrayMenu.js`): the click after a cancelled drag is lost, and right and middle click do nothing.
+- [ ] **Warning in the log after an icon is moved in the tray** (reproduced: `applet-order`, `gjs_criticals`). `TrayMenu.js` writes to a button that is gone.
+
+### 4. Start menu and music
+
+- [ ] **Calculator gives wrong results** (reproduced with its code run on its own): `1,000+1` gives 2, `50%+1` gives 0, `2026-12-30` gives 1984.
+- [ ] **Search results keep the old scroll position, and letters typed after the arrow keys are lost** (by reading).
+- [ ] **Apps cannot be dragged out of a start menu folder, and a large folder does not scroll** (by reading).
+- [ ] **Wrong cover after a quick song change** (reproduced: `cover-switch`).
+
+### Not in one of these yet
+
+- [ ] An app taken out of a start menu folder can end up pinned twice (by reading, `StartMenuData.removeFromFolder`).
+- [ ] The hover highlight in a dock folder stays off after an app was moved in it (by reading, `_isInternalDragging`).
+- [ ] An app can be dropped among the modules of the dock (by reading, `isSlotButton`).
+- [ ] A large dock folder is placed for the whole screen area and not for its monitor, and can cover the top bar (by reading).
+- [ ] The display of Reset Style, and the "Continue" card of the start menu showing old entries (by reading).
+- [ ] **Hot corner stays dead in Panel Mode when Tare Topbar is on** (reproduced, 3 runs). Tare Topbar sizes the corner from the top bar's height, which is 0 in Panel Mode, and overrides the dock's fix each time it shows or hides the bar. The fix belongs in Tare Topbar's hiding code (`src/hide/panelVisibilityManager.js`, `_updateHotCorner`); not sized.
+
 - [ ] **Blur stays wide after the dock shrinks** (PR #146, by reading). Blur matched the background when apps opened; the shrink case was not run. 4 files, +178.
 - [ ] **Launches from a second dock** (PR #134, by reading). Three lines that match a pending launch to the dock on the window's own monitor are missing; the rest of the PR is here.
 - [ ] **Close animation lost for windows focused or restored from the dock** (rest of `d1c8500`, not checked). About 17 lines in `src/ui/effects/WindowEffects.js`.
@@ -60,7 +96,6 @@ Tick an item when it is done and delete it once it is released.
 
 - [ ] **Panel Mode next to Tare Topbar.** Running both breaks nothing, but Panel Mode switches off what Tare Topbar is for. Options: leave as is; hide Panel Mode in tare-OS; make Tare Topbar stand down in Panel Mode; remove Panel Mode.
 - [ ] **Music pill hover.** Today it only shows the skip buttons. Options: left click opens the player (a setting or the new default); a tooltip; the player popup on hover.
-- [ ] **Order of pinned apps.** Whether the dock follows the favourites order (part of PR #183).
 
 ## Architecture
 
@@ -73,5 +108,5 @@ Large pieces, for after the release. Reusing icons touches the render core and i
 ## Upstream watch
 
 - [ ] Own PRs #173 (zoomed icons at 2x) and #174 (music volume scroll): open, merge cleanly, no review. The maintainer has merged no outside PR since 21 November and closed two today after writing his own fix.
-- [ ] Re-check upstream for commits after `c02fc8d`. Its history has been rewritten twice, so compare by subject, not by hash.
+- [ ] Re-check upstream for commits after `6eed1f6`. Its history has been rewritten twice, so compare by subject, not by hash.
 - [ ] Issue #180 (use Blur My Shell's settings for the dock blur): open, no maintainer reply.

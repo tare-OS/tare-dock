@@ -30,6 +30,9 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import { isSeen } from './inspect.js';
 
 
+// A text that starts with this names an icon to show instead, as most tray apps have.
+const ICON_PREFIX = 'icon:';
+
 export class Applets {
     constructor() {
         this._items = new Map();
@@ -38,7 +41,9 @@ export class Applets {
     add(name, side, text) {
         if (this._items.has(name)) throw new Error(`there is an applet "${name}" already`);
         const button = new PanelMenu.Button(0.5, name);
-        const label = new St.Label({ text, y_align: Clutter.ActorAlign.CENTER });
+        const label = text.startsWith(ICON_PREFIX)
+            ? new St.Icon({ icon_name: text.slice(ICON_PREFIX.length), style_class: 'system-status-icon' })
+            : new St.Label({ text, y_align: Clutter.ActorAlign.CENTER });
         button.add_child(label);
         button.menu.addAction(`${name} entry`, () => {});
         const item = { button, label, opened: 0 };

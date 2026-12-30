@@ -17,8 +17,8 @@
 */
 
 
-import { getTrayPreferenceKey } from '../src/core/panel/TrayIndicatorId.js';
-import { test, assertEqual } from './lib/assert.js';
+import { getTrayPreferenceKey, savedOrder } from '../src/core/panel/TrayIndicatorId.js';
+import { test, assertEqual, assertDeepEqual } from './lib/assert.js';
 
 
 test('getTrayPreferenceKey: a notifier retains its key when its bus name or PID changes', () => {
@@ -60,4 +60,23 @@ test('getTrayPreferenceKey: an icon keeps its key while its app is quitting', ()
     getTrayPreferenceKey(role, indicator);
     indicator._indicator.id = null;
     assertEqual(getTrayPreferenceKey(role, indicator), 'appindicator-id:org.example.Mail');
+});
+
+test('savedOrder: an icon that is away keeps its place, unless its key was made for one session', () => {
+    assertDeepEqual(savedOrder(['example-applet', 'appindicator-id:org.example.Mail', 'appindicator-title:Example Chat'], []),
+        ['example-applet', 'appindicator-id:org.example.Mail', 'appindicator-title:Example Chat']);
+    assertDeepEqual(savedOrder(['appindicator-:1.18@/Item', 'example-applet', 'appindicator-org.kde.StatusNotifierItem-123-1'], []),
+        ['example-applet'], 'a D-Bus address and a process number');
+});
+
+test('savedOrder: an icon that was saved under its panel role goes by its key', () => {
+    const item = { name: 'appindicator-:1.51@/Item', preferenceKey: 'appindicator-id:org.example.Mail' };
+    assertDeepEqual(savedOrder(['a', 'appindicator-:1.51@/Item', 'b'], [item]), ['a', 'appindicator-id:org.example.Mail', 'b']);
+    assertDeepEqual(savedOrder(['appindicator-id:org.example.Mail', 'appindicator-:1.51@/Item'], [item]),
+        ['appindicator-id:org.example.Mail'], 'not twice');
+});
+
+test('savedOrder: an icon without a lasting key keeps its place while it is there', () => {
+    const item = { name: 'appindicator-:1.51@/Item', preferenceKey: 'appindicator-:1.51@/Item' };
+    assertDeepEqual(savedOrder(['a', 'appindicator-:1.51@/Item'], [item]), ['a', 'appindicator-:1.51@/Item']);
 });

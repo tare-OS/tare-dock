@@ -37,6 +37,7 @@
  *                            release. A press in one call with its release in the
  *                            next did not work.
  *   sleep:MS                 wait
+ *   until:FILE               wait until this file is there, at most a minute
  */
 
 import Gio from 'gi://Gio';
@@ -52,6 +53,8 @@ const SESSION_IFACE = 'org.gnome.Mutter.RemoteDesktop.Session';
 const HOME_STEP_PX = 1000;
 const HOME_STEPS = 12;
 const TYPE_GAP_MS = 60;
+const UNTIL_MAX_MS = 60000;
+const UNTIL_STEP_MS = 50;
 
 const KEYSYMS = {
     Super_L: 0xffeb,
@@ -64,6 +67,7 @@ const KEYSYMS = {
     F10: 0xffc7,
     F11: 0xffc8,
     Tab: 0xff09,
+    space: 0x20,
     Escape: 0xff1b,
     h: 0x68,
     z: 0x7a,
@@ -154,6 +158,11 @@ try {
             button(named(BUTTONS, args, action), name === 'press');
         } else if (name === 'sleep') {
             sleepMs(numbers(args, 1, action)[0]);
+        } else if (name === 'until') {
+            for (let ms = 0; !GLib.file_test(args, GLib.FileTest.EXISTS); ms += UNTIL_STEP_MS) {
+                if (ms >= UNTIL_MAX_MS) throw new Error(`${args} did not appear`);
+                sleepMs(UNTIL_STEP_MS);
+            }
         } else {
             throw new Error(`unknown action "${action}"`);
         }

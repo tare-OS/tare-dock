@@ -132,6 +132,21 @@ function readPanelItems() {
     return items;
 }
 
+/** Where everything stands that shares the panel with the dock's own icons. */
+function readPanelParts(dockUI) {
+    const parts = Object.entries(Main.panel.statusArea).filter(([, item]) => dockUI.actor.contains(item));
+    parts.push(['workspaces', dockUI.panelIntegrator?._workspaceIndicator]);
+    parts.push(['tray arrow', dockUI.panelIntegrator?.extensionApplets?._arrowButton]);
+    return parts.filter(([, item]) => isSeen(item)).map(([name, item]) => ({ name, ...withMiddle(roundedRect(item)) }));
+}
+
+/** The names of what is in GNOME's own top bar, from left to right, shown or not. */
+function readTopBar() {
+    const names = new Map(Object.entries(Main.panel.statusArea).map(([name, item]) => [item.container, name]));
+    return [Main.panel._leftBox, Main.panel._centerBox, Main.panel._rightBox]
+        .map(box => box.get_children().map(child => names.get(child) ?? '?').join(' '));
+}
+
 export function readState(dockUI, dockState) {
     const { actor, autoHideManager: autoHide } = dockUI;
     const { appManager } = dockUI;
@@ -166,6 +181,9 @@ export function readState(dockUI, dockState) {
         dragCopies: countDragCopies(),
         peek: readPeek(dockState(actor).peekManager),
         panelItems: readPanelItems(),
+        panelParts: readPanelParts(dockUI),
+        workspaceDots: dockUI.panelIntegrator?._workspaceIndicator?.get_n_children() ?? 0,
+        topBar: readTopBar(),
         trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
         windows: readWindows(),
         isOverviewOpen: Main.overview.visible,
@@ -188,7 +206,9 @@ export function findText(words) {
     for (const actor of walk(global.stage)) {
         if (!isSeen(actor)) continue;
         const isLabel = actor instanceof St.Label || actor instanceof St.Entry;
-        const text = (isLabel ? actor.text : actor.accessible_name) || '';
+        // A button that was given its text as a label has no St.Label in it.
+        const name = actor.accessible_name || (actor instanceof St.Button ? actor.label : '');
+        const text = (isLabel ? actor.text : name) || '';
         if (!text.toLowerCase().includes(wanted)) continue;
         found.push({ text, type: actor.constructor.name, ...withMiddle(roundedRect(actor)) });
     }

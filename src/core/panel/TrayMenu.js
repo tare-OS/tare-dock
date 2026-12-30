@@ -45,8 +45,9 @@ const PANEL_PAD_Y = 10;
 const GRID_COLUMNS = 4;
 const SCREEN_MARGIN = 10;
 const WIDE_ITEM_MAX_WIDTH = 240;
-const LONG_PRESS_US = 350000;
 const MANAGE_CONTENT_INSET = 6;
+// Left, middle and right as a number: GNOME 51 has other names for them in St.ButtonMask.
+const ANY_BUTTON = 0b111;
 
 const ARROW_SIDES = { BOTTOM: St.Side.BOTTOM, TOP: St.Side.TOP, LEFT: St.Side.LEFT, RIGHT: St.Side.RIGHT };
 
@@ -81,7 +82,7 @@ export default class TrayMenu {
         this._isManaging = false;
         this._dragStartIndex = -1;
         this._dragCurrentIndex = -1;
-        this._changeIdleId = 0;
+        this._shownActors = [];
         this._settleId = 0;
         this._dragEndTimeoutId = 0;
         this._alignIdleId = 0;
@@ -143,6 +144,8 @@ export default class TrayMenu {
         this.overlay.set_size(global.stage.width, global.stage.height);
 
         this._updatePosition();
+        for (const anchor of [this.sourceBtn, this.panelIntegrator.container])
+            anchor.connectObject('notify::allocation', () => this._queueReposition(), this);
 
         if (this._trayBlur) {
             this._trayBlur.syncGeometry();
@@ -155,6 +158,22 @@ export default class TrayMenu {
         if (!this._shown || this._isHiding) return;
         this._buildContent();
         this._updatePosition();
+    }
+
+    /**
+     * For a change of what the panel and the tray hold. A tray that has to show something else
+     * gives its icons back first, so that the panel can take the ones it gets. One that can stay
+     * as it is keeps them: an icon that is taken away loses its open menu.
+     * Returns what to call once the panel has its icons.
+     */
+    beginUpdate() {
+        const actors = this.trayManager.getTrayIndicators().map(item => item.actor);
+        const isSame = !this._isManaging && actors.length === this._shownActors.length &&
+            actors.every((actor, index) => actor === this._shownActors[index]);
+        if (isSame) return () => {};
+
+        this._detachMovedActors();
+        return () => this.refresh();
     }
 
     _applyBubbleStyle() {
@@ -192,6 +211,7 @@ export default class TrayMenu {
     _buildContent() {
         this._detachMovedActors();
         this._startAligned = [];
+        this._shownActors = this.trayManager.getTrayIndicators().map(item => item.actor);
         this.panel.destroy_all_children();
         this.panel.set_style(`padding: ${this._panelPadding()};`);
 
@@ -288,21 +308,16 @@ export default class TrayMenu {
     _connectIndicatorPill(pill, entry) {
         pill._isDraggingActive = false;
         pill._wasDragged = false;
-        pill._pressTime = 0;
         pill._pressEvent = null;
 
         pill.connectObject(
             'button-press-event', (_actor, event) => {
-                pill._pressTime = GLib.get_monotonic_time();
+                pill._wasDragged = false;
                 pill._pressEvent = event;
                 return Clutter.EVENT_PROPAGATE;
             },
             'clicked', () => {
-                if (pill._isDraggingActive || pill._wasDragged) {
-                    pill._wasDragged = false;
-                    return;
-                }
-                if (pill._pressTime > 0 && (GLib.get_monotonic_time() - pill._pressTime) > LONG_PRESS_US) return;
+                if (pill._isDraggingActive || pill._wasDragged) return;
 
                 const pressEvent = pill._pressEvent;
                 pill._pressEvent = null;
@@ -311,9 +326,11 @@ export default class TrayMenu {
                 const indicator = entry.indicator;
                 const menu = indicator.menu;
                 const wasOpen = menu ? menu.isOpen : false;
-                indicator.event(pressEvent, false);
-                indicator.event(Clutter.get_current_event(), false);
-                if (menu && menu.isOpen === wasOpen) menu.toggle();
+                const isTaken = [pressEvent, Clutter.get_current_event()]
+                    .map(event => indicator.event(event, false))
+                    .some(Boolean);
+                // An icon may do something else with a click, as tray apps do with the middle button.
+                if (menu && !isTaken && menu.isOpen === wasOpen) menu.toggle();
             },
             this
         );
@@ -329,6 +346,7 @@ export default class TrayMenu {
             can_focus: false,
             track_hover: true,
             x_expand: true,
+            button_mask: ANY_BUTTON,
             accessible_name: entry.displayName,
             style_class: 'dhruva-tray-wide-pill',
         });
@@ -400,6 +418,7 @@ export default class TrayMenu {
                 child: iconContainer,
                 can_focus: false,
                 track_hover: true,
+                button_mask: ANY_BUTTON,
                 accessible_name: entry.displayName,
                 style_class: 'dhruva-tray-pill',
                 y_align: Clutter.ActorAlign.CENTER,
@@ -491,7 +510,8 @@ export default class TrayMenu {
                     }
                 },
                 'drag-end', () => {
-                    pill.opacity = 255;
+                    // A drop has already filled the tray with new icons.
+                    if (isActorAlive(pill)) pill.opacity = 255;
                     if (this.dockUI && this.dockUI.autoHideManager) {
                         this.dockUI.autoHideManager.setTrayDragging(false);
                     }
@@ -538,7 +558,7 @@ export default class TrayMenu {
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         }));
-        footer.add_child(this._makeTextButton(_('Reset'), () => this._applyChange(() => this.trayManager.resetToDefaults())));
+        footer.add_child(this._makeTextButton(_('Reset'), () => this.trayManager.resetToDefaults()));
         this.panel.add_child(footer);
     }
 
@@ -562,7 +582,7 @@ export default class TrayMenu {
 
         row.add_child(iconActor);
         row.add_child(new St.Widget({ x_expand: true }));
-        row.add_child(this._makeIconButton(actionIcon, actionName, () => this._applyChange(onAction)));
+        row.add_child(this._makeIconButton(actionIcon, actionName, onAction));
         return row;
     }
 
@@ -584,26 +604,6 @@ export default class TrayMenu {
             y_align: Clutter.ActorAlign.CENTER,
         }));
         return slot;
-    }
-
-    _applyChange(change) {
-        this._detachMovedActors();
-        change();
-
-        if (this._changeIdleId) {
-            this.timers.remove(this._changeIdleId);
-            this._changeIdleId = 0;
-        }
-        if (this._settleId) {
-            this.timers.remove(this._settleId);
-            this._settleId = 0;
-        }
-        this._changeIdleId = this.timers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            this._changeIdleId = 0;
-            this.refresh();
-            this._queueReposition();
-            return GLib.SOURCE_REMOVE;
-        });
     }
 
     _alignToStart(actor, slot) {
@@ -705,10 +705,6 @@ export default class TrayMenu {
             this.timers.remove(this._dragEndTimeoutId);
             this._dragEndTimeoutId = 0;
         }
-        if (this._changeIdleId && this.timers) {
-            this.timers.remove(this._changeIdleId);
-            this._changeIdleId = 0;
-        }
         if (this._settleId && this.timers) {
             this.timers.remove(this._settleId);
             this._settleId = 0;
@@ -724,6 +720,8 @@ export default class TrayMenu {
             this._trayBlur = null;
         }
 
+        for (const anchor of [this.sourceBtn, this.panelIntegrator.container])
+            if (isActorAlive(anchor)) anchor.disconnectObject(this);
         if (this.bgDrawingArea) this.bgDrawingArea.disconnectObject(this);
         if (this.panel) this.panel.disconnectObject(this);
         if (this.overlay && this.overlay.get_parent()) {

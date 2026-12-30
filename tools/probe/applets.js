@@ -18,7 +18,8 @@
 
 /**
  * Stand-ins for the icons that other extensions and tray apps put in the top bar. Each is an
- * ordinary panel button with a text and a menu, and remembers how often its menu was opened.
+ * ordinary panel button with a text and a menu, and remembers how often its menu was opened and
+ * which mouse buttons it was clicked with. It keeps the middle button for itself, as tray apps do.
  */
 
 import Clutter from 'gi://Clutter';
@@ -32,6 +33,7 @@ import { isSeen } from './inspect.js';
 
 // A text that starts with this names an icon to show instead, as most tray apps have.
 const ICON_PREFIX = 'icon:';
+const BUTTON_NAMES = { 1: 'left', 2: 'middle', 3: 'right' };
 
 export class Applets {
     constructor() {
@@ -46,7 +48,11 @@ export class Applets {
             : new St.Label({ text, y_align: Clutter.ActorAlign.CENTER });
         button.add_child(label);
         button.menu.addAction(`${name} entry`, () => {});
-        const item = { button, label, opened: 0 };
+        const item = { button, label, opened: 0, clicks: [] };
+        button.connect('button-press-event', (_actor, event) => {
+            item.clicks.push(BUTTON_NAMES[event.get_button()]);
+            return event.get_button() === Clutter.BUTTON_MIDDLE ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+        });
         button.menu.connect('open-state-changed', (_menu, isOpen) => {
             if (isOpen) item.opened++;
         });
@@ -65,15 +71,18 @@ export class Applets {
 
     read() {
         const applets = {};
-        for (const [name, { button, label, opened }] of this._items) {
+        for (const [name, { button, label, opened, clicks }] of this._items) {
             const [x, y] = button.get_transformed_position();
             const [width, height] = button.get_transformed_size();
-            const [, wantedWidth] = label.get_preferred_width(-1);
+            // Of the text itself: what the label wants includes the margins the dock gives it.
+            const text = label.clutter_text;
+            const isTextCut = Boolean(text?.mapped) && text.width + 1 < text.get_preferred_width(-1)[1];
             applets[name] = {
                 isShown: isSeen(button),
                 isMenuOpen: button.menu.isOpen,
                 opened,
-                isTextCut: button.mapped && label.width + 1 < wantedWidth,
+                clicks,
+                isTextCut,
                 x: Math.round(x), y: Math.round(y), width: Math.round(width), height: Math.round(height),
                 cx: Math.round(x + width / 2), cy: Math.round(y + height / 2),
             };

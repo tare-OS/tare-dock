@@ -117,6 +117,10 @@ SCENARIOS=(
 	"fade-overlap:Show desktop pressed again while the windows still fade out or in: what is left of the fade"
 	"preview-gone:A window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards: the cards and the large preview"
 	"zoom-leave:The pointer leaves the dock in 15 ways, through menus, folders and with a button held down: icons that stay zoomed"
+	"panel-space:Texts of other extensions that get longer and shorter, an icon added on the left, and more workspaces: whether all of it has its place on the panel"
+	"panel-keyboard:Two keyboard layouts, then one, then panel mode off: the layout shown on the panel"
+	"tray-stays:Icons moved between tray and panel, and other extensions coming and going, while the tray or a menu is open: whether it stays open"
+	"tray-clicks:A tray icon after a drag that was called off, and clicked with each mouse button and slowly: what reaches it"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
@@ -1224,6 +1228,285 @@ scenario_applet_order() {
 	shot 4-tray-moved
 }
 
+settings_panel_space() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	gsettings set org.gnome.mutter dynamic-workspaces false
+	gsettings set org.gnome.desktop.wm.preferences num-workspaces 2
+}
+
+# misplaced: what on the panel stands over something else or outside the panel. Nothing when all is well.
+misplaced() {
+	# shellcheck disable=SC2016
+	state '(if .background.width > .background.height then ["x", "width", "y", "height"] else ["y", "height", "x", "width"] end) as [$at, $size, $across, $depth]
+		| .background as $bg | $bg[$at] as $start | ($start + $bg[$size]) as $end
+		| ([.panelParts[], .icons[]] | map({ name: (.name // .id), from: .[$at], to: (.[$at] + .[$size]) }) | sort_by(.from)) as $all
+		| [($all[] | select(.from < $start or .to > $end) | "\(.name) is outside the panel"),
+			(.panelParts[] | select(.[$across] < $bg[$across] or .[$across] + .[$depth] > $bg[$across] + $bg[$depth]) | "\(.name) is wider than the panel"),
+			(range(($all | length) - 1) | select($all[.].to > $all[. + 1].from + 1) | "\($all[.].name) is over \($all[. + 1].name)")]
+		| join(", ")'
+}
+
+at_side() {
+	[ "$(state '.background.width < .background.height')" = "true" ]
+}
+
+# check_place <label> <applet>: whether that icon shows its whole text and everything has its place.
+# A panel at the side has no room for a long text; there it only has to stay on the panel.
+check_place() {
+	if [[ $1 != *longer ]] || ! at_side; then
+		expect "$1: the text is whole" "false" "$(state ".applets[\"$2\"].isTextCut")"
+	fi
+	expect "$1: everything has its place" "" "$(misplaced)"
+	shot "$(tr -s ' ,' '-' <<<"$1")"
+}
+
+scenario_panel_space() {
+	local short long
+	expect "at rest: everything has its place" "" "$(misplaced)"
+	probe_request "applet add load right CPU"
+	sleep 1.5
+	check_place "right" load
+	short=$(state '.applets.load | [.width, .height] | max')
+	film longer 480,980 960x100 16
+	probe_request "applet text load CPU at 100 per cent"
+	sleep 1
+	film_stop
+	at_side || expect "right, while it gets longer: the text is whole in every picture" "true" \
+		"$(filmed longer '[.frames[].state.applets.load.isTextCut] | length > 5 and all(not)')"
+	check_place "right, longer" load
+	long=$(state '.applets.load | [.width, .height] | max')
+	at_side || expect "right, longer: it has grown" "true" "$([ "${long}" -gt "${short}" ] && echo true)"
+	probe_request "applet text load CPU"
+	sleep 1
+	check_place "right, short again" load
+	expect "right, short again: it takes no more than before" "${short}" "$(state '.applets.load | [.width, .height] | max')"
+
+	probe_request "applet add memory left MEM"
+	sleep 1.5
+	check_place "left" memory
+	probe_request "applet text memory MEM at 75 per cent"
+	sleep 1
+	check_place "left, longer" memory
+	probe_request "applet remove memory"
+	sleep 1.5
+	expect "left, gone: everything has its place" "" "$(misplaced)"
+
+	gsettings set org.gnome.desktop.wm.preferences num-workspaces 9
+	sleep 1.5
+	expect "9 workspaces: a dot for each" "9" "$(state .workspaceDots)"
+	expect "9 workspaces: everything has its place" "" "$(misplaced)"
+	shot 9-workspaces
+	gsettings set org.gnome.desktop.wm.preferences num-workspaces 2
+	sleep 1.5
+	expect "2 workspaces: a dot for each" "2" "$(state .workspaceDots)"
+	expect "2 workspaces: everything has its place" "" "$(misplaced)"
+	shot 2-workspaces
+
+	ext_set icon-size 30
+	probe_request "applet add other right RAM"
+	sleep 2.5
+	expect "smaller icons: everything has its place" "" "$(misplaced)"
+	at_side || expect "smaller icons: the texts are as high as the icons" "$(state '.icons[0].height')" "$(state .applets.load.height)"
+	shot small-icons
+}
+
+settings_panel_keyboard() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set dynamic-panel true
+	gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'us'), ('xkb', 'de')]"
+}
+
+on_panel() {
+	state "[.panelParts[].name] | contains([\"$1\"])"
+}
+
+layout_shown() {
+	probe_value "find $1" '[.found[] | select(.type | test("Label"))] | length > 0'
+}
+
+scenario_panel_keyboard() {
+	local bar x y
+	bar=$(state '.topBar | join(" | ")')
+	expect "GNOME shows it in its top bar" "true" "$(state .panelItems.keyboard)"
+	ext_set hybrid-panel-mode true
+	sleep 2.5
+	expect "it is on the panel" "true" "$(on_panel keyboard)"
+	expect "everything has its place" "" "$(misplaced)"
+	expect "it shows the layout" "true" "$(layout_shown en)"
+	shot 1-panel
+	drive key:Super_L+space sleep:1500
+	expect "it follows a change of the layout" "true" "$(layout_shown de)"
+	shot 2-switched
+	read -r x y <<<"$(place '.panelParts[] | select(.name == "keyboard")')"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	expect "a click opens its menu" "true" "$(layout_shown German)"
+	shot 3-menu
+	drive key:Escape sleep:600
+	gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'us')]"
+	sleep 2
+	expect "one layout: it is gone, as in GNOME's bar" "false" "$(on_panel keyboard)"
+	expect "one layout: everything has its place" "" "$(misplaced)"
+	gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'us'), ('xkb', 'de')]"
+	sleep 2
+	expect "two layouts again: it is back" "true" "$(on_panel keyboard)"
+	ext_set hybrid-panel-mode false
+	sleep 2
+	expect "panel mode off: it is back in the top bar" "true" "$(state .panelItems.keyboard)"
+	expect "panel mode off: the top bar is as it was" "${bar}" "$(state '.topBar | join(" | ")')"
+	shot 4-top-bar
+}
+
+settings_tray_stays() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set dynamic-panel true
+}
+
+open_tray() {
+	local x y
+	read -r x y <<<"$(place .trayArrow)"
+	drive home "move:${x},${y}" sleep:600 click:left sleep:1200
+	expect "the tray opens" "true" "$(state '.open.tray != null')"
+}
+
+# click_text <words> [button]: clicks what shows that text, or has it as its name for screen readers.
+click_text() {
+	local place
+	place=$(probe_value "find $1" '.found[-1] // empty | "\(.cx),\(.cy)"')
+	[ -n "${place}" ] || die "nothing on the screen shows \"$1\""
+	drive home "move:${place}" sleep:400 "click:${2:-left}" sleep:1000
+}
+
+# tray_stays <label>, menu_stays <label> <applet>: whether it is still open.
+tray_stays() {
+	expect "$1: the tray stays open" "true" "$(state '.open.tray != null')"
+	shot "${1// /-}"
+}
+
+menu_stays() {
+	expect "$1: the menu stays open" "true" "$(state ".applets.$2.isMenuOpen")"
+}
+
+scenario_tray_stays() {
+	local bar x y
+	probe_request "applet add load right CPU"
+	probe_request "applet add four right icon:face-smile-symbolic"
+	probe_request "applet add five right icon:face-cool-symbolic"
+	sleep 1
+	bar=$(state '.topBar | join(" | ")')
+	ext_set hybrid-panel-mode true
+	sleep 2.5
+	open_tray
+	expect "the tray has the icons" "four five" "$(applets four five)"
+	click_text "Manage tray"
+	click_text "Show on panel"
+	tray_stays "shown on the panel"
+	expect "shown on the panel: it is there" "true" "$(on_panel five)"
+	expect "shown on the panel: the other is still in the tray" "false" "$(on_panel four)"
+	expect "shown on the panel: everything has its place" "" "$(misplaced)"
+	click_text "Move to tray"
+	tray_stays "moved to the tray"
+	expect "moved to the tray: one of two left the panel" "1" "$(state '[.panelParts[] | select(.name == "five" or .name == "load")] | length')"
+	click_text "Reset"
+	tray_stays "reset"
+	expect "reset: as in the beginning" "load" "$(state '[.panelParts[].name | select(IN("four", "five", "load"))] | join(" ")')"
+	click_text "Done"
+	probe_request "applet add six right icon:face-wink-symbolic"
+	sleep 1.5
+	tray_stays "another icon in the tray"
+	expect "another icon in the tray: it is there" "true" "$(state .applets.six.isShown)"
+	probe_request "applet remove six"
+	sleep 1.5
+	tray_stays "that icon gone"
+	probe_request "applet add seven right RAM"
+	sleep 1.5
+	tray_stays "another icon on the panel"
+	expect "another icon on the panel: it is there" "true" "$(on_panel seven)"
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	menu_stays "a tray icon clicked" four
+	probe_request "applet remove seven"
+	sleep 1.5
+	menu_stays "an icon gone from the panel" four
+	shot tray-menu
+	drive key:Escape sleep:600 home move:300,200 sleep:200 click:left sleep:800
+	expect "a click elsewhere closes the tray" "false" "$(state '.open.tray != null')"
+
+	read -r x y <<<"$(applet load)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	menu_stays "a panel icon clicked" load
+	probe_request "applet add seven right RAM"
+	sleep 1.5
+	menu_stays "another icon on the panel" load
+	probe_request "applet remove seven"
+	sleep 1.5
+	menu_stays "that icon gone" load
+	shot panel-menu
+	drive key:Escape sleep:600
+	ext_set hybrid-panel-mode false
+	sleep 2
+	expect "panel mode off: the top bar is as it was" "${bar}" "$(state '.topBar | join(" | ")')"
+}
+
+settings_tray_clicks() {
+	settings_tray_stays
+	ext_set hybrid-panel-mode true
+}
+
+# click_tray <step...>: does the steps on the first icon in the tray, and closes what they opened.
+click_tray() {
+	local x y
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 "$@" sleep:1000
+}
+
+scenario_tray_clicks() {
+	local x y opened seen
+	seen=$(mktemp -u "${TMPDIR:-/tmp}/tare-dock-seen.XXXXXX")
+	probe_request "applet add four right icon:face-smile-symbolic"
+	probe_request "applet add five right icon:face-cool-symbolic"
+	sleep 2
+	open_tray
+	# Its place is asked for first: the shell answers one question at a time.
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 press:left sleep:200 sweep:60,0,20,15 "until:${seen}" key:Escape sleep:500 release:left sleep:1000 &
+	wait_for '.dragCopies > 0'
+	expect "dragged: a copy follows the pointer" "true" "$(state '.dragCopies > 0')"
+	touch "${seen}"
+	wait $!
+	rm -f "${seen}"
+	expect "drag called off: no menu opens" "0" "$(state .applets.four.opened)"
+	expect "drag called off: the icons are where they were" "four five" "$(applets four five)"
+	click_tray click:left
+	expect "a click after it opens the menu" "1" "$(state .applets.four.opened)"
+	shot 1-after-a-drag
+	drive key:Escape sleep:800
+	expect "the tray is still open" "true" "$(state '.open.tray != null')"
+
+	opened=$(state .applets.four.opened)
+	click_tray press:left sleep:600 release:left
+	expect "a slow click opens the menu" "$((opened + 1))" "$(state .applets.four.opened)"
+	drive key:Escape sleep:800
+
+	opened=$(state .applets.four.opened)
+	click_tray click:right
+	expect "a right click reaches the icon" "right" "$(state '.applets.four.clicks[-1]')"
+	expect "a right click opens the menu" "$((opened + 1))" "$(state .applets.four.opened)"
+	shot 2-right
+	drive key:Escape sleep:800
+
+	opened=$(state .applets.four.opened)
+	click_tray click:middle
+	expect "a middle click reaches the icon" "middle" "$(state '.applets.four.clicks[-1]')"
+	expect "a middle click is the icon's own affair: no menu" "${opened}" "$(state .applets.four.opened)"
+	expect "a middle click leaves the tray open" "true" "$(state '.open.tray != null')"
+	shot 3-middle
+}
+
 settings_dodge_drag() {
 	WITH_PROBE=1
 	stand_in_apps 3
@@ -1304,18 +1587,31 @@ check_closing() {
 	expect "${label}: the dock hides again" "true" "$(state .dock.isHidden)"
 }
 
-# check_staying <label> <step...>: whether the dock is still there after these steps. It is asked
-# while the driver goes on: when the driver ends, the pointer leaves the dock with it.
+# wait_for <jq filter>: waits until the state says so, at most about 15 seconds.
+wait_for() {
+	for _ in $(seq 50); do
+		[ "$(state "$1")" != true ] || return 0
+		sleep 0.2
+	done
+}
+
+# check_staying <label> <step...>: whether the dock is still there after these steps, the last of
+# which closes the menu. When the driver ends, the pointer leaves the dock with it, so the driver
+# holds on until the dock has been looked at, however slow the computer is.
 check_staying() {
-	local label="$1" driver
+	local label="$1" driver seen
 	shift
+	seen=$(mktemp -u "${TMPDIR:-/tmp}/tare-dock-seen.XXXXXX")
 	expect "${label}: it was open" "true" "$(state '.open | any(. != null)')"
-	drive "$@" sleep:3000 &
+	drive "$@" "until:${seen}" &
 	driver=$!
-	sleep 2.5
+	wait_for '.open | all(. == null)'
+	sleep 2
 	expect "${label}: no menu is open" "true" "$(state '.open | all(. == null)')"
 	expect "${label}: the dock stays" "false" "$(state .dock.isHidden)"
+	touch "${seen}"
 	wait "${driver}"
+	rm -f "${seen}"
 }
 
 scenario_menu_closed() {

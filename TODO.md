@@ -15,6 +15,7 @@ Tick an item when it is done and delete it once it is released.
 - [ ] Try the app drop in a live session: drag an app from the app grid onto the dock with hover zoom on and off, and cancel one drag. Only measured headless so far (`18005b4`).
 - [ ] Try the v1.5.0 drag fixes in a live session: drag an icon and press Escape, on the dock and in a folder; drag one quickly; change the favourites in GNOME's overview.
 - [ ] Try the v1.5.0 hiding and window fixes in a live session: drag a window over the dock; open and close a folder on the hidden dock; play a fullscreen video, switch to a maximized window and back; restore a window while it is still being minimized.
+- [ ] Try the v1.5.0 panel and tray fixes in a live session: a second keyboard layout; another extension whose text changes, such as a system meter; "Show on panel" with the tray open; right and middle click on a real tray app.
 - [ ] Try the v1.3.0 ports in a live session: hot corner in Panel Mode (`0532d47`), open animation with the effect set to None (`8f0b9ed`), first preview fade (`ce04378`).
 - [ ] Release v1.5.0 through gh-release-flow (`open-pr`, then merge). Bug fixes only.
 
@@ -42,23 +43,26 @@ A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that s
 
 ### 3. Panel and tray
 
-- [ ] **Keyboard layout icon missing in Panel Mode** (PR #192, reproduced).
-- [ ] **Text of another extension's icon is cut** when it gets longer (reproduced).
-- [ ] **"Show on panel" closes the tray**, and a menu another extension opened closes by itself (by reading, `ExtensionAppletsManager.js`).
-- [ ] **Icons on the left get no space** (by reading, `DockLayoutEngine.js`: a size that is never reset).
-- [ ] **Workspace dots** (by reading).
-- [ ] **Tray clicks** (by reading, `TrayMenu.js`): the click after a cancelled drag is lost, and right and middle click do nothing.
-- [ ] **Warning in the log after an icon is moved in the tray** (reproduced: `applet-order`, `gjs_criticals`). `TrayMenu.js` writes to a button that is gone.
+- [x] **Keyboard layout icon missing in Panel Mode** (PR #192, reproduced: `panel-keyboard`).
+- [x] **Text of another extension's icon is cut** when it gets longer (reproduced: `panel-space`). On a panel at the side a text wider than the panel ends in "…" and no longer hangs over its edge.
+- [x] **"Show on panel" closes the tray**, and a menu another extension opened closes by itself (reproduced: `tray-stays`).
+- [x] **Icons on the left get no space** (reproduced: `panel-space`).
+- [x] **Workspace dots** (reproduced: `panel-space`): added dots stood over the first app.
+- [x] **Tray clicks** (reproduced: `tray-clicks`): the click after a cancelled drag was lost, and right and middle click did nothing.
+- [x] **Warning in the log after an icon is moved in the tray** (reproduced: `applet-order`, `gjs_criticals`).
 
 ### 4. Start menu and music
 
 - [ ] **Calculator gives wrong results** (reproduced with its code run on its own): `1,000+1` gives 2, `50%+1` gives 0, `2026-12-30` gives 1984.
 - [ ] **Search results keep the old scroll position, and letters typed after the arrow keys are lost** (by reading).
 - [ ] **Apps cannot be dragged out of a start menu folder, and a large folder does not scroll** (by reading).
-- [ ] **Wrong cover after a quick song change** (reproduced: `cover-switch`).
+- [ ] **Wrong cover after a quick song change** (reproduced: `cover-switch`, which does not fail on every run).
 
 ### Not in one of these yet
 
+- [ ] The tray arrow keeps its old size after the icon size is changed, and the icons of other extensions keep theirs until the panel is next set up again (reproduced).
+- [ ] "Tidy Up Tray" in the settings does nothing until the panel is next set up again (by reading, `DockUI.js` watches only `tray-inline`).
+- [ ] The open menu of an icon in the tray closes when another icon comes to the tray or leaves it (by reading, `TrayMenu.js`).
 - [ ] An app taken out of a start menu folder can end up pinned twice (by reading, `StartMenuData.removeFromFolder`).
 - [ ] The hover highlight in a dock folder stays off after an app was moved in it (by reading, `_isInternalDragging`).
 - [ ] An app can be dropped among the modules of the dock (by reading, `isSlotButton`).

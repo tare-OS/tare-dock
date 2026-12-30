@@ -246,7 +246,10 @@ export default class PanelIntegrator {
         const update = () => this._updateWorkspacePills();
         global.workspace_manager.connectObject(
             'active-workspace-changed', update,
-            'notify::n-workspaces', update,
+            'notify::n-workspaces', () => {
+                update();
+                this.dockUI.syncPanelSpace();
+            },
             this
         );
     }

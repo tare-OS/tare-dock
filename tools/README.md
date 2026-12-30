@@ -112,6 +112,10 @@ cost of the counters themselves and vary from run to run.
 | `preview-gone` | a window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards | all checks `ok`: its card goes, and the large preview shows the window under the pointer |
 | `zoom-leave` | the pointer leaving the dock in many ways: fast, over a corner, through menus and folders, with a button held down | all checks `ok`: no icon is still zoomed a second later |
 | `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
+| `panel-space` | on the panel: texts of other extensions that get longer and shorter, an icon added on the left, more workspaces, smaller icons | all checks `ok`: every text is whole, also in each picture of a film while it grows, and nothing stands over anything else. Run it with `PERF_SETTINGS="dock-position=LEFT"`, `"full-width=true"` and `PERF_MONITORS=2` as well |
+| `panel-keyboard` | two keyboard layouts, then one, then panel mode switched off | all checks `ok`: the layout is on the panel only while there are two, and back in the top bar afterwards |
+| `tray-stays` | icons moved between the tray and the panel, and other extensions coming and going, while the tray or a menu is open | all checks `ok`: it stays open, and a click elsewhere still closes it |
+| `tray-clicks` | a tray icon clicked after a drag that was called off, with each mouse button, and slowly | all checks `ok`: each click reaches the icon once |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
@@ -196,7 +200,7 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | Helper | What it does |
 |---|---|
 | `expect <what> <wanted> <found>` | one check |
-| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
+| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
 | `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text |
 | `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
 | `filmed <name> <jq filter>` | reads what a film saw |
@@ -206,6 +210,9 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | `on_dock`, `short <jq filter>` | the order of the stand-in apps on the dock, or in any list of the state, as `1 2 gone 3` |
 | `drag_window <name> <x> <y> <dy>`, `while_moving <name> <hidden>` | films a window dragged with Super and the mouse; whether the dock was hidden, or shown, while it still moved |
 | `on_hidden_dock <jq filter> <button>`, `check_closing`, `check_staying` | calls the hidden dock up and clicks an icon; whether the dock goes with the menu, or stays under the pointer |
+| `misplaced`, `check_place <label> <applet>` | what on the panel stands over something else or outside it; whether that icon's text is whole as well |
+| `open_tray`, `click_tray <step...>` | opens the tray; does the steps on the first icon in it |
+| `click_text <words> [button]` | clicks what shows that text, such as an entry of a menu |
 | `stand_in_apps <count>` | in `settings_<name>`: apps that open a plain window, pinned to the dock, so that no real app is started |
 
 `WITH_BYSTANDER=1` loads another extension (`bystander`) before the dock, to be
@@ -215,9 +222,12 @@ started.
 A check can hold because nothing happened at all. Check first that the action
 took place, as `drag-cancel` does with `the drag began`.
 
-The driver's pointer disappears when `drive` ends. The dock gets no pointer until
-the next one, so read what depends on it while the driver still runs, as
-`check_staying` does. A pointer that disappears over a window comes back without
+The driver's pointer disappears when `drive` ends. The dock gets no pointer
+until the next one, so read what depends on it while the driver still runs. End
+the driver's steps with `until:<file>` and make that file once you have looked,
+as `check_staying` does; a fixed `sleep` is too short on a busy computer.
+Meanwhile ask the shell one thing at a time: two `state` calls at once spoil
+each other's answer. A pointer that disappears over a window comes back without
 a cursor, which the dock takes for a game that hides the pointer: end over the
 desktop or the top bar.
 

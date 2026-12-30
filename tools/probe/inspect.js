@@ -68,6 +68,7 @@ function iconName(button) {
     if (button._isFolder) return `folder:${button._folderData?.id}`;
     if (button._isGridBtn) return 'app-grid';
     if (button._isMusicPill) return 'music-pill';
+    if (button._isOverflowBtn) return 'overflow';
     return button._delegate?.app?.get_id?.() ?? button._modType ?? null;
 }
 
@@ -96,6 +97,8 @@ function readWindows() {
             isShown: actor.visible,
             opacity: actor.opacity,
             effects: actor.get_effects().length,
+            // How far the dock's effects have taken it towards the dock, from 0 to 1.
+            progress: actor.get_effects().map(effect => effect.progress).filter(value => typeof value === 'number'),
             x, y, width, height,
         });
     }
@@ -115,6 +118,12 @@ function readFolderIcons(dockUI) {
 /** How many copies of an icon are on the screen that a drag carries, or that fly back after it. */
 function countDragCopies() {
     return Main.uiGroup.get_children().filter(child => child instanceof Clutter.Clone && isSeen(child)).length;
+}
+
+/** The window the large preview shows, and how clearly. */
+function readPeek(peekManager) {
+    const title = peekManager?._shownTarget?.get_title?.();
+    return title ? { title, opacity: peekManager.bigPreviewContainer.opacity } : null;
 }
 
 function readPanelItems() {
@@ -149,11 +158,13 @@ export function readState(dockUI, dockState) {
             folder: shownRect(dockUI.activeFolderMenu?.menuContainer),
             context: shownRect(dockUI.activeContextMenu?.menuContainer),
             tray: shownRect(dockUI.activeTrayMenu?.menuContainer),
+            overflow: dockUI.overflowMenu?.isOpen ? shownRect(dockUI.overflowMenu._container) : null,
             start: startMenu?.isOpen ? shownRect(startMenu._box) : null,
         },
         folderIcons: readFolderIcons(dockUI),
         cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
         dragCopies: countDragCopies(),
+        peek: readPeek(dockState(actor).peekManager),
         panelItems: readPanelItems(),
         trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
         windows: readWindows(),

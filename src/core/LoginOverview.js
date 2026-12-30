@@ -33,11 +33,12 @@ import { Perf } from './Perf.js';
  * more on an overview nobody can see. Until then clicks and shortcuts are ignored, and the other
  * monitors have neither wallpaper nor windows. So the entrance is ended with the overview.
  *
+ * A dock that is switched on only after the start-up finds the overview fully open. That one is
+ * closed as well, unless somebody has opened it or has begun to use it.
+ *
  * Returns a function that calls off a close that is still waiting, or nothing if none is.
  */
 export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment, controls, owner }) {
-    if (!layoutManager._startingUp) return undefined;
-
     const close = () => {
         overview.hide();
         if (!stateAdjustment) return;
@@ -46,6 +47,11 @@ export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment,
         stateAdjustment.value = stateAdjustment.lower;
         endStartupAnimations(controls);
     };
+
+    if (!layoutManager._startingUp) {
+        if (isUntouchedSinceStartup(overview, stateAdjustment, controls)) close();
+        return undefined;
+    }
 
     if (overview.visible && controls?.has_allocation?.()) {
         close();
@@ -67,6 +73,16 @@ export function closeOverviewAtLogin({ layoutManager, overview, stateAdjustment,
     return () => {
         waiting = false;
     };
+}
+
+/**
+ * True for the overview the session started in. GNOME notes the time whenever the overview is
+ * opened, but not for that first one. A GNOME that no longer keeps that note gets no answer here.
+ */
+function isUntouchedSinceStartup(overview, stateAdjustment, controls) {
+    if (!overview.visible || overview._activationTime !== 0 || !stateAdjustment) return false;
+    const isShowingApps = stateAdjustment.value > stateAdjustment.lower + 1;
+    return !isShowingApps && !controls?.searchController?.searchActive;
 }
 
 /**

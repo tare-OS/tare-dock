@@ -744,7 +744,7 @@ export default class TrayMenu {
             }
             if (this.dockUI.autoHideManager) {
                 this.dockUI.autoHideManager.setTrayDragging(false);
-                this.dockUI.autoHideManager.scheduleCheck(100);
+                this.dockUI.autoHideManager.onMenuClosed();
             }
         }
 

@@ -102,6 +102,15 @@ cost of the counters themselves and vary from run to run.
 | `favorites-outside` | GNOME's favourites reordered, unpinned and pinned with `gsettings`, with a folder between the icons, then an icon moved on the dock | all checks `ok`: the dock follows at once, the folder keeps its place, and both lists agree afterwards |
 | `start-order` | apps moved among the start menu's pins and in one of its folders while one of them is not installed; one drag called off with Escape | all checks `ok`: the saved order still has that app |
 | `applet-order` | icons of other extensions moved on the panel and in the tray while one of them is away, which then is back | all checks `ok`: the icon comes back to its place |
+| `dodge-drag` | a window dragged over the dock and away again without letting go of the button | all checks `ok`: the dock hides and comes back while the window is still being dragged |
+| `menu-closed` | the hidden dock called up over a maximized window, an app menu or a folder opened on it, and closed with the pointer away from it, on the screen's edge or on the dock | all checks `ok`: the dock stays while the menu is open and while the pointer is on it, and hides otherwise |
+| `panel-menu-closed` | the same in panel mode with the start menu, the tray and the menu for apps that do not fit | all checks `ok`: the panel hides again after each |
+| `fullscreen-behind` | a maximized window and a fullscreen one brought to the front in turn, 3 times, with the dock always shown and then hiding | all checks `ok`: the dock is there with its space whenever the maximized window is in front, and gone when the fullscreen one is |
+| `fullscreen-space` | a maximized window made fullscreen and back, also before the dock has slid all the way out | all checks `ok`: the space the dock keeps for itself is the same every time |
+| `effect-overlap` | a window restored while it is being minimized, the other way round, and the dock switched off meanwhile | all checks `ok`: the window turns round where it is and ends up whole. `PERF_SETTINGS="minimize-effect=snake"` runs it with another effect |
+| `fade-overlap` | Show Desktop pressed again while the windows still fade out or in | all checks `ok`: the fade turns round without a blink and no window is left half visible |
+| `preview-gone` | a window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards | all checks `ok`: its card goes, and the large preview shows the window under the pointer |
+| `zoom-leave` | the pointer leaving the dock in many ways: fast, over a corner, through menus and folders, with a button held down | all checks `ok`: no icon is still zoomed a second later |
 | `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
@@ -195,6 +204,8 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar, with a text or, as `icon:<name>`, an icon (`probe/applets.js`) |
 | `drag_icon <x> <y> <to-x> <to-y> [last step...]` | a slow drag that is let go at the end, or ends with the steps given; `icon <n>` and `in_folder <n>` give the place of a stand-in app |
 | `on_dock`, `short <jq filter>` | the order of the stand-in apps on the dock, or in any list of the state, as `1 2 gone 3` |
+| `drag_window <name> <x> <y> <dy>`, `while_moving <name> <hidden>` | films a window dragged with Super and the mouse; whether the dock was hidden, or shown, while it still moved |
+| `on_hidden_dock <jq filter> <button>`, `check_closing`, `check_staying` | calls the hidden dock up and clicks an icon; whether the dock goes with the menu, or stays under the pointer |
 | `stand_in_apps <count>` | in `settings_<name>`: apps that open a plain window, pinned to the dock, so that no real app is started |
 
 `WITH_BYSTANDER=1` loads another extension (`bystander`) before the dock, to be
@@ -203,6 +214,12 @@ started.
 
 A check can hold because nothing happened at all. Check first that the action
 took place, as `drag-cancel` does with `the drag began`.
+
+The driver's pointer disappears when `drive` ends. The dock gets no pointer until
+the next one, so read what depends on it while the driver still runs, as
+`check_staying` does. A pointer that disappears over a window comes back without
+a cursor, which the dock takes for a game that hides the pointer: end over the
+desktop or the top bar.
 
 ## Looking at the pictures
 

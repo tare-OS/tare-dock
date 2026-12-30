@@ -14,6 +14,7 @@ Tick an item when it is done and delete it once it is released.
 
 - [ ] Try the app drop in a live session: drag an app from the app grid onto the dock with hover zoom on and off, and cancel one drag. Only measured headless so far (`18005b4`).
 - [ ] Try the v1.5.0 drag fixes in a live session: drag an icon and press Escape, on the dock and in a folder; drag one quickly; change the favourites in GNOME's overview.
+- [ ] Try the v1.5.0 hiding and window fixes in a live session: drag a window over the dock; open and close a folder on the hidden dock; play a fullscreen video, switch to a maximized window and back; restore a window while it is still being minimized.
 - [ ] Try the v1.3.0 ports in a live session: hot corner in Panel Mode (`0532d47`), open animation with the effect set to None (`8f0b9ed`), first preview fade (`ce04378`).
 - [ ] Release v1.5.0 through gh-release-flow (`open-pr`, then merge). Bug fixes only.
 
@@ -30,13 +31,14 @@ A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that s
 
 ### 2. Hiding, fullscreen and windows
 
-- [ ] **Dock does not hide while a window is dragged over it** (by reading). `checkVisibility` calls off the pending hide on every check.
-- [ ] **Dock stays out after a folder or context menu closes** (by reading). Nothing checks again.
-- [ ] **Fullscreen handling** (PR #185, by reading).
-- [ ] **Maximized windows slip behind an always-visible dock after fullscreen** (PR #176, by reading). Not reproduced in 3 fullscreen-then-maximize rounds; tare-OS defaults to intelligent hide. 2 files, +17 −3.
-- [ ] **Leftovers of the minimize effect and the previews** (`90dc4a8`, by reading).
-- [ ] **Zoom stays stuck after the pointer leaves** (PR #141, by reading). The same guards are in `src/ui/magnifier/Magnifier.js`. 2 files, +34 −6, needs adapting to the dock state object.
-- [ ] **Overview stays open when the dock is enabled just after start-up** (reproduced: `late-dock`). `closeOverviewAtLogin` in `src/core/LoginOverview.js` does nothing once GNOME's start-up has completed. Fix: when the dock is enabled just after that and the overview is still the untouched start-up one, close it; an overview the user opened must stay open. 1 file plus tests.
+- [x] **Dock does not hide while a window is dragged over it** (reproduced: `dodge-drag`).
+- [x] **Dock stays out after a menu closes** (reproduced: `menu-closed`, `panel-menu-closed`): app menus, folders, the tray and the menu for apps that do not fit.
+- [x] **Fullscreen handling** (PR #185, reproduced: `fullscreen-behind`). A maximized window in front of a fullscreen one counts as fullscreen no longer.
+- [x] **Maximized windows slip behind an always-visible dock after fullscreen** (PR #176, reproduced: `fullscreen-behind`, `fullscreen-space`).
+- [x] **Leftovers of the minimize effect and the previews** (`90dc4a8`, reproduced: `effect-overlap`, `fade-overlap`, `preview-gone`).
+- [x] **Zoom stays stuck after the pointer leaves** (PR #141): not taken. No icon stayed zoomed in 15 ways of leaving, each in 9 set-ups; `zoom-leave` stays as a check.
+- [x] **Overview stays open when the dock is enabled just after start-up** (reproduced: `late-dock`).
+- [x] **Window effects other than magic lamp on GNOME 51**: snake, vortex, crt, origami and jelly pass `effect-overlap` and look right in its pictures.
 
 ### 3. Panel and tray
 
@@ -68,7 +70,7 @@ A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that s
 - [ ] **Launches from a second dock** (PR #134, by reading). Three lines that match a pending launch to the dock on the window's own monitor are missing; the rest of the PR is here.
 - [ ] **Close animation lost for windows focused or restored from the dock** (rest of `d1c8500`, not checked). About 17 lines in `src/ui/effects/WindowEffects.js`.
 - [ ] **Empty Trash dialog** (`abe2881`, not checked). 2 lines in the trash dialog. The headless session sees the real Trash, so this needs a throwaway account or a live check.
-- [ ] **Window effects other than magic lamp on GNOME 51** (not checked): snake, vortex, crt, origami, jelly.
+- [ ] The dock cannot be called up over a window that shows no pointer after the last mouse was away, until the pointer has been somewhere else (seen headless in Panel Mode with a maximized window). `_syncPointerCapture` takes it for a game that hides the pointer. Not checked with a real mouse.
 - [ ] **One missed hot corner push after switching Panel Mode off with Tare Topbar on** (seen once in 3 runs, 0 in 3 before the port). Cause unknown.
 
 ## Polish left over from upstream commits

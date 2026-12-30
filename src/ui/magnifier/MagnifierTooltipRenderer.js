@@ -28,6 +28,7 @@ import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
 import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { StageFrameWatcher } from '../../core/StageFrameWatcher.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -242,7 +243,11 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     else if (dockPos === 'RIGHT') padRight += ARROW_HEIGHT;
 
     state.tooltipBox.set_style(`color: ${tFg}; padding: ${padTop}px ${padRight}px ${padBottom}px ${padLeft}px; background-color: transparent; border: none; box-shadow: none;`);
-    const titleLbl = new St.Label({ text: appName, style: `font-weight: bold; text-align: center; color: ${tFg};` });
+    const titleLbl = new St.Label({
+        text: appName,
+        x_align: Clutter.ActorAlign.CENTER,
+        style: `font-weight: bold; text-align: center; color: ${tFg};`,
+    });
     state.tooltipBox.add_child(titleLbl);
 
     let windows = [];
@@ -318,18 +323,18 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 }, thumbContainer));
             }
 
-            const isMaximized = Boolean(win.is_maximized && win.is_maximized());
-            const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isMaximized ? 'window-restore-symbolic' : 'window-maximize-symbolic');
+            const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isWindowMaximized(win) ? 'window-restore-symbolic' : 'window-maximize-symbolic');
             controlsBox.add_child(createWindowControl(maxIcon, '40, 201, 64', () => {
                 Main.activateWindow(win);
                 hideTooltip(dockActor);
                 if (win.minimized) animateRestore(win, btn, Settings.dockPosition || 'BOTTOM');
-                else if (isMaximized && win.unmaximize) win.unmaximize();
-                else if (win.maximize) win.maximize();
+                else toggleWindowMaximized(win);
             }, thumbContainer));
 
-            const handleClose = () => {
-                if (win.delete) win.delete(global.get_current_time());
+            let isLeaving = false;
+            const removeCard = () => {
+                if (isLeaving) return;
+                isLeaving = true;
                 const parentBox = thumbContainer.get_parent();
 
                 thumbContainer.ease({
@@ -345,6 +350,11 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 });
                 if (state.peekManager) state.peekManager.stopPeek();
             };
+            const handleClose = () => {
+                win.delete(global.get_current_time());
+                removeCard();
+            };
+            win.connectObject('unmanaged', removeCard, thumbContainer);
 
             const closeBtn = createWindowControl('window-close-symbolic', '255, 59, 48', handleClose, thumbContainer);
             controlsBox.add_child(closeBtn);

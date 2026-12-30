@@ -108,6 +108,15 @@ SCENARIOS=(
 	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
 	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
 	"applet-order:Icons of other extensions moved on the panel and in the tray while one of them is away, which then is back: its place"
+	"dodge-drag:A window dragged with the mouse over the dock and away again, without letting go: when the dock hides and comes back"
+	"menu-closed:The hidden dock called up over a maximized window, an app menu or a folder opened on it and closed away from it: the dock hides again"
+	"panel-menu-closed:The same in panel mode with the start menu, the tray and the menu for apps that do not fit: the panel hides again"
+	"fullscreen-behind:A maximized window in front of a fullscreen one, 3 times, with the dock always shown and then hiding: where the dock stands and the space it keeps"
+	"fullscreen-space:A maximized window made fullscreen and back, also before the dock has slid out: the space the dock keeps"
+	"effect-overlap:A window restored while it is being minimized, the other way round, and the dock switched off meanwhile: what is left of the window effects"
+	"fade-overlap:Show desktop pressed again while the windows still fade out or in: what is left of the fade"
+	"preview-gone:A window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards: the cards and the large preview"
+	"zoom-leave:The pointer leaves the dock in 15 ways, through menus, folders and with a button held down: icons that stay zoomed"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
@@ -171,14 +180,14 @@ open_window() {
 	WINDOW_PIDS+=("$!")
 }
 
-# stand_in_apps <count>: makes that many apps of its own and pins them to the dock, up to 5. They
+# stand_in_apps <count>: makes that many apps of its own and pins them to the dock. They
 # open a plain window, so a scenario neither depends on what is installed nor starts a real app.
 stand_in_apps() {
 	local pictures=(aurora sunset cyberpunk minimal abstract-dark) ids="" i
 	mkdir -p "${XDG_DATA_HOME}/applications"
 	for ((i = 1; i <= $1; i++)); do
 		printf '[Desktop Entry]\nType=Application\nName=Stand-in %s\nIcon=%s\nExec=gjs -m "%s" "Stand-in %s" --app=tare-app-%s\n' \
-			"${i}" "${REPO}/icons/glass-preset-${pictures[i - 1]}.svg" "${HERE}/window.js" "${i}" "${i}" \
+			"${i}" "${REPO}/icons/glass-preset-${pictures[(i - 1) % ${#pictures[@]}]}.svg" "${HERE}/window.js" "${i}" "${i}" \
 			>"${XDG_DATA_HOME}/applications/tare-app-${i}.desktop"
 		ids="${ids:+${ids}, }'tare-app-${i}.desktop'"
 	done
@@ -837,7 +846,10 @@ drag_icon() {
 
 # place <jq filter>: the middle of the thing the filter picks from the state, as "x y".
 place() {
-	state "$1"' | "\(.cx) \(.cy)"'
+	local found
+	found=$(state "$1"' | "\(.cx) \(.cy)"')
+	[ -n "${found}" ] || die "nothing on the screen fits $1"
+	echo "${found}"
 }
 
 # icon <number>: the middle of the icon of that stand-in app on the dock, as "x y".
@@ -1210,6 +1222,451 @@ scenario_applet_order() {
 	expect "moved in the tray: the saved order" "five six four" \
 		"$(saved_order tray-order | grep -oE 'four|five|six|:1[.]18' | tr '\n' ' ' | sed 's/ $//')"
 	shot 4-tray-moved
+}
+
+settings_dodge_drag() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set hide-mode intelligent
+}
+
+# drag_window <label> <from-x> <from-y> <dy>: drags the window under that point down or up with
+# Super and the mouse, moves it from side to side there for two seconds, and lets it go.
+drag_window() {
+	film "$1" 460,440 1000x640 40
+	drive home "move:$2,$3" sleep:300 hold:Super_L press:left sleep:200 "sweep:0,$4,30,15" \
+		sweep:120,0,40,15 sweep:-120,0,40,15 sweep:120,0,40,15 sweep:-120,0,40,15 \
+		release:left free:Super_L sleep:800
+	film_stop
+}
+
+# while_moving <film> <hidden, true or false>: whether the dock was seen that way while the window
+# was still being moved.
+while_moving() {
+	# shellcheck disable=SC2016
+	filmed "$1" '[.frames[].state] as $f | any(range(($f | length) - 1);
+		$f[.].dock.isHidden == '"$2"' and $f[.].windows[0].x != $f[. + 1].windows[0].x)'
+}
+
+scenario_dodge_drag() {
+	local x y
+	open_window "perf dragged"
+	sleep 2
+	read -r x y <<<"$(state '.windows[0] | "\(.x + 320) \(.y + 200)"')"
+	drag_window over "${x}" "${y}" 400
+	expect "the window is over the dock" "true" "$(state '.windows[0].y + .windows[0].height > .dock.y')"
+	expect "the dock hides while the window is still being dragged" "true" "$(while_moving over true)"
+	expect "it is hidden afterwards" "true" "$(state .dock.isHidden)"
+	shot 1-over
+
+	# The same the other way round, with a delay that is longer than the time between two checks.
+	ext_set unhide-delay 200
+	read -r x y <<<"$(state '.windows[0] | "\(.x + 320) \(.y + 200)"')"
+	drag_window away "${x}" "${y}" -400
+	expect "the dock comes back while the window is still being dragged" "true" "$(while_moving away false)"
+	expect "it is there afterwards" "false" "$(state .dock.isHidden)"
+	shot 2-away
+	close_windows
+}
+
+settings_menu_closed() {
+	settings_folder_drag
+	ext_set hide-mode intelligent
+}
+
+# on_hidden_dock <jq filter for an icon> <left|right>: calls the hidden dock up with the pointer,
+# clicks that icon and moves onto what opened. For a dock at the bottom, or on the left with
+# PERF_SETTINGS="dock-position=LEFT". It waits on the top bar first: a pointer that was over a window
+# when the last driver ended has no cursor until it meets something else, and calls no dock up.
+on_hidden_dock() {
+	local x y
+	read -r x y <<<"$(place "$1")"
+	if at_left; then
+		drive home sleep:200 move:0,540 move:-200,0 sleep:1200 "move:30,$((y - 540))" sleep:500 "click:$2" sleep:900 move:150,0 sleep:600
+	else
+		drive home sleep:200 move:960,2000 sleep:1200 "move:$((x - 960)),-30" sleep:500 "click:$2" sleep:900 move:0,-150 sleep:600
+	fi
+}
+
+at_left() {
+	[ "$(gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" dock-position)" = "'LEFT'" ]
+}
+
+# check_closing <label> <menu> <step...>: whether the dock stays for the menu and goes with it.
+check_closing() {
+	local label="$1" menu="$2"
+	shift 2
+	expect "${label}: it is open" "true" "$(state ".open.${menu} != null")"
+	expect "${label}: the dock stays for it" "false" "$(state .dock.isHidden)"
+	shot "${label// /-}"
+	drive "$@" sleep:1500
+	expect "${label}: it is closed" "false" "$(state ".open.${menu} != null")"
+	expect "${label}: the dock hides again" "true" "$(state .dock.isHidden)"
+}
+
+# check_staying <label> <step...>: whether the dock is still there after these steps. It is asked
+# while the driver goes on: when the driver ends, the pointer leaves the dock with it.
+check_staying() {
+	local label="$1" driver
+	shift
+	expect "${label}: it was open" "true" "$(state '.open | any(. != null)')"
+	drive "$@" sleep:3000 &
+	driver=$!
+	sleep 2.5
+	expect "${label}: no menu is open" "true" "$(state '.open | all(. == null)')"
+	expect "${label}: the dock stays" "false" "$(state .dock.isHidden)"
+	wait "${driver}"
+}
+
+scenario_menu_closed() {
+	local folder='.icons[] | select(.id | startswith("folder:"))' app='.icons[] | select(.id == "tare-app-4.desktop")'
+	local push=("move:960,500" "move:0,2000") back=move:0,150
+	! at_left || { push=("move:300,540" "move:-2000,0") back=move:-150,0; }
+	open_window "perf maximized" maximized
+	sleep 2.5
+	expect "a maximized window hides the dock" "true" "$(state .dock.isHidden)"
+	on_hidden_dock "${app}" right
+	check_closing "app menu" context key:Escape
+	on_hidden_dock "${folder}" left
+	check_closing "folder" folder key:Escape
+	on_hidden_dock "${folder}" left
+	check_closing "folder left with a click" folder home move:300,200 sleep:300 click:left
+	on_hidden_dock "${folder}" right
+	check_closing "folder menu" context key:Escape
+	# The pointer pushes against the edge of the screen meanwhile, which calls the dock up as well.
+	on_hidden_dock "${folder}" left
+	check_closing "folder left over the screen edge" folder home "${push[@]}" sleep:500 home move:300,200 sleep:300 click:left
+	# With the pointer still there, the dock stays.
+	on_hidden_dock "${folder}" left
+	check_staying "folder closed with the pointer on the dock" "${back}" sleep:300 key:Escape
+	drive home move:960,300 sleep:1000
+	on_hidden_dock "${folder}" left
+	check_staying "folder closed with the pointer at the screen edge" "${push[1]}" sleep:300 key:Escape
+	drive home move:960,300 sleep:1000
+	close_windows
+	sleep 1
+	expect "the dock comes back" "false" "$(state .dock.isHidden)"
+}
+
+settings_panel_menu_closed() {
+	settings_folder_drag
+	# More than fit, so that the overflow menu has something to show.
+	stand_in_apps 40
+	ext_set hide-mode intelligent
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu true
+}
+
+# The same for the menus of panel mode, with the pointer pushed against the edge while each is open.
+scenario_panel_menu_closed() {
+	local tray away=(home "move:960,500" "move:0,2000" sleep:500 home "move:1500,300" sleep:300 click:left)
+	probe_request "applet add stand-in right CPU"
+	open_window "perf half"
+	sleep 2.5
+	tray=$(state '.trayArrow.cx')
+	# On the left half only. Each step ends over the desktop on the right: a pointer that goes with its
+	# driver over a window comes back without a cursor, and the dock takes that for a game that hides it.
+	# Placed only now: the window's icon moves the tray, whose place is not known while hidden.
+	drive home move:1500,300 key:Super_L+Left sleep:1500
+	expect "a window over it hides the panel" "true" "$(state .dock.isHidden)"
+	on_hidden_dock '.icons[] | select(.id == "app-grid")' left
+	check_closing "start menu" start "${away[@]}"
+	on_hidden_dock "{ cx: ${tray}, cy: 1050 }" left
+	check_closing "tray" tray "${away[@]}"
+	on_hidden_dock '.icons[] | select(.id == "overflow")' left
+	check_closing "overflow menu" overflow "${away[@]}"
+	close_windows
+}
+
+settings_fullscreen_behind() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set hide-mode none
+	gsettings set org.gnome.desktop.wm.keybindings toggle-fullscreen "['F11']"
+}
+
+# in_front <title>: checks which window has the focus, so that a mix-up shows as such.
+in_front() {
+	expect "$1 is in front" "$1" "$(state '[.windows[] | select(.isFocused) | .title] | join(" ")')"
+}
+
+# dock_place: how the dock stands, and the height windows may use on its monitor.
+dock_place() {
+	state '"\(if .dock.isHidden then "hidden" else "shown" end) \(.dock.offset | join(",")) \(.workArea.height)"'
+}
+
+scenario_fullscreen_behind() {
+	local rest round height to_edge=move:0,2000 from_edge=move:0,-600
+	rest=$(dock_place)
+	height=${rest##* }
+	! at_left || { to_edge=move:-2000,0 from_edge=move:600,0; }
+	open_window "slides" fullscreen
+	sleep 2.5
+	in_front slides
+	expect "always shown: fullscreen hides the dock" "true" "$(state .dock.isHidden)"
+	open_window "notes" maximized
+	sleep 2.5
+	for round in 1 2 3; do
+		in_front notes
+		expect "always shown, round ${round}: the dock is back over the fullscreen window" "${rest}" "$(dock_place)"
+		expect "always shown, round ${round}: the maximized window leaves the dock its space" "${height}" \
+			"$(state '.windows[] | select(.title == "notes") | .height')"
+		shot "1-round-${round}"
+		drive key:Alt_L+Tab sleep:1200
+		in_front slides
+		expect "always shown, round ${round}: fullscreen hides it" "true" "$(state .dock.isHidden)"
+		drive key:Alt_L+Tab sleep:1200
+	done
+
+	ext_set hide-mode intelligent
+	sleep 1
+	expect "intelligent: the maximized window hides the dock" "true" "$(state .dock.isHidden)"
+	drive home move:960,540 "${to_edge}" sleep:1500
+	expect "intelligent: the pointer calls it up" "false" "$(state .dock.isHidden)"
+	shot 2-called-up
+	drive "${from_edge}" sleep:1200 key:Alt_L+Tab sleep:1200 "${to_edge}" sleep:1500
+	in_front slides
+	expect "intelligent: not over the fullscreen window" "true" "$(state .dock.isHidden)"
+	close_windows
+	drive "${from_edge}" sleep:1000
+	expect "intelligent: it is back once both are gone" "false" "$(state .dock.isHidden)"
+}
+
+settings_fullscreen_space() {
+	settings_fullscreen_behind
+}
+
+# One window that goes fullscreen and back with F11, as a video or a browser does.
+scenario_fullscreen_space() {
+	local rest round height pause
+	rest=$(dock_place)
+	height=${rest##* }
+	open_window "video" maximized
+	sleep 2.5
+	expect "maximized: the dock keeps its space" "${rest}" "$(dock_place)"
+	# Leaving at different moments, also while the dock is still sliding out.
+	for pause in 2000 300 150 60; do
+		for round in 1 2; do
+			drive key:F11 "sleep:${pause}" key:F11 sleep:1800
+			expect "after ${pause} ms, round ${round}: the dock and its space are as before" "${rest}" "$(dock_place)"
+			expect "after ${pause} ms, round ${round}: the window leaves the dock its space" "${height}" "$(state '.windows[0].height')"
+		done
+	done
+	shot 1-after
+	close_windows
+}
+
+settings_effect_overlap() {
+	WITH_PROBE=1
+	stand_in_apps 1
+	ext_set minimize-effect magic-lamp
+	ext_set window-effect-speed 1500
+}
+
+# check_window <label> <minimized, true or false>: whether the window is all there or all gone.
+check_window() {
+	local shown=true
+	[ "$2" = false ] || shown=false
+	expect "$1: minimized, shown, opacity, effects" "$2 ${shown} 255 0" \
+		"$(state '.windows[0] | "\(.isMinimized) \(.isShown) \(.opacity) \(.effects)"')"
+}
+
+switch_dock() {
+	local ids="'${PROBE_UUID}'"
+	[ "$1" = off ] || ids="'${UUID}', ${ids}"
+	gsettings set org.gnome.shell enabled-extensions "[${ids}]"
+}
+
+scenario_effect_overlap() {
+	open_window "perf a"
+	sleep 2.5
+	film back 460,140 1000x940 50
+	drive key:Super_L+h sleep:500 key:Alt_L+Tab sleep:2600
+	film_stop
+	expect "restored half way: one effect at a time" "true" "$(filmed back 'all(.frames[]; .state.windows[0].effects <= 1)')"
+	expect "restored half way: it turns round where it is" "true" \
+		"$(filmed back '[.frames[].state.windows[0].progress[]] | max | . > 0.1 and . < 0.7')"
+	# shellcheck disable=SC2016
+	expect "restored half way: it stays on the screen" "true" \
+		"$(filmed back '[.frames[].state.windows[0]] | (map(.isMinimized) | index(true)) as $m | .[$m:] | (map(.isMinimized) | index(false)) as $r | .[$r:] | all(.isShown)')"
+	check_window "restored half way" false
+	shot 1-restored
+
+	drive key:Super_L+h sleep:2600
+	check_window "minimized" true
+	film again 460,140 1000x940 50
+	drive key:Alt_L+Tab sleep:500 key:Super_L+h sleep:2600
+	film_stop
+	expect "minimized half way back: one effect at a time" "true" "$(filmed again 'all(.frames[]; .state.windows[0].effects <= 1)')"
+	expect "minimized half way back: it turns round where it is" "true" \
+		"$(filmed again '[.frames[].state.windows[0].progress[]] | min | . > 0.3 and . < 0.9')"
+	check_window "minimized half way back" true
+	shot 2-minimized
+
+	# The dock switched off while the window is on its way. The shell's own animations then have to
+	# find the window as if the dock had never touched it.
+	drive key:Alt_L+Tab sleep:500
+	switch_dock off
+	drive sleep:2000 key:Super_L+h sleep:1000
+	switch_dock on
+	sleep 2.5
+	check_window "dock off while restoring, then minimized without it" true
+	drive key:Alt_L+Tab sleep:2600
+	check_window "restored with the dock back" false
+	drive key:Super_L+h sleep:500
+	switch_dock off
+	drive sleep:2000 key:Alt_L+Tab sleep:1000 key:Super_L+h sleep:1000
+	switch_dock on
+	sleep 2.5
+	check_window "dock off while minimizing, then restored and minimized without it" true
+	close_windows
+}
+
+settings_fade_overlap() {
+	WITH_PROBE=1
+	stand_in_apps 1
+	ext_set minimize-effect none
+	ext_set window-effect-speed 1500
+	ext_set show-desktop-button true
+}
+
+# The "show desktop" button fades the windows out and in. It is pressed again half way.
+scenario_fade_overlap() {
+	local x y
+	open_window "perf a"
+	sleep 2.5
+	read -r x y <<<"$(place '.icons[] | select(.id == "dhruva-desktop-module")')"
+	film back 460,140 1000x940 50
+	drive home "move:${x},${y}" sleep:500 click:left sleep:350 click:left sleep:1800
+	film_stop
+	expect "back half way: the window began to go" "true" "$(filmed back 'any(.frames[].state.windows[0]; .isMinimized and .opacity < 255)')"
+	expect "back half way: it does not blink" "true" "$(filmed back '[.frames[].state.windows[0].opacity] | min > 60')"
+	check_window "back half way" false
+	shot 1-back
+	drive home sleep:300 key:Super_L+h sleep:1200
+	check_window "then minimized by the shell" true
+	drive key:Alt_L+Tab sleep:1200
+	check_window "then restored by the shell" false
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1500 click:left sleep:350 click:left sleep:1800
+	check_window "away half way back" true
+	drive home key:Alt_L+Tab sleep:1200
+	check_window "then restored by the shell again" false
+	close_windows
+}
+
+settings_preview_gone() {
+	WITH_PROBE=1
+	stand_in_apps 1
+	ext_set hover-zoom true
+	ext_set show-apps-preview true
+}
+
+# How many cards on the screen show the window with that title.
+cards() {
+	probe_value "find $1" '[.found[] | select(.type | test("Label"))] | length'
+}
+
+# card <title>: the middle of the title on that window's card, as "x y".
+card() {
+	probe_value "find $1" '[.found[] | select(.type | test("Label"))][0] | "\(.cx) \(.cy)"'
+}
+
+# Two windows of one app; one of them goes by itself while its card is on the screen.
+two_windows() {
+	local title
+	for title in "Report one" "Report two"; do
+		gjs -m "${HERE}/window.js" "${title}" --app=tare-app-1 >/dev/null 2>&1 &
+		WINDOW_PIDS+=("$!")
+		sleep 1.5
+	done
+}
+
+lose_second_window() {
+	kill "${WINDOW_PIDS[1]}"
+	wait "${WINDOW_PIDS[1]}" 2>/dev/null || true
+	unset 'WINDOW_PIDS[1]'
+	sleep 1
+}
+
+scenario_preview_gone() {
+	local x y x1 y1 x2 y2
+	two_windows
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:1500
+	expect "preview: both windows have a card" "1 1" "$(cards "Report one") $(cards "Report two")"
+	shot 1-preview
+	read -r x1 y1 <<<"$(card "Report one")"
+	read -r x2 y2 <<<"$(card "Report two")"
+	drive "move:$((x1 - x)),$((y1 - y))" sleep:1500 "move:$((x2 - x1)),$((y2 - y1))" sleep:1800
+	expect "preview: the large one follows the pointer to the other card" "Report two 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	# Back onto the first card, off its edge for a moment, and onto it again.
+	drive "move:$((x1 - x2)),$((y1 - y2))" sleep:50 move:0,60 sleep:40 move:0,-60 sleep:1800
+	expect "preview: also when it slips off that card for a moment" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	shot 2-large
+	drive home sleep:800 "move:${x},${y}" sleep:1500
+	lose_second_window
+	expect "preview: only the window that is left has one" "1 0" "$(cards "Report one") $(cards "Report two")"
+	shot 3-preview-one-gone
+	drive home sleep:800
+	close_windows
+	sleep 1
+
+	two_windows
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:600 click:right sleep:1200
+	expect "menu: both windows have a card" "1 1" "$(cards "Report one") $(cards "Report two")"
+	shot 4-menu
+	lose_second_window
+	expect "menu: only the window that is left has one" "1 0" "$(cards "Report one") $(cards "Report two")"
+	shot 5-menu-one-gone
+	drive key:Escape sleep:600
+	close_windows
+}
+
+settings_zoom_leave() {
+	settings_folder_drag
+	ext_set hover-zoom true
+}
+
+widest() {
+	state '[.icons[].width] | max'
+}
+
+# leaves <label> <step...>: goes onto the first icon, does the steps, and checks that no icon is
+# still zoomed a second later.
+leaves() {
+	local label="$1"
+	shift
+	drive home "move:${ICON_X},${ICON_Y}" sleep:500 "$@" sleep:1000
+	expect "${label}: no icon is still zoomed" "${REST_WIDTH}" "$(widest)"
+}
+
+scenario_zoom_leave() {
+	local gap folder_x
+	REST_WIDTH=$(widest)
+	read -r ICON_X ICON_Y <<<"$(icon 4)"
+	read -r folder_x _ <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
+	drive home "move:${ICON_X},${ICON_Y}" sleep:500
+	expect "the pointer zooms the icons" "true" "$([ "$(widest)" -gt "${REST_WIDTH}" ] && echo true)"
+	leaves "plain" move:0,-400
+	for gap in 10 30 80 170 200; do
+		leaves "in and out every ${gap} ms" move:0,-400 "sleep:${gap}" move:0,400 "sleep:${gap}" move:0,-400 \
+			"sleep:${gap}" move:0,400 "sleep:${gap}" move:0,-400
+	done
+	leaves "from the end of the dock" sweep:900,0,30,8
+	leaves "app menu, closed away from the dock" click:right sleep:800 move:0,-400 sleep:300 key:Escape
+	leaves "app menu, closed by a click elsewhere" click:right sleep:800 move:-500,-400 sleep:300 click:left
+	leaves "folder, closed away from the dock" "move:$((folder_x - ICON_X)),0" sleep:300 click:left sleep:900 move:0,-400 sleep:300 key:Escape
+	leaves "pushed off the dock with a button down" press:right sleep:100 sweep:0,-400,10,10 release:right
+	ext_set lock-icons true
+	sleep 1
+	leaves "locked icon, dragged off" press:left sleep:100 sweep:0,-400,20,10 release:left
+	leaves "locked icon, dragged off and held" press:left sleep:100 sweep:0,-400,20,10 sleep:900 release:left
+	leaves "overview opened and left" key:Super_L sleep:1500 move:0,-400 sleep:200 key:Super_L
+	leaves "another app opened" sleep:200 click:left sleep:60 move:0,-400 sleep:2000
+	shot 1-after
+	close_windows
 }
 
 COVER_PORT=18930

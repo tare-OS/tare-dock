@@ -24,7 +24,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../Utils.js';
-import { getCursorTracker, setUnredirectEnabled } from '../Compat.js';
+import { getCursorTracker, queueLayoutRegionsUpdate, setUnredirectEnabled } from '../Compat.js';
 import { Settings } from '../SettingsManager.js';
 import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
@@ -42,6 +42,8 @@ const FAST_CHECK_MS = 10;
 const MIN_HIDE_DELAY_MS = 20;
 const WINDOW_GEOMETRY_CHECK_MS = 32;
 const MENU_BUTTON_RECHECK_MS = 50;
+// Longer than the menus take to fade out, 120 ms.
+const MENU_CLOSED_CHECK_MS = 150;
 const SHARED_EDGE_MAX_DWELL_MS = 100;
 const POINTER_BUTTONS_MASK = Clutter.ModifierType.BUTTON1_MASK |
     Clutter.ModifierType.BUTTON2_MASK |
@@ -49,6 +51,14 @@ const POINTER_BUTTONS_MASK = Clutter.ModifierType.BUTTON1_MASK |
 
 // Docks that are stopping the compositor from showing a window directly.
 let unredirectBlockers = 0;
+
+function isPointerOn(actor) {
+    if (!isActorAlive(actor) || !actor.mapped) return false;
+    const [px, py] = global.get_pointer();
+    const [x, y] = actor.get_transformed_position();
+    const [width, height] = actor.get_transformed_size();
+    return px >= x && px < x + width && py >= y && py < y + height;
+}
 
 export default class AutoHideManager {
     constructor(dockUI, settings) {
@@ -68,9 +78,11 @@ export default class AutoHideManager {
         this._cursorTracker = getCursorTracker();
 
         this._hideTimeoutId = 0;
+        this._hideDueAt = 0;
         this._showTimeoutId = 0;
         this._checkDebounceId = 0;
         this._initSyncTimeoutId = 0;
+        this._menuClosedId = 0;
         this._trackedWindows = new Set();
 
         this.overlapDetection = new WindowOverlapDetection(this.dockUI);
@@ -275,6 +287,23 @@ export default class AutoHideManager {
         this._isHovered = Boolean(isHovered);
     }
 
+    /**
+     * For a menu that is closing. It covers the whole screen, the edge the dock comes out of
+     * included, so whether the pointer has left that edge is not known. Once the menu is gone,
+     * the dock looks where the pointer is.
+     */
+    onMenuClosed() {
+        this.timers.remove(this._menuClosedId);
+        this._menuClosedId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, MENU_CLOSED_CHECK_MS, () => {
+            this._menuClosedId = 0;
+            if (this._isDockAlive()) {
+                this._isHovered = isPointerOn(this.dockUI.actor) || isPointerOn(this.edgeDetection.triggerActor);
+                this._timedCheck();
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     setTrayDragging(isDragging) {
         this._isTrayDragging = Boolean(isDragging);
     }
@@ -387,6 +416,7 @@ export default class AutoHideManager {
     _hideForMenu() {
         const [, , mods] = global.get_pointer();
         if (mods & POINTER_BUTTONS_MASK) {
+            this._cancelHide();
             this.scheduleCheck(MENU_BUTTON_RECHECK_MS);
             return;
         }
@@ -426,7 +456,9 @@ export default class AutoHideManager {
 
     _isCurrentMonitorFullscreen() {
         if (this._isOverviewOpen()) return false;
-        return this.overlapDetection.getVisibleWindows().some(win => win.is_fullscreen());
+        // GNOME's own answer, which its top bar follows as well: a fullscreen window
+        // behind a maximized one does not count.
+        return Boolean(this.dockUI.monitorManager.getCurrentMonitor()?.monitor?.inFullscreen);
     }
 
     _isFullscreenBlocked() {
@@ -469,7 +501,6 @@ export default class AutoHideManager {
     checkVisibility() {
         if (!this._isDockAlive() || !isActorAlive(this.dockUI.boxActor) || this._isGrabPassThrough) return;
 
-        this._cancelHide();
         this._syncUnredirect();
 
         if (this._isOverviewOpen()) {
@@ -513,9 +544,17 @@ export default class AutoHideManager {
         else this._revealWithDelay();
     }
 
+    // While a window moves, checks come faster than the dock's delays. A check that comes to the
+    // same answer as the last one leaves the running delay alone; starting it again every time
+    // would hold the dock where it is until the window stands still.
     _scheduleHide(delayMs = Settings.hideDelay) {
+        this._cancelShow();
         const finalDelay = Math.max(MIN_HIDE_DELAY_MS, delayMs);
+        const dueAt = GLib.get_monotonic_time() / 1000 + finalDelay;
+        if (this._hideTimeoutId && this._hideDueAt <= dueAt) return;
 
+        this._cancelHide();
+        this._hideDueAt = dueAt;
         this._hideTimeoutId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, finalDelay, () => {
             this._hideTimeoutId = 0;
             if (this._isDockAlive()) this.hide();
@@ -565,7 +604,7 @@ export default class AutoHideManager {
             return;
         }
 
-        this._cancelShow();
+        if (this._showTimeoutId) return;
         this._showTimeoutId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, unhideDelay, () => {
             this._showTimeoutId = 0;
             if (this._isDockAlive()) this.show();
@@ -579,9 +618,9 @@ export default class AutoHideManager {
     }
 
     _reveal() {
+        this._cancelHide();
         if (this._isGrabPassThrough || this.dockUI.isRelocatedForOverview) return;
 
-        this._cancelHide();
         this._cancelShow();
 
         if (!this._isDockAlive()) return;
@@ -596,7 +635,11 @@ export default class AutoHideManager {
         this.isAnimating = true;
         animateShow(this.dockUI, () => {
             this.isAnimating = false;
-            if (this._isDockAlive()) this._syncUnredirect();
+            if (!this._isDockAlive()) return;
+            this._syncUnredirect();
+            // GNOME measures the space a dock keeps free where the dock is at that moment, and
+            // does not notice that it was still sliding.
+            if (this.dockUI.actor._affectsStruts) queueLayoutRegionsUpdate();
         });
     }
 

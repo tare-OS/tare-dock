@@ -35,8 +35,9 @@ import { MagicLampMinimize, MagicLampRestore } from './GenieEffect.js';
 import { Perf } from '../../core/Perf.js';
 
 
-const MIN_EFFECT_NAME = 'we-minimize-effect';
-const UNMIN_EFFECT_NAME = 'we-unminimize-effect';
+const EFFECT_NAME = 'we-window-effect';
+const FADE_SCALE = 0.95;
+const MIN_FADE_MS = 120;
 const DEFAULT_EFFECT_DURATION_MS = 350;
 const LAUNCH_DURATION_RATIO = 0.4;
 const LAUNCH_MAX_DURATION_MS = 250;
@@ -52,7 +53,9 @@ let _dockUI = null;
 const _docks = [];
 const WM_SIGNAL_OWNER = {};
 
-const _animatingActors = [];
+// What plays on each window now, one at a time: how far it has taken the window towards the dock,
+// from 0 to 1, and how to end it at once. Ending it leaves the window as if it had run through.
+const _animations = new Map();
 let _effectTimers = null;
 let _effectIdleId = 0;
 let _pendingExpiryId = 0;
@@ -166,9 +169,60 @@ function _createIconTracker(btn, win) {
     };
 }
 
-function _startEffect(actor, effectName, effect, tracker) {
+/** Ends what plays on the window. Returns how far the window had gone, or null if nothing played. */
+function _interrupt(actor) {
+    const animation = _animations.get(actor);
+    if (!animation) return null;
+    const progress = animation.getProgress();
+    animation.end();
+    return progress;
+}
+
+// The new effect goes on from where the interrupted one had the window, if there was one.
+function _startEffect(actor, effect, tracker, progress = null) {
+    _animations.set(actor, { getProgress: () => effect.progress, end: () => effect.destroy() });
+    actor.remove_all_transitions();
+    actor.show();
+    actor.opacity = 255;
     effect.setIconTracker(tracker);
-    actor.add_effect_with_name(effectName, effect);
+    if (progress !== null) effect.startFrom(progress);
+    actor.add_effect_with_name(EFFECT_NAME, effect);
+}
+
+function _playFade(actor, isMinimize, progress) {
+    const from = progress ?? (isMinimize ? 0 : 1);
+    const to = isMinimize ? 1 : 0;
+    const look = gone => ({ opacity: Math.round(255 * (1 - gone)), scale: 1 - (1 - FADE_SCALE) * gone });
+    const start = look(from);
+    const end = look(to);
+
+    _animations.set(actor, {
+        getProgress: () => 1 - actor.opacity / 255,
+        end: () => actor.remove_all_transitions(),
+    });
+    actor.remove_all_transitions();
+    actor.show();
+    actor.set_pivot_point(0.5, 0.5);
+    actor.opacity = start.opacity;
+    actor.set_scale(start.scale, start.scale);
+    actor.ease({
+        opacity: end.opacity,
+        scale_x: end.scale,
+        scale_y: end.scale,
+        duration: Math.max(MIN_FADE_MS, Math.round(_getEffectDuration() * 0.5)),
+        mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+        // Also when something else ends it: the shell waits for the answer either way.
+        onStopped: () => {
+            if (isActorAlive(actor)) {
+                actor.set_pivot_point(0, 0);
+                actor.set_scale(1, 1);
+                actor.opacity = 255;
+                if (isMinimize) actor.hide();
+            }
+            if (isMinimize) finishMinimizeEffect(actor);
+            else finishRestoreEffect(actor);
+        },
+    });
 }
 
 function _getEffectDuration() {
@@ -178,17 +232,6 @@ function _getEffectDuration() {
 
 function _getLaunchDuration() {
     return Math.min(LAUNCH_MAX_DURATION_MS, Math.round(_getEffectDuration() * LAUNCH_DURATION_RATIO));
-}
-
-function _addAnimatingActor(actor) {
-    if (!_animatingActors.includes(actor)) {
-        _animatingActors.push(actor);
-    }
-}
-
-function _removeAnimatingActor(actor) {
-    const idx = _animatingActors.indexOf(actor);
-    if (idx !== -1) _animatingActors.splice(idx, 1);
 }
 
 function _addEffectIdle(cb) {
@@ -332,16 +375,16 @@ function _completeUnminimize(actor) {
 // True while the patched completed_minimize/completed_unminimize below swallow
 // the shell's own completion for this actor, which leaves it to this module.
 function _ownsCompletion(actor) {
-    return actor === _pendingActor || _animatingActors.includes(actor);
+    return actor === _pendingActor || _animations.has(actor);
 }
 
 // For a minimize or unminimize that gets no effect. The shell handles the same
 // signal first and must be answered exactly once: if its completion was
 // swallowed, complete here; otherwise stopping its animation makes it complete
 // now, and if it did not animate it has completed already.
-function _completeWithoutEffect(actor, complete) {
+function _completeWithoutEffect(actor, complete, wasSwallowed) {
     if (!isActorAlive(actor)) return;
-    if (_ownsCompletion(actor)) complete(actor);
+    if (wasSwallowed) complete(actor);
     else if (actor.remove_all_transitions) actor.remove_all_transitions();
 }
 
@@ -351,7 +394,7 @@ function _patchWm() {
 
     _origShouldAnimate = getWindowAnimationFilter();
     setWindowAnimationFilter(function (actor, types) {
-        if (actor === _pendingActor || actor === _pendingLaunchActor || _animatingActors.includes(actor)) {
+        if (actor === _pendingActor || actor === _pendingLaunchActor || _animations.has(actor)) {
             if (Perf.enabled) Perf.count('wm.animations.blocked');
             return false;
         }
@@ -397,13 +440,13 @@ function _unpatchWm() {
 }
 
 export function finishMinimizeEffect(actor) {
-    _removeAnimatingActor(actor);
+    _animations.delete(actor);
     _revealThumbnail(actor);
     if (isActorAlive(actor)) _completeMinimize(actor);
 }
 
 export function finishRestoreEffect(actor) {
-    _removeAnimatingActor(actor);
+    _animations.delete(actor);
     if (isActorAlive(actor)) {
         if (actor._isDhruvaLaunching) actor._isDhruvaLaunching = false;
         else _completeUnminimize(actor);
@@ -431,63 +474,38 @@ export function setupWindowEffects(settings, dockUI) {
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
             const isPending = actor === _pendingActor;
             const isFade = isPending && global._dhruvaIsFade;
+            const wasSwallowed = _ownsCompletion(actor);
+            const progress = _interrupt(actor);
             if (isPending) _releasePendingOnIdle(actor);
             _prepareThumbnail(actor, isFade || type !== 'none');
 
             if (isFade) {
                 global._dhruvaIsFade = false;
-
-                _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
-
-                const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
-                actor.set_pivot_point(0.5, 0.5);
-                actor.ease({
-                    opacity: 0,
-                    scale_x: 0.95,
-                    scale_y: 0.95,
-                    duration: fadeDuration,
-                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-                    onComplete: () => {
-                        _removeAnimatingActor(actor);
-                        _revealThumbnail(actor);
-                        if (isActorAlive(actor)) {
-                            actor.set_pivot_point(0, 0);
-                            actor.set_scale(1.0, 1.0);
-                            actor.opacity = 255;
-                            actor.hide();
-                            _completeMinimize(actor);
-                        }
-                    }
-                });
+                _playFade(actor, true, progress);
                 return;
             }
 
             if (type === 'none') {
-                _completeWithoutEffect(actor, _completeMinimize);
+                _completeWithoutEffect(actor, _completeMinimize, wasSwallowed);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             if (!target) {
                 _revealThumbnail(actor);
-                _completeWithoutEffect(actor, _completeMinimize);
+                _completeWithoutEffect(actor, _completeMinimize, wasSwallowed);
                 return;
             }
 
-            _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
-
-            const old = actor.get_effect(MIN_EFFECT_NAME);
-            if (old) actor.remove_effect(old);
-
-            _startEffect(actor, MIN_EFFECT_NAME, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker);
+            _startEffect(actor, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker, progress);
         },
         'unminimize', (_wm, actor) => {
             if (Perf.enabled) Perf.count('wm.unminimize');
             const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
 
             const isPending = actor === _pendingActor;
+            const wasSwallowed = _ownsCompletion(actor);
+            const progress = _interrupt(actor);
             if (isPending) _releasePendingOnIdle(actor);
 
             if (actor.meta_window) _syncActorToWindow(actor);
@@ -495,57 +513,24 @@ export function setupWindowEffects(settings, dockUI) {
             if (isPending && global._dhruvaIsFade) {
                 global._dhruvaIsFade = false;
                 _dropThumbnail(actor);
-
-                _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
-
-                const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
-                actor.show();
-                actor.opacity = 0;
-                actor.set_pivot_point(0.5, 0.5);
-                actor.set_scale(0.95, 0.95);
-
-                actor.ease({
-                    opacity: 255,
-                    scale_x: 1.0,
-                    scale_y: 1.0,
-                    duration: fadeDuration,
-                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-                    onComplete: () => {
-                        _removeAnimatingActor(actor);
-                        if (isActorAlive(actor)) {
-                            actor.set_pivot_point(0, 0);
-                            actor.set_scale(1.0, 1.0);
-                            actor.opacity = 255;
-                            _completeUnminimize(actor);
-                        }
-                    }
-                });
+                _playFade(actor, false, progress);
                 return;
             }
 
             if (type === 'none' || (isPending && _pendingIsInstant)) {
                 _dropThumbnail(actor);
-                _completeWithoutEffect(actor, _completeUnminimize);
+                _completeWithoutEffect(actor, _completeUnminimize, wasSwallowed);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             _dropThumbnail(actor);
             if (!target) {
-                _completeWithoutEffect(actor, _completeUnminimize);
+                _completeWithoutEffect(actor, _completeUnminimize, wasSwallowed);
                 return;
             }
 
-            _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
-
-            const old = actor.get_effect(UNMIN_EFFECT_NAME);
-            if (old) actor.remove_effect(old);
-
-            actor.show();
-            actor.set_opacity(255);
-            _startEffect(actor, UNMIN_EFFECT_NAME, _makeRestore(target.iconRect, target.dockPos, type), target.tracker);
+            _startEffect(actor, _makeRestore(target.iconRect, target.dockPos, type), target.tracker, progress);
         },
         WM_SIGNAL_OWNER
     );
@@ -558,10 +543,11 @@ export function teardownWindowEffects(dockUI) {
         if (_dockUI === dockUI) _dockUI = _docks[0];
     } else {
         global.window_manager.disconnectObject(WM_SIGNAL_OWNER);
+        // While the shell can still be answered: it would wait for these windows for good.
+        [..._animations.keys()].forEach(_interrupt);
         _clearPending();
         _clearEffectIdles();
 
-        _animatingActors.length = 0;
         _hiddenThumbs.clear();
         _minimizeStamps = new WeakMap();
         _minimizeCounter = 0;
@@ -604,18 +590,12 @@ export function animateLaunch(win, btn, _dockPosition, iconRect = null) {
     const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
     if (type === 'none') return;
 
-    _addAnimatingActor(actor);
+    _interrupt(actor);
     actor._isDhruvaLaunching = true;
-    if (actor.remove_all_transitions) actor.remove_all_transitions();
-
-    const old = actor.get_effect(UNMIN_EFFECT_NAME);
-    if (old) actor.remove_effect(old);
 
     const tracker = _createIconTracker(btn, win);
     const resolvedIconRect = tracker() || iconRect || captureActorRect(btn, win);
-    actor.show();
-    actor.set_opacity(255);
-    _startEffect(actor, UNMIN_EFFECT_NAME, _makeRestore(resolvedIconRect, _dockPosition, type, _getLaunchDuration()), tracker);
+    _startEffect(actor, _makeRestore(resolvedIconRect, _dockPosition, type, _getLaunchDuration()), tracker);
 }
 
 export function fadeMinimize(win) {

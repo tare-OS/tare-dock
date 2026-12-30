@@ -422,6 +422,7 @@ export default class FolderMenu {
             if (this.dockUI && this.dockUI.activeFolderMenu === this) {
                 this.dockUI.activeFolderMenu = null;
             }
+            this.dockUI?.autoHideManager?.onMenuClosed();
 
             const actor = this.actor;
             const menuContainer = this.menuContainer;

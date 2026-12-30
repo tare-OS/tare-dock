@@ -72,7 +72,8 @@ export default class PeekManager {
         }
 
         if (this._currentTarget === targetWin) {
-            if (isActorAlive(this.bigPreviewContainer) && this.bigPreviewContainer.opacity < 255) {
+            // While another window's preview still fades out to make room, it must not be brought back.
+            if (!this._pendingClone && isActorAlive(this.bigPreviewContainer) && this.bigPreviewContainer.opacity < 255) {
                 this.bigPreviewContainer.remove_all_transitions();
                 this.bigPreviewContainer.ease({
                     opacity: 255,

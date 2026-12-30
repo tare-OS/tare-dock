@@ -165,7 +165,7 @@ export class DockOverflowMenu {
             if (global.stage.get_key_focus() === this._overlay) global.stage.set_key_focus(null);
 
             if (this._dockUI.autoHideManager) {
-                this._dockUI.autoHideManager.scheduleCheck(100);
+                this._dockUI.autoHideManager.onMenuClosed();
             }
 
             const [ax, ay] = awayFromDock(this._dockUI.dockPosition);
@@ -201,7 +201,7 @@ export class DockOverflowMenu {
                 this._unwatchAnchor();
                 setMagnifierPauseState(this._dockUI.actor, MAGNIFIER_PAUSE_KEY, false);
                 if (this._dockUI.autoHideManager) {
-                    this._dockUI.autoHideManager.scheduleCheck(100);
+                    this._dockUI.autoHideManager.onMenuClosed();
                 }
             }
             this._container.remove_all_transitions();

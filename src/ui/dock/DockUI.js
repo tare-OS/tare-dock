@@ -53,7 +53,7 @@ import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from '.
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
 import { preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
-import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel, refreshForMusicPill, insertMusicPill } from './DockRenderer.js';
+import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel, refreshForMusicPill, insertMusicPill, syncMagnifier } from './DockRenderer.js';
 import { dockState } from '../../core/DockState.js';
 
 
@@ -83,27 +83,37 @@ const BLUR_SETTING_KEYS = [
     'blur-tint-opacity'
 ];
 
+// Settings the icons are built from, so that a change rebuilds them. A setting that is read
+// only when it is used needs no entry anywhere: the click and minimize effects, the speed of
+// the window and auto-hide animations, the size of the previews, and whether the dock shows in
+// the overview.
 const WATCHED_SETTINGS = [
     'icon-size', 'show-running-indicators', 'hover-zoom', 'hover-zoom-factor',
-    'lock-icons', 'show-apps-preview', 'click-effect', 'show-clock', 'use-24h-clock',
-    'clock-position', 'clock-font-size', 'show-desktop-button', 'context-menu-size',
-    'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
+    'lock-icons', 'show-clock', 'use-24h-clock',
+    'clock-position', 'clock-font-size', 'show-desktop-button',
+    'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
     'indicator-size', 'indicator-glow', 'isolate-workspaces',
-    'isolate-monitors', 'show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color', 'show-app-separator', 'separator-width',
-    'show-module-separator', 'separator-height', 'dock-padding', 'dock-height', 'tooltip-opacity',
+    'isolate-monitors', 'show-app-separator', 'separator-width',
+    'show-module-separator', 'separator-height', 'dock-height', 'tooltip-opacity',
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
-    'running-separator-color', 'running-separator-opacity', 'show-panel-separator', 'panel-separator-width',
-    'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
+    'running-separator-color', 'running-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
     'custom-grid-icon-scale', 'use-old-grid-icon', 'app-folders', 'show-unpinned-apps',
-    'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color', 'show-independent-in-overview',
-    'indicator-color-mode', 'autohide-animation-speed', 'window-effect-speed'
+    'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color',
+    'indicator-color-mode'
 ];
 
 const STYLE_SETTINGS = [
     'background-color', 'background-opacity', 'context-menu-opacity', 'border-radius', 'stroke-color', 'stroke-opacity',
-    'icon-spacing', 'dock-theme', 'use-gradient', 'background-gradient-color',
+    'icon-spacing', 'dock-padding', 'dock-theme', 'use-gradient', 'background-gradient-color',
     'gradient-direction', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-icon-alignment'
 ];
+
+// The line between the dock and the panel's own items is drawn by the layout.
+const PANEL_SEPARATOR_SETTINGS = [
+    'show-panel-separator', 'panel-separator-width', 'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity'
+];
+
+const BADGE_SETTINGS = ['show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color'];
 
 export default class DockUI {
     static _instances = null;
@@ -496,6 +506,10 @@ export default class DockUI {
             this.checkPanelOverflow();
             this._repaintOpenMenus();
         });
+
+        this._connectSettings(PANEL_SEPARATOR_SETTINGS, () => this.updateLayout());
+        this._connectSettings(BADGE_SETTINGS, () => this.refreshBadges());
+        this._connectSettings(['show-apps-preview'], () => syncMagnifier(this));
 
         this._connectSettings(BLUR_SETTING_KEYS, () => {
             this.dockBlur.syncSettings();

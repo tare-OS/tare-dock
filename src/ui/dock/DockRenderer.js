@@ -974,6 +974,32 @@ function _syncMagnifierAndPivots(dockUI) {
     }
 }
 
+/**
+ * Sets the hover zoom and the previews up, or takes them down, after the previews were switched
+ * on or off. No icon is built from that setting, so the icons stay.
+ */
+export function syncMagnifier(dockUI) {
+    if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor)) return;
+    const state = dockState(dockUI.actor);
+    if (!dockUI._initialLayoutDone || dockUI._isRendering || state.isDragging || dockUI._dropSettling) {
+        dockUI.queueRender('full', true);
+        return;
+    }
+
+    state.tooltipHoveredIndex = -1;
+    state.tooltipAppId = null;
+    _syncMagnifierAndPivots(dockUI);
+    if (dockUI.actor._isMagSetup || dockUI._magnifierSetupIdleId) return;
+
+    // With both off, an icon turns around its middle again, as one does that was just built.
+    for (const { actor, type } of dockUI._actorRegistry.values()) {
+        if (type !== 'music-pill' && actor._edgePivot) {
+            actor.set_pivot_point(0.5, 0.5);
+            actor._edgePivot = null;
+        }
+    }
+}
+
 /** Fits the dock to the items it holds now: its size and place, and where the zoom takes each icon to rest. */
 function _layOutItems(dockUI) {
     dockState(dockUI.actor).fixedSlots = null;

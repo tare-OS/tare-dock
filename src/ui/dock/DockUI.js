@@ -830,7 +830,6 @@ export default class DockUI {
                     this.dockBlur.syncSettings();
                     this.dockBlur.queueCapture(true);
                 }
-                this.queueRender('full', true);
             }
             return GLib.SOURCE_REMOVE;
         });

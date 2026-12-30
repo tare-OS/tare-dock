@@ -68,7 +68,7 @@ Large pieces, for after the release. Reusing icons touches the render core and i
 
 - [ ] **One frame clock per dock.** Per-frame work is driven from several places today: `src/core/FrameTicker.js` and `src/core/StageFrameWatcher.js`, used by the magnifier engine, tooltip renderer, drag loop, context menu, folder menu and music pill.
 - [ ] **One animation system for icons.** Icon motion is spread over direct `ease()` calls (147 calls in 34 files across the whole extension), the magnifier's own per-frame engine, and the layout settle code.
-- [ ] **Reuse unchanged icons on a redraw.** A dock whose icons changed rebuilds every icon: 113 renders, median 10.5 ms, over 21 scenarios. A further 54 of 167 renders rebuilt icons with nothing changed, 45 of them the two at shell start; the rest came from a music player starting or stopping and from settings changes. The Trash and folder click case is fixed (`b887532`).
+- [ ] **Reuse unchanged icons on a redraw.** A dock whose icons changed rebuilds every icon: 113 renders, median 10.5 ms, over 21 scenarios. A further 54 of 167 renders rebuilt icons with nothing changed, 45 of them the two at shell start; the rest came from a music player starting or stopping and from settings changes. The Trash and folder click case is fixed (`b887532`), and so is the first of the two at shell start. The second is the dock's answer to GNOME's `installed-changed` signal, which arrives about 5 seconds after the start.
 
 ## Upstream watch
 

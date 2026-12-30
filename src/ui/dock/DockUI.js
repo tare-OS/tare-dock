@@ -27,6 +27,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
 import DockManager from '../../core/DockManager.js';
+import { haveAppsChanged } from './ShownApps.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import ScrollManager from '../../core/ScrollManager.js';
 import { watchForMediaPlayer } from '../../core/MediaPlayerWatch.js';
@@ -127,6 +128,7 @@ export default class DockUI {
         this._separatorRegistry = new Map();
         this._currentOrder = [];
         this._itemSpans = new Map();
+        this._shownApps = new Map();
         this.overflowMenu = null;
         this.startMenu = null;
         this._musicWatchStop = null;
@@ -363,7 +365,7 @@ export default class DockUI {
 
     _bindAppEvents() {
         this.appManager.appSystem.connectObject(
-            'installed-changed', () => this.queueRender('incremental'),
+            'installed-changed', () => this._refreshForInstalledApps(),
             'app-state-changed', () => this.refreshForWindows(false),
             this
         );
@@ -606,6 +608,12 @@ export default class DockUI {
             }
         }
         this.queueRender('incremental', force);
+    }
+
+    /** Apps were installed, updated or removed: the icons are rebuilt only when an app on the dock is one of them. */
+    _refreshForInstalledApps() {
+        if (haveAppsChanged(this._shownApps, computeDockModel(this))) this.queueRender('incremental');
+        else this.refreshForWindows(false);
     }
 
     /** Notifications change nothing on the dock but the badges, so no icon is rebuilt for them. */

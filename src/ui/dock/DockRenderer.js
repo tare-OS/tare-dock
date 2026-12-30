@@ -22,6 +22,7 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 
 import { getMusicPillClass } from '../modules/MusicPillLoader.js';
+import { rememberApps } from './ShownApps.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
@@ -785,7 +786,9 @@ function _buildItemActor(dockUI, item, iconSize, isVerticalDock, modsContext) {
 
 function _renderDockFull(dockUI, transition) {
     if (Perf.enabled) Perf.count('dock.renders');
-    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, _computeDesiredState(dockUI));
+    const desiredState = _computeDesiredState(dockUI);
+    const { normalItems, overflowItems } = _partitionForOverflow(dockUI, desiredState);
+    dockUI._shownApps = rememberApps(desiredState);
     if (transition) releaseRemovedItems(dockUI, transition, new Set(normalItems.map(item => item.key)));
     dockUI._draggedOutKey = null;
 

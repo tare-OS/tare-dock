@@ -303,9 +303,9 @@ scenario_login() {
 	local counters renders
 	counters=$(perf_request snapshot | jq '.counters')
 	echo "    overview frames during login: $(jq '.["login.overview.frames"] // 0' <<<"${counters}")"
-	# The first drawing, and one more when GNOME says a few seconds later that the installed apps changed.
+	# No icon changes here, also not when GNOME says a few seconds later that the installed apps did.
 	renders=$(jq -r '.["dock.renders"] // 0' <<<"${counters}")
-	[ "${renders}" -le 2 ] || die "the dock was drawn ${renders} times during login, though no icon changed after the first"
+	[ "${renders}" = 1 ] || die "the dock was drawn ${renders} times during login, and once is enough"
 	shot login-desktop
 	drive key:Super_L sleep:1500
 	shot login-overview

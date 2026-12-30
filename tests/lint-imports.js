@@ -49,6 +49,13 @@ const RULES = {
         'src/ui/magnifier/MagnifierMath.js',
         'src/ui/magnifier/MagnifierScene.js',
     ],
+
+    // Loaded with import(), so that a login does not compile them for nothing: the start menu when
+    // it is turned on, the Music Pill when the first media player runs.
+    onDemand: [
+        'src/ui/modules/MusicPill.js',
+        'src/ui/startmenu/StartMenu.js',
+    ],
 };
 
 const ENTRIES = ['extension.js', 'prefs.js'];

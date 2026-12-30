@@ -21,7 +21,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 
-import { MusicPill } from '../modules/MusicPill.js';
+import { getMusicPillClass } from '../modules/MusicPillLoader.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
@@ -212,7 +212,7 @@ function _computeDesiredStateImpl(dockUI) {
 
     const extractClock = isPanelOrFull && clockPos === 'RIGHT_END';
 
-    const showMusicPill = Settings.showMusicPill;
+    const showMusicPill = Settings.showMusicPill && getMusicPillClass() !== null;
     const musicPillPos = Settings.musicPillPosition || 'START';
 
     const desiredState = [];
@@ -772,6 +772,7 @@ function _buildItemActor(dockUI, item, iconSize, isVerticalDock, modsContext) {
             return _resolveModuleActor(item, modsContext.sysModulesMap);
         case 'music-pill':
             if (!dockUI.musicPill) {
+                const MusicPill = getMusicPillClass();
                 dockUI.musicPill = new MusicPill(dockUI, dockUI.settings);
             }
             dockUI.musicPill._isStatic = true;

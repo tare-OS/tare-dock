@@ -43,6 +43,7 @@ import './KeybindingClash.test.js';
 import './Perf.test.js';
 import './PlaybackTick.test.js';
 import './SharedInstance.test.js';
+import './MediaPlayerWatch.test.js';
 import './PendingCalls.test.js';
 import './LyricsClient.test.js';
 import './ArtCacheName.test.js';

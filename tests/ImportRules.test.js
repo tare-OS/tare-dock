@@ -20,7 +20,7 @@
 import { test, assertEqual, assertDeepEqual, assertTrue } from './lib/assert.js';
 import { parseImports, findViolations } from './lib/importRules.js';
 
-const NO_RULES = { shared: [], coreToUi: [], shellFree: [] };
+const NO_RULES = { shared: [], coreToUi: [], shellFree: [], onDemand: [] };
 
 function graphOf(edges) {
     return new Map(Object.entries(edges));
@@ -64,7 +64,7 @@ test('a tree that keeps every rule has no violations', () => {
         'src/ui/Dock.js': ['gi://Clutter', 'gi://GdkPixbuf', 'src/core/Thing.js', 'src/ui/Math.js'],
         'src/ui/Math.js': [],
     });
-    const rules = { shared: ['src/core/Paths.js'], coreToUi: [], shellFree: ['src/ui/Math.js'] };
+    const rules = { ...NO_RULES, shared: ['src/core/Paths.js'], shellFree: ['src/ui/Math.js'] };
     assertDeepEqual(findViolations(graph, rules), []);
 });
 
@@ -139,6 +139,29 @@ test('a shell-free file may not reach a shell library, however far down', () => 
 
 test('a shell-free file that does not exist is reported', () => {
     const violations = findViolations(graphOf({}), { ...NO_RULES, shellFree: ['src/ui/Gone.js'] });
+    assertEqual(violations.length, 1);
+    assertTrue(violations[0].includes('src/ui/Gone.js'));
+});
+
+test('a file loaded only when needed may not be reached by a static import, however far down', () => {
+    const graph = graphOf({
+        'extension.js': ['src/ui/Dock.js'],
+        'src/ui/Dock.js': ['src/ui/Helper.js'],
+        'src/ui/Helper.js': ['src/ui/Menu.js'],
+        'src/ui/Menu.js': [],
+    });
+    const violations = findViolations(graph, { ...NO_RULES, onDemand: ['src/ui/Menu.js'] });
+    assertEqual(violations.length, 1);
+    assertTrue(violations[0].includes('extension.js -> src/ui/Dock.js -> src/ui/Helper.js -> src/ui/Menu.js'));
+});
+
+test('a file loaded only when needed that no static import reaches is fine', () => {
+    const graph = graphOf({ 'extension.js': ['src/ui/Dock.js'], 'src/ui/Dock.js': [], 'src/ui/Menu.js': [] });
+    assertDeepEqual(findViolations(graph, { ...NO_RULES, onDemand: ['src/ui/Menu.js'] }), []);
+});
+
+test('a file loaded only when needed that does not exist is reported', () => {
+    const violations = findViolations(graphOf({ 'extension.js': [] }), { ...NO_RULES, onDemand: ['src/ui/Gone.js'] });
     assertEqual(violations.length, 1);
     assertTrue(violations[0].includes('src/ui/Gone.js'));
 });

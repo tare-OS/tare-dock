@@ -26,10 +26,11 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
-import { StartMenu } from '../startmenu/StartMenu.js';
 import DockManager from '../../core/DockManager.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import ScrollManager from '../../core/ScrollManager.js';
+import { watchForMediaPlayer } from '../../core/MediaPlayerWatch.js';
+import { getMusicPillClass, loadMusicPill } from '../modules/MusicPillLoader.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout, isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { destroyExternalDrop } from '../ExternalDrop.js';
@@ -128,6 +129,7 @@ export default class DockUI {
         this._itemSpans = new Map();
         this.overflowMenu = null;
         this.startMenu = null;
+        this._musicWatchStop = null;
         this._overflowKeys = '';
         this._panelSyncLaterId = 0;
         this._pendingRenderState = {
@@ -154,6 +156,7 @@ export default class DockUI {
         this._bindMethods();
         this._connectSignals();
         this._preloadStartMenu();
+        this._watchForMusic();
 
         if (!DockUI._instances) DockUI._instances = new Set();
         DockUI._instances.add(this);
@@ -521,6 +524,7 @@ export default class DockUI {
                 this.musicPill = null;
             }
 
+            this._watchForMusic();
             this.queueRender('full', true);
             this.registry.remove(this._musicPillIdleId);
             this._musicPillIdleId = this.registry.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
@@ -949,14 +953,48 @@ export default class DockUI {
     _preloadStartMenu() {
         if (!isStartMenuEnabled()) return;
         this.registry.addIdle(GLib.PRIORITY_LOW, () => {
-            if (!this.startMenu && isActorAlive(this.actor)) this.startMenu = new StartMenu(this);
+            this._loadStartMenu().catch(e => console.error('[Tare Dock] Start menu could not be loaded:', e));
             return GLib.SOURCE_REMOVE;
         });
     }
 
+    // Imported here and not at the top of the file, so that its code is only loaded when it is turned on.
+    async _loadStartMenu() {
+        const { StartMenu } = await import('../startmenu/StartMenu.js');
+        // The dock can be destroyed, or another call can make the menu, while the import runs.
+        if (!this.startMenu && isActorAlive(this.actor)) this.startMenu = new StartMenu(this);
+        return this.startMenu;
+    }
+
     toggleStartMenu() {
-        if (!this.startMenu) this.startMenu = new StartMenu(this);
-        this.startMenu.toggle();
+        if (this.startMenu) {
+            this.startMenu.toggle();
+            return;
+        }
+        this._loadStartMenu()
+            .then(startMenu => startMenu?.toggle())
+            .catch(e => console.error('[Tare Dock] Start menu could not be opened:', e));
+    }
+
+    // Loads the Music Pill when there is a media player, and draws the dock again to put it in.
+    _watchForMusic() {
+        this._stopMusicWatch();
+        // A dock on the left or right edge has no Music Pill.
+        const isVertical = this.dockPosition === 'LEFT' || this.dockPosition === 'RIGHT';
+        if (!Settings.showMusicPill || isVertical || getMusicPillClass()) return;
+
+        this._musicWatchStop = watchForMediaPlayer(Gio.DBus.session, () => {
+            this._musicWatchStop = null;
+            loadMusicPill().then(() => {
+                if (isActorAlive(this.actor)) this.queueRender('incremental', true);
+            }).catch(e => console.error('[Tare Dock] Music Pill could not be loaded:', e));
+        });
+    }
+
+    _stopMusicWatch() {
+        if (!this._musicWatchStop) return;
+        this._musicWatchStop();
+        this._musicWatchStop = null;
     }
 
     destroy() {
@@ -1064,6 +1102,7 @@ export default class DockUI {
             this.startMenu.destroy();
             this.startMenu = null;
         }
+        this._stopMusicWatch();
         if (this.musicPill) {
             this.musicPill.destroy();
             this.musicPill = null;

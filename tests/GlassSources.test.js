@@ -22,30 +22,52 @@ import { liveGlassSources } from '../src/ui/blur/GlassSources.js';
 import { test, assertEqual } from './lib/assert.js';
 
 
-// Live glass is a blurred copy of the wallpaper and of the windows behind a surface. The shell
-// hides the windows while the overview is open. The dock is drawn there too, and its glass must
-// keep the wallpaper, or the dock is a black pill in the overview and glass everywhere else.
+// Live glass is a blurred copy of what is behind a surface: on the desktop the wallpaper and
+// the windows, in the overview the overview itself. The shell hides the windows while the
+// overview is open. The dock is drawn there too: glass that kept only the wallpaper showed a
+// wallpaper that was no longer behind it, and glass with no source at all is a black pill.
+
+const DESKTOP = { isShown: true, isStatic: false, areWindowsShown: true, isOverviewShown: false };
+const OVERVIEW = { isShown: true, isStatic: false, areWindowsShown: false, isOverviewShown: true };
 
 test('liveGlassSources: on the desktop the glass shows the wallpaper and the windows', () => {
-    const sources = liveGlassSources({ isShown: true, isStatic: false, areWindowsShown: true });
+    const sources = liveGlassSources(DESKTOP);
     assertEqual(sources.hasWallpaper, true);
     assertEqual(sources.hasWindows, true);
+    assertEqual(sources.hasOverview, false);
 });
 
-test('liveGlassSources: in the overview the glass keeps the wallpaper and drops the windows', () => {
-    const sources = liveGlassSources({ isShown: true, isStatic: false, areWindowsShown: false });
+test('liveGlassSources: in the overview the glass shows the overview and drops the windows', () => {
+    const sources = liveGlassSources(OVERVIEW);
+    assertEqual(sources.hasOverview, true);
+    assertEqual(sources.hasWindows, false);
+});
+
+test('liveGlassSources: in the overview the wallpaper stays beneath, so the glass is never empty', () => {
+    assertEqual(liveGlassSources(OVERVIEW).hasWallpaper, true);
+});
+
+test('liveGlassSources: with the windows hidden and no overview the glass keeps the wallpaper', () => {
+    const sources = liveGlassSources({ ...DESKTOP, areWindowsShown: false });
     assertEqual(sources.hasWallpaper, true);
     assertEqual(sources.hasWindows, false);
+    assertEqual(sources.hasOverview, false);
 });
 
 test('liveGlassSources: hidden glass copies nothing', () => {
-    const sources = liveGlassSources({ isShown: false, isStatic: false, areWindowsShown: true });
-    assertEqual(sources.hasWallpaper, false);
-    assertEqual(sources.hasWindows, false);
+    for (const scene of [DESKTOP, OVERVIEW]) {
+        const sources = liveGlassSources({ ...scene, isShown: false });
+        assertEqual(sources.hasWallpaper, false);
+        assertEqual(sources.hasWindows, false);
+        assertEqual(sources.hasOverview, false);
+    }
 });
 
 test('liveGlassSources: static glass is a picture and copies nothing', () => {
-    const sources = liveGlassSources({ isShown: true, isStatic: true, areWindowsShown: true });
-    assertEqual(sources.hasWallpaper, false);
-    assertEqual(sources.hasWindows, false);
+    for (const scene of [DESKTOP, OVERVIEW]) {
+        const sources = liveGlassSources({ ...scene, isStatic: true });
+        assertEqual(sources.hasWallpaper, false);
+        assertEqual(sources.hasWindows, false);
+        assertEqual(sources.hasOverview, false);
+    }
 });

@@ -104,13 +104,22 @@ export class BlurPanel {
         this._effect = new BlurEffect();
         this._bgClone = new Clutter.Clone();
         this._winClone = new Clutter.Clone();
+        // Kept at the size of what it copies. Left to itself a clone takes the size its source
+        // asks for, and scales the picture when that is not the size the source was given.
+        this._overviewClone = new Clutter.Clone();
+        this._overviewClone.add_constraint(new Clutter.BindConstraint({
+            source: Main.layoutManager.overviewGroup,
+            coordinate: Clutter.BindCoordinate.SIZE,
+        }));
+        this._clones = [this._bgClone, this._winClone, this._overviewClone];
 
         this.blurActor = new Clutter.Actor({ reactive: false, clip_to_allocation: true, visible: false });
         this.blurActor.set_position(0, 0);
-        this._bgClone.set_position(0, 0);
-        this._winClone.set_position(0, 0);
-        this.blurActor.add_child(this._bgClone);
-        this.blurActor.add_child(this._winClone);
+        // In this order: the wallpaper, the windows over it, and the overview over both.
+        this._clones.forEach(clone => {
+            clone.set_position(0, 0);
+            this.blurActor.add_child(clone);
+        });
         this.blurActor.add_effect(this._effect);
         this.blurActor.connectObject('notify::visible', () => this._syncCloneSources(), this);
 
@@ -131,14 +140,18 @@ export class BlurPanel {
 
     _syncCloneSources() {
         if (!this.blurActor) return;
-        const { hasWallpaper, hasWindows } = liveGlassSources({
+        const overviewGroup = Main.layoutManager.overviewGroup;
+        const { hasWallpaper, hasWindows, hasOverview } = liveGlassSources({
             isShown: this.blurActor.visible,
             isStatic: this._isStaticMode(),
             areWindowsShown: global.window_group.visible,
+            // Glass that is itself part of the overview cannot copy it: it would copy itself.
+            isOverviewShown: overviewGroup.visible && !overviewGroup.contains(this.blurActor),
         });
         if (hasWallpaper && !this._wallpaper) this._wallpaper = acquireGlassWallpaper();
         this._bgClone.source = hasWallpaper ? this._wallpaper : null;
         this._winClone.source = hasWindows ? global.window_group : null;
+        this._overviewClone.source = hasOverview ? overviewGroup : null;
     }
 
     _isStaticMode() {
@@ -229,6 +242,7 @@ export class BlurPanel {
         };
 
         global.window_group.connectObject('notify::visible', () => this._syncCloneSources(), this);
+        Main.layoutManager.overviewGroup.connectObject('notify::visible', () => this._syncCloneSources(), this);
 
         Main.sessionMode.connectObject('updated', onLockChanged, this);
         if (Main.screenShield) Main.screenShield.connectObject('locked-changed', onLockChanged, this);
@@ -310,8 +324,7 @@ export class BlurPanel {
         }
 
         const isStatic = this._isStaticMode();
-        this._bgClone.visible = !isStatic;
-        this._winClone.visible = !isStatic;
+        this._clones.forEach(clone => { clone.visible = !isStatic; });
         this._syncCloneSources();
         this.blurActor.set_content(null);
         this._hasContent = !isStatic;
@@ -385,10 +398,10 @@ export class BlurPanel {
 
         this.blurActor.translation_x = Math.round(left);
         this.blurActor.translation_y = Math.round(top);
-        this._bgClone.translation_x = -areaX;
-        this._bgClone.translation_y = -areaY;
-        this._winClone.translation_x = -areaX;
-        this._winClone.translation_y = -areaY;
+        this._clones.forEach(clone => {
+            clone.translation_x = -areaX;
+            clone.translation_y = -areaY;
+        });
 
         this._effect.updateDimensions(canvasW, canvasH, w, h, pad, pad);
         return true;
@@ -496,6 +509,7 @@ export class BlurPanel {
         if (this.blurActor) {
             Main.sessionMode.disconnectObject(this);
             global.window_group.disconnectObject(this);
+            Main.layoutManager.overviewGroup.disconnectObject(this);
             if (Main.screenShield) Main.screenShield.disconnectObject(this);
             if (this._loaderActor) {
                 this._loaderActor.disconnectObject(this);
@@ -539,6 +553,8 @@ export class BlurPanel {
             this._effect = null;
             this._bgClone = null;
             this._winClone = null;
+            this._overviewClone = null;
+            this._clones = null;
             this.targetActor = null;
             this.rootContainer = null;
             this.settings = null;

@@ -22,8 +22,11 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 
+import { mergeDockOrder, mergeHiddenKeys, sortFavorites } from './DockOrder.js';
 import { Settings } from './SettingsManager.js';
 
+
+const FAVORITES_KEY = 'favorite-apps';
 
 const DEFAULT_PINNED_APPS = [
     'org.gnome.Nautilus.desktop',
@@ -55,6 +58,11 @@ export default class AppManager {
         this.orderPath = GLib.build_filenamev([this.extConfigDir, 'dhruva-dock-order.json']);
 
         this.favManager = AppFavorites.getAppFavorites();
+        this._shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
+        // GNOME's own dash, the app grid and other programs can change the favourites too.
+        this.favManager.connectObject('changed', () => {
+            if (!this.isIndependent()) this.queueRender('incremental');
+        }, this);
 
         this._loadState();
         this.settings.connectObject('changed::independent-dock', () => {
@@ -144,14 +152,19 @@ export default class AppManager {
             return;
         }
 
-        const shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
-        const currentFavs = shellSettings.get_strv('favorite-apps');
-        const nextFavs = [...currentFavs.filter(id => !folderApps.includes(id)), ...folderApps];
+        const currentFavs = this._readFavorites();
+        this._writeFavorites([...currentFavs.filter(id => !folderApps.includes(id)), ...folderApps]);
+    }
 
-        const isSame = currentFavs.length === nextFavs.length &&
-            currentFavs.every((id, index) => id === nextFavs[index]);
+    /** GNOME's list as it is saved, with the apps that are not installed at the moment. */
+    _readFavorites() {
+        return this._shellSettings.get_strv(FAVORITES_KEY);
+    }
 
-        if (!isSame) shellSettings.set_strv('favorite-apps', nextFavs);
+    _writeFavorites(ids) {
+        const current = this._readFavorites();
+        const isSame = current.length === ids.length && current.every((id, index) => id === ids[index]);
+        if (!isSame) this._shellSettings.set_strv(FAVORITES_KEY, ids);
     }
 
     getCurrentPinnedList() {
@@ -292,17 +305,7 @@ export default class AppManager {
         const currentFolderKeys = this.getFolders().map(f => `folder:${f.id}`);
         const existingOrder = [...this.dockOrder];
 
-        const finalOrder = [];
-        existingOrder.forEach(key => {
-            if (finalOrder.includes(key)) return;
-            if (key.startsWith('folder:') ? currentFolderKeys.includes(key) : currentPinned.includes(key)) {
-                finalOrder.push(key);
-            }
-        });
-
-        [...currentPinned, ...currentFolderKeys].forEach(key => {
-            if (!finalOrder.includes(key)) finalOrder.push(key);
-        });
+        const finalOrder = mergeDockOrder(existingOrder, currentPinned, currentFolderKeys, !this.isIndependent());
 
         const orderChanged = existingOrder.length !== finalOrder.length ||
             existingOrder.some((k, idx) => k !== finalOrder[idx]);
@@ -312,7 +315,7 @@ export default class AppManager {
         return this.dockOrder;
     }
 
-    saveDockOrder(newOrderArray = null) {
+    saveDockOrder(newOrderArray = null, movedKey = null) {
         if (!Array.isArray(newOrderArray)) return;
 
         const folderApps = this.getFolderAppIds();
@@ -332,6 +335,10 @@ export default class AppManager {
 
         this.dockOrder = nextOrder;
         this._saveOrder();
+        // The dock takes the order of the favourites, so they have to be in the new one as well.
+        if (!this.isIndependent()) {
+            this._writeFavorites(sortFavorites(this._readFavorites(), this.dockOrder, folderApps, movedKey));
+        }
     }
 
     getFolders() {
@@ -378,7 +385,10 @@ export default class AppManager {
             this._syncFolderAppsToPinned();
             this.saveDockState();
         } else {
+            const saved = this._readFavorites();
             if (!this.favManager.isFavorite(id)) this.favManager.addFavorite(id);
+            // GNOME writes its list without the apps that are not installed at the moment.
+            this._writeFavorites(mergeHiddenKeys(saved, this._readFavorites(), id));
             this._syncFolderAppsToPinned();
             if (!inFolder && !this.dockOrder.includes(id)) {
                 this.dockOrder.push(id);
@@ -405,13 +415,9 @@ export default class AppManager {
             return true;
         }
 
+        const remaining = this._readFavorites().filter(favId => favId !== id);
         if (this.favManager.isFavorite(id)) this.favManager.removeFavorite(id);
-
-        const shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
-        const currentFavs = shellSettings.get_strv('favorite-apps');
-        if (currentFavs.includes(id)) {
-            shellSettings.set_strv('favorite-apps', currentFavs.filter(favId => favId !== id));
-        }
+        this._writeFavorites(remaining);
 
         this._writeJson(this.orderPath, this.dockOrder);
         this.queueRender('incremental');
@@ -486,6 +492,7 @@ export default class AppManager {
             this._cancellable = null;
         }
         this.settings.disconnectObject(this);
+        this.favManager.disconnectObject(this);
         this._docks.clear();
         this._stateListeners.clear();
         this.pinnedApps = [];

@@ -18,10 +18,21 @@
 
 
 
-// What live glass copies from the screen behind it. The shell hides the windows while the
-// overview is open, so they leave the glass too. The wallpaper stays: without it the glass
-// has nothing to blur and a surface shown in the overview, such as the dock, turns black.
-export function liveGlassSources({ isShown, isStatic, areWindowsShown }) {
-    const hasWallpaper = isShown && !isStatic;
-    return { hasWallpaper, hasWindows: hasWallpaper && areWindowsShown };
+// What live glass copies from the screen behind it.
+//
+// On the desktop that is the wallpaper and the windows. While the overview is open the shell
+// hides the windows and draws the overview in their place, so the glass copies the overview:
+// its backdrop, and the workspaces as they shrink away from behind the surface. A surface
+// shown there, such as the dock, is then glass over what is really behind it, not over a
+// wallpaper that is no longer there.
+//
+// The wallpaper stays beneath the overview. Where the overview draws nothing, as with a theme
+// that leaves its backdrop clear, the glass would have nothing to blur and turn black.
+export function liveGlassSources({ isShown, isStatic, areWindowsShown, isOverviewShown }) {
+    const isLive = isShown && !isStatic;
+    return {
+        hasWallpaper: isLive,
+        hasWindows: isLive && areWindowsShown,
+        hasOverview: isLive && isOverviewShown,
+    };
 }

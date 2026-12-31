@@ -17,13 +17,13 @@
 */
 
 
-import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
+import { mergeHiddenKeys } from '../core/DockOrder.js';
 import { SlotKind } from '../core/DropZone.js';
 import { isPanelOrFullWidth } from '../core/LayoutMode.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
@@ -83,55 +83,18 @@ export function dockSlots(dockUI) {
     return slots;
 }
 
-function mergeHiddenKeys(fullOrder, visibleKeys, movedKey) {
-    const visible = new Set(visibleKeys);
-    const hiddenAfter = new Map();
-    let anchor = null;
-
-    fullOrder.forEach(key => {
-        if (visible.has(key)) {
-            if (key !== movedKey) anchor = key;
-            return;
-        }
-        if (!hiddenAfter.has(anchor)) hiddenAfter.set(anchor, []);
-        hiddenAfter.get(anchor).push(key);
-    });
-
-    const merged = [];
-    let pending = hiddenAfter.get(null) || [];
-    visibleKeys.forEach(key => {
-        if (key !== movedKey) {
-            merged.push(...pending);
-            pending = [];
-        }
-        merged.push(key);
-        if (hiddenAfter.has(key)) pending = pending.concat(hiddenAfter.get(key));
-    });
-    merged.push(...pending);
-    return merged;
-}
-
-export function saveDockLayout(dockUI, visibleKeys, entityId) {
+export function saveDockLayout(dockUI, visibleKeys, movedKey) {
     const manager = dockUI.appManager;
-    const keys = mergeHiddenKeys(manager.getDockOrder(), visibleKeys, entityId);
-    manager.saveDockOrder(keys);
+    const keys = mergeHiddenKeys(manager.getDockOrder(), visibleKeys, movedKey);
+    manager.saveDockOrder(keys, movedKey);
+    if (!Settings.independentDock) return;
 
-    const current = Settings.independentDock
-        ? (manager.pinnedApps || [])
-        : manager.favManager.getFavorites().map(app => app.get_id());
-
-    const appIds = keys.filter(key => !key.startsWith('folder:'));
-    const order = appIds.filter(id => current.includes(id) || id === entityId);
+    const current = manager.pinnedApps || [];
+    const order = keys.filter(key => !key.startsWith('folder:') && (current.includes(key) || key === movedKey));
     current.forEach(id => {
         if (!order.includes(id)) order.push(id);
     });
-
-    if (Settings.independentDock) {
-        manager.savePinnedApps(order);
-    } else {
-        const shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
-        shellSettings.set_strv('favorite-apps', order);
-    }
+    manager.savePinnedApps(order);
 }
 
 

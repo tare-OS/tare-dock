@@ -210,7 +210,7 @@ export class GridReorder {
         const order = [...this._order()];
         order.splice(this._startIndex, 1);
         order.splice(this._currentIndex, 0, this._dragKey);
-        this._commitOrder(order);
+        this._commitOrder(order, this._dragKey);
         return true;
     }
 

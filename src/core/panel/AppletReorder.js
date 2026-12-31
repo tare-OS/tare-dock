@@ -132,7 +132,7 @@ export default class AppletReorder {
                 mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
             });
         }
-        if (isDropped) this._onReorder();
+        if (isDropped) this._onReorder(item);
         if (this._dockUI && this._dockUI.autoHideManager) {
             this._dockUI.autoHideManager.scheduleCheck(150);
         }

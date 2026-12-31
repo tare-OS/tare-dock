@@ -76,7 +76,7 @@ export class HomeView {
         this._reorder = new GridReorder({
             order: () => this._order,
             cell: key => this._cells.get(key),
-            commit: order => this._menu.data.setPinnedOrder(order),
+            commit: (order, movedKey) => this._menu.data.setPinnedOrder(order, movedKey),
             canGroup: (sourceKey, targetKey) => this._canGroup(sourceKey, targetKey),
             group: (sourceKey, targetKey) => this._group(sourceKey, targetKey),
             motion: (x, y) => this._onDragMotion(x, y),

@@ -86,12 +86,37 @@ cost of the counters themselves and vary from run to run.
 | `music` | a stand-in media player (`player.js`) plays for 20 seconds, pauses for 20, then quits and 20 more pass; lyrics off so nothing is fetched | `dock.renders` must be 0, or the run stops with an error: the pill comes and goes without a rebuild of the icons. `timeouts.fired`, `music.position.calls`, `process / main_thread_wakeups` |
 | `music-hidden` | a track with a title too long for the pill plays while a maximized window keeps the dock hidden for 12 seconds; then the window closes and the dock comes back | the frames printed at each step: 0 while hidden, and more than 0 once the dock is back, when the title scrolls again |
 | `covers` | a player changes song every second for 40 seconds, each with a 640 px cover of its own; the shell draws in software, so the covers it keeps count as its memory | the memory printed before, after 20 and after 40 songs: it must stay about level. At full size every cover adds 1.6 MB |
-| `overview` | the overview opened and closed on an empty desktop, then again with a maximized window | the pictures `PERF_SHOTS` saves: the dock must be the same glass in `desktop`, `overview`, `after` and `overview-window`, never a black pill; `log / js_errors` must be 0 |
+| `overview` | the overview opened and closed on an empty desktop, then again with a maximized window | the pictures `PERF_SHOTS` saves: the dock must be glass over what is behind it. In `desktop` and `after` that is the wallpaper. In `overview` and `overview-window` it is the overview's dark backdrop, so the dock is a pill a shade lighter than the backdrop: never a black pill, and never the colour of the wallpaper; `log / js_errors` must be 0 |
 | `login` | the shell started, then the overview opened and closed | printed and counted from the shell's start: `login.overview.frames`, the frames drawn with the overview on screen between the dock being enabled and the end of GNOME's start-up. `PERF_SETTINGS="show-overview-at-login=true"` shows GNOME's own start for comparison. Frames drawn before the dock is enabled are not counted. In the `PERF_SHOTS` pictures the overview must still open; `log / js_errors` must be 0. The run fails if the dock was not drawn exactly once: GNOME reports a few seconds after the start that the installed apps changed, and none of those on the dock did |
 | `zoom-replay` | the same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode | nothing in the result itself: the run saves a recording next to it, for `replay-diff` (see below); `log / js_errors` must be 0 |
 | `app-drop` | an app dragged from the app grid and dropped between two dock icons, with the hover zoom on and again with it off | printed for each drop, and counted in whole pixels from the first frame that has the new icon: `drop.zoom.bg.dip.px` and `drop.plain.bg.dip.px`, by how much the background got shorter and grew back; `drop.zoom.bg.jump.px` and `drop.plain.bg.jump.px`, the most its start moved between two frames. All four must be 0 or 1. A drop that closes the gap first gives a dip of over 100 with the zoom and a jump of 26, half a slot, without it; a zoom that resumes with a jerk after the new icon has come in gives a dip of 8. In the `PERF_SHOTS` pictures `dropped-zoom` and `dropped-plain` the app must be in the dock under the pointer; `log / js_errors` must be 0 |
 | `settings` | 16 settings that no icon is built from are changed one after the other: effects and animation speeds, the preview size, the panel separator, the padding, the badges and the previews | `dock.renders` must be 0, or the run stops with an error: only a setting the icons are built from rebuilds them |
 | `lyrics` | the stand-in player plays for 20 seconds a track whose 10 timed lyric lines come from a seeded cache file | `lyrics.lines` (must stay 10), `lyrics.late.ms` (total delay of the lines), `lyrics.http` (must stay 0), `timeouts.fired` |
+| `tools-check` | every test tool used once: typing, a drag with Ctrl, a film, stand-in apps and icons, another extension switched off | all checks `ok`. Run it first when another scenario fails in a way that makes no sense |
+| `drag-cancel` | an icon dragged off the dock, then one dragged along it, each called off with Escape before the button is let go; then an ordinary click | all checks `ok`: the icons, their order and GNOME's favourites are as before, no copy of the icon stays on the screen, and only the click starts an app |
+| `drag-fast` | an icon flung from the first place to the last in 40 ms and let go at once, then flung back and held still; with the hover zoom off and on | all checks `ok`: it is where the pointer was, and when held still it goes there before it is let go |
+| `folder-cancel` | an app dragged inside a folder, one dragged out of it and the folder itself dragged off the dock, each called off with Escape | all checks `ok`: the folder, the dock and GNOME's favourites are as before |
+| `folder-drag` | an app moved inside a folder, one taken out of it, then the folder dropped off the dock; one app in the folder is not installed | all checks `ok`: every app is where it was put, and the one that is not installed is still in the lists |
+| `missing-apps` | icons moved, unpinned and pinned while one favourite is not installed, which then is installed again | all checks `ok`: that app keeps its place in GNOME's favourites and comes back to it on the dock |
+| `own-apps` | the same on a dock with a list of apps of its own (`independent-dock`) | all checks `ok`: the dock's list keeps the app, and GNOME's favourites are left alone |
+| `favorites-outside` | GNOME's favourites reordered, unpinned and pinned with `gsettings`, with a folder between the icons, then an icon moved on the dock | all checks `ok`: the dock follows at once, the folder keeps its place, and both lists agree afterwards |
+| `start-order` | apps moved among the start menu's pins and in one of its folders while one of them is not installed; one drag called off with Escape | all checks `ok`: the saved order still has that app |
+| `applet-order` | icons of other extensions moved on the panel and in the tray while one of them is away, which then is back | all checks `ok`: the icon comes back to its place |
+| `dodge-drag` | a window dragged over the dock and away again without letting go of the button | all checks `ok`: the dock hides and comes back while the window is still being dragged |
+| `menu-closed` | the hidden dock called up over a maximized window, an app menu or a folder opened on it, and closed with the pointer away from it, on the screen's edge or on the dock | all checks `ok`: the dock stays while the menu is open and while the pointer is on it, and hides otherwise |
+| `panel-menu-closed` | the same in panel mode with the start menu, the tray and the menu for apps that do not fit | all checks `ok`: the panel hides again after each |
+| `fullscreen-behind` | a maximized window and a fullscreen one brought to the front in turn, 3 times, with the dock always shown and then hiding | all checks `ok`: the dock is there with its space whenever the maximized window is in front, and gone when the fullscreen one is |
+| `fullscreen-space` | a maximized window made fullscreen and back, also before the dock has slid all the way out | all checks `ok`: the space the dock keeps for itself is the same every time |
+| `effect-overlap` | a window restored while it is being minimized, the other way round, and the dock switched off meanwhile | all checks `ok`: the window turns round where it is and ends up whole. `PERF_SETTINGS="minimize-effect=snake"` runs it with another effect |
+| `fade-overlap` | Show Desktop pressed again while the windows still fade out or in | all checks `ok`: the fade turns round without a blink and no window is left half visible |
+| `preview-gone` | a window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards | all checks `ok`: its card goes, and the large preview shows the window under the pointer |
+| `zoom-leave` | the pointer leaving the dock in many ways: fast, over a corner, through menus and folders, with a button held down | all checks `ok`: no icon is still zoomed a second later |
+| `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
+| `panel-space` | on the panel: texts of other extensions that get longer and shorter, an icon added on the left, more workspaces, smaller icons | all checks `ok`: every text is whole, also in each picture of a film while it grows, and nothing stands over anything else. Run it with `PERF_SETTINGS="dock-position=LEFT"`, `"full-width=true"` and `PERF_MONITORS=2` as well |
+| `panel-keyboard` | two keyboard layouts, then one, then panel mode switched off | all checks `ok`: the layout is on the panel only while there are two, and back in the top bar afterwards |
+| `tray-stays` | icons moved between the tray and the panel, and other extensions coming and going, while the tray or a menu is open | all checks `ok`: it stays open, and a click elsewhere still closes it |
+| `tray-clicks` | a tray icon clicked after a drag that was called off, with each mouse button, and slowly | all checks `ok`: each click reaches the icon once |
+| `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
@@ -106,6 +131,10 @@ a scenario, `shot <name>` saves one at that moment as `<name>.png`; without
 `PERF_MONITORS=2 tools/measure.sh run music two-docks`. Compare it with a
 one-monitor run to see what a second dock adds; `gauges / music.services` must
 stay 1.
+
+`PERF_SCALE=2` runs a scenario on a screen with twice the pixels at twice the
+scale: everything keeps its place and size, so the scenarios work as they are,
+and the pictures show whether icons and text are sharp. One monitor only.
 
 `PERF_SETTINGS="key=value key=value"` sets extra extension settings on top of
 the scenario's own, for a one-off variant. Give such a run its own label:
@@ -162,6 +191,63 @@ app-grid icon to drag and watches the dock's background frame by frame. It
 calls the dock's own frame function and reads the dock's actors; it is not part
 of the extension and is never packed.
 
+## Checking what the dock does
+
+Some scenarios check the result themselves. They print `ok` or `WRONG` for each
+check, go on to the end, and the run fails if anything was wrong. These helpers
+in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
+
+| Helper | What it does |
+|---|---|
+| `expect <what> <wanted> <found>` | one check |
+| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
+| `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text |
+| `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
+| `filmed <name> <jq filter>` | reads what a film saw |
+| `probe_request 'slow <factor>'` | slows the shell's animations, for a film with more of each |
+| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar, with a text or, as `icon:<name>`, an icon (`probe/applets.js`) |
+| `drag_icon <x> <y> <to-x> <to-y> [last step...]` | a slow drag that is let go at the end, or ends with the steps given; `icon <n>` and `in_folder <n>` give the place of a stand-in app |
+| `on_dock`, `short <jq filter>` | the order of the stand-in apps on the dock, or in any list of the state, as `1 2 gone 3` |
+| `drag_window <name> <x> <y> <dy>`, `while_moving <name> <hidden>` | films a window dragged with Super and the mouse; whether the dock was hidden, or shown, while it still moved |
+| `on_hidden_dock <jq filter> <button>`, `check_closing`, `check_staying` | calls the hidden dock up and clicks an icon; whether the dock goes with the menu, or stays under the pointer |
+| `misplaced`, `check_place <label> <applet>` | what on the panel stands over something else or outside it; whether that icon's text is whole as well |
+| `open_tray`, `click_tray <step...>` | opens the tray; does the steps on the first icon in it |
+| `click_text <words> [button]` | clicks what shows that text, such as an entry of a menu |
+| `stand_in_apps <count>` | in `settings_<name>`: apps that open a plain window, pinned to the dock, so that no real app is started |
+
+`WITH_BYSTANDER=1` loads another extension (`bystander`) before the dock, to be
+switched off and on, and `LATE_DOCK=1` switches the dock on only once GNOME has
+started.
+
+A check can hold because nothing happened at all. Check first that the action
+took place, as `drag-cancel` does with `the drag began`.
+
+The driver's pointer disappears when `drive` ends. The dock gets no pointer
+until the next one, so read what depends on it while the driver still runs. End
+the driver's steps with `until:<file>` and make that file once you have looked,
+as `check_staying` does; a fixed `sleep` is too short on a busy computer.
+Meanwhile ask the shell one thing at a time: two `state` calls at once spoil
+each other's answer. A pointer that disappears over a window comes back without
+a cursor, which the dock takes for a game that hides the pointer: end over the
+desktop or the top bar.
+
+## Looking at the pictures
+
+`sheet.js` puts pictures next to each other in one: all of a film, or a before
+and an after.
+
+```
+gjs -m tools/sheet.js drag.png --columns=4 --most=12 tools/results/drag-cancel/fix.replay/off-the-dock
+gjs -m tools/sheet.js dock.png --columns=2 --crop=400,900,1120,180 before/end.png after/end.png
+```
+
+`replay-diff.js` also compares two folders of `PERF_SHOTS` pictures. Leave out
+the top bar, which has the clock and the status icons:
+
+```
+gjs -m tools/replay-diff.js before after --ignore=0,0,1920,32
+```
+
 ## Adding a scenario
 
 In `measure.sh`, add a line to `SCENARIOS` and a function `scenario_<name>`
@@ -183,8 +269,13 @@ paths.
   come from GNOME Shell itself, when the driver's first key press arrives: a
   headless shell with no extension at all prints them too, and it prints none
   when no key is sent. They are not counted in `log / gjs_criticals`.
+- Only the GNOME version of this computer is tested, and there is no touch input.
+- The real status icons of the computer show in panel mode, so two pictures of
+  the panel are comparable only when the same ones are there.
+- GNOME shows a sharing icon while the driver is connected. The probe hides it,
+  because in panel mode it moves every icon; without the probe it is there.
 - `zoom-replay` covers the hover zoom: icons, indicators, background and the
-  preview's place. Drags, the music pill and the context menu are not in it.
+  preview's place. Drags, the music pill and the context menu are not in it; film those.
 - The counters are off unless the shell is started with `TARE_DOCK_PERF=1`.
   When they are on, the extension answers requests written to
   `$XDG_RUNTIME_DIR/tare-dock-perf/request`; nothing is watched or written

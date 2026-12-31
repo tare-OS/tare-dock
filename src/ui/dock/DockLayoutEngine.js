@@ -35,6 +35,7 @@ import { dockState } from '../../core/DockState.js';
 const DEFAULT_BOX_SIZE = 10;
 const BG_SETTLE_MS = 200;
 const LEADING_CONTENT_DEPTH = 4;
+const SIDE_PANEL_INSET = 4;
 
 function _hasVisibleContent(actor) {
     if (!isActorAlive(actor) || !actor.visible || actor.opacity === 0) return false;
@@ -130,6 +131,9 @@ export function updateLayout(dockUI) {
     const monitorResult = dockUI.monitorManager.getCurrentMonitor();
 
     if (!monitorResult || !monitorResult.monitor) return;
+
+    // The size set below would otherwise be the answer when it is measured again.
+    if (hasStartItems) dockUI.panelIntegrator.leftContainer.set_size(-1, -1);
 
     const actualMonitor = monitorResult.monitor;
     const hasPanel = !isHybrid && monitorResult.index === Main.layoutManager.primaryIndex && Main.panel.visible;
@@ -334,6 +338,9 @@ export function updateLayout(dockUI) {
         dockUI.extractedClock.set_position(cx, cy);
     }
 
+    // A panel at the side is too narrow for a long text, which then has to end within it.
+    const maxPartW = isVertical ? bgW - 2 * SIDE_PANEL_INSET : Infinity;
+
     if (isHybrid && dockUI.panelIntegrator && dockUI.panelIntegrator.leftContainer) {
         const leftBox = dockUI.panelIntegrator.leftContainer;
         if (leftBox.get_parent() !== dockUI.actor) {
@@ -345,8 +352,8 @@ export function updateLayout(dockUI) {
 
             const lwPref = leftBox.get_preferred_width(-1);
             const lhPref = leftBox.get_preferred_height(-1);
-            let lw = Math.max(30, Math.round(lwPref[1] || 0));
-            let lh = Math.max(20, Math.round(lhPref[1] || 0));
+            const lw = Math.min(maxPartW, Math.max(30, Math.round(lwPref[1] || 0)));
+            const lh = Math.max(20, Math.round(lhPref[1] || 0));
 
             const leftInset = isDynamicPanel ? (sWidth + dynOuterPad) : 0;
             const lx = isVertical ? bgX + (bgW - lw) / 2 : bgX + leftInset;
@@ -391,7 +398,7 @@ export function updateLayout(dockUI) {
         }
 
         const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8);
-        const rw = Math.max(totalItemsW + spacingSum, 30);
+        const rw = Math.min(maxPartW, Math.max(totalItemsW + spacingSum, 30));
         const rh = Math.max(Math.round(naturalH || 0), 32);
 
         const FIXED_GAP = 8;

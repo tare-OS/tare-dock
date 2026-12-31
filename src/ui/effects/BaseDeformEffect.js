@@ -40,6 +40,7 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
         this._dockPos = dockPos || 'BOTTOM';
         this._isRestore = isRestore;
         this.progress = isRestore ? 1 : 0;
+        this._startPoint = 0;
         this._ready = false;
         this._finished = false;
         this._iconTracker = null;
@@ -48,6 +49,12 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
 
     setIconTracker(tracker) {
         this._iconTracker = tracker;
+    }
+
+    /** Starts with the window already this far towards the dock, from 0 to 1, where another effect had it. */
+    startFrom(progress) {
+        this.progress = progress;
+        this._startPoint = this._isRestore ? 1 - progress : progress;
     }
 
     _applyIconRect(rect) {
@@ -123,6 +130,7 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
             this
         );
 
+        this._timeline.advance(this._startPoint * this._timeline.duration);
         this._timeline.start();
         actor.connectObject('destroy', () => this._finish(), this);
     }

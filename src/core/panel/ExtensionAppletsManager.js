@@ -19,14 +19,17 @@
 
 import St from 'gi://St';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
+import { mergeHiddenKeys } from '../DockOrder.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { savedOrder } from './TrayIndicatorId.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox } from '../Compat.js';
 import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
@@ -59,12 +62,13 @@ export default class ExtensionAppletsManager {
 
         this.box = null;
         this.leftBox = null;
-        this._reorder = new AppletReorder(() => this._saveOrder(), this.dockUI);
-        this._state = new NativeActorState();
+        this._reorder = new AppletReorder(movedActor => this._saveOrder(movedActor), this.dockUI);
         this._applets = [];
         this._trayMenu = null;
         this._isTrayOpen = false;
         this._resyncId = 0;
+        this._sizeLaterId = 0;
+        this._naturalSize = '';
         this._snapshot = [];
         this._watchedIndicators = new Set();
 
@@ -96,6 +100,9 @@ export default class ExtensionAppletsManager {
                 this.dockUI.syncPanelSpace();
             }
         }, this);
+
+        for (const zone of [this.box, this.leftBox])
+            zone.connectObject('queue-relayout', () => this._queueSizeCheck(), this);
 
         this._arrowIcon = new St.Icon({
             icon_size: CFG.TRAY_ARROW_SIZE,
@@ -214,104 +221,138 @@ export default class ExtensionAppletsManager {
 
     _collectApplets() {
         const order = this.dockUI.settings.get_strv(ORDER_KEY);
-        const rank = name => {
-            const index = order.indexOf(name);
+        const rank = ({ preferenceKey, name }) => {
+            const index = order.findIndex(key => key === preferenceKey || key === name);
             return index === -1 ? order.length : index;
         };
         return this.trayManager.getPanelApplets()
             .filter(item => isActorAlive(item.actor))
-            .sort((a, b) => rank(a.name) - rank(b.name));
+            .sort((a, b) => rank(a) - rank(b));
     }
 
-    _saveOrder() {
-        const names = new Map(this._applets.map(item => [item.actor, item.name]));
+    _saveOrder(movedActor) {
+        const keys = new Map(this._applets.map(item => [item.actor, item.preferenceKey]));
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
-            .map(actor => names.get(actor))
+            .map(actor => keys.get(actor))
             .filter(Boolean);
-        this.dockUI.settings.set_strv(ORDER_KEY, order);
+        const saved = savedOrder(this.dockUI.settings.get_strv(ORDER_KEY), this._applets);
+        this.dockUI.settings.set_strv(ORDER_KEY, mergeHiddenKeys(saved, order, keys.get(movedActor)));
     }
 
-    _populate() {
-        const dockPos = this.dockUI.dockPosition;
-        const isVertical = this.panelIntegrator._isVertical();
-        const isInline = this.trayManager.isInline();
-        this._applets = this._collectApplets();
+    /** Takes an icon out of GNOME's top bar and onto the panel. */
+    _adopt(item) {
+        const { actor, indicator, isIconLike } = item;
+        const state = new NativeActorState();
+        const parent = actor.get_parent();
+        const zone = parent === getPanelLeftBox() ? this.leftBox : this.box;
+        if (parent) {
+            state.rememberPlace(actor);
+            parent.remove_child(actor);
+        }
 
-        for (const { actor, indicator, isIconLike } of this._applets) {
-            const parent = actor.get_parent();
-            const zone = parent === getPanelLeftBox() ? this.leftBox : this.box;
-            if (parent) {
-                this._state.rememberPlace(actor);
-                parent.remove_child(actor);
-            }
+        state.set(actor, {
+            visible: true,
+            opacity: 255,
+            reactive: true,
+            track_hover: true,
+            can_focus: false,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._compactTree(state, actor);
+        stylePanelItem(state, actor, isIconLike, this.panelIntegrator._isVertical());
 
-            this._state.set(actor, {
-                visible: true,
-                opacity: 255,
-                reactive: true,
-                track_hover: true,
-                can_focus: false,
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER,
+        if (indicator.menu) {
+            state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
+                if (!this.dockUI || !this.dockUI.autoHideManager) return;
+                if (isOpen) this.dockUI.autoHideManager.show();
+                else this.dockUI.autoHideManager.scheduleCheck(100);
             });
-            this._compactTree(actor);
-            stylePanelItem(this._state, actor, isIconLike, isVertical);
-
-            if (indicator.menu) {
-                this._state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
-                    if (!this.dockUI || !this.dockUI.autoHideManager) return;
-                    if (isOpen) this.dockUI.autoHideManager.show();
-                    else this.dockUI.autoHideManager.scheduleCheck(100);
-                });
-                if (indicator.menu._boxPointer) {
-                    this._state.setArrowSide(indicator.menu._boxPointer, ARROW_SIDES[dockPos]);
-                    hookPopupGap(this.dockUI, indicator.menu);
-                }
+            if (indicator.menu._boxPointer) {
+                state.setArrowSide(indicator.menu._boxPointer, ARROW_SIDES[this.dockUI.dockPosition]);
+                hookPopupGap(this.dockUI, indicator.menu);
             }
-
-            zone.add_child(actor);
         }
 
-        if (!isInline && this.trayManager.hasTrayContent()) {
-            this.box.add_child(this._arrowButton);
+        zone.add_child(actor);
+        return { ...item, zone, state, height: panelItemMetrics().height };
+    }
+
+    /** Puts icons back where they were in the top bar, the last one taken first. */
+    _release(applets) {
+        for (const { indicator, state } of [...applets].reverse()) {
+            if (indicator.menu) unhookPopupGap(indicator.menu);
+            state.restore();
         }
+    }
+
+    // An icon that stays on the panel is left alone: taking it out for a moment closes its menu.
+    _populate() {
+        const wanted = this._collectApplets();
+        const { height } = panelItemMetrics();
+        const isKept = applet => applet.height === height &&
+            wanted.some(item => item.actor === applet.actor && item.isIconLike === applet.isIconLike);
+        const kept = new Map(this._applets.filter(isKept).map(applet => [applet.actor, applet]));
+        this._release(this._applets.filter(applet => !kept.has(applet.actor)));
+        this._applets = wanted.map(item => kept.get(item.actor) ?? this._adopt(item));
+
+        for (const zone of [this.leftBox, this.box]) {
+            this._applets.filter(applet => applet.zone === zone)
+                .forEach(({ actor }, index) => zone.set_child_at_index(actor, index));
+        }
+
+        const needsArrow = !this.trayManager.isInline() && this.trayManager.hasTrayContent();
+        if (!needsArrow) this._detachArrow();
+        else if (!this._arrowButton.get_parent()) this.box.add_child(this._arrowButton);
         this.box.visible = this.box.get_n_children() > 0;
         this.leftBox.visible = this.leftBox.get_n_children() > 0;
         this._snapshot = this.trayManager.snapshot();
         this._watchIndicators();
     }
 
-    _compactTree(actor) {
-        this._state.set(actor, { y_align: Clutter.ActorAlign.CENTER, y_expand: false });
+    _compactTree(state, actor) {
+        state.set(actor, { y_align: Clutter.ActorAlign.CENTER, y_expand: false });
 
         if ('icon_size' in actor) {
             const size = CFG.TRAY_ICON_SIZE;
-            this._state.set(actor, { icon_size: size });
-            this._state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px; margin: 0; padding: 0;`);
+            state.set(actor, { icon_size: size });
+            state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px; margin: 0; padding: 0;`);
         } else if ('clutter_text' in actor) {
-            this._state.setStyle(actor, `font-size: ${CFG.TRAY_LABEL_FONT_SIZE}px; font-weight: 600; margin-left: 3px; padding-top: 1px; line-height: 1;`);
+            state.setStyle(actor, `font-size: ${CFG.TRAY_LABEL_FONT_SIZE}px; font-weight: 600; margin-left: 3px; padding-top: 1px; line-height: 1;`);
         }
-        for (const child of actor.get_children()) this._compactTree(child);
+        for (const child of actor.get_children()) this._compactTree(state, child);
     }
 
-    _releaseApplets() {
-        for (const { indicator } of this._applets) {
-            if (indicator.menu) unhookPopupGap(indicator.menu);
-        }
-        if (isActorAlive(this._arrowButton) && this._arrowButton.get_parent()) {
-            this._arrowButton.get_parent().remove_child(this._arrowButton);
-        }
-
-        this._state.restore();
-        this._applets = [];
+    _detachArrow() {
+        const parent = this._arrowButton.get_parent();
+        if (parent) parent.remove_child(this._arrowButton);
     }
 
     refresh() {
         if (!isActorAlive(this.box)) return;
-        this._closeTray();
-        this._releaseApplets();
+        const finishTray = this._trayMenu?.beginUpdate();
         this._populate();
+        if (!this._arrowButton.get_parent()) this._closeTray();
+        else finishTray?.();
         this.dockUI.syncPanelSpace();
+    }
+
+    // The panel gives its parts a fixed size, so a text that gets longer has to be noticed here.
+    _queueSizeCheck() {
+        if (this._sizeLaterId) return;
+        this._sizeLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._sizeLaterId = 0;
+            const size = [this.leftBox, this.box]
+                .map(zone => zone.get_preferred_size().slice(2).map(Math.round).join('x'))
+                .join(' ');
+            if (size !== this._naturalSize) {
+                this._naturalSize = size;
+                // Now, and not by syncPanelSpace(): that would show the cut text for one frame.
+                this.dockUI.updateLayout();
+                this.dockUI.checkPanelOverflow();
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _queueResync() {
@@ -320,10 +361,7 @@ export default class ExtensionAppletsManager {
         this._resyncId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, RESYNC_SETTLE_MS, () => {
             this._resyncId = 0;
             this._watchIndicators();
-            if (!this._isSnapshotCurrent()) {
-                this._closeTray();
-                this.panelIntegrator.refreshApplets();
-            }
+            if (!this._isSnapshotCurrent()) this.panelIntegrator.refreshApplets();
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -337,16 +375,26 @@ export default class ExtensionAppletsManager {
         this._unwatchIndicators();
         this._closeTray();
         this._reorder.release();
-        this._releaseApplets();
+        if (isActorAlive(this._arrowButton)) this._detachArrow();
+        this._release(this._applets);
+        this._applets = [];
 
         if (isActorAlive(this.box)) {
             this.box.disconnectObject(this);
             this.box.destroy();
         }
-        if (isActorAlive(this.leftBox)) this.leftBox.destroy();
+        if (isActorAlive(this.leftBox)) {
+            this.leftBox.disconnectObject(this);
+            this.leftBox.destroy();
+        }
         if (isActorAlive(this._arrowButton)) {
             this._arrowButton.disconnectObject(this);
             this._arrowButton.destroy();
+        }
+        // Last, as taking the icons out asks for one more.
+        if (this._sizeLaterId) {
+            global.compositor.get_laters().remove(this._sizeLaterId);
+            this._sizeLaterId = 0;
         }
         this.box = null;
         this.leftBox = null;

@@ -23,6 +23,7 @@ import { test, assertDeepEqual, assertEqual, assertFalse, assertTrue } from './l
 
 const HIDDEN = 0;
 const WINDOW_PICKER = 1;
+const APP_GRID = 2;
 
 // An actor part of the way through one of GNOME's start-up animations. Stopping the animation
 // leaves the value where it had got to.
@@ -43,7 +44,10 @@ function isAnimating({ controls }) {
     return [controls, controls._searchEntryBin, controls.dash].map(actor => actor.animating);
 }
 
-function createShell({ startingUp = true, overviewVisible = true, laidOut = true, animating = true } = {}) {
+function createShell({
+    startingUp = true, overviewVisible = true, laidOut = true, animating = true,
+    activationTime = 0, state = WINDOW_PICKER, searchActive = false,
+} = {}) {
     const calls = [];
     const handlers = [];
     const layoutWaiters = [];
@@ -60,6 +64,7 @@ function createShell({ startingUp = true, overviewVisible = true, laidOut = true
             _searchEntryBin: createActor('translation_y', -40, animating),
             dash: createActor('translation_y', 96, animating),
             has_allocation: () => laidOut,
+            searchController: { searchActive },
             layout_manager: {
                 ensureAllocation: () => new Promise(resolve => layoutWaiters.push(resolve)),
             },
@@ -70,11 +75,13 @@ function createShell({ startingUp = true, overviewVisible = true, laidOut = true
         },
         overview: {
             visible: overviewVisible,
+            // GNOME notes when someone opens the overview. The one it starts in has 0.
+            _activationTime: activationTime,
             hide: () => calls.push('hide'),
         },
         stateAdjustment: {
             lower: HIDDEN,
-            value: WINDOW_PICKER,
+            value: state,
             // GNOME finishes hiding the overview when this transition stops.
             remove_transition: name => {
                 calls.push(`stop ${name}`);
@@ -116,10 +123,33 @@ test('LoginOverview: nothing is closed when the start-up ends without an overvie
 });
 
 test('LoginOverview: an overview the user opened is left alone when the dock is enabled later', () => {
-    const shell = createShell({ startingUp: false });
+    const shell = createShell({ startingUp: false, animating: false, activationTime: 12.5 });
     closeOverviewAtLogin({ ...shell, owner: {} });
     assertDeepEqual(shell.calls, []);
     assertEqual(shell.handlers.length, 0);
+});
+
+test('LoginOverview: the overview GNOME started in is closed when the dock is enabled just after the start-up', () => {
+    const shell = createShell({ startingUp: false, animating: false });
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    assertDeepEqual(shell.calls, ['hide', 'stop value']);
+    assertEqual(shell.stateAdjustment.value, HIDDEN);
+    assertEqual(shell.handlers.length, 0);
+});
+
+test('LoginOverview: the overview GNOME started in is left alone once the user searches or browses the apps in it', () => {
+    for (const used of [{ searchActive: true }, { state: APP_GRID }]) {
+        const shell = createShell({ startingUp: false, animating: false, ...used });
+        closeOverviewAtLogin({ ...shell, owner: {} });
+        assertDeepEqual(shell.calls, []);
+    }
+});
+
+test('LoginOverview: an overview is left alone when the shell does not tell who opened it', () => {
+    const shell = createShell({ startingUp: false, animating: false, activationTime: undefined });
+    delete shell.overview._activationTime;
+    closeOverviewAtLogin({ ...shell, owner: {} });
+    assertDeepEqual(shell.calls, []);
 });
 
 test('LoginOverview: the overview still closes when the shell has no state adjustment to stop', () => {

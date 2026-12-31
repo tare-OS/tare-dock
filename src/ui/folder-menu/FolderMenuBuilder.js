@@ -31,7 +31,9 @@ import { Slider } from 'resource:///org/gnome/shell/ui/slider.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { EmojiPicker } from './EmojiPicker.js';
+import { moveVisibleKey } from '../../core/DockOrder.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { hideDragCopy, ignoreNextRelease } from '../shared/CancelledDrag.js';
 import { getIndicatorProps } from '../dock/DockRenderer.js';
 import { CrispLabel } from '../modules/music/CrispLabel.js';
 import { createIndicatorBox } from '../dock/DockButtonBase.js';
@@ -590,15 +592,12 @@ export class FolderMenuBuilder {
     _commitInternalReorder(srcAppId) {
         if (!srcAppId) return false;
         const toIndex = this.folderMenu._dragCurrentIndex;
-        const appsArray = [...this.folderData.apps];
-        const fromIndex = appsArray.indexOf(srcAppId);
+        const fromIndex = this._shownAppIds.indexOf(srcAppId);
 
         this.folderMenu._dragCommitted = true;
 
         if (fromIndex > -1 && toIndex !== undefined && toIndex > -1 && fromIndex !== toIndex) {
-            appsArray.splice(fromIndex, 1);
-            appsArray.splice(toIndex, 0, srcAppId);
-            this.folderData.apps = [...new Set(appsArray)];
+            this.folderData.apps = moveVisibleKey(this.folderData.apps, this._shownAppIds, srcAppId, toIndex);
             this.folderMenu._saveFolderState();
         }
         this.folderMenu.forceRefresh(true);
@@ -621,6 +620,7 @@ export class FolderMenuBuilder {
             this._draggables.forEach(d => d.disconnectObject(this));
         }
         this._draggables = [];
+        this._shownAppIds = [];
 
         if (this.folderMenu.gridMasterBox.get_n_children() > 0) {
             this.folderMenu.gridMasterBox.get_children().forEach(row => {
@@ -807,6 +807,7 @@ export class FolderMenuBuilder {
 
                 draggable.connectObject('drag-begin', () => {
                     this._stopFolderDragMonitor();
+                    this._isDragReleased = false;
 
                     this.folderMenu._isInternalDragging = true;
                     this.folderMenu._dragCommitted = false;
@@ -836,6 +837,11 @@ export class FolderMenuBuilder {
                     }
 
                     this._dragMonitor = {
+                        // GNOME only tells its drag monitors of a drop, not of Escape.
+                        dragDrop: () => {
+                            this._isDragReleased = true;
+                            return DND.DragDropResult.CONTINUE;
+                        },
                         dragMotion: () => {
                             if (!this.folderMenu || !this.folderMenu.actor || !isActorAlive(this.folderMenu.actor)) {
                                 return DND.DragMotionResult.CONTINUE;
@@ -862,12 +868,12 @@ export class FolderMenuBuilder {
                 }, this);
 
                 const finishFolderItemDrag = () => {
+                    // A drag that was called off ends twice: at once, and after GNOME's animation.
+                    if (!this._dragMonitor) return;
                     this._stopFolderDragMonitor();
                     this.folderMenu._isInternalDragging = false;
 
-                    if (draggable._dragActor && isActorAlive(draggable._dragActor)) {
-                        draggable._dragActor.opacity = 0;
-                    }
+                    hideDragCopy(draggable);
 
                     if (this.folderMenu._dragCommitted) {
                         return;
@@ -876,7 +882,7 @@ export class FolderMenuBuilder {
                     const [px, py] = global.get_pointer();
                     const insideMenu = this._isPointerInsideMenu(px, py, 24);
 
-                    if (!insideMenu && this.folderMenu._draggedOutOfFolder) {
+                    if (this._isDragReleased && !insideMenu && this.folderMenu._draggedOutOfFolder) {
                         this.folderMenu._dragCommitted = true;
                         const remainingCount = this.folderData.apps.length - 1;
                         if (this.dockUI && this.dockUI.folderManager) {
@@ -890,12 +896,16 @@ export class FolderMenuBuilder {
                         return;
                     }
 
-                    if (insideMenu) {
+                    if (this._isDragReleased && insideMenu) {
                         this._commitInternalReorder(appId);
                         return;
                     }
 
-                    if (isActorAlive(btn)) btn.opacity = 255;
+                    if (!this._isDragReleased) ignoreNextRelease(this.dockUI);
+                    if (isActorAlive(btn)) {
+                        btn._wasDragged = false;
+                        btn.opacity = 255;
+                    }
                     allFolderBtns.forEach(b => {
                         if (!isActorAlive(b)) return;
                         b._targetTx = 0;
@@ -916,6 +926,7 @@ export class FolderMenuBuilder {
             }
 
             allFolderBtns.push(btn);
+            this._shownAppIds.push(appId);
             currentRow.add_child(btn);
         });
 

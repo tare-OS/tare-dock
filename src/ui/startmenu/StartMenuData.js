@@ -22,6 +22,7 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import * as RemoteSearch from 'resource:///org/gnome/shell/ui/remoteSearch.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { mergeHiddenKeys } from '../../core/DockOrder.js';
 import { Perf } from '../../core/Perf.js';
 import { acquireFileIndex, releaseFileIndex, describeAttributes, typeAndIcon, fillNameDetails, prepare, walksOn } from './FileIndex.js';
 
@@ -510,8 +511,11 @@ export class StartMenuData {
         }).filter(Boolean);
     }
 
-    setPinnedOrder(keys) {
-        this._settings.set_strv(PINNED_KEY, keys);
+    setPinnedOrder(keys, movedKey) {
+        const isFolder = key => key.startsWith(FOLDER_PREFIX) || key.startsWith(START_FOLDER_PREFIX);
+        // An app that is not shown is not installed now and can come back; a folder that is not shown is gone.
+        const saved = this._pinnedKeys().filter(key => keys.includes(key) || !isFolder(key));
+        this._settings.set_strv(PINNED_KEY, mergeHiddenKeys(saved, keys, movedKey));
     }
 
     _uniqueFolderName() {
@@ -532,11 +536,11 @@ export class StartMenuData {
         this._saveStartFolders(folders);
     }
 
-    setFolderApps(folderId, appIds) {
+    setFolderApps(folderId, appIds, movedId) {
         const folders = this._startFolders();
         const folder = folders.find(item => item.id === folderId);
         if (!folder) return;
-        folder.apps = appIds;
+        folder.apps = mergeHiddenKeys(folder.apps, appIds, movedId);
         this._saveStartFolders(folders);
     }
 

@@ -36,6 +36,7 @@ import './LaunchMatcher.test.js';
 import './GpuLaunch.test.js';
 import './Presets.test.js';
 import './DropZone.test.js';
+import './DockOrder.test.js';
 import './StageFrameWatcher.test.js';
 import './Mounts.test.js';
 import './DriveActions.test.js';

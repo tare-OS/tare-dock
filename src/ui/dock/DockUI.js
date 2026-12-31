@@ -51,7 +51,7 @@ import { requestAttention, cancelDockTransitions } from './DockTransitions.js';
 import { setupWindowEffects, teardownWindowEffects, animateLaunch } from '../effects/WindowEffects.js';
 import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from './LaunchMatcher.js';
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
-import { preloadAppGridIcons } from '../../core/Compat.js';
+import { preloadAppGridIcons, queueLayoutRegionsUpdate } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
 import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged, computeDockModel, refreshForMusicPill, insertMusicPill, syncMagnifier } from './DockRenderer.js';
 import { dockState } from '../../core/DockState.js';
@@ -125,6 +125,7 @@ export default class DockUI {
 
         this.registry = new TimeoutTracker();
         this._launchUnpause = {};
+        this._releaseGuard = {};
         this.activeContextMenu = null;
         this.pendingLaunches = [];
         this.ignoredAppIds = new Set();
@@ -792,9 +793,11 @@ export default class DockUI {
             !this.isWindowGrabbed &&
             !isSharedEdge;
 
-        if (shouldAffectStruts && !this.isWindowGrabbed) {
+        if (shouldAffectStruts && (this.actor.translation_x !== 0 || this.actor.translation_y !== 0)) {
             this.actor.translation_x = 0;
             this.actor.translation_y = 0;
+            // GNOME measures the space to keep free by itself when the dock is shown, not when it slides.
+            queueLayoutRegionsUpdate();
         }
 
         if (this.actor._affectsStruts === shouldAffectStruts) return;
@@ -1023,6 +1026,7 @@ export default class DockUI {
         this._grabController.destroy();
         global.stage.disconnectObject(this);
         global.stage.disconnectObject(this._launchUnpause);
+        global.stage.disconnectObject(this._releaseGuard);
         global.display.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
         global.window_manager.disconnectObject(this);

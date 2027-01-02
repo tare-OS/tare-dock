@@ -705,26 +705,8 @@ export class FolderMenuBuilder {
             });
             iconWrapper.add_child(iconBin);
 
-            const isRunning = app.get_state() === Shell.AppState.RUNNING || app.get_windows().length > 0;
-            if (isRunning && Settings.showRunningIndicators) {
-                const indProps = getIndicatorProps(this.dockUI, app);
-                const windows = app.get_windows();
-                const focusWin = global.display.get_focus_window();
-                const isFocused = Array.isArray(windows) && windows.some(w => w === focusWin);
-
-                const indStyle = Settings.indicatorStyle || 'dot';
-                const indCount = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
-                const dotBox = createIndicatorBox(
-                    this.dockUI.dockPosition,
-                    false,
-                    indProps,
-                    indCount,
-                    iconSize,
-                    isFocused
-                );
-                dotBox.y_align = Clutter.ActorAlign.END;
-                iconWrapper.add_child(dotBox);
-            }
+            this._syncDots(app, iconWrapper, iconSize);
+            app.connectObject('windows-changed', () => this._syncDots(app, iconWrapper, iconSize), iconWrapper);
 
             const btn = new St.Button({
                 child: iconWrapper,
@@ -985,6 +967,27 @@ export class FolderMenuBuilder {
 
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    /** Shows under an icon whether its app runs, in place of what was there before. */
+    _syncDots(app, iconWrapper, iconSize) {
+        iconWrapper.get_children().filter(child => child._isIndicator).forEach(child => child.destroy());
+
+        const windows = app.get_windows();
+        const isRunning = app.get_state() === Shell.AppState.RUNNING || windows.length > 0;
+        if (!isRunning || !Settings.showRunningIndicators) return;
+
+        const indStyle = Settings.indicatorStyle || 'dot';
+        const dotBox = createIndicatorBox(
+            this.dockUI.dockPosition,
+            false,
+            getIndicatorProps(this.dockUI, app),
+            indStyle === 'line' || indStyle === 'windows' ? 1 : Math.max(1, windows.length),
+            iconSize,
+            windows.includes(global.display.get_focus_window())
+        );
+        dotBox.y_align = Clutter.ActorAlign.END;
+        iconWrapper.add_child(dotBox);
     }
 
     destroy() {

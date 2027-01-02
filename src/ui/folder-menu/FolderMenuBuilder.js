@@ -465,6 +465,11 @@ export class FolderMenuBuilder {
         });
     }
 
+    /** Saves what a slider changed and still waits for. For a folder that is about to close. */
+    saveNow() {
+        if (this._saveSoonId) this._saveStyle();
+    }
+
     _setFolderIcon(icon) {
         const oldIcon = this.folderData.icon;
         this.folderData.icon = icon;

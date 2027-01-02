@@ -399,6 +399,7 @@ export default class FolderMenu {
 
     hide() {
         if (this.actor) {
+            this.builder.saveNow();
             if (this._showDelayId) {
                 this.timers.remove(this._showDelayId);
                 this._showDelayId = 0;

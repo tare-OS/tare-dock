@@ -578,7 +578,8 @@ export class StartMenuData {
         const folderKey = `${START_FOLDER_PREFIX}${folderId}`;
         const keys = this._pinnedKeys();
         const index = keys.indexOf(folderKey);
-        const restored = folder.apps.length <= 1 ? [...folder.apps, appId] : [appId];
+        // An app can be pinned by itself as well.
+        const restored = (folder.apps.length <= 1 ? [...folder.apps, appId] : [appId]).filter(id => !keys.includes(id));
 
         if (folder.apps.length <= 1) {
             this._saveStartFolders(folders.filter(item => item !== folder));

@@ -127,7 +127,6 @@ Large pieces, for after the release. Reusing icons touches the render core and i
 
 ## Upstream watch
 
-- [ ] Own PRs #173 (zoomed icons at 2x) and #174 (music volume scroll): still open, but the maintainer has written their own version of both, so they can be closed.
 - [ ] Re-check upstream for commits after `c4b7b41`. Its history has been rewritten twice, so compare by subject, not by hash.
 - [x] Checked and not needed here: PR #141 (no icon stays zoomed, see `zoom-leave`), #146 (see `blur-follows`), and the fix for clicks on X11 (`447a081`, #190). Already here: #127, #128, #129, #130, #138, #157, #176, #183, #185, #192, #197 in part.
 - [ ] Issue #180 (use Blur My Shell's settings for the dock blur): open, no maintainer reply.

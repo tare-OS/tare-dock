@@ -23,6 +23,7 @@ import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { placeFolder } from './FolderPlacement.js';
 import { FolderMenuBuilder } from './FolderMenuBuilder.js';
 import { StageFrameWatcher } from '../../core/StageFrameWatcher.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -32,7 +33,8 @@ import { dropDelegate, dropButton, dropAppId, applyThemeStyle } from './FolderMe
 import { dockState } from '../../core/DockState.js';
 
 
-const POSITION_GAP = 20;
+// The side of the folder that faces its icon.
+const PIVOTS = { BOTTOM: [0.5, 1.0], TOP: [0.5, 0.0], LEFT: [0.0, 0.5], RIGHT: [1.0, 0.5] };
 const SHOW_MENU_DELAY_MS = 120;
 const ARROW_WIDTH = 24;
 const ARROW_HEIGHT = 12;
@@ -217,6 +219,13 @@ export default class FolderMenu {
         this._lastStateStr = null;
     }
 
+    /** The part of the dock's monitor a folder may cover: all but the top bar. */
+    _area(dockPosition) {
+        const { monitor, index } = this.dockUI.monitorManager.getCurrentMonitor();
+        const top = dockPosition === 'TOP' ? monitor.y : Main.layoutManager.getWorkAreaForMonitor(index).y;
+        return { x: monitor.x, y: top, width: monitor.width, height: monitor.y + monitor.height - top };
+    }
+
     _updatePosition() {
         if (!this.actor || !isActorAlive(this.actor) || !this.menuContainer || !isActorAlive(this.menuContainer)) return;
         if (!this.actor.get_stage()) return;
@@ -253,33 +262,9 @@ export default class FolderMenu {
         this._lastStateStr = stateStr;
 
         const dockPosition = this._dockPos || this.dockUI.dockPosition;
-        let posX = btnX + (btnW / 2) - (panelW / 2);
-        let posY = btnY;
-
-        if (dockPosition === 'BOTTOM') {
-            posY = btnY - panelH - POSITION_GAP;
-            this.menuContainer.set_pivot_point(0.5, 1.0);
-        } else if (dockPosition === 'TOP') {
-            posY = btnY + btnH + POSITION_GAP;
-            this.menuContainer.set_pivot_point(0.5, 0.0);
-        } else if (dockPosition === 'LEFT') {
-            posX = btnX + btnW + POSITION_GAP;
-            posY = btnY + (btnH / 2) - (panelH / 2);
-            this.menuContainer.set_pivot_point(0.0, 0.5);
-        } else if (dockPosition === 'RIGHT') {
-            posX = btnX - panelW - POSITION_GAP;
-            posY = btnY + (btnH / 2) - (panelH / 2);
-            this.menuContainer.set_pivot_point(1.0, 0.5);
-        }
-
-        if (posX < 10) posX = 10;
-        if (posX + panelW > global.stage.width - 10) posX = global.stage.width - panelW - 10;
-        if (dockPosition !== 'BOTTOM' && posY + panelH > global.stage.height - POSITION_GAP) {
-            posY = global.stage.height - panelH - POSITION_GAP;
-        }
-
-        posX = Math.round(posX);
-        posY = Math.round(posY);
+        const icon = { x: btnX, y: btnY, width: btnW, height: btnH };
+        const { x: posX, y: posY } = placeFolder(icon, { width: panelW, height: panelH }, this._area(dockPosition), dockPosition);
+        this.menuContainer.set_pivot_point(...PIVOTS[dockPosition]);
 
         if (dockPosition === 'BOTTOM' || dockPosition === 'TOP') {
             this.bgDrawingArea._arrowCenter = (btnX + btnW / 2) - posX;

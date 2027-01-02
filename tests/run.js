@@ -54,6 +54,7 @@ import './ArtCopies.test.js';
 import './FailedCovers.test.js';
 import './CoverDownloader.test.js';
 import './FolderIconFiles.test.js';
+import './FolderPlacement.test.js';
 import './GTypeNames.test.js';
 import './ProductName.test.js';
 import './GlassSources.test.js';

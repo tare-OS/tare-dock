@@ -141,6 +141,7 @@ export class StartMenu {
         this._terminal = undefined;
         this._folderKey = null;
         this._folderReorder = null;
+        this._folderGrid = null;
         this._isOpen = false;
         this._grab = null;
         this._blur = null;
@@ -197,6 +198,9 @@ export class StartMenu {
 
     _onOverlayCapturedEvent(event) {
         const type = event.type();
+        // The search box would take Left and Right for its text while a folder or a menu is in front of it.
+        if (type === Clutter.EventType.KEY_PRESS && containsActor(this._entry, global.stage.key_focus)) return this._onRootKeyPress(event);
+
         const isPress = type === Clutter.EventType.BUTTON_PRESS || type === Clutter.EventType.TOUCH_BEGIN;
         const isRelease = type === Clutter.EventType.BUTTON_RELEASE || type === Clutter.EventType.TOUCH_END;
         if (!isPress && !isRelease) return Clutter.EVENT_PROPAGATE;
@@ -474,6 +478,7 @@ export class StartMenu {
         }
 
         const grid = vbox('spacing: 4px;');
+        this._folderGrid = grid;
         let row = null;
         item.apps.forEach((app, index) => {
             if (index % FOLDER_COLUMNS === 0) {
@@ -547,6 +552,7 @@ export class StartMenu {
         this._folderKey = null;
         this._destroyFolderReorder();
         this._folderLayer.hide();
+        this._folderGrid = null;
         this._folderBox.destroy_all_children();
         this._restoreFocus(this._folderReturnFocus);
         this._folderReturnFocus = null;
@@ -605,8 +611,12 @@ export class StartMenu {
         if (!overlay || direction === undefined) return Clutter.EVENT_PROPAGATE;
 
         const focus = global.stage.key_focus;
-        const from = focus && overlay.contains(focus) ? focus : null;
-        overlay.navigate_focus(from, direction, true);
+        if (focus && overlay.contains(focus)) {
+            overlay.navigate_focus(focus, direction, true);
+            return Clutter.EVENT_STOP;
+        }
+        const list = overlay === this._folderBox ? this._folderGrid : overlay;
+        list.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
         return Clutter.EVENT_STOP;
     }
 

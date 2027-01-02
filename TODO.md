@@ -72,7 +72,7 @@ Start menu:
 - [ ] An app can end up pinned twice: pin one that is in a folder, then take it out of the folder (by reading, `StartMenuData.removeFromFolder`). About 2 lines.
 - [ ] The "Continue" card keeps an old time or picture when a file was saved again (by reading, `HomeView.js:384`). 2 lines.
 - [ ] An open folder stands 9 px right of the middle (by reading, `StartMenu.js:932`). 1 line.
-- [ ] Left and Right may move the text cursor and not the selection while a folder is open (not checked).
+- [x] Left and Right move the text cursor and not the selection while a folder is open (reproduced: `start-menu-use`).
 
 Dock folders, in `src/ui/folder-menu/` where no other place is named:
 

@@ -107,6 +107,7 @@ SCENARIOS=(
 	"own-apps:Icons moved and unpinned on a dock with a list of apps of its own, one of them not installed: that list, and GNOME's, which stays as it is"
 	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
 	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
+	"start-menu-use:The start menu with a large folder: an app dragged out, the wheel, the arrows and typing on after them: what it shows at each step"
 	"applet-order:Icons of other extensions moved on the panel and in the tray while one of them is away, which then is back: its place"
 	"dodge-drag:A window dragged with the mouse over the dock and away again, without letting go: when the dock hides and comes back"
 	"menu-closed:The hidden dock called up over a maximized window, an app menu or a folder opened on it and closed away from it: the dock hides again"
@@ -1165,6 +1166,86 @@ scenario_start_order() {
 	drag_icon "${x}" "${y}" "${x2}" "${y2}"
 	expect "moved: the folder" "gone 5 4 3" "$(start_folder)"
 	shot 4-folder-moved
+}
+
+settings_start_menu_use() {
+	local i ids=""
+	WITH_PROBE=1
+	stand_in_apps 40
+	for ((i = 6; i <= 40; i++)); do
+		ids="${ids:+${ids},}\"tare-app-${i}.desktop\""
+	done
+	gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop', 'tare-app-2.desktop']"
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu-pinned "['tare-app-1.desktop', 'smfolder:few', 'smfolder:crowd', 'tare-app-2.desktop']"
+	ext_set start-menu-folders '[{"id":"few","name":"A few","apps":["tare-app-1.desktop","tare-app-3.desktop","tare-app-4.desktop","tare-app-5.desktop"]},{"id":"crowd","name":"Crowd","apps":['"${ids}"']}]'
+	# Files that are found by two letters as well as by three.
+	mkdir -p "${HOME}/perf-files"
+	for i in {1..30}; do
+		printf 'plain words in a file\n' >"${HOME}/perf-files/zzz-notes${i}.txt"
+	done
+}
+
+# open_start_menu: with the button on the dock.
+open_start_menu() {
+	local x y
+	read -r x y <<<"$(place '.icons[] | select(.id == "app-grid")')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1800
+}
+
+# click_start_menu <number|name>: what has that name in the start menu.
+click_start_menu() {
+	local x y
+	read -r x y <<<"$(start_menu "$1")"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+}
+
+scenario_start_menu_use() {
+	local x y x2 y2 menu
+	open_start_menu
+	menu=$(state '.startMenu.menu | "\(.y) \(.height)"')
+
+	click_start_menu 'A few'
+	shot 1-folder
+	expect "a folder opens in the middle of the menu" "true" \
+		"$(state '.startMenu | (.folder.cx - .menu.cx) | fabs <= 1')"
+	drive key:Right sleep:300
+	x=$(state '.startMenu.focus.x')
+	drive key:Right sleep:300
+	expect "the arrows move in the folder" "true" "$([ "$(state '.startMenu.focus.x')" -gt "${x}" ] && echo true || echo false)"
+
+	read -r x y <<<"$(start_menu 'Stand-in 4')"
+	read -r x2 y2 <<<"$(state '.startMenu | "\(.folder.cx) \(.folder.y + .folder.height + 40)"')"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "dragged out of the folder: what is in it" "1 3 5" "$(start_folder)"
+	expect "dragged out of the folder: the pins" "1 smfolder:few 4 smfolder:crowd 2" "$(start_pins)"
+	read -r x y <<<"$(start_menu 'Stand-in 1')"
+	drive home "move:${x},${y}" sleep:400 click:right sleep:800
+	click_start_menu 'Remove from Folder'
+	expect "an app that is pinned too is taken out: the pins" "1 smfolder:few 4 smfolder:crowd 2" "$(start_pins)"
+	drive key:Escape sleep:600
+
+	click_start_menu 'Crowd'
+	shot 2-crowd
+	expect "the menu stays where it is with a large folder" "${menu}" "$(state '.startMenu.menu | "\(.y) \(.height)"')"
+	read -r x y <<<"$(state '.startMenu.menu | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:300 scroll:20 sleep:800
+	shot 3-crowd-end
+	expect "the end of a large folder can be reached" "true" "$([ "$(state '.startMenu.folderScroll')" -gt 100 ] && echo true || echo false)"
+	drive key:Escape sleep:600
+
+	drive key:z key:z sleep:3000
+	read -r x y <<<"$(state '.startMenu.menu | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:300 scroll:5 sleep:800
+	expect "the results scroll" "true" "$([ "$(state '.startMenu.resultsScroll')" -gt 50 ] && echo true || echo false)"
+	drive key:z sleep:2000
+	expect "other results start at the top" "0" "$(state '.startMenu.resultsScroll')"
+	drive key:Down sleep:200 key:Down sleep:300
+	expect "the arrows leave the search box" "false" "$(state '.startMenu.isTyping')"
+	drive type:zx key:BackSpace sleep:1500
+	expect "typing goes on in the search box" "zzzz true" "$(state '.startMenu | "\(.text) \(.isTyping)"')"
+	shot 4-typed-on
 }
 
 settings_applet_order() {

@@ -149,6 +149,23 @@ function readTopBar() {
         .map(box => box.get_children().map(child => names.get(child) ?? '?').join(' '));
 }
 
+/** What the start menu shows, who gets the keys, and how far a list in it is scrolled. */
+function readStartMenu(startMenu) {
+    if (!startMenu?.isOpen) return null;
+    const focus = global.stage.key_focus;
+    const scrolled = view => Math.round(view?.vadjustment?.value ?? 0);
+    return {
+        view: startMenu._activeView,
+        text: startMenu._entry.text,
+        isTyping: startMenu._entry.contains(focus),
+        focus: isAlive(focus) ? shownRect(focus) : null,
+        menu: shownRect(startMenu._box),
+        folder: shownRect(startMenu._folderBox),
+        resultsScroll: scrolled(startMenu._views.search?.actor),
+        folderScroll: scrolled(startMenu._folderScroll),
+    };
+}
+
 export function readState(dockUI, dockState) {
     const { actor, autoHideManager: autoHide } = dockUI;
     const { appManager } = dockUI;
@@ -178,6 +195,7 @@ export function readState(dockUI, dockState) {
             overflow: dockUI.overflowMenu?.isOpen ? shownRect(dockUI.overflowMenu._container) : null,
             start: startMenu?.isOpen ? shownRect(startMenu._box) : null,
         },
+        startMenu: readStartMenu(startMenu),
         folderIcons: readFolderIcons(dockUI),
         cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
         dragCopies: countDragCopies(),

@@ -36,6 +36,7 @@
  *   release:left|middle|right  let it go. Keep a drag in one call: press, the moves,
  *                            release. A press in one call with its release in the
  *                            next did not work.
+ *   scroll:STEPS             turn the wheel that many notches, down, or up with a minus
  *   sleep:MS                 wait
  *   until:FILE               wait until this file is there, at most a minute
  */
@@ -53,6 +54,7 @@ const SESSION_IFACE = 'org.gnome.Mutter.RemoteDesktop.Session';
 const HOME_STEP_PX = 1000;
 const HOME_STEPS = 12;
 const TYPE_GAP_MS = 60;
+const SCROLL_GAP_MS = 60;
 const UNTIL_MAX_MS = 60000;
 const UNTIL_STEP_MS = 50;
 
@@ -156,6 +158,12 @@ try {
             button(code, false);
         } else if (name === 'press' || name === 'release') {
             button(named(BUTTONS, args, action), name === 'press');
+        } else if (name === 'scroll') {
+            const [steps] = numbers(args, 1, action);
+            for (let i = 0; i < Math.abs(steps); i++) {
+                session('NotifyPointerAxisDiscrete', new GLib.Variant('(ui)', [0, Math.sign(steps)]));
+                sleepMs(SCROLL_GAP_MS);
+            }
         } else if (name === 'sleep') {
             sleepMs(numbers(args, 1, action)[0]);
         } else if (name === 'until') {

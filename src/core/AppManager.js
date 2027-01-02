@@ -198,11 +198,15 @@ export default class AppManager {
         const file = Gio.File.new_for_path(this.orderPath);
 
         file.load_contents_async(this._cancellable, (obj, res) => {
+            let hasOrder = false;
             try {
                 const [success, contents] = obj.load_contents_finish(res);
                 if (success && contents) {
                     const parsed = JSON.parse(new TextDecoder('utf-8').decode(contents));
-                    if (Array.isArray(parsed)) this.dockOrder = parsed;
+                    if (Array.isArray(parsed)) {
+                        this.dockOrder = parsed;
+                        hasOrder = true;
+                    }
                 }
             } catch (e) {
                 if (isIOError(e, Gio.IOErrorEnum.CANCELLED)) return;
@@ -211,7 +215,8 @@ export default class AppManager {
                 }
             }
             this._isLoaded = true;
-            this.notifyStateChanged();
+            // Without a saved order the dock already shows what it should, as at a first login.
+            if (hasOrder) this.notifyStateChanged();
         });
     }
 

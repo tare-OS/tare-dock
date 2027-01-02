@@ -99,6 +99,7 @@ SCENARIOS=(
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
 	"middle-click:Running apps clicked on the dock with the middle button, with \"Middle Click to Close\" off and on: which windows are left"
+	"blur-follows:Windows opened and closed, which makes the dock wider and narrower again, with hover zoom off and on: whether the blur follows its background"
 	"drop-modules:An app dropped on the folders and the Trash on the dock, and one of the dock's own icons dragged over them: where it lands"
 	"second-dock:An app started from the dock on each of two monitors: the way its window opens"
 	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
@@ -771,6 +772,39 @@ scenario_middle_click() {
 	ext_set new-window-action middle-click
 	drive home "move:${x},${y}" sleep:400 click:middle sleep:2000
 	expect "set to open windows, it still does that" "Stand-in 2 Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+settings_blur_follows() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set blur-enabled true
+}
+
+# blur_place <label>: whether the blur is where the dock's background is.
+blur_place() {
+	expect "$1: the blur is behind the whole dock and nothing else" \
+		"$(state '.background | "\(.x),\(.y) \(.width)x\(.height)"')" "$(state '.blur | "\(.x),\(.y) \(.width)x\(.height)"')"
+}
+
+scenario_blur_follows() {
+	local zoom count width
+	for zoom in false true; do
+		ext_set hover-zoom "${zoom}"
+		sleep 1
+		width=$(state .background.width)
+		blur_place "zoom ${zoom}, at rest"
+		for count in 1 2 3; do
+			open_window "perf a"
+			sleep 1.8
+			expect "zoom ${zoom}, window ${count}: the dock got wider" "true" "$([ "$(state .background.width)" -gt "${width}" ] && echo true)"
+			blur_place "zoom ${zoom}, window ${count} open"
+			close_windows
+			sleep 1.2
+			expect "zoom ${zoom}, window ${count}: the dock is as it was" "${width}" "$(state .background.width)"
+			blur_place "zoom ${zoom}, window ${count} closed"
+		done
+	done
+	shot closed
 }
 
 settings_drop_modules() {

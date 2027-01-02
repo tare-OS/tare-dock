@@ -60,6 +60,16 @@ function shownRect(actor) {
     return isSeen(actor) ? withMiddle(roundedRect(actor)) : null;
 }
 
+/** Where the blur behind the dock is drawn. It is a picture of its own, which has to follow the background. */
+function readBlur(blur) {
+    if (!isSeen(blur?.blurActor)) return null;
+    const [x, y] = blur.blurActor.get_transformed_position();
+    return {
+        x: Math.round(x + blur._pad), y: Math.round(y + blur._pad),
+        width: Math.round(blur._effect._mw), height: Math.round(blur._effect._mh),
+    };
+}
+
 function withMiddle(rect) {
     return { ...rect, cx: Math.round(rect.x + rect.width / 2), cy: Math.round(rect.y + rect.height / 2) };
 }
@@ -219,6 +229,7 @@ export function readState(dockUI, dockState) {
             offset: [Math.round(actor.translation_x), Math.round(actor.translation_y)],
         },
         background: shownRect(dockUI.bgActor),
+        blur: readBlur(dockUI.dockBlur),
         workArea: { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height },
         icons: readIcons(dockUI),
         leavingIcons: readLeavingIcons(),

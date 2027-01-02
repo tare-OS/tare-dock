@@ -50,6 +50,7 @@ export function sourceDelegate(source) {
 export function isSlotButton(btn) {
     const styleClass = btn.style_class || '';
     return !btn._isStatic &&
+        !btn._delegate?.app?.is_module &&
         !btn._isGridBtn &&
         !btn._isMusicPill &&
         !styleClass.includes('dock-separator') &&

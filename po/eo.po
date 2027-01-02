@@ -1,697 +1,699 @@
-# Occitan translation for Tare Dock.
-# This file is distributed under the same license as Tare Dock.
-#
+# eo translation of tare-dock.
 msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-25 12:00+0000\n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: oc\n"
+"Language: eo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "New Folder"
-msgstr "Novèl dorsièr"
+msgstr "Nova dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Manage tray"
-msgstr "Gerir la bóstia de notificacion"
+msgstr "Administri la pleton"
 
 # Machine translation, not reviewed.
 msgid "Tray"
-msgstr "Bóstia de notificacion"
+msgstr "Pleto"
 
 # Machine translation, not reviewed.
 msgid "Done"
-msgstr "Acabat"
+msgstr "Farite"
 
 # Machine translation, not reviewed.
 msgid "No icons in the tray"
-msgstr "Pas cap d'icòna de notificacion"
+msgstr "Neniu piktogramo en la pleto"
 
 # Machine translation, not reviewed.
 msgid "In tray"
-msgstr "Dins la bóstia de notificacion"
+msgstr "En la pleto"
 
 # Machine translation, not reviewed.
 msgid "Show on panel"
-msgstr "Afichar dins la barra"
+msgstr "Montri sur la panelo"
 
 # Machine translation, not reviewed.
 msgid "On panel"
-msgstr "Dins la barra"
+msgstr "Sur la panelo"
 
 # Machine translation, not reviewed.
 msgid "Nothing on the panel"
-msgstr "Pas res dins la barra"
+msgstr "Nenio sur la panelo"
 
 # Machine translation, not reviewed.
 msgid "Move to tray"
-msgstr "Desplaçar cap a la bóstia de notificacion"
+msgstr "Movi al la pleto"
 
 # Machine translation, not reviewed.
 msgid "Wide applets get their own row in the tray"
-msgstr "Las miniaplicacions largas an lor pròpria linha dins la bóstia de notificacion"
+msgstr "Larĝaj aplikaĵetoj havas propran vicon en la pleto"
 
 # Machine translation, not reviewed.
 msgid "Reset"
-msgstr "Reïnicializar"
+msgstr "Restarigi"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "About"
-msgstr "A prepaus"
+msgstr "Pri"
 
 # Machine translation, not reviewed.
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
-msgstr "Un dock polit e plan personalizable per GNOME Shell"
+msgstr "Bele farita kaj tre agordebla doko por GNOME Shell"
 
 # Machine translation, not reviewed.
 msgid "Links"
-msgstr "Ligams"
+msgstr "Ligiloj"
 
 # Machine translation, not reviewed.
 msgid "GitHub Repository"
-msgstr "Depaus GitHub"
+msgstr "Deponejo ĉe GitHub"
 
 # Machine translation, not reviewed.
 msgid "Based on Dhruva"
-msgstr "Basat sus Dhruva"
+msgstr "Bazita sur Dhruva"
 
 # Machine translation, not reviewed.
 msgid "Credits"
-msgstr "Mercejaments"
+msgstr "Dankoj"
 
 # Machine translation, not reviewed.
 msgid "Author of Dhruva, the dock this one is built on"
-msgstr "Autor de Dhruva, lo dock que servís de basa a aqueste"
+msgstr "Aŭtoro de Dhruva, la doko sur kiu ĉi tiu estas konstruita"
 
 # Machine translation, not reviewed.
 msgid "Features"
-msgstr "Foncionalitats"
+msgstr "Funkcioj"
 
 # Machine translation, not reviewed.
 msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "Indicadors per cada aplicacion · Agrandiment al passatge del puntador · Efièches en reduire las fenèstras (lampa magica, sèrp, revolum &amp; mai) · Animacions al clic (rebomb, gelèia, batement de còr &amp; mai de 20 estils) · Amagament intelligent que torna en butant lo bòrd · Tèma camaleon (colors del fons d'ecran) · Dock a largor plena · Mantun ecran · Dorsièrs personalizats, escobilhièr, boton Burèu &amp; grasilha d'aplicacions · Separacion per espaci de trabalh · Apercebut de las fenèstras Aero Peek · Verrolhatge de las icònas contra los desplaçaments accidentals"
+msgstr "Indikiloj de rulado por ĉiu aplikaĵo · Zoma grandigo dum ŝvebado · Efektoj de minimumigo de fenestroj (magia lampo, serpento, vortico &amp; pli) · Animacioj de klako sur piktogramo (salteto, ĵeleo, korbato &amp; pli ol 20 stiloj) · Inteligenta aŭtomata kaŝado kun reaperigo per premo al rando · Kameleona etoso (kongruo kun la koloroj de la ekranfono) · Plenlarĝa reĝimo de doko · Subteno de pluraj monitoroj · Propraj dosierujoj, Rubujo, butono de labortablo &amp; krado de aplikaĵoj · Izolado de laborspacoj · Antaŭrigardoj de fenestroj laŭ Aero Peek · Ŝlosado de piktogramoj por eviti hazardan reordigon"
 
 # Machine translation, not reviewed.
 msgid "Disclaimer"
-msgstr "Avertiment"
+msgstr "Averto"
 
 # Machine translation, not reviewed.
 msgid "Tare Dock is an independent open-source project."
-msgstr "Tare Dock es un projècte liure e independent."
+msgstr "Tare Dock estas sendependa malfermitkoda projekto."
 
 # Machine translation, not reviewed.
 msgid "Custom Color"
-msgstr "Color personalizada"
+msgstr "Propra koloro"
 
 # Machine translation, not reviewed.
 msgid "Wallpaper Color"
-msgstr "Color del fons d'ecran"
+msgstr "Koloro de la ekranfono"
 
 # Machine translation, not reviewed.
 msgid "Carbon"
-msgstr "Carbòni"
+msgstr "Karbo"
 
+# Machine translation, not reviewed.
 msgid "Nord"
 msgstr "Nord"
 
+# Machine translation, not reviewed.
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+# Machine translation, not reviewed.
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
 # Machine translation, not reviewed.
 msgid "Ash Glass"
-msgstr "Veire de cendre"
+msgstr "Cindra vitro"
 
+# Machine translation, not reviewed.
 msgid "Dracula"
 msgstr "Dracula"
 
+# Machine translation, not reviewed.
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
 # Machine translation, not reviewed.
 msgid "Aurora"
-msgstr "Auròra"
+msgstr "Aŭroro"
 
 # Machine translation, not reviewed.
 msgid "Sunset"
-msgstr "Solelh colc"
+msgstr "Sunsubiro"
 
 # Machine translation, not reviewed.
 msgid "Slate Ocean"
-msgstr "Ocean d'ardesa"
+msgstr "Ardeza oceano"
 
 # Machine translation, not reviewed.
 msgid "Appearance"
-msgstr "Aparéncia"
+msgstr "Aspekto"
 
 # Machine translation, not reviewed.
 msgid "Your Dock"
-msgstr "Vòstre dock"
+msgstr "Via doko"
 
 # Machine translation, not reviewed.
 msgid "Changes show up here as you make them"
-msgstr "Los cambiaments se veson aicí al fur e a mesura"
+msgstr "Ŝanĝoj aperas ĉi tie dum vi faras ilin"
 
 # Machine translation, not reviewed.
 msgid "Background"
-msgstr "Fons"
+msgstr "Fono"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Theme"
-msgstr "Tèma"
+msgstr "Etoso"
 
 # Machine translation, not reviewed.
 msgid "A ready palette, or your own colours"
-msgstr "Una paleta prèsta, o vòstras pròprias colors"
+msgstr "Preta paletro aŭ viaj propraj koloroj"
 
 # Machine translation, not reviewed.
 msgid "Matching your wallpaper"
-msgstr "Assortida a vòstre fons d'ecran"
+msgstr "Kongrue kun via ekranfono"
 
 # Machine translation, not reviewed.
 msgid "Dock and indicator colours follow the current wallpaper"
-msgstr "Las colors del dock e dels indicadors seguisson lo fons d'ecran actual"
+msgstr "Koloroj de la doko kaj indikiloj sekvas la nunan ekranfonon"
 
 # Machine translation, not reviewed.
 msgid "Colour"
-msgstr "Color"
+msgstr "Koloro"
 
 # Machine translation, not reviewed.
 msgid "Gradient"
-msgstr "Degradat"
+msgstr "Gradiento"
 
 # Machine translation, not reviewed.
 msgid "Blend into a second colour"
-msgstr "Fondre cap a una segonda color"
+msgstr "Transiri al dua koloro"
 
 # Machine translation, not reviewed.
 msgid "Second Colour"
-msgstr "Segonda color"
+msgstr "Dua koloro"
 
 # Machine translation, not reviewed.
 msgid "Direction"
-msgstr "Direccion"
+msgstr "Direkto"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Vertical"
-msgstr "Vertical"
+msgstr "Vertikala"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Horizontal"
-msgstr "Orizontal"
+msgstr "Horizontala"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "Opacity"
-msgstr "Opacitat"
+msgstr "Maldiafaneco"
 
 # Machine translation, not reviewed.
 msgid "Background opacity of dock and panel"
-msgstr "Opacitat del fons del dock e de la barra"
+msgstr "Fona maldiafaneco de doko kaj panelo"
 
 # Machine translation, not reviewed.
 msgid "Menu &amp; Popup Opacity"
-msgstr "Opacitat dels menús &amp; fenèstras sorgissentas"
+msgstr "Maldiafaneco de menuoj &amp; ŝprucfenestroj"
 
 # Machine translation, not reviewed.
 msgid "Background opacity of context menus, folders, tray and overflow popups"
-msgstr "Opacitat del fons dels menús contextuals, dels dorsièrs, de la bóstia de notificacion e de las fenèstras de desbordament"
+msgstr "Fona maldiafaneco de kuntekstaj menuoj, dosierujoj, pleto kaj superfluaj ŝprucfenestroj"
 
 # Machine translation, not reviewed.
 msgid "Blur is on"
-msgstr "Lo flosc es activat"
+msgstr "Malklarigo estas ŝaltita"
 
 # Machine translation, not reviewed.
 msgid "The dock is made of glass now. Its look is set on the Blur page"
-msgstr "Lo dock es ara de veire. Son aparéncia se regla sus la pagina Flosc"
+msgstr "La doko nun estas el vitro. Ĝian aspekton oni agordas en la paĝo Malklarigo"
 
 # Machine translation, not reviewed.
 msgid "Shape"
-msgstr "Forma"
+msgstr "Formo"
 
 # Machine translation, not reviewed.
 msgid "Corner Radius"
-msgstr "Rai dels cantons"
+msgstr "Angula radiuso"
 
 # Machine translation, not reviewed.
 msgid "Outline"
-msgstr "Contorn"
+msgstr "Konturo"
 
 # Machine translation, not reviewed.
 msgid "Line around the dock, 0 hides it"
-msgstr "Linha a l'entorn del dock, 0 l'amaga"
+msgstr "Linio ĉirkaŭ la doko, 0 kaŝas ĝin"
 
 # Machine translation, not reviewed.
 msgid "Outline Colour"
-msgstr "Color del contorn"
+msgstr "Koloro de konturo"
 
 # Machine translation, not reviewed.
 msgid "Outline Opacity"
-msgstr "Opacitat del contorn"
+msgstr "Maldiafaneco de konturo"
 
 # Machine translation, not reviewed.
 msgid "Running Apps"
-msgstr "Aplicacions dobèrtas"
+msgstr "Rulantaj aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Indicators"
-msgstr "Indicadors"
+msgstr "Indikiloj"
 
 # Machine translation, not reviewed.
 msgid "Marks under apps that are open"
-msgstr "Marcas jos las aplicacions dobèrtas"
+msgstr "Markoj sub malfermitaj aplikaĵoj"
 
-# From GNOME's own translation (gnome-control-center-2.0).
 msgid "Style"
-msgstr "Estil"
+msgstr "Stilo"
 
 # Machine translation, not reviewed.
 msgid "Dot"
-msgstr "Punt"
+msgstr "Punkto"
 
 # Machine translation, not reviewed.
 msgid "Dash"
-msgstr "Jonhent"
+msgstr "Streketo"
 
 # Machine translation, not reviewed.
 msgid "Line"
-msgstr "Linha"
+msgstr "Linio"
 
-# From GNOME's own translation (loupe).
+# Machine translation, not reviewed.
 msgid "Square"
-msgstr "Carrat"
+msgstr "Kvadrato"
 
 # Machine translation, not reviewed.
 msgid "Dynamic"
-msgstr "Dinamic"
+msgstr "Dinamika"
 
 # Machine translation, not reviewed.
 msgid "From Icon"
-msgstr "De l'icòna"
+msgstr "El la piktogramo"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Custom"
-msgstr "Personalizat"
+msgstr "Propra"
 
 # Machine translation, not reviewed.
 msgid "Custom Colour"
-msgstr "Color personalizada"
+msgstr "Propra koloro"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Size"
-msgstr "Talha"
+msgstr "Grando"
 
 # Machine translation, not reviewed.
 msgid "Glow"
-msgstr "Lusor"
+msgstr "Brilo"
 
 # Machine translation, not reviewed.
 msgid "A soft light around the indicator"
-msgstr "Una lutz doça a l'entorn de l'indicador"
+msgstr "Milda lumo ĉirkaŭ la indikilo"
 
 # Machine translation, not reviewed.
 msgid "Notification Badges"
-msgstr "Senhals de notificacion"
+msgstr "Sciigaj insignoj"
 
 # Machine translation, not reviewed.
 msgid "Unread counts on app icons"
-msgstr "Nombre de pas legits sus las icònas"
+msgstr "Nombroj de nelegitaĵoj sur piktogramoj de aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Accent"
-msgstr "Accent"
+msgstr "Emfaza koloro"
 
 # Machine translation, not reviewed.
 msgid "Preview Box Opacity"
-msgstr "Opacitat del quadre d'apercebut"
+msgstr "Maldiafaneco de antaŭrigarda kadro"
 
 # Machine translation, not reviewed.
 msgid "Background of the hover preview and app highlight"
-msgstr "Fons de l'apercebut e de la mesa en evidéncia de l'aplicacion"
+msgstr "Fono de la ŝvebada antaŭrigardo kaj de la emfazo de aplikaĵo"
 
 # Machine translation, not reviewed.
 msgid "Separators"
-msgstr "Separadors"
+msgstr "Apartigiloj"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Thickness"
-msgstr "Espessor"
+msgstr "Dikeco"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Length"
-msgstr "Longor"
+msgstr "Longo"
 
 # Machine translation, not reviewed.
 msgid "Share of the dock height"
-msgstr "Part de la nautor del dock"
+msgstr "Parto de la alteco de la doko"
 
 # Machine translation, not reviewed.
 msgid "Between Pinned and Running"
-msgstr "Entre penjadas e dobèrtas"
+msgstr "Inter alpinglitaj kaj rulantaj"
 
 # Machine translation, not reviewed.
 msgid "Divides your pinned apps from other open apps"
-msgstr "Separa las aplicacions penjadas de las autras aplicacions dobèrtas"
+msgstr "Apartigas viajn alpinglitajn aplikaĵojn de aliaj malfermitaj aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Before Modules"
-msgstr "Abans los moduls"
+msgstr "Antaŭ moduloj"
 
 # Machine translation, not reviewed.
 msgid "Divides apps from clock, launcher and folders"
-msgstr "Separa las aplicacions del relòtge, de l'aviador e dels dorsièrs"
+msgstr "Apartigas aplikaĵojn de horloĝo, lanĉilo kaj dosierujoj"
 
 # Machine translation, not reviewed.
 msgid "Before Top Bar Items"
-msgstr "Abans los elements de la barra superiora"
+msgstr "Antaŭ elementoj de la supra breto"
 
 # Machine translation, not reviewed.
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "Centrat entre las icònas e la zòna d'estat de la barra superiora en mòde barra dinamica"
+msgstr "Centrita inter la piktogramoj kaj la statareo de la supra breto en dinamika panela reĝimo"
 
 # Machine translation, not reviewed.
 msgid "Smart"
-msgstr "Intelligent"
+msgstr "Inteligenta"
 
 # Machine translation, not reviewed.
 msgid "Hides when the active window touches the dock"
-msgstr "S'amaga quand la fenèstra activa tòca lo dock"
+msgstr "Kaŝiĝas kiam la aktiva fenestro tuŝas la dokon"
 
 # Machine translation, not reviewed.
 msgid "Dodge Windows"
-msgstr "Esquivar las fenèstras"
+msgstr "Eviti fenestrojn"
 
 # Machine translation, not reviewed.
 msgid "Hides when any window touches the dock"
-msgstr "S'amaga quand una fenèstra tòca lo dock"
+msgstr "Kaŝiĝas kiam iu ajn fenestro tuŝas la dokon"
 
 # Machine translation, not reviewed.
 msgid "Maximized"
-msgstr "Maximizada"
+msgstr "Maksimumigita"
 
 # Machine translation, not reviewed.
 msgid "Hides when a window is maximized"
-msgstr "S'amaga quand una fenèstra es maximizada"
+msgstr "Kaŝiĝas kiam fenestro estas maksimumigita"
 
 # Machine translation, not reviewed.
 msgid "Always"
-msgstr "Totjorn"
+msgstr "Ĉiam"
 
 # Machine translation, not reviewed.
 msgid "Stays hidden until you reach the screen edge"
-msgstr "Demòra amagat fins que arribètz al bòrd de l'ecran"
+msgstr "Restas kaŝita ĝis vi atingas la ekranan randon"
 
 # Machine translation, not reviewed.
 msgid "Never"
-msgstr "Pas jamai"
+msgstr "Neniam"
 
 # Machine translation, not reviewed.
 msgid "The dock is always visible"
-msgstr "Lo dock es totjorn visible"
+msgstr "La doko ĉiam videblas"
 
 # Machine translation, not reviewed.
 msgid "Show"
-msgstr "Afichar"
+msgstr "Montri"
 
 # Machine translation, not reviewed.
 msgid "Reveals at the screen edge like on the desktop"
-msgstr "Apareis al bòrd de l'ecran coma sul burèu"
+msgstr "Aperas ĉe la ekrana rando kiel sur la labortablo"
 
 # Machine translation, not reviewed.
 msgid "Delayed"
-msgstr "Retardat"
+msgstr "Prokrastita"
 
 # Machine translation, not reviewed.
 msgid "Needs a longer push at the screen edge"
-msgstr "Demanda una butada mai longa al bòrd de l'ecran"
+msgstr "Bezonas pli longan premon ĉe la ekrana rando"
 
 # Machine translation, not reviewed.
 msgid "Hidden"
-msgstr "Amagat"
+msgstr "Kaŝita"
 
 # Machine translation, not reviewed.
 msgid "Stays hidden until the app leaves fullscreen"
-msgstr "Demòra amagat fins que l'aplicacion quite l'ecran complet"
+msgstr "Restas kaŝita ĝis la aplikaĵo forlasas plenekranon"
 
-# Machine translation, not reviewed.
 msgid "None"
-msgstr "Cap"
+msgstr "Nenio"
 
 # Machine translation, not reviewed.
 msgid "Bounce"
-msgstr "Rebomb"
+msgstr "Salteto"
 
 # Machine translation, not reviewed.
 msgid "Jump"
-msgstr "Saut"
+msgstr "Salto"
 
 # Machine translation, not reviewed.
 msgid "Heartbeat"
-msgstr "Batement de còr"
+msgstr "Korbato"
 
 # Machine translation, not reviewed.
 msgid "Spin"
-msgstr "Rotacion"
+msgstr "Turniĝo"
 
 # Machine translation, not reviewed.
 msgid "Flip"
-msgstr "Revirada"
+msgstr "Renverso"
 
 # Machine translation, not reviewed.
 msgid "Squeeze"
-msgstr "Compression"
+msgstr "Kunpremo"
 
 # Machine translation, not reviewed.
 msgid "Shake"
-msgstr "Secotuda"
+msgstr "Skuo"
 
 # Machine translation, not reviewed.
 msgid "Jelly"
-msgstr "Gelèia"
+msgstr "Ĵeleo"
 
 # Machine translation, not reviewed.
 msgid "Tada"
-msgstr "Tadà"
+msgstr "Fanfaro"
 
 # Machine translation, not reviewed.
 msgid "Swing"
-msgstr "Balançament"
+msgstr "Balanciĝo"
 
 # Machine translation, not reviewed.
 msgid "Dim"
-msgstr "Escurcir"
+msgstr "Malheligo"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Move Up"
-msgstr "Desplaçar cap amont"
+msgstr "Movi supren"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Move Down"
-msgstr "Davalar"
+msgstr "Movi malsupren"
 
-# From GNOME's own translation (gnome-text-editor).
+# Machine translation, not reviewed.
 msgid "Move Left"
-msgstr "Desplaçar a esquèrra"
+msgstr "Movi maldekstren"
 
-# From GNOME's own translation (gnome-text-editor).
+# Machine translation, not reviewed.
 msgid "Move Right"
-msgstr "Desplaçar a drecha"
+msgstr "Movi dekstren"
 
 # Machine translation, not reviewed.
 msgid "Enlarge"
-msgstr "Agrandir"
+msgstr "Pligrandigo"
 
 # Machine translation, not reviewed.
 msgid "Shrink"
-msgstr "Apichonir"
+msgstr "Malpligrandigo"
 
 # Machine translation, not reviewed.
 msgid "Roll (Wheel)"
-msgstr "Rotlar (ròda)"
+msgstr "Rulo (rado)"
 
 # Machine translation, not reviewed.
 msgid "Squish (Drop)"
-msgstr "Espotir (gota)"
+msgstr "Platigo (guto)"
 
 # Machine translation, not reviewed.
 msgid "Zoom Fade (Ghost)"
-msgstr "Zoom e fondut (trèva)"
+msgstr "Zoma paliĝo (fantomo)"
 
 # Machine translation, not reviewed.
 msgid "3D Spin (Coin)"
-msgstr "Rotacion 3D (pèça)"
+msgstr "3D-turniĝo (monero)"
 
 # Machine translation, not reviewed.
 msgid "Behavior"
-msgstr "Accions"
+msgstr "Konduto"
 
 # Machine translation, not reviewed.
 msgid "Auto-Hide"
-msgstr "Amagament automatic"
+msgstr "Aŭtomata kaŝado"
 
 # Machine translation, not reviewed.
 msgid "When the dock steps out of the way"
-msgstr "Quand lo dock s'escarta"
+msgstr "Kiam la doko cedas la lokon"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Hide"
-msgstr "Amagar"
+msgstr "Kaŝi"
 
 # Machine translation, not reviewed.
 msgid "Stays Visible"
-msgstr "Demòra visible"
+msgstr "Restas videbla"
 
 # Machine translation, not reviewed.
 msgid "Part of the dock left on screen when it hides"
-msgstr "Part del dock que demòra sus l'ecran quand s'amaga"
+msgstr "Parto de la doko restanta sur la ekrano kiam ĝi kaŝiĝas"
 
 # Machine translation, not reviewed.
 msgid "In Fullscreen"
-msgstr "En ecran complet"
+msgstr "En plenekrano"
 
 # Machine translation, not reviewed.
 msgid "Fullscreen Edge Push"
-msgstr "Butada al bòrd en ecran complet"
+msgstr "Premo al rando en plenekrano"
 
 # Machine translation, not reviewed.
 msgid "Never shorter than the normal edge push"
-msgstr "Pas jamai mai corta que la butada normala al bòrd"
+msgstr "Neniam malpli longa ol la normala premo al rando"
 
 # Machine translation, not reviewed.
 msgid "Games and Hidden Pointers"
-msgstr "Jòcs e puntadors amagats"
+msgstr "Ludoj kaj kaŝitaj montriloj"
 
 # Machine translation, not reviewed.
 msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "Las aplicacions qu'amagan lo puntador, coma la màger part dels jòcs e dels lectors vidèo, fan pas aparéisser lo dock. Pels jòcs qu'an lor pròpri puntador, causissètz Amagat dins En ecran complet"
+msgstr "Aplikaĵoj, kiuj kaŝas la montrilon, kiel la plej multaj ludoj kaj videoludiloj, ne aperigas la dokon. Por ludoj kun propra montrilo, elektu Kaŝita sub En plenekrano"
 
 # Machine translation, not reviewed.
 msgid "Auto-Hide Timing"
-msgstr "Relambis de l'amagament automatic"
+msgstr "Tempigo de aŭtomata kaŝado"
 
 # Machine translation, not reviewed.
 msgid "Hide After"
-msgstr "Amagar aprèp"
+msgstr "Kaŝi post"
 
 # Machine translation, not reviewed.
 msgid "Show After"
-msgstr "Afichar aprèp"
+msgstr "Montri post"
 
 # Machine translation, not reviewed.
 msgid "Edge Push"
-msgstr "Butada al bòrd"
+msgstr "Premo al rando"
 
 # Machine translation, not reviewed.
 msgid "How long to rest the pointer at the edge"
-msgstr "Quant de temps daissar lo puntador al bòrd"
+msgstr "Kiom longe la montrilo restu ĉe la rando"
 
 # Machine translation, not reviewed.
 msgid "Slide Duration"
-msgstr "Durada del lisament"
+msgstr "Daŭro de glitado"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Animations"
-msgstr "Animacions"
+msgstr "Animacioj"
 
 # Machine translation, not reviewed.
 msgid "On Click"
-msgstr "Al clic"
+msgstr "Ĉe klako"
 
 # Machine translation, not reviewed.
 msgid "How an icon reacts when clicked"
-msgstr "Cossí una icòna reagís quand òm i clica"
+msgstr "Kiel piktogramo reagas al klako"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Minimize"
-msgstr "Reduire"
+msgstr "Minimumigo"
 
 # Machine translation, not reviewed.
 msgid "How windows fly into the dock"
-msgstr "Cossí las fenèstras vòlan cap al dock"
+msgstr "Kiel fenestroj flugas en la dokon"
 
 # Machine translation, not reviewed.
 msgid "Magic Lamp"
-msgstr "Lampa magica"
+msgstr "Magia lampo"
 
 # Machine translation, not reviewed.
 msgid "Snake"
-msgstr "Sèrp"
+msgstr "Serpento"
 
 # Machine translation, not reviewed.
 msgid "Vortex (Black Hole)"
-msgstr "Revolum (trauc negre)"
+msgstr "Vortico (nigra truo)"
 
 # Machine translation, not reviewed.
 msgid "Origami (3D Fold)"
-msgstr "Origami (plec 3D)"
+msgstr "Origamio (3D-faldo)"
 
 # Machine translation, not reviewed.
 msgid "Jelly (Squash & Stretch)"
-msgstr "Gelèia (espotir & estirar)"
+msgstr "Ĵeleo (kunpremo kaj streĉo)"
 
 # Machine translation, not reviewed.
 msgid "Minimize Duration"
-msgstr "Durada de la reduccion"
+msgstr "Daŭro de minimumigo"
 
 # Machine translation, not reviewed.
 msgid "Minimize into Thumbnails"
-msgstr "Reduire en miniaturas"
+msgstr "Minimumigi en miniaturojn"
 
 # Machine translation, not reviewed.
 msgid "Minimized windows get their own live preview in the dock, next to the Trash"
-msgstr "Las fenèstras reduchas an lor pròpri apercebut en dirècte dins lo dock, al costat de l'escobilhièr"
+msgstr "Minimumigitaj fenestroj ricevas propran vivan antaŭrigardon en la doko, apud la Rubujo"
 
 # Machine translation, not reviewed.
 msgid "Hover Animation"
-msgstr "Animacion al passatge"
+msgstr "Animacio dum ŝvebado"
 
 # Machine translation, not reviewed.
 msgid "Animate the icon background under the pointer"
-msgstr "Animar lo fons de l'icòna jos lo puntador"
+msgstr "Animi la fonon de la piktogramo sub la montrilo"
 
 # Machine translation, not reviewed.
 msgid "Hover Zoom"
-msgstr "Zoom al passatge"
+msgstr "Zomo dum ŝvebado"
 
 # Machine translation, not reviewed.
 msgid "Icons grow as the pointer passes over them"
-msgstr "Las icònas creisson quand lo puntador i passa dessús"
+msgstr "Piktogramoj grandiĝas dum la montrilo pasas super ili"
 
 # Machine translation, not reviewed.
 msgid "Magnify on Hover"
-msgstr "Agrandir al passatge"
+msgstr "Grandigi dum ŝvebado"
 
 # Machine translation, not reviewed.
 msgid "Motion"
-msgstr "Movement"
+msgstr "Movado"
 
 # Machine translation, not reviewed.
 msgid "The shape of the wave"
-msgstr "La forma de l'èrsa"
+msgstr "La formo de la ondo"
 
 # Machine translation, not reviewed.
 msgid "Fluid"
-msgstr "Fluid"
+msgstr "Flua"
 
 # Machine translation, not reviewed.
 msgid "Domino"
-msgstr "Dominò"
+msgstr "Domeno"
 
 # Machine translation, not reviewed.
 msgid "Cylinder"
-msgstr "Cilindre"
+msgstr "Cilindro"
 
 # Machine translation, not reviewed.
 msgid "Magnetic"
-msgstr "Magnetic"
+msgstr "Magneta"
 
 # Machine translation, not reviewed.
 msgid "Coverflow"
@@ -699,1774 +701,1808 @@ msgstr "Coverflow"
 
 # Machine translation, not reviewed.
 msgid "Zoom"
-msgstr "Zoom"
+msgstr "Zomo"
 
 # Machine translation, not reviewed.
 msgid "Largest size an icon reaches"
-msgstr "Talha maximala qu'una icòna atenh"
+msgstr "Plej granda grando, kiun piktogramo atingas"
 
 # Machine translation, not reviewed.
 msgid "Smoothness"
-msgstr "Doçor"
+msgstr "Glateco"
 
 # Machine translation, not reviewed.
 msgid "How softly icons follow the pointer"
-msgstr "Amb quina doçor las icònas seguisson lo puntador"
+msgstr "Kiom milde la piktogramoj sekvas la montrilon"
 
 # Machine translation, not reviewed.
 msgid "Spread"
-msgstr "Espandida"
+msgstr "Disvastiĝo"
 
 # Machine translation, not reviewed.
 msgid "How many neighbours react"
-msgstr "Quantas icònas vesinas reagisson"
+msgstr "Kiom da najbaroj reagas"
 
 # Machine translation, not reviewed.
 msgid "Lift"
-msgstr "Elevacion"
+msgstr "Levo"
 
 # Machine translation, not reviewed.
 msgid "How far icons rise towards the pointer"
-msgstr "Fins ont las icònas montan cap al puntador"
+msgstr "Kiom alten la piktogramoj leviĝas al la montrilo"
 
 # Machine translation, not reviewed.
 msgid "Make Room"
-msgstr "Far de plaça"
+msgstr "Fari lokon"
 
 # Machine translation, not reviewed.
 msgid "Neighbours slide apart for the zoomed icon"
-msgstr "Las vesinas s'escartan per l'icòna agrandida"
+msgstr "Najbaroj flankenglitas por la zomita piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Push Strength"
-msgstr "Fòrça de la butada"
+msgstr "Forto de puŝo"
 
 # Machine translation, not reviewed.
 msgid "Motion Details"
-msgstr "Detalhs del movement"
+msgstr "Detaloj de movado"
 
 # Machine translation, not reviewed.
 msgid "Tilt"
-msgstr "Inclinason"
+msgstr "Kliniĝo"
 
 # Machine translation, not reviewed.
 msgid "Curve"
-msgstr "Corba"
+msgstr "Kurbo"
 
 # Machine translation, not reviewed.
 msgid "Pull"
-msgstr "Atraccion"
+msgstr "Tiro"
 
 # Machine translation, not reviewed.
 msgid "How strongly icons snap to the pointer"
-msgstr "Amb quina fòrça las icònas s'estacan al puntador"
+msgstr "Kiom forte la piktogramoj algluiĝas al la montrilo"
 
 # Machine translation, not reviewed.
 msgid "Stretch"
-msgstr "Estirar"
+msgstr "Streĉo"
 
 # Machine translation, not reviewed.
 msgid "Squash"
-msgstr "Espotir"
+msgstr "Platigo"
 
 # Machine translation, not reviewed.
 msgid "Card Angle"
-msgstr "Angle de las cartas"
+msgstr "Angulo de karto"
 
 # Machine translation, not reviewed.
 msgid "Window Previews"
-msgstr "Apercebuts de las fenèstras"
+msgstr "Antaŭrigardoj de fenestroj"
 
 # Machine translation, not reviewed.
 msgid "Preview on Hover"
-msgstr "Apercebut al passatge"
+msgstr "Antaŭrigardi dum ŝvebado"
 
 # Machine translation, not reviewed.
 msgid "Window thumbnails above the icon"
-msgstr "Miniaturas de las fenèstras al dessús de l'icòna"
+msgstr "Miniaturoj de fenestroj super la piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Pick Window on Click"
-msgstr "Causir la fenèstra al clic"
+msgstr "Elekti fenestron per klako"
 
 # Machine translation, not reviewed.
 msgid "Clicking an app with several windows shows their previews to choose from"
-msgstr "Un clic sus una aplicacion amb mantuna fenèstra aficha lors apercebuts per ne causir una"
+msgstr "Klako sur aplikaĵon kun pluraj fenestroj montras iliajn antaŭrigardojn por elekti"
 
 # Machine translation, not reviewed.
 msgid "Thumbnail Width"
-msgstr "Largor de las miniaturas"
+msgstr "Larĝo de miniaturo"
 
 # Machine translation, not reviewed.
 msgid "Peek"
-msgstr "Entreveire"
+msgstr "Rigardeto"
 
 # Machine translation, not reviewed.
 msgid "Fade other windows while hovering a thumbnail"
-msgstr "Esvanir las autras fenèstras al passatge sus una miniatura"
+msgstr "Paligi la aliajn fenestrojn dum ŝvebado super miniaturo"
 
 # Machine translation, not reviewed.
 msgid "Peek Fade"
-msgstr "Intensitat de l'entreveire"
+msgstr "Paligo dum rigardeto"
 
 # Machine translation, not reviewed.
 msgid "Mouse &amp; Keyboard"
-msgstr "Mirga &amp; clavièr"
+msgstr "Muso &amp; klavaro"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "New Window"
-msgstr "Novèla fenèstra"
+msgstr "Nova fenestro"
 
 # Machine translation, not reviewed.
 msgid "Open another window of an app"
-msgstr "Dobrir una autra fenèstra d'una aplicacion"
+msgstr "Malfermi plian fenestron de aplikaĵo"
 
 # Machine translation, not reviewed.
 msgid "Ctrl + Click"
-msgstr "Ctrl + clic"
+msgstr "Stir + klako"
 
 # Machine translation, not reviewed.
 msgid "Middle Click"
-msgstr "Clic del mitan"
+msgstr "Meza klako"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Both"
-msgstr "Los dos"
+msgstr "Ambaŭ"
+
+# Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Fermi per meza klako"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Fermi la fenestrojn de la aplikaĵo, kiujn la doko montras"
 
 # Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
-msgstr "Menú contextual al clic drech"
+msgstr "Dekstraklaka kunteksta menuo"
 
 # Machine translation, not reviewed.
 msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "Afichar lo menú contextual al clic drech sus las icònas del dock. Lo boton de la grasilha d'aplicacions garda totjorn son menú"
+msgstr "Montri la kuntekstan menuon ĉe dekstra klako sur piktogramoj de la doko. La butono de la aplikaĵa krado ĉiam konservas sian menuon"
 
 # Machine translation, not reviewed.
 msgid "Scroll on Dock"
-msgstr "Desfilament sul dock"
+msgstr "Rulumado sur la doko"
 
 # Machine translation, not reviewed.
 msgid "Switch workspaces"
-msgstr "Cambiar d'espaci de trabalh"
+msgstr "Ŝalti inter laborspacoj"
 
 # Machine translation, not reviewed.
 msgid "Scroll on Icon"
-msgstr "Desfilament sus l'icòna"
+msgstr "Rulumado sur piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Cycle through that app’s windows"
-msgstr "Percórrer las fenèstras d'aquesta aplicacion"
+msgstr "Cikli tra la fenestroj de tiu aplikaĵo"
 
 # Machine translation, not reviewed.
 msgid "Quick Launch"
-msgstr "Aviada rapida"
+msgstr "Rapida lanĉo"
 
 # Machine translation, not reviewed.
 msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "Super + 1–9 dobrís las nòu primièras aplicacions del dock. Desactivatz per utilizar aquestas tòcas pels acorchis de GNOME"
+msgstr "Super + 1–9 malfermas la unuajn naŭ aplikaĵojn de la doko. Malŝaltu por uzi tiujn klavojn por klavkombinoj de GNOME"
 
 # Machine translation, not reviewed.
 msgid "Show Overview at Login"
-msgstr "Afichar la vista d'ensemble a la connexion"
+msgstr "Montri superrigardon ĉe saluto"
 
 # Machine translation, not reviewed.
 msgid "Turn off to start on the desktop"
-msgstr "Desactivar per començar sul burèu"
+msgstr "Malŝaltu por komenci sur la labortablo"
 
 # Machine translation, not reviewed.
 msgid "Apps on the Dock"
-msgstr "Aplicacions del dock"
+msgstr "Aplikaĵoj sur la doko"
 
 # Machine translation, not reviewed.
 msgid "Also show open apps that are not pinned"
-msgstr "Afichar tanben las aplicacions dobèrtas que son pas penjadas"
+msgstr "Montri ankaŭ malfermitajn aplikaĵojn, kiuj ne estas alpinglitaj"
 
 # Machine translation, not reviewed.
 msgid "This Workspace Only"
-msgstr "Sonque aqueste espaci de trabalh"
+msgstr "Nur ĉi tiu laborspaco"
 
 # Machine translation, not reviewed.
 msgid "Show only apps open on the current workspace"
-msgstr "Afichar sonque las aplicacions dobèrtas sus l'espaci de trabalh actual"
+msgstr "Montri nur aplikaĵojn malfermitajn sur la nuna laborspaco"
 
 # Machine translation, not reviewed.
 msgid "Lock Order"
-msgstr "Verrolhar l'òrdre"
+msgstr "Ŝlosi la ordon"
 
 # Machine translation, not reviewed.
 msgid "Stop icons from being dragged around"
-msgstr "Empachar lo desplaçament de las icònas"
+msgstr "Malhelpi trenadon de piktogramoj"
 
 # Machine translation, not reviewed.
 msgid "Abstract Dark"
-msgstr "Abstrach escur"
+msgstr "Abstrakta malhelo"
 
 # Machine translation, not reviewed.
 msgid "Aurora Borealis"
-msgstr "Auròra boreala"
+msgstr "Norda aŭroro"
 
 # Machine translation, not reviewed.
 msgid "Sunset Glow"
-msgstr "Lusor del solelh colc"
+msgstr "Brilo de sunsubiro"
 
 # Machine translation, not reviewed.
 msgid "Cyberpunk Neon"
-msgstr "Neon cyberpunk"
+msgstr "Ciberpunka neono"
 
 # Machine translation, not reviewed.
 msgid "Minimal Slate"
-msgstr "Ardesa minimalista"
+msgstr "Minimuma ardezo"
 
 # Machine translation, not reviewed.
 msgid "Crystal"
-msgstr "Cristal"
+msgstr "Kristalo"
 
 # Machine translation, not reviewed.
 msgid "Frosted"
-msgstr "Jalat"
+msgstr "Prujna"
 
 # Machine translation, not reviewed.
 msgid "Vivid"
-msgstr "Viu"
+msgstr "Viveca"
 
 # Machine translation, not reviewed.
 msgid "Midnight"
-msgstr "Mièjanuèch"
+msgstr "Noktomezo"
 
 # Machine translation, not reviewed.
 msgid "Blur off"
-msgstr "Flosc desactivat"
+msgstr "Malklarigo malŝaltita"
 
 # Machine translation, not reviewed.
 msgid "Static blur"
-msgstr "Flosc estatic"
+msgstr "Statika malklarigo"
 
 # Machine translation, not reviewed.
 msgid "Dynamic blur"
-msgstr "Flosc dinamic"
+msgstr "Dinamika malklarigo"
 
 # Machine translation, not reviewed.
 msgid "Blur"
-msgstr "Flosc"
+msgstr "Malklarigo"
 
 # Machine translation, not reviewed.
 msgid "Blur Material"
-msgstr "Matèria del flosc"
+msgstr "Malklariga materialo"
 
 # Machine translation, not reviewed.
 msgid "Frosted glass behind the dock, menus and panels"
-msgstr "Veire despolit darrièr lo dock, los menús e las barras"
+msgstr "Prujna vitro malantaŭ la doko, menuoj kaj paneloj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Mode"
-msgstr "Mòde"
+msgstr "Reĝimo"
 
 # Machine translation, not reviewed.
 msgid "Follows windows and wallpaper behind the dock in real time"
-msgstr "Seguís en temps real las fenèstras e lo fons d'ecran darrièr lo dock"
+msgstr "Sekvas en reala tempo la fenestrojn kaj ekranfonon malantaŭ la doko"
 
 # Machine translation, not reviewed.
 msgid "Static"
-msgstr "Estatic"
+msgstr "Statika"
 
 # Machine translation, not reviewed.
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
-msgstr "Enfosca un imatge fix un sol còp. Lo mai leugièr per la batariá e lo GPU"
+msgstr "Malklarigas senmovan bildon unufoje. Plej ŝparema por la baterio kaj GPU"
 
 # Machine translation, not reviewed.
 msgid "The image that static blur is made from"
-msgstr "L'imatge que servís a far lo flosc estatic"
+msgstr "La bildo, el kiu la statika malklarigo estas farata"
 
 # Machine translation, not reviewed.
 msgid "Presets"
-msgstr "Prereglatges"
+msgstr "Antaŭagordoj"
 
 # Machine translation, not reviewed.
 msgid "Your Photo"
-msgstr "Vòstra fòto"
+msgstr "Via foto"
 
 # Machine translation, not reviewed.
 msgid "Choose…"
-msgstr "Causir…"
+msgstr "Elekti…"
 
 # Machine translation, not reviewed.
 msgid "Remove photo"
-msgstr "Suprimir la fòto"
+msgstr "Forigi foton"
 
 # Machine translation, not reviewed.
 msgid "Pick another image to replace it"
-msgstr "Causissètz un autre imatge per lo remplaçar"
+msgstr "Elektu alian bildon por anstataŭigi ĝin"
 
 # Machine translation, not reviewed.
 msgid "Pick an image and choose which strip of it sits behind the dock"
-msgstr "Causissètz un imatge e la benda que se plaça darrièr lo dock"
+msgstr "Elektu bildon kaj kiu strio de ĝi estos malantaŭ la doko"
 
 # Machine translation, not reviewed.
 msgid "Glass"
-msgstr "Veire"
+msgstr "Vitro"
 
 # Machine translation, not reviewed.
 msgid "Start from a look, then fine-tune"
-msgstr "Partissètz d'una aparéncia, puèi ajustatz"
+msgstr "Komencu per preta aspekto, poste fajnagordu"
 
 # Machine translation, not reviewed.
 msgid "Tint"
-msgstr "Tencha"
+msgstr "Nuanco"
 
 # Machine translation, not reviewed.
 msgid "Colour washed over the glass"
-msgstr "Color pausada sul veire"
+msgstr "Koloro verŝita sur la vitron"
 
 # Machine translation, not reviewed.
 msgid "Tint Strength"
-msgstr "Fòrça de la tencha"
+msgstr "Forto de nuanco"
 
 # Machine translation, not reviewed.
 msgid "How much of the tint shows"
-msgstr "Quant de la tencha se vei"
+msgstr "Kiom de la nuanco videblas"
 
 # Machine translation, not reviewed.
 msgid "How soft the background becomes"
-msgstr "Cossí lo fons ven doç"
+msgstr "Kiom mola fariĝas la fono"
 
 # Machine translation, not reviewed.
 msgid "Vibrancy"
-msgstr "Vivacitat"
+msgstr "Vigleco"
 
 # Machine translation, not reviewed.
 msgid "Colour saturation seen through the glass"
-msgstr "Saturacion de las colors vistas a travèrs lo veire"
+msgstr "Kolora saturiteco vidata tra la vitro"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "Brightness"
-msgstr "Luminositat"
+msgstr "Heleco"
 
 # Machine translation, not reviewed.
 msgid "Darker glass on the left, lighter on the right"
-msgstr "Veire mai escur a esquèrra, mai clar a drecha"
+msgstr "Pli malhela vitro maldekstre, pli hela dekstre"
 
 # Machine translation, not reviewed.
 msgid "Menus"
-msgstr "Menús"
+msgstr "Menuoj"
 
 # Machine translation, not reviewed.
 msgid "The start menu, right-click menus and popups"
-msgstr "Lo menú d'aviada, los menús contextuals e las fenèstras sorgissentas"
+msgstr "La starta menuo, dekstraklakaj menuoj kaj ŝprucfenestroj"
 
 # Machine translation, not reviewed.
 msgid "Menu Background"
-msgstr "Fons dels menús"
+msgstr "Fono de menuoj"
 
 # Machine translation, not reviewed.
 msgid "Glass on the left, solid dark on the right"
-msgstr "Veire a esquèrra, escur opac a drecha"
+msgstr "Vitro maldekstre, plena malhelo dekstre"
 
 # Machine translation, not reviewed.
 msgid "Edge Light"
-msgstr "Lutz del bòrd"
+msgstr "Randa lumo"
 
 # Machine translation, not reviewed.
 msgid "A thin highlight along the rim of the glass"
-msgstr "Un rebat fin tot lo long del bòrd del veire"
+msgstr "Maldika helaĵo laŭ la rando de la vitro"
 
 # Machine translation, not reviewed.
 msgid "Strength of the rim highlight"
-msgstr "Fòrça del rebat del bòrd"
+msgstr "Forto de la randa helaĵo"
 
 # Machine translation, not reviewed.
 msgid "Light Direction"
-msgstr "Direccion de la lutz"
+msgstr "Direkto de lumo"
 
 # Machine translation, not reviewed.
 msgid "Where the light falls from"
-msgstr "D'ont ven la lutz"
+msgstr "De kie falas la lumo"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Images"
-msgstr "Imatges"
+msgstr "Bildoj"
 
 # Machine translation, not reviewed.
 msgid "Choose a Background Photo"
-msgstr "Causir una fòto de fons"
+msgstr "Elekti fonan foton"
 
 # Machine translation, not reviewed.
 msgid "Choose the Strip Behind the Dock"
-msgstr "Causir la benda darrièr lo dock"
+msgstr "Elekti la strion malantaŭ la doko"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Cancel"
-msgstr "Anullar"
+msgstr "Nuligi"
 
 # Machine translation, not reviewed.
 msgid "Use This"
-msgstr "Utilizar"
+msgstr "Uzi ĉi tiun"
 
 # Machine translation, not reviewed.
 msgid "Primary monitor"
-msgstr "Ecran principal"
+msgstr "Ĉefa monitoro"
 
 # Machine translation, not reviewed.
 msgid "Monitor"
-msgstr "Ecran"
+msgstr "Monitoro"
 
 # Machine translation, not reviewed.
 msgid "Screen that shows the dock"
-msgstr "Ecran qu'aficha lo dock"
+msgstr "Ekrano, kiu montras la dokon"
 
 # Machine translation, not reviewed.
 msgid "Set Shortcut"
-msgstr "Definir l'acorchi"
+msgstr "Agordi klavkombinon"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Quichatz una combinason de tòcas, per exemple Super+Alt+I\nEsc anulla, Retorn arrièr escafa"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Premu klavkombinon, ekz. Super+Alt+I\n"
+"Esk nuligas, Retropaŝo viŝas"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
-msgstr "Acorchi de bascula"
+msgstr "Baskuliga klavkombino"
 
 # Machine translation, not reviewed.
 msgid "Switch independent mode from the keyboard"
-msgstr "Bascular lo mòde independent dempuèi lo clavièr"
+msgstr "Ŝalti la sendependan reĝimon per la klavaro"
 
 # Machine translation, not reviewed.
 msgid "Remove shortcut"
-msgstr "Suprimir l'acorchi"
+msgstr "Forigi klavkombinon"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Layout"
-msgstr "Agençament"
+msgstr "Aranĝo"
 
 # Machine translation, not reviewed.
 msgid "Screen Edge"
-msgstr "Bòrd de l'ecran"
+msgstr "Ekrana rando"
 
 # Machine translation, not reviewed.
 msgid "Where the dock lives"
-msgstr "Ont se tròba lo dock"
+msgstr "Kie loĝas la doko"
 
-# From GNOME's own translation (gtk30).
 msgid "Bottom"
-msgstr "Bas"
+msgstr "Malsupro"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "Left"
-msgstr "Esquèrra"
+msgstr "Maldekstre"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "Right"
-msgstr "Drecha"
+msgstr "Dekstre"
 
-# From GNOME's own translation (gtk30).
 msgid "Top"
-msgstr "Naut"
+msgstr "Supro"
 
 # Machine translation, not reviewed.
 msgid "Monitors"
-msgstr "Ecrans"
+msgstr "Monitoroj"
 
 # Machine translation, not reviewed.
 msgid "Every Monitor"
-msgstr "Totes los ecrans"
+msgstr "Ĉiu monitoro"
 
 # Machine translation, not reviewed.
 msgid "Show a dock on each connected screen"
-msgstr "Afichar un dock sus cada ecran connectat"
+msgstr "Montri dokon sur ĉiu konektita ekrano"
 
 # Machine translation, not reviewed.
 msgid "Apps per Monitor"
-msgstr "Aplicacions per ecran"
+msgstr "Aplikaĵoj laŭ monitoro"
 
 # Machine translation, not reviewed.
 msgid "Each dock shows only the apps open on its own screen"
-msgstr "Cada dock aficha sonque las aplicacions dobèrtas sus son ecran"
+msgstr "Ĉiu doko montras nur la aplikaĵojn malfermitajn sur sia propra ekrano"
 
 # Machine translation, not reviewed.
 msgid "Floating dock or a bar across the whole edge"
-msgstr "Dock flotant o barra sus tot lo bòrd"
+msgstr "Ŝveba doko aŭ breto laŭ la tuta rando"
 
 # Machine translation, not reviewed.
 msgid "Full Width"
-msgstr "Largor plena"
+msgstr "Plena larĝo"
 
 # Machine translation, not reviewed.
 msgid "Stretch the dock from edge to edge"
-msgstr "Estirar lo dock d'un bòrd a l'autre"
+msgstr "Streĉi la dokon de rando al rando"
 
 # Machine translation, not reviewed.
 msgid "Icon Alignment"
-msgstr "Alinhament de las icònas"
+msgstr "Ĝisrandigo de piktogramoj"
 
 # Machine translation, not reviewed.
 msgid "Where icons sit along the full-width bar"
-msgstr "Ont se plaçan las icònas sus la barra a largor plena"
+msgstr "Kie sidas la piktogramoj laŭ la plenlarĝa breto"
 
 # Machine translation, not reviewed.
 msgid "Start"
-msgstr "Començament"
+msgstr "Komenco"
 
-# From Tare Topbar.
+# Machine translation, not reviewed.
 msgid "Center"
-msgstr "Centre"
+msgstr "Centro"
 
 # Machine translation, not reviewed.
 msgid "End"
-msgstr "Fin"
+msgstr "Fino"
 
 # Machine translation, not reviewed.
 msgid "Size &amp; Spacing"
-msgstr "Talha &amp; espaçament"
+msgstr "Grando &amp; interspacoj"
 
 # Machine translation, not reviewed.
 msgid "Icon Size"
-msgstr "Talha de las icònas"
+msgstr "Grando de piktogramoj"
 
 # Machine translation, not reviewed.
 msgid "Icon Gap"
-msgstr "Espaci entre las icònas"
+msgstr "Interspaco de piktogramoj"
 
 # Machine translation, not reviewed.
 msgid "Extra room above and below the icons"
-msgstr "Espaci suplementari al dessús e al dejós de las icònas"
+msgstr "Plia spaco super kaj sub la piktogramoj"
 
 # Machine translation, not reviewed.
 msgid "End Padding"
-msgstr "Marge als caps"
+msgstr "Spaco ĉe la finoj"
 
 # Machine translation, not reviewed.
 msgid "Room at both ends of the dock"
-msgstr "Espaci als dos caps del dock"
+msgstr "Spaco ĉe ambaŭ finoj de la doko"
 
 # Machine translation, not reviewed.
 msgid "Edge Gap"
-msgstr "Distància del bòrd"
+msgstr "Interspaco al la rando"
 
 # Machine translation, not reviewed.
 msgid "Distance from the screen edge"
-msgstr "Distància fins al bòrd de l'ecran"
+msgstr "Distanco de la ekrana rando"
 
 # Machine translation, not reviewed.
 msgid "Independent Dock"
-msgstr "Dock independent"
+msgstr "Sendependa doko"
 
 # Machine translation, not reviewed.
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
-msgstr "Sas pròprias aplicacions penjadas e son aviador, separats dels favorits de GNOME"
+msgstr "Siaj propraj alpinglitaj aplikaĵoj kaj lanĉilo, apartaj de la preferataj de GNOME"
 
 # Machine translation, not reviewed.
 msgid "Show in Overview"
-msgstr "Afichar dins la vista d'ensemble"
+msgstr "Montri en superrigardo"
 
 # Machine translation, not reviewed.
 msgid "Keep the dock on the left side during the overview"
-msgstr "Gardar lo dock a esquèrra pendent la vista d'ensemble"
+msgstr "Teni la dokon maldekstre dum la superrigardo"
 
 # Machine translation, not reviewed.
 msgid "Your Own Icon"
-msgstr "Vòstra pròpria icòna"
+msgstr "Via propra piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
-msgstr "Imatge carrat, 256 o 512 px (.png, .svg, .ico)"
+msgstr "Kvadrata bildo, 256 aŭ 512 px (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
 msgid "Back to the default icon"
-msgstr "Tornar a l'icòna per defaut"
+msgstr "Reen al la implicita piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Choose a Launcher Icon"
-msgstr "Causir una icòna per l'aviador"
+msgstr "Elekti piktogramon de lanĉilo"
 
 # Machine translation, not reviewed.
 msgid "Modules"
-msgstr "Moduls"
+msgstr "Moduloj"
 
 # Machine translation, not reviewed.
 msgid "App Launcher"
-msgstr "Aviador d'aplicacions"
+msgstr "Lanĉilo de aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Opens your list of applications"
-msgstr "Dobrís la lista de vòstras aplicacions"
+msgstr "Malfermas vian liston de aplikaĵoj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Position"
-msgstr "Posicion"
+msgstr "Pozicio"
 
 # Machine translation, not reviewed.
 msgid "Far Edge"
-msgstr "Tot al bòrd"
+msgstr "Fora rando"
 
 # Machine translation, not reviewed.
 msgid "Classic Grid Icon"
-msgstr "Icòna de grasilha classica"
+msgstr "Klasika krada piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Dotted grid instead of the dock logo"
-msgstr "Grasilha de punts al luòc del lògo del dock"
+msgstr "Punkta krado anstataŭ la emblemo de la doko"
 
 # Machine translation, not reviewed.
 msgid "Grid Icon Colour"
-msgstr "Color de l'icòna de grasilha"
+msgstr "Koloro de krada piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Show Desktop"
-msgstr "Afichar lo burèu"
+msgstr "Montri labortablon"
 
 # Machine translation, not reviewed.
 msgid "One click hides every window"
-msgstr "Un clic amaga totas las fenèstras"
+msgstr "Unu klako kaŝas ĉiujn fenestrojn"
 
 # Machine translation, not reviewed.
 msgid "Strip Width"
-msgstr "Largor de la benda"
+msgstr "Larĝo de strio"
 
 # Machine translation, not reviewed.
 msgid "The thin strip at the end of the bar"
-msgstr "La benda fina al cap de la barra"
+msgstr "La maldika strio ĉe la fino de la breto"
 
 # Machine translation, not reviewed.
 msgid "Strip Colour"
-msgstr "Color de la benda"
+msgstr "Koloro de strio"
 
 # Machine translation, not reviewed.
 msgid "Strip Opacity"
-msgstr "Opacitat de la benda"
+msgstr "Maldiafaneco de strio"
 
-# From GNOME's own translation (gtk30).
+# Machine translation, not reviewed.
 msgid "Places"
-msgstr "Emplaçaments"
+msgstr "Lokoj"
 
 # Machine translation, not reviewed.
 msgid "Shortcuts that open in your file manager"
-msgstr "Acorchis que se dobrisson dins vòstre gestionari de fichièrs"
+msgstr "Ligiloj, kiuj malfermiĝas en via dosieradministrilo"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Home"
-msgstr "Dorsièr personal"
+msgstr "Hejmo"
 
 # Machine translation, not reviewed.
 msgid "Downloads"
-msgstr "Telecargaments"
+msgstr "Elŝutoj"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Documents"
-msgstr "Documents"
+msgstr "Dokumentoj"
 
 # Machine translation, not reviewed.
 msgid "Pictures"
-msgstr "Imatges"
+msgstr "Bildoj"
 
 # Machine translation, not reviewed.
 msgid "Videos"
-msgstr "Vidèos"
+msgstr "Videoj"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Music"
-msgstr "Musica"
+msgstr "Muziko"
 
 # Machine translation, not reviewed.
 msgid "USB &amp; Other Drives"
-msgstr "USB &amp; autres disques"
+msgstr "USB &amp; aliaj diskoj"
 
 # Machine translation, not reviewed.
 msgid "Appear while they are connected"
-msgstr "Apareisson mentre que son connectats"
+msgstr "Aperas dum ili estas konektitaj"
 
 # Machine translation, not reviewed.
 msgid "Recycle Bin"
-msgstr "Escobilhièr"
+msgstr "Rubujo"
 
 # Machine translation, not reviewed.
 msgid "Your Folders"
-msgstr "Vòstres dorsièrs"
+msgstr "Viaj dosierujoj"
 
 # Machine translation, not reviewed.
 msgid "Any folder you like, with its own name and icon"
-msgstr "Quin dorsièr que siá, amb son nom e son icòna"
+msgstr "Iu ajn dosierujo, kun propra nomo kaj piktogramo"
 
 # Machine translation, not reviewed.
 msgid "System Folder (Default)"
-msgstr "Dorsièr del sistèma (per defaut)"
+msgstr "Sistema dosierujo (implicite)"
 
 # Machine translation, not reviewed.
 msgid "Public Share"
-msgstr "Public"
+msgstr "Publika dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Templates"
-msgstr "Modèls"
+msgstr "Ŝablonoj"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Desktop"
-msgstr "Burèu"
+msgstr "Labortablo"
 
 # Machine translation, not reviewed.
 msgid "Projects / Code"
-msgstr "Projèctes / còde"
+msgstr "Projektoj / kodo"
 
 # Machine translation, not reviewed.
 msgid "Cloud / Remote"
-msgstr "Nívol / distant"
+msgstr "Nubo / fora"
 
 # Machine translation, not reviewed.
 msgid "Edit Quick Folder"
-msgstr "Modificar lo dorsièr rapid"
+msgstr "Redakti rapidan dosierujon"
 
 # Machine translation, not reviewed.
 msgid "Add Quick Folder"
-msgstr "Apondre un dorsièr rapid"
+msgstr "Aldoni rapidan dosierujon"
 
 # Machine translation, not reviewed.
 msgid "Update"
-msgstr "Metre a jorn"
+msgstr "Ĝisdatigi"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Add"
-msgstr "Apondre"
+msgstr "Aldoni"
 
 # Machine translation, not reviewed.
 msgid "Folder Name (e.g. Workspace)"
-msgstr "Nom del dorsièr (per exemple Trabalh)"
+msgstr "Nomo de dosierujo (ekz. Laborspaco)"
 
 # Machine translation, not reviewed.
 msgid "Folder Path"
-msgstr "Camin del dorsièr"
+msgstr "Vojo de dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Browse folder..."
-msgstr "Percórrer los dorsièrs…"
+msgstr "Foliumi dosierujon..."
 
 # Machine translation, not reviewed.
 msgid "Select Folder"
-msgstr "Seleccionar un dorsièr"
+msgstr "Elekti dosierujon"
 
 # Machine translation, not reviewed.
 msgid "Preset System Icon"
-msgstr "Icòna del sistèma predefinida"
+msgstr "Preta sistema piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Custom Image File"
-msgstr "Fichièr imatge personalizat"
+msgstr "Propra bilddosiero"
 
 # Machine translation, not reviewed.
 msgid "Custom Emoji"
-msgstr "Emoji personalizat"
+msgstr "Propra emoĝio"
 
 # Machine translation, not reviewed.
 msgid "Icon Type"
-msgstr "Tipe d'icòna"
+msgstr "Speco de piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Select Preset Icon"
-msgstr "Seleccionar una icòna predefinida"
+msgstr "Elekti pretan piktogramon"
 
 # Machine translation, not reviewed.
 msgid "Select Image File"
-msgstr "Seleccionar un fichièr imatge"
+msgstr "Elekti bilddosieron"
 
 # Machine translation, not reviewed.
 msgid "PNG, SVG, ICO format"
-msgstr "Format PNG, SVG, ICO"
+msgstr "Formato PNG, SVG, ICO"
 
 # Machine translation, not reviewed.
 msgid "Browse..."
-msgstr "Percórrer…"
+msgstr "Foliumi..."
 
 # Machine translation, not reviewed.
 msgid "Select Custom Folder Icon Image"
-msgstr "Seleccionar un imatge per l'icòna del dorsièr"
+msgstr "Elekti bildon por la piktogramo de propra dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Images (.png, .svg, .ico)"
-msgstr "Imatges (.png, .svg, .ico)"
+msgstr "Bildoj (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
 msgid "Enter Emoji (Only 1 emoji allowed)"
-msgstr "Picatz un emoji (sonque 1 emoji autorizat)"
+msgstr "Enigu emoĝion (nur 1 emoĝio permesata)"
 
 # Machine translation, not reviewed.
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
-msgstr "Sonque 1 emoji es autorizat. Se pòt pas utilizar mai d'un emoji."
+msgstr "Nur 1 emoĝio estas permesata. Pluraj emoĝioj ne estas subtenataj."
 
 # Machine translation, not reviewed.
 msgid "Custom Folder"
-msgstr "Dorsièr personalizat"
+msgstr "Propra dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Edit folder"
-msgstr "Modificar lo dorsièr"
+msgstr "Redakti dosierujon"
 
 # Machine translation, not reviewed.
 msgid "Remove folder"
-msgstr "Suprimir lo dorsièr"
+msgstr "Forigi dosierujon"
 
 # Machine translation, not reviewed.
 msgid "Clock"
-msgstr "Relòtge"
+msgstr "Horloĝo"
 
 # Machine translation, not reviewed.
 msgid "Date and time on the dock. Hidden on side docks"
-msgstr "Data e ora sul dock. Amagadas suls docks laterals"
+msgstr "Dato kaj horo sur la doko. Kaŝita en flankaj dokoj"
 
 # Machine translation, not reviewed.
 msgid "24-Hour Time"
-msgstr "Format 24 oras"
+msgstr "24-hora horo"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Text Size"
-msgstr "Talha del tèxte"
+msgstr "Grando de teksto"
 
 # Machine translation, not reviewed.
 msgid "Backup"
-msgstr "Salvagarda"
+msgstr "Savkopio"
 
 # Machine translation, not reviewed.
 msgid "Your settings, pinned apps and folders in one file"
-msgstr "Vòstres paramètres, aplicacions penjadas e dorsièrs dins un sol fichièr"
+msgstr "Viaj agordoj, alpinglitaj aplikaĵoj kaj dosierujoj en unu dosiero"
 
 # Machine translation, not reviewed.
 msgid "Export"
-msgstr "Exportar"
+msgstr "Elporti"
 
 # Machine translation, not reviewed.
 msgid "Save everything to a file"
-msgstr "Enregistrar tot dins un fichièr"
+msgstr "Konservi ĉion en dosieron"
 
 # Machine translation, not reviewed.
 msgid "Export…"
-msgstr "Exportar…"
+msgstr "Elporti…"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Import"
-msgstr "Importar"
+msgstr "Enporti"
 
 # Machine translation, not reviewed.
 msgid "Load a file you exported before"
-msgstr "Cargar un fichièr exportat abans"
+msgstr "Enlegi antaŭe elportitan dosieron"
 
 # Machine translation, not reviewed.
 msgid "Import…"
-msgstr "Importar…"
+msgstr "Enporti…"
 
 # Machine translation, not reviewed.
 msgid "Start Over"
-msgstr "Tornar començar"
+msgstr "Rekomenci"
 
 # Machine translation, not reviewed.
 msgid "Put every Tare Dock setting back to its default"
-msgstr "Tornar totes los paramètres de Tare Dock a lor valor per defaut"
+msgstr "Redoni al ĉiu agordo de Tare Dock ĝian implicitan valoron"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Reset All…"
-msgstr "Reïnicializar tot…"
+msgstr "Restarigi ĉion…"
 
 # Machine translation, not reviewed.
 msgid "Export Tare Dock Settings"
-msgstr "Exportar los paramètres de Tare Dock"
+msgstr "Elporti agordojn de Tare Dock"
 
 # Machine translation, not reviewed.
 msgid "Tare Dock settings (JSON)"
-msgstr "Paramètres de Tare Dock (JSON)"
+msgstr "Agordoj de Tare Dock (JSON)"
 
 # Machine translation, not reviewed.
 msgid "Import Tare Dock Settings"
-msgstr "Importar los paramètres de Tare Dock"
+msgstr "Enporti agordojn de Tare Dock"
 
 # Machine translation, not reviewed.
 msgid "Reset Every Setting?"
-msgstr "Reïnicializar totes los paramètres ?"
+msgstr "Ĉu restarigi ĉiujn agordojn?"
 
 # Machine translation, not reviewed.
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
-msgstr "Tare Dock torna coma lo primièr jorn. Aquò se pòt pas anullar."
+msgstr "Tare Dock reiros al sia aspekto de la unua tago. Tio ne estas malfarebla."
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Nothing"
-msgstr "Pas res"
+msgstr "Nenio"
 
 # Machine translation, not reviewed.
 msgid "Play or Pause"
-msgstr "Legir o metre en pausa"
+msgstr "Ludi aŭ paŭzigi"
 
 # Machine translation, not reviewed.
 msgid "Next Track"
-msgstr "Pista seguenta"
+msgstr "Sekva trako"
 
 # Machine translation, not reviewed.
 msgid "Previous Track"
-msgstr "Pista precedenta"
+msgstr "Antaŭa trako"
 
 # Machine translation, not reviewed.
 msgid "Open Big Player"
-msgstr "Dobrir lo lector grand"
+msgstr "Malfermi grandan ludilon"
 
 # Machine translation, not reviewed.
 msgid "Show or Hide Player"
-msgstr "Afichar o amagar lo lector"
+msgstr "Montri aŭ kaŝi ludilon"
 
 # Machine translation, not reviewed.
 msgid "Music Pill"
-msgstr "Musica"
+msgstr "Muzika pilolo"
 
 # Machine translation, not reviewed.
 msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "La lectura en cors sul dock : pocheta, comandas e paraulas en dirècte. Fonciona amb Spotify, los navegadors e d'autres lectors de musica"
+msgstr "Nun ludata sur la doko: kovrilbildo, regiloj kaj samtempaj kantotekstoj. Funkcias kun Spotify, retumiloj kaj aliaj muzikludiloj"
 
 # Machine translation, not reviewed.
 msgid "Placement"
-msgstr "Emplaçament"
+msgstr "Lokado"
 
 # Machine translation, not reviewed.
 msgid "Before Apps"
-msgstr "Abans las aplicacions"
+msgstr "Antaŭ aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "At the start of the dock"
-msgstr "Al començament del dock"
+msgstr "Komence de la doko"
 
 # Machine translation, not reviewed.
 msgid "After Apps"
-msgstr "Aprèp las aplicacions"
+msgstr "Post aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "At the end of the dock"
-msgstr "A la fin del dock"
+msgstr "Fine de la doko"
 
 # Machine translation, not reviewed.
 msgid "Look"
-msgstr "Aparéncia"
+msgstr "Aspekto"
 
 # Machine translation, not reviewed.
 msgid "Track Progress"
-msgstr "Progression de la pista"
+msgstr "Progreso de trako"
 
 # Machine translation, not reviewed.
 msgid "Where the progress line is drawn"
-msgstr "Ont la linha de progression es dessenhada"
+msgstr "Kie estas desegnata la progresa linio"
 
 # Machine translation, not reviewed.
 msgid "Around the Pill"
-msgstr "A l'entorn de la pilula"
+msgstr "Ĉirkaŭ la pilolo"
 
 # Machine translation, not reviewed.
 msgid "Around the Artwork"
-msgstr "A l'entorn de la pocheta"
+msgstr "Ĉirkaŭ la kovrilbildo"
 
 # Machine translation, not reviewed.
 msgid "Previous Button"
-msgstr "Boton Precedent"
+msgstr "Butono por antaŭa"
 
 # Machine translation, not reviewed.
 msgid "Appears when hovering the pill"
-msgstr "Apareis al passatge sus la pilula"
+msgstr "Aperas dum ŝvebado super la pilolo"
 
 # Machine translation, not reviewed.
 msgid "Next Button"
-msgstr "Boton Seguent"
+msgstr "Butono por sekva"
 
 # Machine translation, not reviewed.
 msgid "Force Next Track"
-msgstr "Forçar la pista seguenta"
+msgstr "Devigi al sekva trako"
 
 # Machine translation, not reviewed.
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
-msgstr "Se lo lector pòt pas sautar, va a la fin de la pista per que contunhe"
+msgstr "Se la ludilo ne povas transsalti, salti al la fino de la trako por ke ĝi pluiru"
 
 # Machine translation, not reviewed.
 msgid "Live Lyrics"
-msgstr "Paraulas en dirècte"
+msgstr "Samtempaj kantotekstoj"
 
 # Machine translation, not reviewed.
 msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "Afichar las paraulas de la cançon sus la pilula pendent la lectura. Las paraulas venon de lrclib.net"
+msgstr "Montri la tekston de la kanto sur la pilolo dum ĝi ludas. La tekstoj venas de lrclib.net"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Mouse"
-msgstr "Mirga"
+msgstr "Muso"
 
 # Machine translation, not reviewed.
 msgid "What the pill does when you click or scroll on it"
-msgstr "Çò que fa la pilula quand clicatz o desfilatz dessús"
+msgstr "Kion faras la pilolo kiam vi klakas aŭ rulumas sur ĝi"
 
 # Machine translation, not reviewed.
 msgid "Click"
-msgstr "Clic"
+msgstr "Klako"
 
 # Machine translation, not reviewed.
 msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "Espèra un moment per lo distinguir d'un clic doble, levat se lo clic doble fa pas res"
+msgstr "Atendas momenton por distingi ĝin de duobla klako, krom se Duobla klako faras nenion"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Double Click"
-msgstr "Clic doble"
+msgstr "Duobla klako"
 
 # Machine translation, not reviewed.
 msgid "Right Click"
-msgstr "Clic drech"
+msgstr "Dekstra klako"
 
 # Machine translation, not reviewed.
 msgid "Scroll"
-msgstr "Desfilament"
+msgstr "Rulumado"
 
 # Machine translation, not reviewed.
 msgid "Change Volume"
-msgstr "Cambiar lo volum"
+msgstr "Ŝanĝi laŭtecon"
 
 # Machine translation, not reviewed.
 msgid "Seek 5 Seconds"
-msgstr "Avançar o recular de 5 segondas"
+msgstr "Salti 5 sekundojn"
 
 # Machine translation, not reviewed.
 msgid "Next or Previous Track"
-msgstr "Pista seguenta o precedenta"
+msgstr "Sekva aŭ antaŭa trako"
 
 # Machine translation, not reviewed.
 msgid "On First Search"
-msgstr "A la primièra recèrca"
+msgstr "Ĉe la unua serĉo"
 
 # Machine translation, not reviewed.
 msgid "When the Menu Opens"
-msgstr "A la dobertura del menú"
+msgstr "Kiam la menuo malfermiĝas"
 
 # Machine translation, not reviewed.
 msgid "At Login"
-msgstr "A la connexion"
+msgstr "Ĉe saluto"
 
 # Machine translation, not reviewed.
 msgid "System Default"
-msgstr "Per defaut del sistèma"
+msgstr "Sistema implicito"
 
 # Machine translation, not reviewed.
 msgid "Date Format"
-msgstr "Format de la data"
+msgstr "Formo de dato"
 
 # Machine translation, not reviewed.
 msgid "How the date under the clock is written"
-msgstr "Cossí s'escriu la data jos lo relòtge"
+msgstr "Kiel estas skribata la dato sub la horloĝo"
 
 # Machine translation, not reviewed.
 msgid "Search Engine"
-msgstr "Motor de recèrca"
+msgstr "Serĉilo"
 
 # Machine translation, not reviewed.
 msgid "Provider used for web searches in the Start Menu"
-msgstr "Provesidor per las recèrcas web del menú d'aviada"
+msgstr "Provizanto uzata por TTT-serĉoj en la starta menuo"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
-msgstr "Adreça de recèrca personalizada (%s es lo tèxt cercat)"
+msgstr "Propra serĉadreso (%s estas la serĉata teksto)"
 
 # Machine translation, not reviewed.
 msgid "Panel"
-msgstr "Barra"
+msgstr "Panelo"
 
 # Machine translation, not reviewed.
 msgid "Panel Mode"
-msgstr "Mòde barra"
+msgstr "Panela reĝimo"
 
 # Machine translation, not reviewed.
 msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "Desplaça la barra superiora de GNOME dins lo dock : espacis de trabalh, bóstia de notificacion, paramètres rapids e relòtge dins una sola barra"
+msgstr "Movas la supran breton de GNOME en la dokon: laborspacoj, pleto, Rapidaj agordoj kaj horloĝo en unu breto"
 
 # Machine translation, not reviewed.
 msgid "Panel Layout"
-msgstr "Disposicion de la barra"
+msgstr "Aranĝo de panelo"
 
 # Machine translation, not reviewed.
 msgid "Workspace Indicator"
-msgstr "Indicador d'espacis de trabalh"
+msgstr "Indikilo de laborspacoj"
 
 # Machine translation, not reviewed.
 msgid "Show the workspace pills at the start of the panel"
-msgstr "Afichar las pilulas dels espacis de trabalh al començament de la barra"
+msgstr "Montri la laborspacajn pilolojn komence de la panelo"
 
 # Machine translation, not reviewed.
 msgid "Where app icons and the start menu button sit"
-msgstr "Ont se plaçan las icònas de las aplicacions e lo boton del menú d'aviada"
+msgstr "Kie sidas la piktogramoj de aplikaĵoj kaj la butono de la starta menuo"
 
 # Machine translation, not reviewed.
 msgid "Dynamic Panel (Dock + Panel)"
-msgstr "Barra dinamica (dock + barra)"
+msgstr "Dinamika panelo (doko + panelo)"
 
 # Machine translation, not reviewed.
 msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "Reduire la barra a son contengut coma un dock flotant, en gardant totas sas miniaplicacions e comandas"
+msgstr "Ŝrumpigi la panelon laŭ ĝia enhavo kiel ŝvebantan dokon, konservante ĉiujn panelajn aplikaĵetojn kaj regilojn"
 
 # Machine translation, not reviewed.
 msgid "Dynamic Panel"
-msgstr "Barra dinamica"
+msgstr "Dinamika panelo"
 
 # Machine translation, not reviewed.
 msgid "Use dock-style compact background, rounded corners, and borders for the panel"
-msgstr "Utilizar per la barra un fons compacte, de cantons arredondits e de bordaduras coma los del dock"
+msgstr "Uzi dokstilan kompaktan fonon, rondigitajn angulojn kaj borderojn por la panelo"
 
 # Machine translation, not reviewed.
 msgid "Panel Length"
-msgstr "Longor de la barra"
+msgstr "Longo de panelo"
 
 # Machine translation, not reviewed.
 msgid "0% automatically hugs contents; higher values set a custom minimum length"
-msgstr "0% s'ajusta automaticament al contengut, las valors superioras fixan una longor minimala"
+msgstr "0% aŭtomate ĉirkaŭprenas la enhavon; pli altaj valoroj agordas propran minimuman longon"
 
 # Machine translation, not reviewed.
 msgid "Auto"
-msgstr "Auto"
+msgstr "Aŭtomate"
 
 # Machine translation, not reviewed.
 msgid "Placement of the dynamic panel along the screen edge"
-msgstr "Emplaçament de la barra dinamica tot lo long del bòrd de l'ecran"
+msgstr "Lokado de la dinamika panelo laŭ la ekrana rando"
 
 # Machine translation, not reviewed.
 msgid "Start Menu"
-msgstr "Menú d'aviada"
+msgstr "Starta menuo"
 
 # Machine translation, not reviewed.
 msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
-msgstr "Se dobrís dempuèi lo boton de la grasilha d'aplicacions en mòde barra, e totjorn en mòde independent"
+msgstr "Malfermiĝas per la butono de la aplikaĵa krado en panela reĝimo kaj ĉiam en sendependa reĝimo"
 
 # Machine translation, not reviewed.
 msgid "Tare Dock Start Menu"
-msgstr "Menú d'aviada de Tare Dock"
+msgstr "Starta menuo de Tare Dock"
 
 # Machine translation, not reviewed.
 msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "Aplicacions penjadas, aplicacions e fichièrs recents, recèrca, verrolhatge e atudament. Desactivatz per dobrir la grasilha d'aplicacions de GNOME al luòc"
+msgstr "Alpinglitaj aplikaĵoj, lastatempaj aplikaĵoj kaj dosieroj, serĉo, Ŝlosi kaj Elŝalti. Malŝaltu por anstataŭe malfermi la aplikaĵan kradon de GNOME"
 
 # Machine translation, not reviewed.
 msgid "Recent Apps"
-msgstr "Aplicacions recentas"
+msgstr "Lastatempaj aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Show the apps you use most under Pinned"
-msgstr "Afichar las aplicacions mai utilizadas jos Penjadas"
+msgstr "Montri la plej uzatajn aplikaĵojn sub Alpinglitaj"
 
 # Machine translation, not reviewed.
 msgid "Continue Where You Left Off"
-msgstr "Contunhar ont èretz"
+msgstr "Daŭrigi de kie vi ĉesis"
 
 # Machine translation, not reviewed.
 msgid "Show the files you opened recently"
-msgstr "Afichar los fichièrs dobèrts recentament"
+msgstr "Montri la dosierojn, kiujn vi lastatempe malfermis"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Recent Files"
-msgstr "Fichièrs recents"
+msgstr "Lastatempaj dosieroj"
 
 # Machine translation, not reviewed.
 msgid "How many files Continue where you left off shows"
-msgstr "Quants de fichièrs aficha Contunhar ont èretz"
+msgstr "Kiom da dosieroj montras Daŭrigi de kie vi ĉesis"
 
 # Machine translation, not reviewed.
 msgid "Search Providers"
-msgstr "Provesidors de recèrca"
+msgstr "Serĉprovizantoj"
 
 # Machine translation, not reviewed.
 msgid "Results from apps like Characters, Calendar and Calculator"
-msgstr "Resultats d'aplicacions coma Caractèrs, Calendièr e Calculadoira"
+msgstr "Rezultoj el aplikaĵoj kiel Signoj, Kalendaro kaj Kalkulilo"
 
 # Machine translation, not reviewed.
 msgid "Search Files"
-msgstr "Recercar de fichièrs"
+msgstr "Serĉi dosierojn"
 
 # Machine translation, not reviewed.
 msgid "Find files and folders in your home folder by name"
-msgstr "Trobar per lor nom de fichièrs e dorsièrs de vòstre dorsièr personal"
+msgstr "Trovi dosierojn kaj dosierujojn en via hejma dosierujo laŭ nomo"
 
 # Machine translation, not reviewed.
 msgid "Look for Files"
-msgstr "Cercar los fichièrs"
+msgstr "Kolekti dosierojn"
 
 # Machine translation, not reviewed.
 msgid "When the list of your files is made"
-msgstr "Quand la lista de vòstres fichièrs es creada"
+msgstr "Kiam la listo de viaj dosieroj estas farata"
 
 # Machine translation, not reviewed.
 msgid "Include Other Drives"
-msgstr "Inclure los autres disques"
+msgstr "Inkluzivi aliajn diskojn"
 
 # Machine translation, not reviewed.
 msgid "Also look in folders of your home that are on a network share or another disk"
-msgstr "Cercar tanben dins los dorsièrs de vòstre dorsièr personal que son sus un partatge ret o un autre disc"
+msgstr "Serĉi ankaŭ en dosierujoj de via hejmo, kiuj estas sur retdisko aŭ alia disko"
 
 # Machine translation, not reviewed.
 msgid "Read File Types"
-msgstr "Legir lo tipe dels fichièrs"
+msgstr "Legi dosiertipojn"
 
 # Machine translation, not reviewed.
 msgid "Open the files shown to tell what they are. When off, the name alone decides"
-msgstr "Dobrir los fichièrs afichats per reconéisser lor tipe. Se desactivat, sonque lo nom decidís"
+msgstr "Malfermi la montratajn dosierojn por ekscii, kio ili estas. Se malŝaltite, decidas nur la nomo"
 
 # Machine translation, not reviewed.
 msgid "Web Search"
-msgstr "Recèrca web"
+msgstr "TTT-serĉo"
 
 # Machine translation, not reviewed.
 msgid "Offer to search the web for what you type"
-msgstr "Prepausar de cercar sul web çò que picatz"
+msgstr "Proponi serĉi en la TTT tion, kion vi tajpas"
 
 # Machine translation, not reviewed.
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
-msgstr "Son los paramètres de relòtge de GNOME, doncas l'ecran de verrolhatge seguís tanben"
+msgstr "Ĉi tiuj estas la propraj horloĝaj agordoj de GNOME, do ankaŭ la ŝlosekrano sekvas ilin"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Date"
-msgstr "Data"
+msgstr "Dato"
 
 # Machine translation, not reviewed.
 msgid "Second line under the time"
-msgstr "Segonda linha jos l'ora"
+msgstr "Dua linio sub la horo"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Seconds"
-msgstr "Segondas"
+msgstr "Sekundoj"
 
 # Machine translation, not reviewed.
 msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "Las icònas pichonas de las autras extensions son darrièr la sageta. Las largas, coma lo CPU o lo debit ret, demòran dins la barra"
+msgstr "Malgrandaj piktogramoj de aliaj etendaĵoj troviĝas malantaŭ la sago. Larĝaj, kiel rapido de CPU aŭ reto, restas sur la breto"
 
 # Machine translation, not reviewed.
 msgid "Show Tray Icons Inline"
-msgstr "Afichar las icònas dirèctament"
+msgstr "Montri pletajn piktogramojn en la linio"
 
 # Machine translation, not reviewed.
 msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
-msgstr "Afichar las icònas de notificacion dirèctament dins la barra al luòc de las plegar darrièr la sageta"
+msgstr "Montri pletajn piktogramojn rekte sur la breto anstataŭ faldite malantaŭ la sago"
 
 # Machine translation, not reviewed.
 msgid "Tidy Up Tray"
-msgstr "Endreçar la bóstia de notificacion"
+msgstr "Ordigi la pleton"
 
 # Machine translation, not reviewed.
 msgid "Undo every move and reorder made from the tray"
-msgstr "Anullar totes los desplaçaments faches dempuèi la bóstia de notificacion"
+msgstr "Malfari ĉiun movon kaj reordigon faritan el la pleto"
 
 # Machine translation, not reviewed.
 msgid "Pin an icon to the bar"
-msgstr "Penjar una icòna a la barra"
+msgstr "Alpingli piktogramon al la breto"
 
 # Machine translation, not reviewed.
 msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "Dobrissètz la bóstia de notificacion amb la sageta per penjar, reordenar o i desplaçar de miniaplicacions largas"
+msgstr "Malfermu la pleton per la sago por alpingli, reordigi aŭ movi larĝajn aplikaĵetojn en ĝin"
 
 # Machine translation, not reviewed.
 msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
-msgstr "Causissètz un estil per lo veire aicí, puèi aplicatz-lo. Poiretz totjorn modificar cada paramètre aprèp"
+msgstr "Elektu stilon por vidi ĝin ĉi tie, poste apliku ĝin. Vi povos plu ŝanĝi ĉiun agordon poste"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Apply"
-msgstr "Aplicar"
+msgstr "Apliki"
 
 # Machine translation, not reviewed.
 msgid "Styles"
-msgstr "Estils"
+msgstr "Stiloj"
 
 # Machine translation, not reviewed.
 msgid "Reset to Preset"
-msgstr "Tornar al prereglatge"
+msgstr "Restarigi al antaŭagordo"
 
 # Machine translation, not reviewed.
 msgid "Not applied yet"
-msgstr "Pas encara aplicat"
+msgstr "Ankoraŭ ne aplikita"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
-msgstr "Estil actual : %s, amb vòstres cambiaments"
+msgstr "Nuna stilo: %s, kun viaj propraj ŝanĝoj"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
-msgstr "Estil actual : %s"
+msgstr "Nuna stilo: %s"
 
 # Machine translation, not reviewed.
 msgid "Reset all in this group"
-msgstr "Tot reïnicializar dins aqueste grop"
+msgstr "Restarigi ĉion en ĉi tiu grupo"
 
 # Machine translation, not reviewed.
 msgid "Stack"
-msgstr "Pila"
+msgstr "Stako"
 
 # Machine translation, not reviewed.
 msgid "Unpack Stack"
-msgstr "Desfar la pila"
+msgstr "Malpaki la stakon"
 
 # Machine translation, not reviewed.
 msgid "Close All Apps"
-msgstr "Tampar totas las aplicacions"
+msgstr "Fermi ĉiujn aplikaĵojn"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
-msgstr "Suprimir %s"
+msgstr "Forigi %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
-msgstr "Apondre a %s"
+msgstr "Aldoni al %s"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
+#, javascript-format
 msgid "Open %s"
-msgstr "Dobrir %s"
+msgstr "Malfermi %s"
 
 # Machine translation, not reviewed.
 msgid "Unpin from Tare Dock"
-msgstr "Despenjar de Tare Dock"
+msgstr "Depingli de Tare Dock"
 
 # Machine translation, not reviewed.
 msgid "Pin to Tare Dock"
-msgstr "Penjar a Tare Dock"
+msgstr "Alpingli al Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
-msgstr "Levar de %s"
+msgstr "Forigi el %s"
 
 # Machine translation, not reviewed.
 msgid "Close All Windows"
-msgstr "Tampar totas las fenèstras"
+msgstr "Fermi ĉiujn fenestrojn"
 
 # Machine translation, not reviewed.
 msgid "Close Folder"
-msgstr "Tampar lo dorsièr"
+msgstr "Fermi dosierujon"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Quit"
-msgstr "Quitar"
+msgstr "Ĉesi"
 
 # Machine translation, not reviewed.
 msgid "Tare Dock Settings"
-msgstr "Paramètres de Tare Dock"
+msgstr "Agordoj de Tare Dock"
 
 # Machine translation, not reviewed.
 msgid "Unable to launch app"
-msgstr "Impossible d'aviar l'aplicacion"
-
-# From GNOME's own translation (gnome-shell).
-msgid "Launch Using Integrated Graphics Card"
-msgstr "Aviar en utilizant la carta grafica integrada"
-
-# From GNOME's own translation (gnome-shell).
-msgid "Launch Using Discrete Graphics Card"
-msgstr "Aviar en utilizant la carta grafica dedicada"
-
-# From GNOME's own translation (nautilus).
-msgid "Eject"
-msgstr "Ejectar"
-
-# From GNOME's own translation (nautilus).
-msgid "Unmount"
-msgstr "Desmontar"
-
-# From GNOME's own translation (nautilus).
-msgid "Safely Remove Drive"
-msgstr "Levar lo volum d'un biais segur"
-
-# From GNOME's own translation (nautilus).
-msgid "Disconnect Drive"
-msgstr "Desconnectar lo volum"
-
-# From GNOME's own translation (nautilus).
-msgid "Stop Multi-disk Device"
-msgstr "Arrestar l'aparelh multidisc"
-
-# From GNOME's own translation (nautilus).
-msgid "Lock Device"
-msgstr "Verrolhar lo periferic"
-
-# From GNOME's own translation (nautilus).
-msgid "Stop"
-msgstr "Arrestar"
-
-# From GNOME's own translation (nautilus).
-msgid "Unable to eject “%s”"
-msgstr "Impossible d'ejectar « %s »"
-
-# From GNOME's own translation (nautilus).
-msgid "Unable to unmount “%s”"
-msgstr "Impossible de desmontar « %s »"
-
-# From GNOME's own translation (nautilus).
-msgid "Unable to stop “%s”"
-msgstr "Impossible d'arrestar « %s »"
-
-# From GNOME's own translation (nautilus).
-msgid "Format…"
-msgstr "Formatar…"
-
-# From GNOME's own translation (nautilus).
-msgid "Trash Settings…"
-msgstr "Paramètres de l’escobilhièr…"
-
-# From GNOME's own translation (nautilus).
-msgid "Properties"
-msgstr "Proprietats"
-
-# From GNOME's own translation (nautilus).
-msgid "Empty Trash?"
-msgstr "Voidar l'escobilhièr ?"
+msgstr "Ne eblas lanĉi la aplikaĵon"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Volètz vertadièrament suprimir per totjorn totes los elements de l'escobilhièr ?\nAquesta accion se pòt pas anullar."
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Lanĉi per integrita grafika karto"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Lanĉi per aparta grafika karto"
+
+# Machine translation, not reviewed.
+msgid "Eject"
+msgstr "Elĵeti"
+
+# Machine translation, not reviewed.
+msgid "Unmount"
+msgstr "Demeti"
+
+# Machine translation, not reviewed.
+msgid "Safely Remove Drive"
+msgstr "Sekure forigi diskon"
+
+# Machine translation, not reviewed.
+msgid "Disconnect Drive"
+msgstr "Malkonekti diskon"
+
+# Machine translation, not reviewed.
+msgid "Stop Multi-disk Device"
+msgstr "Haltigi plurdiskan aparaton"
+
+# Machine translation, not reviewed.
+msgid "Lock Device"
+msgstr "Ŝlosi aparaton"
+
+# Machine translation, not reviewed.
+msgid "Stop"
+msgstr "Haltigi"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to eject “%s”"
+msgstr "Ne eblas elĵeti “%s”"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to unmount “%s”"
+msgstr "Ne eblas demeti “%s”"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to stop “%s”"
+msgstr "Ne eblas haltigi “%s”"
+
+# Machine translation, not reviewed.
+msgid "Format…"
+msgstr "Formati…"
+
+# Machine translation, not reviewed.
+msgid "Trash Settings…"
+msgstr "Agordoj de Rubujo…"
+
+# Machine translation, not reviewed.
+msgid "Properties"
+msgstr "Ecoj"
+
+# Machine translation, not reviewed.
+msgid "Empty Trash?"
+msgstr "Ĉu malplenigi la Rubujon?"
+
+# Machine translation, not reviewed.
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Ĉu vi certas, ke vi volas por ĉiam forigi ĉiujn erojn el la Rubujo?\n"
+"Ĉi tiu ago ne estas malfarebla."
+
+# Machine translation, not reviewed.
 msgid "Empty Trash"
-msgstr "Voidar l'escobilhièr"
+msgstr "Malplenigi Rubujon"
 
 # Machine translation, not reviewed.
 msgid "Checking Trash..."
-msgstr "Verificacion de l'escobilhièr…"
+msgstr "Kontrolante la Rubujon..."
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Trash is Empty"
-msgstr "L'escobilhièr es void"
+msgstr "La Rubujo estas malplena"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Window"
-msgstr "Fenèstra"
+msgstr "Fenestro"
 
 # Machine translation, not reviewed.
 msgid "Recently used"
-msgstr "Utilizats recentament"
+msgstr "Lastatempe uzitaj"
 
 # Machine translation, not reviewed.
 msgid "Smileys & Emotion"
-msgstr "Caras & emocions"
+msgstr "Ridetuloj kaj emocioj"
 
 # Machine translation, not reviewed.
 msgid "People & Body"
-msgstr "Personas & còs"
+msgstr "Homoj kaj korpo"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Animals & Nature"
-msgstr "Animals e natura"
+msgstr "Bestoj kaj naturo"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Food & Drink"
-msgstr "Beure e manjar"
+msgstr "Manĝaĵoj kaj trinkaĵoj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Travel & Places"
-msgstr "Viatges e luòcs"
+msgstr "Vojaĝoj kaj lokoj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Activities"
-msgstr "Activitats"
+msgstr "Aktivecoj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Objects"
-msgstr "Objèctes"
+msgstr "Objektoj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Symbols"
-msgstr "Simbòls"
+msgstr "Simboloj"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Flags"
-msgstr "Drapèus"
+msgstr "Flagoj"
 
 # Machine translation, not reviewed.
 msgid "No emojis found"
-msgstr "Cap d'emoji pas trobat"
+msgstr "Neniu emoĝio trovita"
 
 # Machine translation, not reviewed.
 msgid "Search emoji"
-msgstr "Recercar un emoji"
+msgstr "Serĉi emoĝion"
 
 # Machine translation, not reviewed.
 msgid "Pick an emoji to use it often"
-msgstr "Causissètz un emoji per l'utilizar sovent"
+msgstr "Elektu emoĝion por ofte uzi ĝin"
 
 # Machine translation, not reviewed.
 msgid "Search results"
-msgstr "Resultats de la recèrca"
+msgstr "Serĉrezultoj"
 
 # Machine translation, not reviewed.
 msgid "Rename folder"
-msgstr "Renomenar lo dorsièr"
+msgstr "Alinomi dosierujon"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Background color"
-msgstr "Color del rèireplan"
+msgstr "Fona koloro"
 
 # Machine translation, not reviewed.
 msgid "Letter style"
-msgstr "Estil de letra"
+msgstr "Stilo de literoj"
 
 # Machine translation, not reviewed.
 msgid "Custom image"
-msgstr "Imatge personalizat"
+msgstr "Propra bildo"
 
 # Machine translation, not reviewed.
 msgid "Emoji icon"
-msgstr "Icòna emoji"
+msgstr "Emoĝia piktogramo"
 
 # Machine translation, not reviewed.
 msgid "Reset style"
-msgstr "Reïnicializar l'estil"
+msgstr "Restarigi stilon"
 
 # Machine translation, not reviewed.
 msgid "Folder name"
-msgstr "Nom del dorsièr"
+msgstr "Nomo de dosierujo"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Save"
-msgstr "Enregistrar"
+msgstr "Konservi"
 
 # Machine translation, not reviewed.
 msgid "zenity is required for file selection dialogs."
-msgstr "Cal zenity per las bóstias de dialòg de seleccion de fichièrs."
+msgstr "zenity estas bezonata por dialogoj de dosierelekto."
 
 # Machine translation, not reviewed.
 msgid "Select Custom Folder Icon"
-msgstr "Seleccionar una icòna de dorsièr personalizada"
+msgstr "Elekti piktogramon de propra dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Applications"
-msgstr "Aplicacions"
+msgstr "Aplikaĵoj"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Date & Time"
-msgstr "Data & ora"
+msgstr "Dato kaj horo"
 
 # Machine translation, not reviewed.
 msgid "Lyrics"
-msgstr "Paraulas"
+msgstr "Kantoteksto"
 
 # Machine translation, not reviewed.
 msgid "Shuffle"
-msgstr "Aleatòri"
+msgstr "Hazarda ordo"
 
 # Machine translation, not reviewed.
 msgid "Repeat"
-msgstr "Repetir"
+msgstr "Ripeti"
 
 # Machine translation, not reviewed.
 msgid "Show lyrics earlier"
-msgstr "Afichar las paraulas mai lèu"
+msgstr "Montri la kantotekston pli frue"
 
 # Machine translation, not reviewed.
 msgid "Show lyrics later"
-msgstr "Afichar las paraulas mai tard"
+msgstr "Montri la kantotekston pli malfrue"
 
 # Machine translation, not reviewed.
 msgid "All apps"
-msgstr "Totas las aplicacions"
+msgstr "Ĉiuj aplikaĵoj"
 
 # Machine translation, not reviewed.
 msgid "Switch between list and grid"
-msgstr "Bascular entre lista e grasilha"
+msgstr "Ŝalti inter listo kaj krado"
 
 # Machine translation, not reviewed.
 msgid "Pinned"
-msgstr "Penjadas"
+msgstr "Alpinglitaj"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
-msgstr "Pagina %d"
+msgstr "Paĝo %d"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Open"
-msgstr "Dobrir"
+msgstr "Malfermi"
 
 # Machine translation, not reviewed.
 msgid "Unpin from Start"
-msgstr "Despenjar del menú d'aviada"
+msgstr "Depingli de Starto"
 
 # Machine translation, not reviewed.
 msgid "Recent apps"
-msgstr "Aplicacions recentas"
+msgstr "Lastatempaj aplikaĵoj"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
-msgstr[0] "%d fenèstra"
-msgstr[1] "%d fenèstras"
+msgstr[0] "%d fenestro"
+msgstr[1] "%d fenestroj"
 
 # Machine translation, not reviewed.
 msgid "Continue where you left off"
-msgstr "Contunhar ont èretz"
+msgstr "Daŭrigi de kie vi ĉesis"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Folder"
-msgstr "Dorsièr"
+msgstr "Dosierujo"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Settings"
-msgstr "Paramètres"
+msgstr "Agordoj"
 
 # Machine translation, not reviewed.
 msgid "Lock"
-msgstr "Verrolhar"
+msgstr "Ŝlosi"
 
 # Machine translation, not reviewed.
 msgid "Power Off / Log Out"
-msgstr "Atudar / Tampar la session"
+msgstr "Elŝalti / adiaŭi"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Switch User"
-msgstr "Cambiar d’utilizaire"
+msgstr "Ŝanĝi uzanton"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Suspend"
-msgstr "Metre en velha"
+msgstr "Haltetigi"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Hibernate"
-msgstr "Ivernacion"
+msgstr "Pasivumigi"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Restart"
-msgstr "Reaviar"
+msgstr "Restartigi"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Power Off"
-msgstr "Atudar"
+msgstr "Elŝalti"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Log Out"
-msgstr "Tampar la session"
+msgstr "Adiaŭi"
 
 # Machine translation, not reviewed.
 msgid "Type a command to run"
-msgstr "Picatz una comanda d'executar"
+msgstr "Tajpu komandon por ruligi"
 
-# From GNOME's own translation (gnome-control-center-2.0).
+# Machine translation, not reviewed.
 msgid "Command"
-msgstr "Comanda"
+msgstr "Komando"
 
 # Machine translation, not reviewed.
 msgid "Run in Terminal · Enter"
-msgstr "Executar dins lo terminal · Entrada"
+msgstr "Ruligi en terminalo · Enigklavo"
 
 # Machine translation, not reviewed.
 msgid "Run in Background · Ctrl+Enter"
-msgstr "Executar en rèireplan · Ctrl+Entrada"
+msgstr "Ruligi fone · Stir+Enigklavo"
 
 # Machine translation, not reviewed.
 msgid "Run in Background · Enter"
-msgstr "Executar en rèireplan · Entrada"
+msgstr "Ruligi fone · Enigklavo"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Apps"
-msgstr "Aplicacions"
+msgstr "Aplikaĵoj"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "App"
-msgstr "Aplicacion"
+msgstr "Aplikaĵo"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Files"
-msgstr "Fichièrs"
+msgstr "Dosieroj"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
-msgstr "Cap de resultat per « %s »"
+msgstr "Neniu rezulto por “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
-msgstr "Cercar sus %s « %s »"
+msgstr "Serĉi en %s pri “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
-msgstr "Cercar « %s » sul web"
+msgstr "Serĉi en la TTT pri “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
-msgstr "Se dobrís dins %s"
+msgstr "Malfermiĝas en %s"
 
 # Machine translation, not reviewed.
 msgid "Opens in your browser"
-msgstr "Se dobrís dins vòstre navegador"
+msgstr "Malfermiĝas en via retumilo"
 
 # Machine translation, not reviewed.
 msgid "Web"
-msgstr "Web"
+msgstr "TTT"
 
-# From GNOME's own translation (gtk40).
+# Machine translation, not reviewed.
 msgid "Calculator"
-msgstr "Calculadoira"
+msgstr "Kalkulilo"
 
-# From GNOME's own translation (gnome-calculator).
+# Machine translation, not reviewed.
 msgid "Open in Calculator"
-msgstr "Dobrir dins la Calculadoira"
+msgstr "Malfermi en Kalkulilo"
 
 # Machine translation, not reviewed.
 msgid "Pin to Start"
-msgstr "Penjar al menú d'aviada"
+msgstr "Alpingli al Starto"
 
 # Machine translation, not reviewed.
 msgid "Best match · App"
-msgstr "Resultat melhor · Aplicacion"
+msgstr "Plej bona kongruo · aplikaĵo"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
-msgstr[0] "Afichar %d de mai"
-msgstr[1] "Afichar %d de mai"
+msgstr[0] "Montri %d plian"
+msgstr[1] "Montri %d pliajn"
 
 # Machine translation, not reviewed.
 msgid "Pin to Dock"
-msgstr "Penjar al dock"
+msgstr "Alpingli al la doko"
 
 # Machine translation, not reviewed.
 msgid "Unpin from Dock"
-msgstr "Despenjar del dock"
+msgstr "Depingli de la doko"
 
 # Machine translation, not reviewed.
 msgid "Pin to Dynamic Panel"
-msgstr "Penjar a la barra dinamica"
+msgstr "Alpingli al la dinamika panelo"
 
 # Machine translation, not reviewed.
 msgid "Unpin from Dynamic Panel"
-msgstr "Despenjar de la barra dinamica"
+msgstr "Depingli de la dinamika panelo"
 
 # Machine translation, not reviewed.
 msgid "Pin to Panel"
-msgstr "Penjar a la barra"
+msgstr "Alpingli al la panelo"
 
 # Machine translation, not reviewed.
 msgid "Unpin from Panel"
-msgstr "Despenjar de la barra"
+msgstr "Depingli de la panelo"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Show in Files"
-msgstr "Mostrar dins Fichièrs"
+msgstr "Montri en Dosieroj"
 
-# From GNOME's own translation (nautilus).
+# Machine translation, not reviewed.
 msgid "Rename"
-msgstr "Renomenar"
+msgstr "Alinomi"
 
 # Machine translation, not reviewed.
 msgid "Remove from Folder"
-msgstr "Levar del dorsièr"
+msgstr "Forigi el dosierujo"
 
 # Machine translation, not reviewed.
 msgid "Search apps, files and settings"
-msgstr "Recercar d'aplicacions, de fichièrs e de paramètres"
-
-# From GNOME's own translation (gnome-shell).
-msgid "Back"
-msgstr "Retorn"
-
-# From GNOME's own translation (gnome-shell).
-msgid "Just now"
-msgstr "Ara meteis"
+msgstr "Serĉi aplikaĵojn, dosierojn kaj agordojn"
 
 # Machine translation, not reviewed.
+msgid "Back"
+msgstr "Reen"
+
+# Machine translation, not reviewed.
+msgid "Just now"
+msgstr "Ĵus nun"
+
+# Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
-msgstr[0] "fa %d min"
-msgstr[1] "fa %d min"
+msgstr[0] "antaŭ %d min"
+msgstr[1] "antaŭ %d min"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "Fa %d ora"
-msgstr[1] "Fa %d oras"
+msgstr[0] "antaŭ %d horo"
+msgstr[1] "antaŭ %d horoj"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
 msgid "Yesterday"
-msgstr "Ièr"
+msgstr "Hieraŭ"
 
-# From GNOME's own translation (gnome-shell).
+# Machine translation, not reviewed.
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "Fa %d jorn"
-msgstr[1] "Fa %d jorns"
+msgstr[0] "antaŭ %d tago"
+msgstr[1] "antaŭ %d tagoj"

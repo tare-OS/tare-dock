@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Ambele"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Închide cu clic din mijloc"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Închide ferestrele aplicației pe care le arată dock-ul"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Meniu contextual la clic dreapta"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Stabilește scurtătura"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Apăsați o combinație de taste, de ex. Super+Alt+I\nEsc anulează, Backspace șterge"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Apăsați o combinație de taste, de ex. Super+Alt+I\n"
+"Esc anulează, Backspace șterge"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Furnizorul căutărilor web din meniul Start"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Adresă de căutare personalizată (%s este textul căutat)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Încă neaplicat"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Stilul actual: %s, cu modificările dumneavoastră"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Stilul actual: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Închide toate aplicațiile"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Șterge %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Adaugă la %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Deschide %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Fixează pe Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Elimină din %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Stop"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Nu s-a putut scoate „%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Nu s-a putut demonta „%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Nu se poate opri „%s”"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Să golesc coșul de gunoi?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Sigur doriți să ștergeți definitiv toate elementele din coșul de gunoi?\nAcțiunea nu poate fi anulată."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Sigur doriți să ștergeți definitiv toate elementele din coșul de gunoi?\n"
+"Acțiunea nu poate fi anulată."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Fixate"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Pagina %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Aplicații recente"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d fereastră"
@@ -2357,18 +2386,22 @@ msgid "Files"
 msgstr "Fișiere"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Niciun rezultat pentru „%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Caută pe %s „%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Caută pe web „%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Se deschide în %s"
 
@@ -2397,6 +2430,7 @@ msgid "Best match · App"
 msgstr "Cel mai bun rezultat · Aplicație"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Arată încă %d"
@@ -2452,6 +2486,7 @@ msgid "Just now"
 msgstr "Acum"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "acum %d min"
@@ -2459,6 +2494,7 @@ msgstr[1] "acum %d min"
 msgstr[2] "acum %d min"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "acum %d oră"
@@ -2470,6 +2506,7 @@ msgid "Yesterday"
 msgstr "Ieri"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "acum %d zi"

@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Molemmat"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Sulje keskipainikkeella"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Sulje telakan näyttämät sovelluksen ikkunat"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Pikavalikko hiiren oikealla"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Aseta pikanäppäin"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Paina näppäinyhdistelmää, esim. Super+Alt+I\nEsc peruuttaa, askelpalautin tyhjentää"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Paina näppäinyhdistelmää, esim. Super+Alt+I\n"
+"Esc peruuttaa, askelpalautin tyhjentää"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Käynnistysvalikon verkkohakujen palveluntarjoaja"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Oma hakuosoite (%s on hakuteksti)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Ei vielä käytössä"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Nykyinen tyyli: %s, omin muutoksin"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Nykyinen tyyli: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Sulje kaikki sovellukset"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Poista %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Lisää kohteeseen %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Avaa %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Kiinnitä telakkaan Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Poista kohteesta %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Pysäytä"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Aseman %s poistaminen epäonnistui"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Osiota “%s” ei voitu irrottaa"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Ei voitu pysäyttää “%s”"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Tyhjennetäänkö roskakori?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Haluatko varmasti poistaa pysyvästi kaikki roskakorin kohteet?\nTätä toimintoa ei voi kumota."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Haluatko varmasti poistaa pysyvästi kaikki roskakorin kohteet?\n"
+"Tätä toimintoa ei voi kumota."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Kiinnitetyt"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Sivu %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Viimeisimmät sovellukset"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d ikkuna"
@@ -2356,18 +2385,22 @@ msgid "Files"
 msgstr "Tiedostot"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Ei tuloksia haulle ”%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Hae palvelusta %s ”%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Hae verkosta ”%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Avautuu sovelluksessa %s"
 
@@ -2396,6 +2429,7 @@ msgid "Best match · App"
 msgstr "Paras osuma · Sovellus"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Näytä %d lisää"
@@ -2450,12 +2484,14 @@ msgid "Just now"
 msgstr "Juuri nyt"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d min sitten"
 msgstr[1] "%d min sitten"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d tunti sitten"
@@ -2466,6 +2502,7 @@ msgid "Yesterday"
 msgstr "Eilen"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d päivä sitten"

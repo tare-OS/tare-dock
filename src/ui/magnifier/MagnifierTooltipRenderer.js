@@ -28,7 +28,7 @@ import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
 import { Perf } from '../../core/Perf.js';
 import { Settings } from '../../core/SettingsManager.js';
-import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
+import { toggleWindowMaximized } from '../../core/Compat.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { StageFrameWatcher } from '../../core/StageFrameWatcher.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -126,7 +126,7 @@ export function createTooltipActor(dockActor, settings) {
     return { tooltip, tooltipBg, tooltipBox };
 }
 
-function applyTooltipCairoDrawing(tooltipBg, settings) {
+function applyTooltipCairoDrawing(tooltipBg) {
     if (tooltipBg._repaintConnected) return;
     tooltipBg._repaintConnected = true;
 
@@ -231,7 +231,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     state.tooltipBg._bgRgba = bgRgba;
     state.tooltipBg._strokeRgba = strokeRgba;
     state.tooltipBg._sWidth = sWidth;
-    applyTooltipCairoDrawing(state.tooltipBg, settings);
+    applyTooltipCairoDrawing(state.tooltipBg);
 
     let padBottom = 12;
     let padTop = 12;
@@ -323,7 +323,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 }, thumbContainer));
             }
 
-            const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isWindowMaximized(win) ? 'window-restore-symbolic' : 'window-maximize-symbolic');
+            const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (win.is_maximized() ? 'window-restore-symbolic' : 'window-maximize-symbolic');
             controlsBox.add_child(createWindowControl(maxIcon, '40, 201, 64', () => {
                 Main.activateWindow(win);
                 hideTooltip(dockActor);
@@ -429,7 +429,6 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 else if (dir === Clutter.ScrollDirection.RIGHT) dx = 1;
                 if (Math.abs(dy) > Math.abs(dx) && dy !== 0) {
                     dx = dy;
-                    dy = 0;
                 }
                 if (dx !== 0) {
                     const adj = scroll.get_hadjustment ? scroll.get_hadjustment() : scroll.get_hscroll_bar().get_adjustment();

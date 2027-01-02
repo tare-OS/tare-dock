@@ -31,7 +31,7 @@ import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { visualLeaves } from './TrayManager.js';
 import { NativeActorState } from './NativeActorState.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { connectEscape, isActorAlive, setBoxVertical } from '../Utils.js';
 import { paintMenuBubble } from '../../ui/shared/MenuShape.js';
 import { resolvePopupBubbleColors } from '../../ui/dock/DockThemeResolver.js';
 
@@ -46,8 +46,7 @@ const GRID_COLUMNS = 4;
 const SCREEN_MARGIN = 10;
 const WIDE_ITEM_MAX_WIDTH = 240;
 const MANAGE_CONTENT_INSET = 6;
-// Left, middle and right as a number: GNOME 51 has other names for them in St.ButtonMask.
-const ANY_BUTTON = 0b111;
+const ANY_BUTTON = St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE | St.ButtonMask.SECONDARY;
 
 const ARROW_SIDES = { BOTTOM: St.Side.BOTTOM, TOP: St.Side.TOP, LEFT: St.Side.LEFT, RIGHT: St.Side.RIGHT };
 
@@ -90,6 +89,7 @@ export default class TrayMenu {
         this._trayBlur = null;
         this._movedState = new NativeActorState();
         this._hookedMenus = new Set();
+        this._isDragging = false;
     }
 
     show(dockPosition) {
@@ -115,6 +115,8 @@ export default class TrayMenu {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
         }, this);
+
+        connectEscape(this.overlay, () => this.hide(), this);
 
         this.menuContainer = new St.Widget({
             layout_manager: new Clutter.BinLayout(),
@@ -142,6 +144,7 @@ export default class TrayMenu {
         Main.layoutManager.addChrome(this.overlay, { affectsStruts: false });
         this.overlay.set_position(0, 0);
         this.overlay.set_size(global.stage.width, global.stage.height);
+        this.overlay.grab_key_focus();
 
         this._updatePosition();
         for (const anchor of [this.sourceBtn, this.panelIntegrator.container])
@@ -158,6 +161,11 @@ export default class TrayMenu {
         if (!this._shown || this._isHiding) return;
         this._buildContent();
         this._updatePosition();
+    }
+
+    /** Whether an icon in the tray shows its menu or is dragged, which filling the tray again would end. */
+    get isInUse() {
+        return this._isDragging || [...this._hookedMenus].some(menu => menu.isOpen);
     }
 
     /**
@@ -478,6 +486,7 @@ export default class TrayMenu {
             const draggable = DND.makeDraggable(pill, { restoreOnSuccess: true });
             draggable.connectObject(
                 'drag-begin', () => {
+                    this._isDragging = true;
                     pill._wasDragged = true;
                     pill._isDraggingActive = true;
                     pill.opacity = 0;
@@ -510,6 +519,7 @@ export default class TrayMenu {
                     }
                 },
                 'drag-end', () => {
+                    this._isDragging = false;
                     // A drop has already filled the tray with new icons.
                     if (isActorAlive(pill)) pill.opacity = 255;
                     if (this.dockUI && this.dockUI.autoHideManager) {

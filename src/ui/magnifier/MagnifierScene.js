@@ -56,6 +56,7 @@ export function zoomFromSettings(settings, isStartMenu) {
     const maxZoom = hoverZoom ? settings.hoverZoomFactor : 1.0;
     const actualMaxZoom = 1.0 + (maxZoom - 1.0) * 2.0;
     const iconSize = settings.iconSize;
+    const spread = settings.hoverZoomRadius ?? 3.5;
 
     return {
         enabled: actualMaxZoom > 1.0,
@@ -64,7 +65,9 @@ export function zoomFromSettings(settings, isStartMenu) {
         rise: settings.hoverZoomRise,
         widthPush: settings.hoverZoomWidth,
         iconSize,
-        radius: iconSize * (settings.hoverZoomRadius || 3.5),
+        radius: iconSize * Math.max(1, spread),
+        // With less than one icon of spread the neighbours stay as they are.
+        onlyHovered: spread < 1,
         gapFactor: settings.hoverZoomGapFactor || 2.0,
         smoothness: settings.hoverZoomSmoothness || 0.26,
         dominoTilt: settings.hoverZoomDominoTilt || 14,
@@ -97,6 +100,21 @@ export function calculateScaleCurve(dist, radius, zoomRange, style) {
     }
 
     return 1.0 + zoomRange * baseBell;
+}
+
+/** The place in the row of the icon under the pointer, or of the closest one up to half an icon away. -1 for none. */
+function findHovered(cursor, orderedSlots, orderToBtn, buffers, iconSize) {
+    let hovered = -1;
+    let nearest = iconSize / 2;
+    for (let orderIndex = 0; orderIndex < buffers.count; orderIndex++) {
+        const btnIndex = orderToBtn[orderIndex];
+        if (buffers.isStatic[btnIndex]) continue;
+        const distance = Math.abs(cursor - orderedSlots[orderIndex]) - buffers.sizes[btnIndex] / 2;
+        if (distance >= nearest) continue;
+        nearest = distance;
+        hovered = orderIndex;
+    }
+    return hovered;
 }
 
 /** How much of the zoom applies: all of it along the icons, fading to none a little past the first and the last. */
@@ -228,6 +246,7 @@ export function computeScene(frame, buffers) {
     const zoomRange = zoom.max - 1.0;
     const zoomEnvelope = frame.pointerOnClock ? 0.0 : frame.envelope;
     const effectiveCursor = frame.cursor - frame.previousShift;
+    const hovered = zoom.onlyHovered ? findHovered(effectiveCursor, orderedSlots, orderToBtn, buffers, zoom.iconSize) : -1;
 
     for (let orderIndex = 0; orderIndex < n; orderIndex++) {
         const btnIndex = orderToBtn[orderIndex];
@@ -238,7 +257,9 @@ export function computeScene(frame, buffers) {
         }
 
         const dist = Math.abs(effectiveCursor - orderedSlots[orderIndex]);
-        const calculatedScale = calculateScaleCurve(dist, zoom.radius, zoomRange, zoom.style);
+        let calculatedScale;
+        if (zoom.onlyHovered) calculatedScale = orderIndex === hovered ? zoom.max : 1.0;
+        else calculatedScale = calculateScaleCurve(dist, zoom.radius, zoomRange, zoom.style);
         orderedScales[orderIndex] = 1.0 + (calculatedScale - 1.0) * zoomEnvelope;
     }
 
@@ -291,7 +312,8 @@ export function computeScene(frame, buffers) {
         anglesX[i] = 0;
         magOffsets[i] = 0;
 
-        if (zoom.enabled && !frame.pointerOnClock && !isStatic[i]) {
+        const canReact = !zoom.onlyHovered || orderIndex === hovered;
+        if (zoom.enabled && canReact && !frame.pointerOnClock && !isStatic[i]) {
             const delta = effectiveCursor - orderedSlots[orderIndex];
             const dist = Math.abs(delta);
             const ratio = dist / zoom.radius;
@@ -335,8 +357,8 @@ export function computeScene(frame, buffers) {
 
                     const effectivePull = (positionDrive * 0.6 + velocityDrive * 0.4) * bell;
 
-                    let dynamicStretch = 0;
-                    let dynamicSquash = 0;
+                    let dynamicStretch;
+                    let dynamicSquash;
 
                     if (effectivePull >= 0) {
                         dynamicStretch = effectivePull * zoom.jellyStretch;

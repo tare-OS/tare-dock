@@ -415,7 +415,8 @@ export function setupDragAndDrop(btn, app, dockUI) {
 
         if (btn._wasMerged) {
             btn._wasMerged = false;
-            btn.opacity = 255;
+            // An app that went into a folder is leaving the dock. Shown again, it would be seen fading out there.
+            if (!dockUI.appManager.isAppInFolder(entityId)) btn.opacity = 255;
             resetMagnification(mainActor, 180, false);
             return;
         }

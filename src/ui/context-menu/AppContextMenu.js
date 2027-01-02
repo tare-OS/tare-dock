@@ -280,7 +280,7 @@ export default class AppContextMenu {
                                 if (!activeFMenu.folderData.apps.includes(appId)) {
                                     activeFMenu.folderData.apps.push(appId);
                                 }
-                                activeFMenu.forceRefresh(false, appId);
+                                activeFMenu.forceRefresh(appId);
                             }
                         };
 
@@ -401,7 +401,7 @@ export default class AppContextMenu {
                                 targetBtn.destroy();
                             }
                             if (this.dockUI.activeFolderMenu && this.dockUI.activeFolderMenu.folderData && this.dockUI.activeFolderMenu.folderData.id === folderId) {
-                                this.dockUI.activeFolderMenu.forceRefresh(true);
+                                this.dockUI.activeFolderMenu.forceRefresh();
                             }
                         }
                     });

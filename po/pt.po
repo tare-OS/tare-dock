@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Ambos"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Fechar com clique do meio"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Fechar as janelas da aplicação mostradas pela doca"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Menu de contexto com o botão direito"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Definir atalho"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Prima uma combinação de teclas, p. ex. Super+Alt+I\nEsc cancela, Backspace limpa"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Prima uma combinação de teclas, p. ex. Super+Alt+I\n"
+"Esc cancela, Backspace limpa"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Fornecedor das pesquisas na web no menu Iniciar"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Endereço de pesquisa personalizado (%s é o texto da pesquisa)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Ainda não aplicado"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Estilo atual: %s, com as suas alterações"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Estilo atual: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Fechar todas as aplicações"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Eliminar %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Adicionar a %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Abrir %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Afixar na Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Remover de %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Parar"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Impossível ejetar “%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Impossível desmontar \"%s\""
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Impossível parar “%s”"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Esvaziar o lixo?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Tem a certeza de que quer eliminar permanentemente todos os itens do lixo?\nEsta ação não pode ser desfeita."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Tem a certeza de que quer eliminar permanentemente todos os itens do lixo?\n"
+"Esta ação não pode ser desfeita."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Afixadas"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Página %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Aplicações recentes"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d janela"
@@ -2356,18 +2385,22 @@ msgid "Files"
 msgstr "Ficheiros"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Sem resultados para “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Pesquisar no %s por “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Pesquisar “%s” na web"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Abre em %s"
 
@@ -2396,6 +2429,7 @@ msgid "Best match · App"
 msgstr "Melhor resultado · Aplicação"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Mostrar mais %d"
@@ -2450,12 +2484,14 @@ msgid "Just now"
 msgstr "Agora mesmo"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "há %d min"
 msgstr[1] "há %d min"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "há %d hora atrás"
@@ -2466,6 +2502,7 @@ msgid "Yesterday"
 msgstr "Ontem"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "há %d dia atrás"

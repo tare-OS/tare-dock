@@ -21,6 +21,8 @@ const BRACKETS_RE = /\s*\[.*?\]\s*/g;
 const DASH_RE = /\s+-\s+/;
 const QUOTED_RE = /[「『](.+?)[」』]/;
 
+const DURATION_TOLERANCE_S = 3;
+
 const normalize = text => (text || '').toLowerCase().replace(/\s+/g, '');
 
 export function cleanArtist(artist) {
@@ -67,6 +69,24 @@ export function titlesMatch(found, wanted) {
     const a = normalize(found);
     const b = normalize(wanted);
     return a.length > 0 && b.length > 0 && (a.includes(b) || b.includes(a));
+}
+
+/**
+ * The search result to take the lyrics from, or null. A title alone fits many songs, and a film
+ * or a series reports nothing else, so the artist or the length has to fit as well.
+ */
+export function pickSong(found, { title, artist }, durationSec) {
+    const wantedArtist = normalize(artist);
+    const isSameLength = item => durationSec > 0 && Math.abs(item.duration - durationSec) < DURATION_TOLERANCE_S;
+    const isSameArtist = item => {
+        const name = normalize(item.artistName);
+        return wantedArtist !== '' && name !== '' && (name.includes(wantedArtist) || wantedArtist.includes(name));
+    };
+    const score = item => (item.syncedLyrics ? 4 : 0) + (isSameLength(item) ? 2 : 0) + (isSameArtist(item) ? 1 : 0);
+
+    return found
+        .filter(item => (item.syncedLyrics || item.plainLyrics) && titlesMatch(item.trackName, title) && (isSameArtist(item) || isSameLength(item)))
+        .sort((a, b) => score(b) - score(a))[0] ?? null;
 }
 
 /** Per reported title, so that two videos of one channel never share lyrics. */

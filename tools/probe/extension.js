@@ -38,9 +38,16 @@
  *   <id> show-apps
  *       Opens the app grid.
  *
+ *   <id> banners-right
+ *       Moves GNOME's notification banners to the right, as another extension may.
+ *
  *   <id> grid-app
  *       Answers with the middle of the first icon in the app grid whose app is not on the
  *       dock, as { x, y, app }: something to drag there.
+ *
+ *   <id> grid-pair
+ *       Answers with two neighbours in the app grid, as { from: { x, y, app }, to: { x, y, app } }:
+ *       an app to drag and one to drop it on, which makes a folder of the two.
  *
  *   <id> watch-dock
  *       Starts writing down where the dock's background is in every frame that is painted.
@@ -52,10 +59,12 @@
  *       drop.<label>.bg.jump.px, so that they are saved with the run.
  *
  *   <id> state
- *       Answers with what the dock and the shell show now, see "inspect.js".
+ *       Answers with what the dock and the shell show now, see "inspect.js". It is about the first
+ *       dock; with more monitors, docks has where each of them is.
  *
  *   <id> find <words>
- *       Answers with the places on the screen that show these words, as { found: [...] }.
+ *       Answers with the places on the screen that show these words, or the icon with exactly
+ *       this name, as { found: [...] }.
  *
  *   <id> film <folder> <x>,<y> <width>x<height> <every-ms>
  *   <id> film-stop
@@ -66,13 +75,14 @@
  *       Makes the shell's animations that many times slower, so that a film gets more of each.
  *       Timers and the hover zoom keep their own pace.
  *
- *   <id> applet add <name> <left|right> <text, or icon:<name of an icon>>
+ *   <id> applet add <name> <left|right> <text, icon:<name of an icon> or picture>
  *   <id> applet text <name> <text>
  *   <id> applet remove <name>
  *       Puts a stand-in for another extension's icon in the top bar, changes its text, takes it
  *       away. Its state is in the answer to "state", as applets.<name>. See "applets.js".
  */
 
+import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
@@ -83,14 +93,14 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { Applets } from './applets.js';
 import { measureDrop } from './dropFrames.js';
 import { Film } from './film.js';
-import { findText, readState } from './inspect.js';
+import { findText, readDocks, readState } from './inspect.js';
 
 
 const DOCK_UUID = 'tare-dock@tare-os';
 const DIR_NAME = 'tare-dock-probe';
 const FRAMES_REQUEST = /^(\S+) frames (\/\S+\.json) (-?\d+),(-?\d+) (-?\d+),(-?\d+) (\d+) (\d+) (\d+)\s*$/;
 const SCENE_REQUEST = /^(\S+) scene (\/\S+\.json)\s*$/;
-const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|watch-dock|state|film-stop)\s*$/;
+const PLAIN_REQUEST = /^(\S+) (show-apps|banners-right|grid-app|grid-pair|watch-dock|state|film-stop)\s*$/;
 const DROP_RESULT_REQUEST = /^(\S+) drop-result ([a-z]+)\s*$/;
 const FIND_REQUEST = /^\S+ find (.+?)\s*$/;
 const FILM_REQUEST = /^\S+ film (\/\S+) (\d+),(\d+) (\d+)x(\d+) (\d+)\s*$/;
@@ -186,6 +196,9 @@ export default class TareDockProbe extends Extension {
             if (this._sharingIcon.visible) this._sharingIcon.visible = false;
         };
         this._sharingIcon?.connectObject('notify::visible', hideSharingIcon, this);
+        // A shell that shuts down does not disable its extensions: it destroys the actors and goes on
+        // running timers for a moment. A film still running then would read actors that are gone.
+        Main.layoutManager.uiGroup.connectObject('destroy', () => this._film?.cancel(), this);
         const dirPath = GLib.build_filenamev([GLib.get_user_runtime_dir(), DIR_NAME]);
         GLib.mkdir_with_parents(dirPath, 0o700);
         const request = Gio.File.new_for_path(GLib.build_filenamev([dirPath, 'request']));
@@ -206,6 +219,7 @@ export default class TareDockProbe extends Extension {
         this._stopWatching();
         this._film?.cancel();
         this._film = null;
+        Main.layoutManager.uiGroup.disconnectObject(this);
         this._sharingIcon?.disconnectObject(this);
         this._sharingIcon = null;
         this._applets?.destroy();
@@ -230,7 +244,12 @@ export default class TareDockProbe extends Extension {
         if (scene) return this._saveScene(scene[2]);
         const plain = PLAIN_REQUEST.exec(text);
         if (plain && plain[2] === 'show-apps') return this._showApps();
+        if (plain && plain[2] === 'banners-right') {
+            Main.messageTray.bannerAlignment = Clutter.ActorAlign.END;
+            return {};
+        }
         if (plain && plain[2] === 'grid-app') return this._gridApp();
+        if (plain && plain[2] === 'grid-pair') return this._gridPair();
         if (plain && plain[2] === 'watch-dock') return this._watchDock();
         if (plain && plain[2] === 'state') return this._state();
         if (plain && plain[2] === 'film-stop') return this._stopFilm();
@@ -252,7 +271,11 @@ export default class TareDockProbe extends Extension {
 
     async _state() {
         const { dockState } = await this._dockFile('src/core/DockState.js');
-        return { ...readState(await this._firstDock(), dockState), applets: this._applets.read() };
+        return { ...readState(await this._firstDock(), dockState), docks: readDocks(this._docks()), applets: this._applets.read() };
+    }
+
+    _docks() {
+        return Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
     }
 
     async _startFilm(dirPath, [x, y, width, height, everyMs]) {
@@ -260,9 +283,8 @@ export default class TareDockProbe extends Extension {
         // The dock is asked for again in every frame: it is another one after it was switched off and on.
         await this._firstDock();
         const { dockState } = await this._dockFile('src/core/DockState.js');
-        const docks = () => Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
         this._film = new Film(dirPath, { x, y, width, height }, everyMs, () => {
-            const [dockUI] = docks();
+            const [dockUI] = this._docks();
             return dockUI ? { ...readState(dockUI, dockState), applets: this._applets.read() } : null;
         });
         return { filming: true };
@@ -300,7 +322,7 @@ export default class TareDockProbe extends Extension {
         // measure.sh turns the counters on in the running dock. A copy that has them off is a second copy.
         if (!Perf.enabled) throw new Error("the probe loaded a second copy of the dock's code");
 
-        const docks = Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
+        const docks = this._docks();
         if (docks.length === 0) throw new Error('the dock has not built a dock yet');
         return docks[0];
     }
@@ -369,20 +391,34 @@ export default class TareDockProbe extends Extension {
         return { shown: true };
     }
 
-    async _gridApp() {
-        const dockUI = await this._firstDock();
+    /** The apps of the app grid that are on the screen now, each with its middle. */
+    _gridApps() {
         const monitor = Main.layoutManager.primaryMonitor;
+        const apps = [];
         for (const icon of Main.overview._overview.controls.appDisplay.getAllItems()) {
             // A folder has no app, and an icon of another page is beside the screen.
-            if (!icon.app || !icon.mapped || dockUI.appManager.hasApp(icon.app)) continue;
+            if (!icon.app || !icon.mapped) continue;
             const [left, top, width, height] = rectOf(icon);
             const x = Math.round(left + width / 2);
             const y = Math.round(top + height / 2);
             const isOnScreen = x >= monitor.x && x < monitor.x + monitor.width &&
                 y >= monitor.y && y < monitor.y + monitor.height;
-            if (isOnScreen) return { x, y, app: icon.app.get_id() };
+            if (isOnScreen) apps.push({ x, y, app: icon.app });
         }
-        throw new Error('the app grid shows no app that is not on the dock');
+        return apps;
+    }
+
+    async _gridApp() {
+        const dockUI = await this._firstDock();
+        const found = this._gridApps().find(({ app }) => !dockUI.appManager.hasApp(app));
+        if (!found) throw new Error('the app grid shows no app that is not on the dock');
+        return { ...found, app: found.app.get_id() };
+    }
+
+    _gridPair() {
+        const [to, from] = this._gridApps().map(found => ({ ...found, app: found.app.get_id() }));
+        if (!from) throw new Error('the app grid shows fewer than two apps');
+        return { from, to };
     }
 
     async _watchDock() {

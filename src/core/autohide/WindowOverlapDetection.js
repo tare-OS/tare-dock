@@ -20,7 +20,6 @@
 import Meta from 'gi://Meta';
 
 import { isActorAlive } from '../Utils.js';
-import { isWindowHidden } from '../Compat.js';
 import { rectCovers, rectsIntersect } from './AutoHideGeometry.js';
 import { Perf } from '../Perf.js';
 
@@ -55,7 +54,7 @@ function getVisibleMonitorWindows(dockUI) {
 
     return global.display.get_tab_list(Meta.TabList.NORMAL, activeWs).filter(win =>
         !win.minimized &&
-        !isWindowHidden(win) &&
+        !win.is_hidden() &&
         win.get_monitor() === monitorIndex
     );
 }

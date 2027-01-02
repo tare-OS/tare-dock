@@ -109,7 +109,6 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
     const indGlow = Settings.indicatorGlow;
     const isVert = _isVerticalDock(dockUI);
     const iconSize = Settings.iconSize || 48;
-    const hoverZoom = Settings.hoverZoom;
 
     const currentTheme = Settings.dockTheme || 'default';
     const colorMode = Settings.indicatorColorMode || 'dominant';

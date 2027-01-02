@@ -580,11 +580,7 @@ function showCropDialog(window, settings, sourcePath, onCropped) {
     const maxCropY = Math.max(0, origH - cropH);
     let cropY = Math.round(maxCropY / 2);
 
-    const isGnome45 = !Adw.AlertDialog;
-    const heading = _('Choose the Strip Behind the Dock');
-    const dialog = isGnome45
-        ? new Adw.MessageDialog({ heading, transient_for: window, modal: true })
-        : new Adw.AlertDialog({ heading });
+    const dialog = new Adw.AlertDialog({ heading: _('Choose the Strip Behind the Dock') });
     dialog.add_response('cancel', _('Cancel'));
     dialog.add_response('apply', _('Use This'));
     dialog.set_response_appearance('apply', Adw.ResponseAppearance.SUGGESTED);
@@ -628,11 +624,9 @@ function showCropDialog(window, settings, sourcePath, onCropped) {
     content.append(slider);
     dialog.set_extra_child(content);
 
-    dialog.connect('response', (dlg, response) => {
+    dialog.connect('response', (_dialog, response) => {
         if (response === 'apply') onCropped(pixbuf.new_subpixbuf(cropX, cropY, cropW, cropH));
-        if (isGnome45) dlg.close();
     });
 
-    if (isGnome45) dialog.present();
-    else dialog.present(window);
+    dialog.present(window);
 }

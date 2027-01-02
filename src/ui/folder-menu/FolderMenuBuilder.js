@@ -136,15 +136,11 @@ export class FolderMenuBuilder {
     }
 
     buildMenu() {
-        this._sections = [];
         this._hintText = '';
 
-        this.panel.add_child(this._buildHeader());
-        this._plateSection = this._buildPlateSection();
-        this._letterSection = this._buildLetterSection();
-        this.panel.add_child(this._plateSection);
-        this.panel.add_child(this._letterSection);
-
+        this._header = this._buildHeader();
+        this.panel.add_child(this._header);
+        this._buildSections();
         this._updateHeaderState();
 
         this.folderMenu.gridMasterBox = new St.BoxLayout({
@@ -152,8 +148,42 @@ export class FolderMenuBuilder {
             x_align: Clutter.ActorAlign.CENTER
         });
         setBoxVertical(this.folderMenu.gridMasterBox, true);
-        this.panel.add_child(this.folderMenu.gridMasterBox);
-        this.refreshGrid(true);
+
+        this.folderMenu.gridScroll = new St.ScrollView({
+            x_expand: true,
+            overlay_scrollbars: true,
+            hscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.AUTOMATIC,
+            child: this.folderMenu.gridMasterBox,
+        });
+        this.panel.add_child(this.folderMenu.gridScroll);
+        this.refreshGrid();
+    }
+
+    /** Keeps the folder within that height: what does not fit is scrolled. */
+    limitGrid(room) {
+        const { gridScroll, menuContainer } = this.folderMenu;
+        if (!gridScroll.visible) return;
+
+        const [, folderHeight] = menuContainer.get_preferred_height(-1);
+        const [, gridHeight] = gridScroll.get_preferred_height(-1);
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const limit = Math.floor((room - (folderHeight - gridHeight)) / scale);
+        if (limit === this._gridLimit) return;
+        this._gridLimit = limit;
+        gridScroll.set_style(`max-height: ${limit}px; -st-vfade-offset: 24px;`);
+    }
+
+    /** The colours and sliders, from what the folder looks like now. */
+    _buildSections() {
+        this._sections?.forEach(section => section.destroy());
+        this._sections = [];
+        this._connectedWidgets = this._connectedWidgets.filter(widget => isActorAlive(widget));
+
+        this._plateSection = this._buildPlateSection();
+        this._letterSection = this._buildLetterSection();
+        this.panel.insert_child_above(this._plateSection, this._header);
+        this.panel.insert_child_above(this._letterSection, this._plateSection);
     }
 
     _buildHeader() {
@@ -357,7 +387,7 @@ export class FolderMenuBuilder {
             section.ease({ opacity: 255, duration: SECTION_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
         }
 
-        this.folderMenu.gridMasterBox.visible = !willOpen;
+        this.folderMenu.gridScroll.visible = !willOpen;
         this._updateHeaderState();
     }
 
@@ -465,6 +495,11 @@ export class FolderMenuBuilder {
         });
     }
 
+    /** Saves what a slider changed and still waits for. For a folder that is about to close. */
+    saveNow() {
+        if (this._saveSoonId) this._saveStyle();
+    }
+
     _setFolderIcon(icon) {
         const oldIcon = this.folderData.icon;
         this.folderData.icon = icon;
@@ -485,8 +520,8 @@ export class FolderMenuBuilder {
         delete this.folderData.plateColor;
         delete this.folderData.plateOpacity;
 
-        this._sections.forEach(section => { section.visible = false; });
-        this.folderMenu.gridMasterBox.visible = true;
+        this._buildSections();
+        this.folderMenu.gridScroll.visible = true;
         this._setFolderIcon('folder');
     }
 
@@ -600,7 +635,7 @@ export class FolderMenuBuilder {
             this.folderData.apps = moveVisibleKey(this.folderData.apps, this._shownAppIds, srcAppId, toIndex);
             this.folderMenu._saveFolderState();
         }
-        this.folderMenu.forceRefresh(true);
+        this.folderMenu.forceRefresh();
         return true;
     }
 
@@ -611,8 +646,10 @@ export class FolderMenuBuilder {
         }
     }
 
-    refreshGrid(skipEntryAnimation = false, animatedAppId = null) {
+    refreshGrid(animatedAppId = null) {
         this._stopFolderDragMonitor();
+        // The icon of a drag that ended with a drop goes before the drag can say that it is over.
+        this.folderMenu._isInternalDragging = false;
         this.folderData = this.folderMenu.folderData;
         const oldPositions = new Map();
 
@@ -703,26 +740,8 @@ export class FolderMenuBuilder {
             });
             iconWrapper.add_child(iconBin);
 
-            const isRunning = app.get_state() === Shell.AppState.RUNNING || app.get_windows().length > 0;
-            if (isRunning && Settings.showRunningIndicators) {
-                const indProps = getIndicatorProps(this.dockUI, app);
-                const windows = app.get_windows();
-                const focusWin = global.display.get_focus_window();
-                const isFocused = Array.isArray(windows) && windows.some(w => w === focusWin);
-
-                const indStyle = Settings.indicatorStyle || 'dot';
-                const indCount = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
-                const dotBox = createIndicatorBox(
-                    this.dockUI.dockPosition,
-                    false,
-                    indProps,
-                    indCount,
-                    iconSize,
-                    isFocused
-                );
-                dotBox.y_align = Clutter.ActorAlign.END;
-                iconWrapper.add_child(dotBox);
-            }
+            this._syncDots(app, iconWrapper, iconSize);
+            app.connectObject('windows-changed', () => this._syncDots(app, iconWrapper, iconSize), iconWrapper);
 
             const btn = new St.Button({
                 child: iconWrapper,
@@ -891,7 +910,7 @@ export class FolderMenuBuilder {
                         if (remainingCount <= 1) {
                             this.folderMenu.hide();
                         } else {
-                            this.folderMenu.forceRefresh(false);
+                            this.folderMenu.forceRefresh();
                         }
                         return;
                     }
@@ -983,6 +1002,27 @@ export class FolderMenuBuilder {
 
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    /** Shows under an icon whether its app runs, in place of what was there before. */
+    _syncDots(app, iconWrapper, iconSize) {
+        iconWrapper.get_children().filter(child => child._isIndicator).forEach(child => child.destroy());
+
+        const windows = app.get_windows();
+        const isRunning = app.get_state() === Shell.AppState.RUNNING || windows.length > 0;
+        if (!isRunning || !Settings.showRunningIndicators) return;
+
+        const indStyle = Settings.indicatorStyle || 'dot';
+        const dotBox = createIndicatorBox(
+            this.dockUI.dockPosition,
+            false,
+            getIndicatorProps(this.dockUI, app),
+            indStyle === 'line' || indStyle === 'windows' ? 1 : Math.max(1, windows.length),
+            iconSize,
+            windows.includes(global.display.get_focus_window())
+        );
+        dotBox.y_align = Clutter.ActorAlign.END;
+        iconWrapper.add_child(dotBox);
     }
 
     destroy() {

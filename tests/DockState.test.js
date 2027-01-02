@@ -37,9 +37,10 @@ function assertThrows(fn, label) {
 
 test('dockState gives one dock the same state every time', () => {
     const dock = {};
-    dockState(dock).isDragging = true;
+    const state = dockState(dock);
+    state.isDragging = true;
     assertEqual(dockState(dock).isDragging, true);
-    assertTrue(dockState(dock) === dockState(dock), 'the same object');
+    assertTrue(dockState(dock) === state, 'the same object');
 });
 
 test('dockState keeps two docks apart', () => {

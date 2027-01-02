@@ -403,8 +403,8 @@ export function updateLayout(dockUI) {
 
         const FIXED_GAP = 8;
 
-        let rx = 0;
-        let ry = 0;
+        let rx;
+        let ry;
 
         const rightInset = isDynamicPanel ? (sWidth + dynOuterPad) : 8;
         if (isVertical) {
@@ -435,8 +435,8 @@ export function updateLayout(dockUI) {
         }
     }
 
-    let contentX = sWidth;
-    let contentY = sWidth;
+    let contentX;
+    let contentY;
     const safetyGap = Math.max(16, 32 / scale);
 
     if (!isVertical) {

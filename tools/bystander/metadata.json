@@ -2,5 +2,5 @@
   "name": "Tare Dock bystander",
   "description": "Test helper for tools/measure.sh: another extension with a top-bar icon, to switch off and on next to Tare Dock. It is never packed or installed.",
   "uuid": "tare-dock-bystander@tare-os",
-  "shell-version": ["50", "51"]
+  "shell-version": ["51"]
 }

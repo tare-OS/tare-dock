@@ -39,7 +39,8 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { resolvePopupBubbleColors } from '../dock/DockThemeResolver.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import {
-    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, CONTENT_WIDTH, EDGE_PADDING,
+    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, edgeScrollView, scrollAdjustment,
+    CONTENT_WIDTH, EDGE_PADDING,
 } from './StartMenuWidgets.js';
 
 
@@ -51,6 +52,8 @@ const CONTEXT_MARGIN = 8;
 const FOLDER_COLUMNS = 4;
 const FOLDER_CELL_WIDTH = 116;
 const FOLDER_ICON_SIZE = 48;
+// What a folder has above and below its apps besides the title: padding, spacing, border and a margin.
+const FOLDER_CHROME = 2 * 22 + 12 + 2 + 2 * 8;
 const VIEW_TYPES = { home: HomeView, search: SearchView, all: AllAppsView };
 const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Up, St.DirectionType.UP],
@@ -60,6 +63,8 @@ const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Tab, St.DirectionType.TAB_FORWARD],
     [Clutter.KEY_ISO_Left_Tab, St.DirectionType.TAB_BACKWARD],
 ]);
+const SHORTCUT_MODIFIERS = Clutter.ModifierType.CONTROL_MASK | Clutter.ModifierType.MOD1_MASK | Clutter.ModifierType.SUPER_MASK;
+const SPACE_CODE = 32;
 const OPEN_MS = 200;
 const OPEN_SLIDE = 12;
 const OPEN_OFFSETS = { BOTTOM: [0, OPEN_SLIDE], TOP: [0, -OPEN_SLIDE], LEFT: [-OPEN_SLIDE, 0], RIGHT: [OPEN_SLIDE, 0] };
@@ -107,6 +112,14 @@ function containsActor(parent, actor) {
 }
 
 
+// A space is left out: on a button it is a click.
+function isTypingEvent(event) {
+    if ((event.get_state() & SHORTCUT_MODIFIERS) !== 0) return false;
+    const symbol = event.get_key_symbol();
+    return symbol === Clutter.KEY_BackSpace || Clutter.keysym_to_unicode(symbol) > SPACE_CODE;
+}
+
+
 function navDirection(event) {
     const symbol = event.get_key_symbol();
     const isShift = (event.get_state() & Clutter.ModifierType.SHIFT_MASK) !== 0;
@@ -130,7 +143,9 @@ export class StartMenu {
         this._folderReturnFocus = null;
         this._terminal = undefined;
         this._folderKey = null;
+        this._folderScroll = null;
         this._folderReorder = null;
+        this._folderGrid = null;
         this._isOpen = false;
         this._grab = null;
         this._blur = null;
@@ -187,6 +202,9 @@ export class StartMenu {
 
     _onOverlayCapturedEvent(event) {
         const type = event.type();
+        // The search box would take Left and Right for its text while a folder or a menu is in front of it.
+        if (type === Clutter.EventType.KEY_PRESS && containsActor(this._entry, global.stage.key_focus)) return this._onRootKeyPress(event);
+
         const isPress = type === Clutter.EventType.BUTTON_PRESS || type === Clutter.EventType.TOUCH_BEGIN;
         const isRelease = type === Clutter.EventType.BUTTON_RELEASE || type === Clutter.EventType.TOUCH_END;
         if (!isPress && !isRelease) return Clutter.EVENT_PROPAGATE;
@@ -229,11 +247,22 @@ export class StartMenu {
     }
 
     _onOverlayKeyPress(event) {
-        if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
+        if (event.get_key_symbol() !== Clutter.KEY_Escape) {
+            if (this._overlayBox() || !isTypingEvent(event)) return Clutter.EVENT_PROPAGATE;
+            this.focusSearch();
+            this._typeKey(event.get_key_symbol());
+            return Clutter.EVENT_STOP;
+        }
         if (this._contextLayer.visible) this.hideContextMenu();
         else if (this._folderLayer.visible) this.hideFolder();
         else this.close();
         return Clutter.EVENT_STOP;
+    }
+
+    _typeKey(symbol) {
+        const text = this._entry.clutter_text;
+        if (symbol === Clutter.KEY_BackSpace) text.delete_chars(1);
+        else text.insert_unichar(String.fromCodePoint(Clutter.keysym_to_unicode(symbol)));
     }
 
     _reposition() {
@@ -297,7 +326,9 @@ export class StartMenu {
             `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
         this._entry.set_style(`background-color: ${entryFill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
-        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
+        // The menu has its padding on the right inside the layer the folder is centred in.
+        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px; ` +
+            `margin-right: ${EDGE_PADDING}px;`);
         this._contextBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke};`);
     }
 
@@ -429,6 +460,7 @@ export class StartMenu {
         const isFirstShow = !this._folderLayer.visible;
         if (isFirstShow && isKeyboardEvent()) this._folderReturnFocus = focus;
 
+        const scrolledTo = this._folderKey === key ? scrollAdjustment(this._folderScroll, true).value : 0;
         this._folderKey = key;
         this._destroyFolderReorder();
         this._folderBox.destroy_all_children();
@@ -451,8 +483,11 @@ export class StartMenu {
                 commit: (newOrder, movedId) => this.data.setFolderApps(item.folder.id, newOrder, movedId),
             });
         }
+        this._folderBox._delegate = this._folderReorder?.areaDelegate;
+        this._folderLayer._delegate = this._folderReorder?.outsideDelegate(appId => this.data.removeFromFolder(item.folder.id, appId));
 
         const grid = vbox('spacing: 4px;');
+        this._folderGrid = grid;
         let row = null;
         item.apps.forEach((app, index) => {
             if (index % FOLDER_COLUMNS === 0) {
@@ -463,11 +498,24 @@ export class StartMenu {
             cells.set(app.get_id(), cell);
             row.add_child(cell);
         });
-        if (this._folderReorder) grid._delegate = this._folderReorder.areaDelegate;
-        this._folderBox.add_child(grid);
+        this._folderScroll = edgeScrollView(grid, 0);
+        this._folderScroll.set_style(`${this._folderScroll.get_style()} max-height: ${this._maxFolderHeight(header)}px;`);
+        this._folderBox.add_child(this._folderScroll);
         this._folderLayer.show();
+        if (scrolledTo > 0) {
+            // Until the list has its size there is nothing to scroll.
+            this._folderScroll.get_allocation_box();
+            scrollAdjustment(this._folderScroll, true).value = scrolledTo;
+        }
 
         if (hadFocus || (isFirstShow && this._folderReturnFocus)) grid.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
+    }
+
+    /** How high the apps of a folder can be, in CSS pixels, before the folder is higher than the menu. */
+    _maxFolderHeight(header) {
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const [, headerHeight] = header.get_preferred_height(-1);
+        return Math.floor((this._content.height - headerHeight) / scale) - FOLDER_CHROME;
     }
 
     _destroyFolderReorder() {
@@ -524,8 +572,10 @@ export class StartMenu {
 
     hideFolder() {
         this._folderKey = null;
+        this._folderScroll = null;
         this._destroyFolderReorder();
         this._folderLayer.hide();
+        this._folderGrid = null;
         this._folderBox.destroy_all_children();
         this._restoreFocus(this._folderReturnFocus);
         this._folderReturnFocus = null;
@@ -584,8 +634,12 @@ export class StartMenu {
         if (!overlay || direction === undefined) return Clutter.EVENT_PROPAGATE;
 
         const focus = global.stage.key_focus;
-        const from = focus && overlay.contains(focus) ? focus : null;
-        overlay.navigate_focus(from, direction, true);
+        if (focus && overlay.contains(focus)) {
+            overlay.navigate_focus(focus, direction, true);
+            return Clutter.EVENT_STOP;
+        }
+        const list = overlay === this._folderBox ? this._folderGrid : overlay;
+        list.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
         return Clutter.EVENT_STOP;
     }
 

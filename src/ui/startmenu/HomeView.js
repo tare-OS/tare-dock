@@ -19,7 +19,6 @@
 
 import St from 'gi://St';
 import GLib from 'gi://GLib';
-import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import AccountsService from 'gi://AccountsService';
 import * as UserWidget from 'resource:///org/gnome/shell/ui/userWidget.js';
@@ -380,14 +379,19 @@ export class HomeView {
         this._renderContinue(this._menu.data.recentFiles);
         this._menu.data.loadRecentFiles().then(files => {
             if (!isActorAlive(this._continueSection)) return;
-            const uris = files.slice(0, this._menu.data.recentFilesCount).map(entry => entry.uri).join('\n');
-            if (uris !== this._shownUris) this._renderContinue(files);
+            if (this._describeFiles(files) !== this._shownFiles) this._renderContinue(files);
         });
+    }
+
+    /** What the cards show of the files, to tell whether they have to be drawn again. */
+    _describeFiles(files) {
+        return files.slice(0, this._menu.data.recentFilesCount)
+            .map(entry => `${entry.uri} ${entry.time} ${entry.thumbnail ?? ''}`).join('\n');
     }
 
     _renderContinue(allFiles) {
         const files = allFiles.slice(0, this._menu.data.recentFilesCount);
-        this._shownUris = files.map(entry => entry.uri).join('\n');
+        this._shownFiles = this._describeFiles(files);
         this._continueSection.destroy_all_children();
         this._continueSection.visible = files.length > 0;
         if (files.length === 0) return;

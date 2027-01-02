@@ -7,9 +7,9 @@
 <p>A dock for GNOME Shell, made to fit tare-OS.<br>
 A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a href="https://github.com/narkagni">NarkAgni</a>, with its performance and look adapted.</p>
 
-<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-45_to_51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 45 to 51"></a>
+<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 51"></a>
 <a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/github/v/release/tare-OS/tare-dock?style=flat-square" alt="Latest release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square" alt="GPL-3.0 license"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3_or_later-blue.svg?style=flat-square" alt="GPL-3.0-or-later license"></a>
 
 <p>
 <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
@@ -88,6 +88,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 
 - Six motions: Fluid, Domino, Cylinder, Magnetic, Jelly and Coverflow.
 - Set the zoom, spread, lift and smoothness, and let neighbours slide apart to make room.
+- With the spread at zero only the icon under the pointer grows.
 - Tooltips and window previews follow the zoomed icon.
 
 </details>
@@ -134,6 +135,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 - Leave a small strip of the dock on screen when it hides.
 - Choose what happens over fullscreen apps and games: stay hidden, need a longer push, or show as usual.
 - Apps that hide the pointer, like most games and video players, never bring the dock up by accident.
+- [Tare Task Switcher](https://github.com/tare-OS/tare-task-switcher) can show or hide the dock while you switch windows.
 
 </details>
 
@@ -156,6 +158,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 - <kbd>Super</kbd> + <kbd>1</kbd>–<kbd>9</kbd> opens the first nine apps on the dock.
 - Scroll on the dock to switch workspaces, or on an icon to cycle through its windows.
 - Open a new window with <kbd>Ctrl</kbd> + click or middle click.
+- Close the windows of an app with a middle click, if you switch that on.
 - Drag apps from the app grid straight onto the dock.
 - Logging in takes you to the desktop. To start in GNOME's overview, turn on Show Overview at Login on the Behavior page.
 
@@ -206,12 +209,7 @@ cd tare-dock
 make install
 ```
 
-After either way, restart GNOME Shell so it picks up the extension:
-
-- **Wayland:** log out and log back in.
-- **X11** (older GNOME versions only): press <kbd>Alt</kbd> + <kbd>F2</kbd>, type `r` and press <kbd>Enter</kbd>.
-
-And enable it:
+After either way, log out and log back in so GNOME Shell picks up the extension, and enable it:
 
 ```bash
 gnome-extensions enable tare-dock@tare-os
@@ -298,14 +296,18 @@ Everything is done with `make` from the project folder:
 | --- | --- |
 | `make build` | Collect the files that ship in `build/` and compile the translations |
 | `make install` | Install your local copy into GNOME Shell |
-| `make lint` | Check that the build runner has every library the tests load, that no file imports across a boundary, and that the code asks the dock's state only for fields it has |
+| `make check` | Check that the build runner has every library the tests load, that no file imports across a boundary, that the code asks the dock's state only for fields it has, that the schemas, the translations, the store's description and the launcher are valid, and that the shell scripts pass ShellCheck and shfmt |
 | `make test` | Run the unit tests |
-| `make pack` | Run lint and the tests, then build the extension zip in `build/` |
+| `make pack` | Run the checks and the tests, then build the extension zip in `build/` |
 | `make uninstall` | Remove the local install |
 | `make clean` | Remove build files |
 | `make help` | List these commands |
 
 Each command prints a `✓` or `✗` for every step it runs. The tests name only the ones that fail. To also see the commands behind the steps and the name of every test, add `V=1`, as in `make V=1 test`.
+
+ESLint checks the JavaScript code and runs apart from `make`, because it needs Node.js: run `npm ci` once, then `npx eslint extension.js prefs.js src tests tools`.
+
+`data` has what Tare Store shows about the dock and a launcher that opens its settings, and `icons/logo.svg` is its icon. They ship in the zip, and Tare's package installs them.
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 
@@ -323,15 +325,15 @@ The tests live in `tests/` and run with `gjs`, which comes with GNOME. No GNOME 
 make test
 ```
 
-`pack` runs `make lint` and the tests first, and stops if either fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
+`pack` runs `make check` and the tests first, and stops if either fails. Releases are built with `pack`, so a broken build never gets published. The `tests/` folder stays in the repository and is never put in the extension zip.
 
-To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`. If a test loads a new library, add its `gir1.2-` package to `.github/scripts/install-build-tools.sh`. `make lint` tells you when one is missing.
+To add a test, create a `tests/Something.test.js` file and import it in `tests/run.js`. Tests can only load files that don't import GNOME Shell libraries like `St`, `Clutter`, `Meta` or `Shell`, which is why pure logic lives in its own files, such as `src/core/Color.js` and `src/ui/dock/LaunchMatcher.js`. If a test loads a new library, add its `gir1.2-` package to `.github/scripts/install-build-tools.sh`. `make check` tells you when one is missing.
 
 The numbers of the hover zoom are kept in `tests/fixtures/magnifier-scenes.json`, one set for each case in `tests/lib/sceneCases.js`. A test fails when one of them changes. When the change is meant, write them anew with `gjs -m tests/update-scene-fixture.js`.
 
-`make lint` also checks which file imports which. The dock and the settings window are two programs: a file of one may not load the other's files or libraries, apart from the few files listed as shared. `src/core` may not import from `src/ui`, and the files listed as free of GNOME Shell may not reach a shell library through anything they import. The lists are in `tests/lint-imports.js`.
+`make check` also checks which file imports which. The dock and the settings window are two programs: a file of one may not load the other's files or libraries, apart from the few files listed as shared. `src/core` may not import from `src/ui`, and the files listed as free of GNOME Shell may not reach a shell library through anything they import. The lists are in `tests/lint-imports.js`.
 
-What a dock remembers between frames (where the pointer is, what the hover zoom and the preview are doing, whether a drag is going on) is one object for each dock, in `src/core/DockState.js`, and not fields on the dock's actor. Get it with `dockState(actor)`. A new field must be added to the list in that file: the object refuses a write to any other name, and `make lint` reports a name that is only read.
+What a dock remembers between frames (where the pointer is, what the hover zoom and the preview are doing, whether a drag is going on) is one object for each dock, in `src/core/DockState.js`, and not fields on the dock's actor. Get it with `dockState(actor)`. A new field must be added to the list in that file: the object refuses a write to any other name, and `make check` reports a name that is only read.
 
 </details>
 <br>
@@ -355,5 +357,5 @@ Part of the translations comes from GNOME's own apps, written by the <a href="ht
 Tare Dock is maintained separately and built specifically for tare-OS, so it is not published on extensions.gnome.org.
 
 <div align="center">
-<sub>Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
+<sub>Released under the <a href="LICENSE">GNU General Public License</a>, version 3 or any later version</sub>
 </div>

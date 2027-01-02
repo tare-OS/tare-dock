@@ -122,6 +122,8 @@ function setupCommonEvents(btn, dockUI) {
                 return Clutter.EVENT_STOP;
             }
             if (button === 1) dockState(dockUI.actor).lastIconClickTime = Date.now();
+            // A folder opens and closes its own menu.
+            if (!btn._isFolder) dockUI.activeFolderMenu?.hide();
             btn._activateCallback(button, state);
             return Clutter.EVENT_STOP;
         }
@@ -370,6 +372,8 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
                     createdAt: Date.now(),
                 });
             }
+        } else if (buttonNum === 2 && Settings.middleClickClose) {
+            filterActiveWindows(dockUI, app.get_windows()).forEach(w => w.delete(global.get_current_time()));
         } else if (buttonNum === 3) {
             new AppContextMenu(dockUI, app, btn, isCtrl, dockUI.openPrefsCallback).show(dockUI.dockPosition);
         }
@@ -585,8 +589,7 @@ export function buildFolderButton(dockUI, folder) {
             const textureCache = St.TextureCache.get_default();
             const crispTextureSize = Math.max(48, Math.round(size * scaleFactor * 2.0));
 
-            let tex = null;
-            tex = textureCache.load_gicon(null, app.get_icon(), crispTextureSize, scaleFactor, 1.0);
+            let tex = textureCache.load_gicon(null, app.get_icon(), crispTextureSize, scaleFactor, 1.0);
 
             if (!tex) {
                 tex = app.create_icon_texture(crispTextureSize);

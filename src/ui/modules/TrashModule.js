@@ -35,7 +35,7 @@ export function refreshTrashState(dockUI) {
             return;
         }
         enumerator.next_files_async(1, GLib.PRIORITY_LOW, cancellable, (e, filesRes) => {
-            let isFull = false;
+            let isFull;
             try {
                 isFull = e.next_files_finish(filesRes).length > 0;
             } catch (_err) {

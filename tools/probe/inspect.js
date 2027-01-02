@@ -60,6 +60,16 @@ function shownRect(actor) {
     return isSeen(actor) ? withMiddle(roundedRect(actor)) : null;
 }
 
+/** Where the blur behind the dock is drawn. It is a picture of its own, which has to follow the background. */
+function readBlur(blur) {
+    if (!isSeen(blur?.blurActor)) return null;
+    const [x, y] = blur.blurActor.get_transformed_position();
+    return {
+        x: Math.round(x + blur._pad), y: Math.round(y + blur._pad),
+        width: Math.round(blur._effect._mw), height: Math.round(blur._effect._mh),
+    };
+}
+
 function withMiddle(rect) {
     return { ...rect, cx: Math.round(rect.x + rect.width / 2), cy: Math.round(rect.y + rect.height / 2) };
 }
@@ -82,6 +92,13 @@ function readIcons(dockUI) {
     return icons;
 }
 
+/** The icons that have left the dock and still fade out over it. */
+function readLeavingIcons() {
+    return Main.uiGroup.get_children()
+        .filter(child => child._delegate?.button === child && isSeen(child))
+        .map(button => ({ id: iconName(button), opacity: button.opacity }));
+}
+
 function readWindows() {
     const windows = [];
     for (const actor of global.get_window_actors()) {
@@ -96,6 +113,8 @@ function readWindows() {
             isFocused: window.has_focus(),
             isShown: actor.visible,
             opacity: actor.opacity,
+            // GNOME's own animations change this one, the dock's do not.
+            scale: actor.scale_x,
             effects: actor.get_effects().length,
             // How far the dock's effects have taken it towards the dock, from 0 to 1.
             progress: actor.get_effects().map(effect => effect.progress).filter(value => typeof value === 'number'),
@@ -112,7 +131,35 @@ function readFolderIcons(dockUI) {
     return grid.get_children()
         .flatMap(row => row.get_children())
         .filter(button => button._appId)
-        .map(button => ({ id: button._appId, opacity: button.opacity, ...withMiddle(roundedRect(button)) }));
+        .map(button => ({
+            id: button._appId,
+            opacity: button.opacity,
+            isLit: /background-color: rgba/.test(button.get_style() ?? ''),
+            dots: countDots(button),
+            ...withMiddle(roundedRect(button)),
+        }));
+}
+
+/** How many windows the dots under an icon in a folder stand for. */
+function countDots(button) {
+    const dots = button.child?.get_children().find(child => child._isIndicator);
+    return dots ? Math.max(1, dots.get_n_children()) : 0;
+}
+
+/** The sliders for the look of the open folder, its plate and then its letter, with their values from 0 to 1. */
+function readFolderSliders(dockUI) {
+    const sections = dockUI.activeFolderMenu?.builder?._sections ?? [];
+    const find = actor => (typeof actor.value === 'number' ? [actor] : actor.get_children().flatMap(find));
+    return sections.filter(isInPlace).flatMap(find)
+        .map(slider => ({ value: Math.round(slider.value * 100) / 100, place: shownRect(slider) }));
+}
+
+function isInPlace(actor) {
+    try {
+        return actor.get_parent() !== null;
+    } catch {
+        return false;
+    }
 }
 
 /** How many copies of an icon are on the screen that a drag carries, or that fly back after it. */
@@ -122,7 +169,9 @@ function countDragCopies() {
 
 /** The window the large preview shows, and how clearly. */
 function readPeek(peekManager) {
-    const title = peekManager?._shownTarget?.get_title?.();
+    // While it fades in it is see-through, but it is there.
+    if (!peekManager?.bigPreviewContainer?.mapped) return null;
+    const title = peekManager._shownTarget?.get_title?.();
     return title ? { title, opacity: peekManager.bigPreviewContainer.opacity } : null;
 }
 
@@ -147,6 +196,32 @@ function readTopBar() {
         .map(box => box.get_children().map(child => names.get(child) ?? '?').join(' '));
 }
 
+/** What the start menu shows, who gets the keys, and how far a list in it is scrolled. */
+function readStartMenu(startMenu) {
+    if (!startMenu?.isOpen) return null;
+    const focus = global.stage.key_focus;
+    const scrolled = view => Math.round(view?.vadjustment?.value ?? 0);
+    return {
+        view: startMenu._activeView,
+        text: startMenu._entry.text,
+        isTyping: startMenu._entry.contains(focus),
+        focus: isAlive(focus) ? shownRect(focus) : null,
+        menu: shownRect(startMenu._box),
+        folder: shownRect(startMenu._folderBox),
+        resultsScroll: scrolled(startMenu._views.search?.actor),
+        folderScroll: scrolled(startMenu._folderScroll),
+    };
+}
+
+/** The monitor each dock is on, where its background is there, and whether it hides. */
+export function readDocks(docks) {
+    return docks.map(dockUI => ({
+        monitor: dockUI.monitorManager.getCurrentMonitor().index,
+        background: shownRect(dockUI.bgActor),
+        isHidden: Boolean(dockUI.autoHideManager?.isHidden),
+    }));
+}
+
 export function readState(dockUI, dockState) {
     const { actor, autoHideManager: autoHide } = dockUI;
     const { appManager } = dockUI;
@@ -163,12 +238,14 @@ export function readState(dockUI, dockState) {
             offset: [Math.round(actor.translation_x), Math.round(actor.translation_y)],
         },
         background: shownRect(dockUI.bgActor),
+        blur: readBlur(dockUI.dockBlur),
         workArea: { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height },
         icons: readIcons(dockUI),
+        leavingIcons: readLeavingIcons(),
         favorites: appManager.favManager.getFavorites().map(app => app.get_id()),
         // GNOME's own list, which also has the apps that are not installed now.
         savedFavorites: global.settings.get_strv('favorite-apps'),
-        folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps })),
+        folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps: [...apps] })),
         open: {
             folder: shownRect(dockUI.activeFolderMenu?.menuContainer),
             context: shownRect(dockUI.activeContextMenu?.menuContainer),
@@ -176,7 +253,10 @@ export function readState(dockUI, dockState) {
             overflow: dockUI.overflowMenu?.isOpen ? shownRect(dockUI.overflowMenu._container) : null,
             start: startMenu?.isOpen ? shownRect(startMenu._box) : null,
         },
+        startMenu: readStartMenu(startMenu),
         folderIcons: readFolderIcons(dockUI),
+        folderSliders: readFolderSliders(dockUI),
+        folderScroll: Math.round(dockUI.activeFolderMenu?.gridScroll?.vadjustment?.value ?? 0),
         cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
         dragCopies: countDragCopies(),
         peek: readPeek(dockState(actor).peekManager),
@@ -185,6 +265,7 @@ export function readState(dockUI, dockState) {
         workspaceDots: dockUI.panelIntegrator?._workspaceIndicator?.get_n_children() ?? 0,
         topBar: readTopBar(),
         trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
+        banner: shownRect(Main.messageTray._bannerBin),
         windows: readWindows(),
         isOverviewOpen: Main.overview.visible,
     };
@@ -198,13 +279,18 @@ function* walk(actor) {
 
 /**
  * The parts of the screen whose text, or name for screen readers, has the words in it, topmost
- * last. This finds a menu entry or a button without knowing how the menu is built.
+ * last. This finds a menu entry or a button without knowing how the menu is built. The full name
+ * of an icon, such as "window-close-symbolic", finds the places that show it.
  */
 export function findText(words) {
     const wanted = words.toLowerCase();
     const found = [];
     for (const actor of walk(global.stage)) {
         if (!isSeen(actor)) continue;
+        if (actor instanceof St.Icon && actor.icon_name === words) {
+            found.push({ text: words, type: 'Icon', ...withMiddle(roundedRect(actor)) });
+            continue;
+        }
         const isLabel = actor instanceof St.Label || actor instanceof St.Entry;
         // A button that was given its text as a label has no St.Label in it.
         const name = actor.accessible_name || (actor instanceof St.Button ? actor.label : '');

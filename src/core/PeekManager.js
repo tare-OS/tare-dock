@@ -166,6 +166,7 @@ export default class PeekManager {
             if (isActorAlive(this.bigPreviewContainer)) {
                 this.bigPreviewContainer.remove_all_transitions();
                 this.bigPreviewContainer.opacity = 0;
+                this.bigPreviewContainer.hide();
                 this.bigPreviewContainer.destroy_all_children();
                 this._shownTarget = null;
             }
@@ -224,6 +225,7 @@ export default class PeekManager {
             this._pendingClone = null;
             container.destroy_all_children();
             container.add_child(clone);
+            container.show();
             this._shownTarget = win;
             if (Perf.enabled) {
                 Perf.gauge('peek.clones', 1);
@@ -271,8 +273,11 @@ export default class PeekManager {
             duration: this._getPeekSpeed() * 0.38,
             mode: Clutter.AnimationMode.EASE_IN_QUINT,
             // An attached clone keeps its window drawing at full rate, even when other windows cover it.
+            // The container is hidden too: GNOME's drags count see-through actors, and it would take
+            // whatever is dropped where the window was, such as an app on another in the app grid.
             onComplete: () => {
                 if (!isActorAlive(this.bigPreviewContainer)) return;
+                this.bigPreviewContainer.hide();
                 this.bigPreviewContainer.destroy_all_children();
                 this._shownTarget = null;
             }

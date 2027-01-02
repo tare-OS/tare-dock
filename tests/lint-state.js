@@ -17,7 +17,7 @@
 */
 
 
-// Checks that the code asks a dock's state only for fields it has. Run it with "make lint".
+// Checks that the code asks a dock's state only for fields it has. Run it with "make check".
 // Why that needs checking is in "tests/lib/stateRules.js".
 
 import Gio from 'gi://Gio';

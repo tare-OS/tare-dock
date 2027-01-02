@@ -83,6 +83,8 @@ export const MusicPlayerService = GObject.registerClass({
             this._pendingNextId = 0;
             this._metaFetchId = 0;
             this._metaRetries = 0;
+            this._pendingVolumeStep = 0;
+            this._volumeQueryInFlight = false;
             this._players = new Map();
             this._activePlayerBus = null;
             this._pinnedBus = null;
@@ -668,7 +670,7 @@ export const MusicPlayerService = GObject.registerClass({
             // Some players (Firefox) never emit PropertiesChanged for Volume,
             // so the proxy cache goes stale. Read the live value before each
             // step, and batch notches that arrive while a read is in flight.
-            this._pendingVolumeStep = (this._pendingVolumeStep || 0) + step;
+            this._pendingVolumeStep += step;
             if (this._volumeQueryInFlight) return;
             this._volumeQueryInFlight = true;
 
@@ -681,7 +683,7 @@ export const MusicPlayerService = GObject.registerClass({
                 this._cancellable,
                 (proxy, res) => {
                     this._volumeQueryInFlight = false;
-                    const totalStep = this._pendingVolumeStep || 0;
+                    const totalStep = this._pendingVolumeStep;
                     this._pendingVolumeStep = 0;
 
                     let currentVol;

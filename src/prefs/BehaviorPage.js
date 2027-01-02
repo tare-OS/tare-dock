@@ -169,7 +169,7 @@ export function buildBehaviorPage(window, settings) {
         addSliderRow(zoomGroup, settings, 'hover-zoom-smoothness', _('Smoothness'), _('How softly icons follow the pointer'),
             { lower: 0.1, upper: 0.5, step: 0.02 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-radius', _('Spread'), _('How many neighbours react'),
-            { lower: 2, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
+            { lower: 0, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-rise', _('Lift'), _('How far icons rise towards the pointer'),
             { lower: 0, upper: 45, step: 2 }, fmt.px),
         addSwitchRow(zoomGroup, settings, 'hover-zoom-width', _('Make Room'), _('Neighbours slide apart for the zoomed icon')),
@@ -212,6 +212,9 @@ export function buildBehaviorPage(window, settings) {
         { name: _('Middle Click'), value: 'middle-click' },
         { name: _('Both'), value: 'both' },
     ]);
+    const middleCloseRow = addSwitchRow(utilGroup, settings, 'middle-click-close', _('Middle Click to Close'),
+        _('Close the app’s windows that the dock shows'));
+    showWhen(middleCloseRow, settings, ['new-window-action'], () => settings.get_string('new-window-action') === 'ctrl-click');
     addSwitchRow(utilGroup, settings, 'enable-context-menu', _('Right-Click Context Menu'),
         _('Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu'));
     addSwitchRow(utilGroup, settings, 'scroll-action-dock', _('Scroll on Dock'), _('Switch workspaces'));

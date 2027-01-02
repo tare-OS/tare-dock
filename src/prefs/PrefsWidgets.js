@@ -85,29 +85,6 @@ function ensureSliderLabelCss() {
     );
 }
 
-const GNOME_ACCENT_HEX = {
-    blue: '#3584e4',
-    teal: '#2190a4',
-    green: '#3a944a',
-    yellow: '#c88800',
-    orange: '#ed5b00',
-    red: '#e62d42',
-    pink: '#d56199',
-    purple: '#9141ac',
-    slate: '#6f8396',
-};
-
-function getSystemAccentRGBA() {
-    const styleMgr = Adw.StyleManager.get_default();
-    if (styleMgr && styleMgr.get_accent_color_rgba) {
-        return styleMgr.get_accent_color_rgba();
-    }
-
-    const iface = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
-    const name = iface.settings_schema.has_key('accent-color') ? iface.get_string('accent-color') : '';
-    return parseColor(GNOME_ACCENT_HEX[name] || '#3584e4');
-}
-
 export function addSliderRow(parent, settings, key, title, subtitle, range, format) {
     ensureSliderLabelCss();
 
@@ -173,7 +150,7 @@ export function addSliderRow(parent, settings, key, title, subtitle, range, form
         const thumbH = 26;
         const thumbGap = 5;
 
-        const accent = getSystemAccentRGBA();
+        const accent = Adw.StyleManager.get_default().get_accent_color_rgba();
         const ar = accent.red;
         const ag = accent.green;
         const ab = accent.blue;
@@ -228,10 +205,8 @@ export function addSliderRow(parent, settings, key, title, subtitle, range, form
     });
 
     const styleMgr = Adw.StyleManager.get_default();
-    if (styleMgr && styleMgr.get_accent_color_rgba) {
-        const sigId = styleMgr.connect('notify::accent-color-rgba', () => area.queue_draw());
-        area.connect('destroy', () => styleMgr.disconnect(sigId));
-    }
+    const sigId = styleMgr.connect('notify::accent-color-rgba', () => area.queue_draw());
+    area.connect('destroy', () => styleMgr.disconnect(sigId));
 
     const updateFromX = x => {
         const w = area.get_width() || SLIDER_W;

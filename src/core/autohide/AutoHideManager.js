@@ -24,7 +24,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../Utils.js';
-import { getCursorTracker, queueLayoutRegionsUpdate, setUnredirectEnabled } from '../Compat.js';
+import { queueLayoutRegionsUpdate } from '../Compat.js';
 import { Settings } from '../SettingsManager.js';
 import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
@@ -75,7 +75,8 @@ export default class AutoHideManager {
         this._isPointerCaptured = false;
         this._isUnredirectBlocked = false;
         this._isHiddenForMenu = false;
-        this._cursorTracker = getCursorTracker();
+        this._hold = null;
+        this._cursorTracker = global.backend.get_cursor_tracker();
 
         this._hideTimeoutId = 0;
         this._hideDueAt = 0;
@@ -297,11 +298,33 @@ export default class AutoHideManager {
         this._menuClosedId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, MENU_CLOSED_CHECK_MS, () => {
             this._menuClosedId = 0;
             if (this._isDockAlive()) {
-                this._isHovered = isPointerOn(this.dockUI.actor) || isPointerOn(this.edgeDetection.triggerActor);
+                this._isHovered = this._isPointerOnDock();
                 this._timedCheck();
             }
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    _isPointerOnDock() {
+        return isPointerOn(this.dockUI.actor) || isPointerOn(this.edgeDetection.triggerActor);
+    }
+
+    /**
+     * Keeps the dock on or off the screen while other code needs it there, whatever the hide
+     * mode, the windows and the pointer say. Only the overview goes before it.
+     *
+     * @param {'shown'|'hidden'|null} hold null leaves the dock to its own auto-hide again
+     */
+    setHold(hold) {
+        if (this._hold === hold || !this._isDockAlive()) return;
+        this._hold = hold;
+        this._cancelHide();
+        this._cancelShow();
+        // What held the dock may have kept the pointer's comings and goings from it.
+        if (!hold) this._isHovered = this._isPointerOnDock();
+        // A dock that is held hidden does not leave its strip on screen.
+        if (Settings.autohidePeek > 0) this._applyHiddenPosition();
+        this.scheduleCheck(0);
     }
 
     setTrayDragging(isDragging) {
@@ -382,7 +405,7 @@ export default class AutoHideManager {
     }
 
     _getHidePeek() {
-        if (this._wasFullscreen || this._isPointerCaptured || this.dockUI.isOnSharedMonitorEdge()) return 0;
+        if (this._hold === 'hidden' || this._wasFullscreen || this._isPointerCaptured || this.dockUI.isOnSharedMonitorEdge()) return 0;
         return Settings.autohidePeek;
     }
 
@@ -390,7 +413,10 @@ export default class AutoHideManager {
         const peek = this._getHidePeek();
         if (peek > 0) this.dockUI.actor.show();
         this.isAnimating = true;
-        animateHide(this.dockUI, () => this._onHideFinished(), peek);
+        // GNOME measures the space a dock keeps free where the dock is. One that slid away for
+        // a moment would give that space up, and maximized windows would grow into it.
+        const staysInPlace = this._hold === 'hidden' && Boolean(this.dockUI.actor._affectsStruts);
+        animateHide(this.dockUI, () => this._onHideFinished(), peek, staysInPlace);
     }
 
     _onHideFinished() {
@@ -433,7 +459,8 @@ export default class AutoHideManager {
         this._isUnredirectBlocked = blocked;
         unredirectBlockers += blocked ? 1 : -1;
         if (Perf.enabled) Perf.gauge('unredirect.blocks', blocked ? 1 : -1);
-        setUnredirectEnabled(!blocked);
+        if (blocked) global.compositor.disable_unredirect();
+        else global.compositor.enable_unredirect();
     }
 
     _getFullscreenMode() {
@@ -505,6 +532,12 @@ export default class AutoHideManager {
 
         if (this._isOverviewOpen()) {
             this._reveal();
+            return;
+        }
+
+        if (this._hold) {
+            if (this._hold === 'hidden') this._slideOut();
+            else this._reveal();
             return;
         }
 
@@ -591,7 +624,7 @@ export default class AutoHideManager {
     }
 
     showWithDelay() {
-        if (this._isGrabPassThrough || this._isFullscreenBlocked()) return;
+        if (this._isGrabPassThrough || this._hold === 'hidden' || this._isFullscreenBlocked()) return;
         this._revealWithDelay();
     }
 

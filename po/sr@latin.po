@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Oba"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Zatvaranje srednjim klikom"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Zatvara one prozore programa koje dok prikazuje"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Priručni izbornik desnog klika"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Postavi prečicu"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Pritisnite kombinaciju tastera, npr. Super+Alt+I\nEsc otkazuje, Backspace briše"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Pritisnite kombinaciju tastera, npr. Super+Alt+I\n"
+"Esc otkazuje, Backspace briše"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Dostavljač veb pretrage u početnom izborniku"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Sopstvena adresa pretrage (%s je traženi tekst)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Još nije primenjeno"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Trenutni stil: %s, sa vašim izmenama"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Trenutni stil: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Zatvori sve programe"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Obriši %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Dodaj u %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Otvori programom %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Zakači na Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Ukloni iz %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Zaustavi"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Ne mogu da izbacim „%s“"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Ne mogu da otkačim „%s“"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Ne mogu da zaustavim „%s“"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Da izbacim smeće?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Želite li zaista trajno da obrišete sve stavke iz smeća?\nOva radnja se ne može opozvati."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Želite li zaista trajno da obrišete sve stavke iz smeća?\n"
+"Ova radnja se ne može opozvati."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Zakačeno"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Stranica %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Skorašnji programi"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d prozor"
@@ -2358,18 +2387,22 @@ msgid "Files"
 msgstr "Datoteke"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Nema rezultata za „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Traži na %s „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Traži na vebu „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Otvara se u %s"
 
@@ -2398,6 +2431,7 @@ msgid "Best match · App"
 msgstr "Najbolji rezultat · Program"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Prikaži još %d"
@@ -2454,6 +2488,7 @@ msgid "Just now"
 msgstr "Upravo sada"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "pre %d min"
@@ -2462,6 +2497,7 @@ msgstr[2] "pre %d min"
 msgstr[3] "pre %d min"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "Pre %d sat"
@@ -2474,6 +2510,7 @@ msgid "Yesterday"
 msgstr "Juče"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "Pre %d dan"

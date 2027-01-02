@@ -100,6 +100,36 @@ test('zoomFromSettings turns the zoom off when the setting is off or the start m
     assertFalse(zoomFromSettings({ ...SETTINGS, hoverZoomFactor: 1.0 }, false).enabled);
 });
 
+test('zoomFromSettings: with no spread only the icon under the pointer zooms', () => {
+    const none = zoomFromSettings({ ...SETTINGS, hoverZoomRadius: 0 }, false);
+    assertTrue(none.onlyHovered);
+    assertEqual(none.radius, 48);
+    assertFalse(zoomFromSettings({ ...SETTINGS, hoverZoomRadius: 1 }, false).onlyHovered);
+    assertFalse(zoomFromSettings(SETTINGS, false).onlyHovered);
+});
+
+test('with no spread, the icon under the pointer is at full zoom up to its edges and the others rest', () => {
+    for (const style of ['fluid', 'domino', 'cylinder', 'magnetic', 'jelly', 'coverflow']) {
+        for (const offset of [-20, 0, 20]) {
+            const { buffers } = sceneOf({
+                cursor: SLOTS[MIDDLE] + offset,
+                zoom: { style, radius: 48, onlyHovered: true },
+            });
+            const others = buffers.scaleX.filter((_, i) => i !== MIDDLE);
+            assertDeepEqual(others, [1, 1, 1, 1], `${style} at ${offset}: the others`);
+            assertDeepEqual(buffers.angleZ.filter((_, i) => i !== MIDDLE), [0, 0, 0, 0], `${style} at ${offset}: their tilt`);
+            if (style !== 'jelly') assertClose(buffers.scaleX[MIDDLE], makeFrame().zoom.max, `${style} at ${offset}`);
+        }
+    }
+});
+
+test('with no spread, the pointer between two icons zooms the closer one', () => {
+    const between = SLOTS[MIDDLE] + 31;
+    const { buffers } = sceneOf({ cursor: between, zoom: { radius: 48, onlyHovered: true } });
+    assertEqual(buffers.scaleX[MIDDLE], 1);
+    assertTrue(buffers.scaleX[MIDDLE + 1] > 1.5);
+});
+
 test('zoomFromSettings falls back to the defaults for values that are missing or zero', () => {
     const zoom = zoomFromSettings({ hoverZoom: true, hoverZoomFactor: 1.4, iconSize: 48, hoverZoomRise: 0, hoverZoomWidth: false }, false);
     assertEqual(zoom.style, 'fluid');

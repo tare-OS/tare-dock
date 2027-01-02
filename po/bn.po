@@ -1,0 +1,2505 @@
+# bn translation of tare-dock.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-dock\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Machine translation, not reviewed.
+msgid "New Folder"
+msgstr "নতুন ফোল্ডার"
+
+# Machine translation, not reviewed.
+msgid "Manage tray"
+msgstr "ট্রে পরিচালনা"
+
+# Machine translation, not reviewed.
+msgid "Tray"
+msgstr "ট্রে"
+
+# Machine translation, not reviewed.
+msgid "Done"
+msgstr "সম্পন্ন"
+
+# Machine translation, not reviewed.
+msgid "No icons in the tray"
+msgstr "ট্রেতে কোনো আইকন নেই"
+
+# Machine translation, not reviewed.
+msgid "In tray"
+msgstr "ট্রেতে আছে"
+
+# Machine translation, not reviewed.
+msgid "Show on panel"
+msgstr "প্যানেলে দেখান"
+
+# Machine translation, not reviewed.
+msgid "On panel"
+msgstr "প্যানেলে আছে"
+
+# Machine translation, not reviewed.
+msgid "Nothing on the panel"
+msgstr "প্যানেলে কিছু নেই"
+
+# Machine translation, not reviewed.
+msgid "Move to tray"
+msgstr "ট্রেতে সরান"
+
+# Machine translation, not reviewed.
+msgid "Wide applets get their own row in the tray"
+msgstr "চওড়া অ্যাপলেট ট্রেতে নিজস্ব সারি পায়"
+
+# Machine translation, not reviewed.
+msgid "Reset"
+msgstr "রিসেট করুন"
+
+# Machine translation, not reviewed.
+msgid "About"
+msgstr "পরিচিতি"
+
+# Machine translation, not reviewed.
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "GNOME Shell-এর জন্য যত্ন করে তৈরি, অত্যন্ত কাস্টমাইজযোগ্য একটি ডক"
+
+# Machine translation, not reviewed.
+msgid "Links"
+msgstr "লিঙ্ক"
+
+# Machine translation, not reviewed.
+msgid "GitHub Repository"
+msgstr "GitHub রিপোজিটরি"
+
+# Machine translation, not reviewed.
+msgid "Based on Dhruva"
+msgstr "Dhruva-র উপর ভিত্তি করে তৈরি"
+
+# Machine translation, not reviewed.
+msgid "Credits"
+msgstr "কৃতিত্ব"
+
+# Machine translation, not reviewed.
+msgid "Author of Dhruva, the dock this one is built on"
+msgstr "Dhruva-র রচয়িতা, যে ডকের উপর এটি তৈরি"
+
+# Machine translation, not reviewed.
+msgid "Features"
+msgstr "বৈশিষ্ট্যসমূহ"
+
+# Machine translation, not reviewed.
+msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+msgstr "অ্যাপ অনুযায়ী চলমান নির্দেশক · পয়েন্টার রাখলে জুম করে বড় করা · উইন্ডো মিনিমাইজ ইফেক্ট (ম্যাজিক ল্যাম্প, স্নেক, ভর্টেক্স &amp; আরও) · আইকন ক্লিক অ্যানিমেশন (বাউন্স, জেলি, হার্টবিট &amp; ২০টিরও বেশি স্টাইল) · প্রান্তে চাপ দিলে দেখা যায় এমন বুদ্ধিমান স্বয়ংক্রিয় লুকানো · ক্যামেলিয়ন থিম (ওয়ালপেপারের রঙের সাথে মেলানো) · পূর্ণ প্রস্থ ডক মোড · একাধিক মনিটর সমর্থন · নিজস্ব ফোল্ডার, ট্র্যাশ, ডেস্কটপ বোতাম &amp; অ্যাপ গ্রিড · ওয়ার্কস্পেস আলাদা রাখা · Aero Peek উইন্ডো প্রিভিউ · ভুল করে ক্রম বদল ঠেকাতে আইকন লক"
+
+# Machine translation, not reviewed.
+msgid "Disclaimer"
+msgstr "দায়বর্জন"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock is an independent open-source project."
+msgstr "Tare Dock একটি স্বাধীন ওপেন-সোর্স প্রকল্প।"
+
+# Machine translation, not reviewed.
+msgid "Custom Color"
+msgstr "নিজস্ব রঙ"
+
+# Machine translation, not reviewed.
+msgid "Wallpaper Color"
+msgstr "ওয়ালপেপারের রঙ"
+
+# Machine translation, not reviewed.
+msgid "Carbon"
+msgstr "কার্বন"
+
+# Machine translation, not reviewed.
+msgid "Nord"
+msgstr "নর্ড"
+
+# Machine translation, not reviewed.
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin মোকা"
+
+# Machine translation, not reviewed.
+msgid "Gruvbox Dark"
+msgstr "Gruvbox ডার্ক"
+
+# Machine translation, not reviewed.
+msgid "Ash Glass"
+msgstr "অ্যাশ গ্লাস"
+
+# Machine translation, not reviewed.
+msgid "Dracula"
+msgstr "ড্রাকুলা"
+
+# Machine translation, not reviewed.
+msgid "Tokyo Night"
+msgstr "টোকিও নাইট"
+
+# Machine translation, not reviewed.
+msgid "Aurora"
+msgstr "অরোরা"
+
+# Machine translation, not reviewed.
+msgid "Sunset"
+msgstr "সূর্যাস্ত"
+
+# Machine translation, not reviewed.
+msgid "Slate Ocean"
+msgstr "স্লেট ওশান"
+
+# Machine translation, not reviewed.
+msgid "Appearance"
+msgstr "অবয়ব"
+
+# Machine translation, not reviewed.
+msgid "Your Dock"
+msgstr "আপনার ডক"
+
+# Machine translation, not reviewed.
+msgid "Changes show up here as you make them"
+msgstr "আপনি পরিবর্তন করার সাথে সাথে তা এখানে দেখা যায়"
+
+# Machine translation, not reviewed.
+msgid "Background"
+msgstr "পটভূমি"
+
+# Machine translation, not reviewed.
+msgid "Theme"
+msgstr "থিম"
+
+# Machine translation, not reviewed.
+msgid "A ready palette, or your own colours"
+msgstr "তৈরি রঙসমষ্টি, বা আপনার নিজের রঙ"
+
+# Machine translation, not reviewed.
+msgid "Matching your wallpaper"
+msgstr "আপনার ওয়ালপেপারের সাথে মেলানো হচ্ছে"
+
+# Machine translation, not reviewed.
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "ডক ও নির্দেশকের রঙ বর্তমান ওয়ালপেপার অনুসরণ করে"
+
+# Machine translation, not reviewed.
+msgid "Colour"
+msgstr "রঙ"
+
+# Machine translation, not reviewed.
+msgid "Gradient"
+msgstr "গ্রেডিয়েন্ট"
+
+# Machine translation, not reviewed.
+msgid "Blend into a second colour"
+msgstr "দ্বিতীয় একটি রঙে মিশিয়ে দিন"
+
+# Machine translation, not reviewed.
+msgid "Second Colour"
+msgstr "দ্বিতীয় রঙ"
+
+# Machine translation, not reviewed.
+msgid "Direction"
+msgstr "দিক"
+
+# Machine translation, not reviewed.
+msgid "Vertical"
+msgstr "উল্লম্ব"
+
+# Machine translation, not reviewed.
+msgid "Horizontal"
+msgstr "অনুভূমিক"
+
+# Machine translation, not reviewed.
+msgid "Opacity"
+msgstr "অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of dock and panel"
+msgstr "ডক ও প্যানেলের পটভূমির অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Menu &amp; Popup Opacity"
+msgstr "মেনু &amp; পপআপের অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "প্রসঙ্গ মেনু, ফোল্ডার, ট্রে ও অতিরিক্ত আইটেমের পপআপের পটভূমির অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Blur is on"
+msgstr "ব্লার চালু আছে"
+
+# Machine translation, not reviewed.
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "ডকটি এখন কাচের তৈরি। এর চেহারা ব্লার পাতায় ঠিক করা হয়"
+
+# Machine translation, not reviewed.
+msgid "Shape"
+msgstr "গড়ন"
+
+# Machine translation, not reviewed.
+msgid "Corner Radius"
+msgstr "কোণের ব্যাসার্ধ"
+
+# Machine translation, not reviewed.
+msgid "Outline"
+msgstr "রূপরেখা"
+
+# Machine translation, not reviewed.
+msgid "Line around the dock, 0 hides it"
+msgstr "ডকের চারপাশের রেখা, 0 দিলে লুকানো থাকে"
+
+# Machine translation, not reviewed.
+msgid "Outline Colour"
+msgstr "রূপরেখার রঙ"
+
+# Machine translation, not reviewed.
+msgid "Outline Opacity"
+msgstr "রূপরেখার অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Running Apps"
+msgstr "চলমান অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Indicators"
+msgstr "নির্দেশক"
+
+# Machine translation, not reviewed.
+msgid "Marks under apps that are open"
+msgstr "খোলা অ্যাপগুলোর নিচের চিহ্ন"
+
+msgid "Style"
+msgstr "ধরণ"
+
+# Machine translation, not reviewed.
+msgid "Dot"
+msgstr "বিন্দু"
+
+# Machine translation, not reviewed.
+msgid "Dash"
+msgstr "ড্যাশ"
+
+# Machine translation, not reviewed.
+msgid "Line"
+msgstr "রেখা"
+
+# Machine translation, not reviewed.
+msgid "Square"
+msgstr "বর্গ"
+
+# Machine translation, not reviewed.
+msgid "Dynamic"
+msgstr "ডায়নামিক"
+
+# Machine translation, not reviewed.
+msgid "From Icon"
+msgstr "আইকন থেকে"
+
+# Machine translation, not reviewed.
+msgid "Custom"
+msgstr "নিজস্ব"
+
+# Machine translation, not reviewed.
+msgid "Custom Colour"
+msgstr "নিজস্ব রঙ"
+
+# Machine translation, not reviewed.
+msgid "Size"
+msgstr "আকার"
+
+# Machine translation, not reviewed.
+msgid "Glow"
+msgstr "আভা"
+
+# Machine translation, not reviewed.
+msgid "A soft light around the indicator"
+msgstr "নির্দেশকের চারপাশে হালকা আলো"
+
+# Machine translation, not reviewed.
+msgid "Notification Badges"
+msgstr "বিজ্ঞপ্তি ব্যাজ"
+
+# Machine translation, not reviewed.
+msgid "Unread counts on app icons"
+msgstr "অ্যাপ আইকনে না-পড়া বিজ্ঞপ্তির সংখ্যা"
+
+# Machine translation, not reviewed.
+msgid "Accent"
+msgstr "অ্যাকসেন্ট রঙ"
+
+# Machine translation, not reviewed.
+msgid "Preview Box Opacity"
+msgstr "প্রিভিউ বাক্সের অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Background of the hover preview and app highlight"
+msgstr "পয়েন্টার রাখলে দেখা প্রিভিউ ও অ্যাপ হাইলাইটের পটভূমি"
+
+# Machine translation, not reviewed.
+msgid "Separators"
+msgstr "বিভাজক"
+
+# Machine translation, not reviewed.
+msgid "Thickness"
+msgstr "পুরুত্ব"
+
+# Machine translation, not reviewed.
+msgid "Length"
+msgstr "দৈর্ঘ্য"
+
+# Machine translation, not reviewed.
+msgid "Share of the dock height"
+msgstr "ডকের উচ্চতার অংশ"
+
+# Machine translation, not reviewed.
+msgid "Between Pinned and Running"
+msgstr "পিন করা ও চলমানের মাঝে"
+
+# Machine translation, not reviewed.
+msgid "Divides your pinned apps from other open apps"
+msgstr "আপনার পিন করা অ্যাপগুলোকে অন্য খোলা অ্যাপ থেকে আলাদা করে"
+
+# Machine translation, not reviewed.
+msgid "Before Modules"
+msgstr "মডিউলের আগে"
+
+# Machine translation, not reviewed.
+msgid "Divides apps from clock, launcher and folders"
+msgstr "অ্যাপগুলোকে ঘড়ি, লঞ্চার ও ফোল্ডার থেকে আলাদা করে"
+
+# Machine translation, not reviewed.
+msgid "Before Top Bar Items"
+msgstr "উপরের বারের আইটেমের আগে"
+
+# Machine translation, not reviewed.
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "ডায়নামিক প্যানেল মোডে আইকন ও উপরের বারের স্ট্যাটাস এলাকার মাঝখানে রাখা হয়"
+
+# Machine translation, not reviewed.
+msgid "Smart"
+msgstr "স্মার্ট"
+
+# Machine translation, not reviewed.
+msgid "Hides when the active window touches the dock"
+msgstr "সক্রিয় উইন্ডো ডক ছুঁলে লুকিয়ে যায়"
+
+# Machine translation, not reviewed.
+msgid "Dodge Windows"
+msgstr "উইন্ডো এড়িয়ে চলুন"
+
+# Machine translation, not reviewed.
+msgid "Hides when any window touches the dock"
+msgstr "যেকোনো উইন্ডো ডক ছুঁলে লুকিয়ে যায়"
+
+# Machine translation, not reviewed.
+msgid "Maximized"
+msgstr "ম্যাক্সিমাইজ করা"
+
+# Machine translation, not reviewed.
+msgid "Hides when a window is maximized"
+msgstr "কোনো উইন্ডো ম্যাক্সিমাইজ করা হলে লুকিয়ে যায়"
+
+# Machine translation, not reviewed.
+msgid "Always"
+msgstr "সবসময়"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until you reach the screen edge"
+msgstr "পর্দার প্রান্তে না পৌঁছানো পর্যন্ত লুকানো থাকে"
+
+# Machine translation, not reviewed.
+msgid "Never"
+msgstr "কখনও না"
+
+# Machine translation, not reviewed.
+msgid "The dock is always visible"
+msgstr "ডক সবসময় দৃশ্যমান থাকে"
+
+# Machine translation, not reviewed.
+msgid "Show"
+msgstr "দেখান"
+
+# Machine translation, not reviewed.
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "ডেস্কটপের মতোই পর্দার প্রান্তে দেখা দেয়"
+
+# Machine translation, not reviewed.
+msgid "Delayed"
+msgstr "বিলম্বিত"
+
+# Machine translation, not reviewed.
+msgid "Needs a longer push at the screen edge"
+msgstr "পর্দার প্রান্তে বেশিক্ষণ চাপ দিতে হয়"
+
+# Machine translation, not reviewed.
+msgid "Hidden"
+msgstr "লুকানো"
+
+# Machine translation, not reviewed.
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "অ্যাপটি পূর্ণ পর্দা না ছাড়া পর্যন্ত লুকানো থাকে"
+
+msgid "None"
+msgstr "কিছু না"
+
+# Machine translation, not reviewed.
+msgid "Bounce"
+msgstr "বাউন্স"
+
+# Machine translation, not reviewed.
+msgid "Jump"
+msgstr "লাফ"
+
+# Machine translation, not reviewed.
+msgid "Heartbeat"
+msgstr "হার্টবিট"
+
+# Machine translation, not reviewed.
+msgid "Spin"
+msgstr "ঘূর্ণন"
+
+# Machine translation, not reviewed.
+msgid "Flip"
+msgstr "ফ্লিপ"
+
+# Machine translation, not reviewed.
+msgid "Squeeze"
+msgstr "চেপে ধরা"
+
+# Machine translation, not reviewed.
+msgid "Shake"
+msgstr "ঝাঁকুনি"
+
+# Machine translation, not reviewed.
+msgid "Jelly"
+msgstr "জেলি"
+
+# Machine translation, not reviewed.
+msgid "Tada"
+msgstr "তা-ডা"
+
+# Machine translation, not reviewed.
+msgid "Swing"
+msgstr "দোল"
+
+# Machine translation, not reviewed.
+msgid "Dim"
+msgstr "অনুজ্জ্বল"
+
+# Machine translation, not reviewed.
+msgid "Move Up"
+msgstr "উপরে সরান"
+
+# Machine translation, not reviewed.
+msgid "Move Down"
+msgstr "নিচে সরান"
+
+# Machine translation, not reviewed.
+msgid "Move Left"
+msgstr "বামে সরান"
+
+# Machine translation, not reviewed.
+msgid "Move Right"
+msgstr "ডানে সরান"
+
+# Machine translation, not reviewed.
+msgid "Enlarge"
+msgstr "বড় করা"
+
+# Machine translation, not reviewed.
+msgid "Shrink"
+msgstr "ছোট করা"
+
+# Machine translation, not reviewed.
+msgid "Roll (Wheel)"
+msgstr "গড়ানো (চাকা)"
+
+# Machine translation, not reviewed.
+msgid "Squish (Drop)"
+msgstr "চ্যাপটা (ফোঁটা)"
+
+# Machine translation, not reviewed.
+msgid "Zoom Fade (Ghost)"
+msgstr "জুম ফেড (ভূত)"
+
+# Machine translation, not reviewed.
+msgid "3D Spin (Coin)"
+msgstr "3D ঘূর্ণন (মুদ্রা)"
+
+# Machine translation, not reviewed.
+msgid "Behavior"
+msgstr "আচরণ"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide"
+msgstr "স্বয়ংক্রিয় লুকানো"
+
+# Machine translation, not reviewed.
+msgid "When the dock steps out of the way"
+msgstr "ডক কখন পথ ছেড়ে সরে যাবে"
+
+# Machine translation, not reviewed.
+msgid "Hide"
+msgstr "লুকান"
+
+# Machine translation, not reviewed.
+msgid "Stays Visible"
+msgstr "দৃশ্যমান থাকে"
+
+# Machine translation, not reviewed.
+msgid "Part of the dock left on screen when it hides"
+msgstr "ডক লুকালে পর্দায় এর যতটুকু থেকে যায়"
+
+# Machine translation, not reviewed.
+msgid "In Fullscreen"
+msgstr "পূর্ণ পর্দায়"
+
+# Machine translation, not reviewed.
+msgid "Fullscreen Edge Push"
+msgstr "পূর্ণ পর্দায় প্রান্তে চাপ"
+
+# Machine translation, not reviewed.
+msgid "Never shorter than the normal edge push"
+msgstr "সাধারণ প্রান্তে চাপের চেয়ে কখনও কম নয়"
+
+# Machine translation, not reviewed.
+msgid "Games and Hidden Pointers"
+msgstr "গেম ও লুকানো পয়েন্টার"
+
+# Machine translation, not reviewed.
+msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+msgstr "যেসব অ্যাপ পয়েন্টার লুকায়, যেমন বেশিরভাগ গেম ও ভিডিও প্লেয়ার, সেগুলোতে ডক উঠে আসে না। যেসব গেমের নিজস্ব পয়েন্টার আছে, তাদের জন্য “পূর্ণ পর্দায়”-এর নিচে “লুকানো” বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Auto-Hide Timing"
+msgstr "স্বয়ংক্রিয় লুকানোর সময়"
+
+# Machine translation, not reviewed.
+msgid "Hide After"
+msgstr "যতক্ষণ পরে লুকাবে"
+
+# Machine translation, not reviewed.
+msgid "Show After"
+msgstr "যতক্ষণ পরে দেখাবে"
+
+# Machine translation, not reviewed.
+msgid "Edge Push"
+msgstr "প্রান্তে চাপ"
+
+# Machine translation, not reviewed.
+msgid "How long to rest the pointer at the edge"
+msgstr "পয়েন্টার প্রান্তে কতক্ষণ রাখতে হবে"
+
+# Machine translation, not reviewed.
+msgid "Slide Duration"
+msgstr "স্লাইডের সময়কাল"
+
+# Machine translation, not reviewed.
+msgid "Animations"
+msgstr "অ্যানিমেশন"
+
+# Machine translation, not reviewed.
+msgid "On Click"
+msgstr "ক্লিক করলে"
+
+# Machine translation, not reviewed.
+msgid "How an icon reacts when clicked"
+msgstr "ক্লিক করলে আইকন কীভাবে সাড়া দেবে"
+
+# Machine translation, not reviewed.
+msgid "Minimize"
+msgstr "মিনিমাইজ"
+
+# Machine translation, not reviewed.
+msgid "How windows fly into the dock"
+msgstr "উইন্ডো কীভাবে উড়ে ডকে ঢুকবে"
+
+# Machine translation, not reviewed.
+msgid "Magic Lamp"
+msgstr "ম্যাজিক ল্যাম্প"
+
+# Machine translation, not reviewed.
+msgid "Snake"
+msgstr "স্নেক"
+
+# Machine translation, not reviewed.
+msgid "Vortex (Black Hole)"
+msgstr "ভর্টেক্স (কৃষ্ণগহ্বর)"
+
+# Machine translation, not reviewed.
+msgid "Origami (3D Fold)"
+msgstr "অরিগ্যামি (3D ভাঁজ)"
+
+# Machine translation, not reviewed.
+msgid "Jelly (Squash & Stretch)"
+msgstr "জেলি (চেপে টানা)"
+
+# Machine translation, not reviewed.
+msgid "Minimize Duration"
+msgstr "মিনিমাইজের সময়কাল"
+
+# Machine translation, not reviewed.
+msgid "Minimize into Thumbnails"
+msgstr "থাম্বনেইলে মিনিমাইজ করুন"
+
+# Machine translation, not reviewed.
+msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "মিনিমাইজ করা উইন্ডো ডকে ট্র্যাশের পাশে নিজস্ব সরাসরি প্রিভিউ পায়"
+
+# Machine translation, not reviewed.
+msgid "Hover Animation"
+msgstr "পয়েন্টার রাখলে অ্যানিমেশন"
+
+# Machine translation, not reviewed.
+msgid "Animate the icon background under the pointer"
+msgstr "পয়েন্টারের নিচে আইকনের পটভূমি অ্যানিমেট করুন"
+
+# Machine translation, not reviewed.
+msgid "Hover Zoom"
+msgstr "পয়েন্টার রাখলে জুম"
+
+# Machine translation, not reviewed.
+msgid "Icons grow as the pointer passes over them"
+msgstr "পয়েন্টার উপর দিয়ে গেলে আইকন বড় হয়"
+
+# Machine translation, not reviewed.
+msgid "Magnify on Hover"
+msgstr "পয়েন্টার রাখলে বড় করুন"
+
+# Machine translation, not reviewed.
+msgid "Motion"
+msgstr "গতি"
+
+# Machine translation, not reviewed.
+msgid "The shape of the wave"
+msgstr "ঢেউয়ের আকৃতি"
+
+# Machine translation, not reviewed.
+msgid "Fluid"
+msgstr "তরল"
+
+# Machine translation, not reviewed.
+msgid "Domino"
+msgstr "ডমিনো"
+
+# Machine translation, not reviewed.
+msgid "Cylinder"
+msgstr "সিলিন্ডার"
+
+# Machine translation, not reviewed.
+msgid "Magnetic"
+msgstr "চৌম্বকীয়"
+
+msgid "Coverflow"
+msgstr "কাভারফ্লো"
+
+# Machine translation, not reviewed.
+msgid "Zoom"
+msgstr "জুম"
+
+# Machine translation, not reviewed.
+msgid "Largest size an icon reaches"
+msgstr "আইকন সর্বোচ্চ যত বড় হয়"
+
+# Machine translation, not reviewed.
+msgid "Smoothness"
+msgstr "মসৃণতা"
+
+# Machine translation, not reviewed.
+msgid "How softly icons follow the pointer"
+msgstr "আইকন কতটা কোমলভাবে পয়েন্টার অনুসরণ করে"
+
+# Machine translation, not reviewed.
+msgid "Spread"
+msgstr "বিস্তার"
+
+# Machine translation, not reviewed.
+msgid "How many neighbours react"
+msgstr "পাশের কয়টি আইকন সাড়া দেয়"
+
+# Machine translation, not reviewed.
+msgid "Lift"
+msgstr "উত্তোলন"
+
+# Machine translation, not reviewed.
+msgid "How far icons rise towards the pointer"
+msgstr "আইকন পয়েন্টারের দিকে কতটা উঠে আসে"
+
+# Machine translation, not reviewed.
+msgid "Make Room"
+msgstr "জায়গা করে দিন"
+
+# Machine translation, not reviewed.
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "জুম করা আইকনের জন্য পাশের আইকনগুলো সরে যায়"
+
+# Machine translation, not reviewed.
+msgid "Push Strength"
+msgstr "ঠেলার জোর"
+
+# Machine translation, not reviewed.
+msgid "Motion Details"
+msgstr "গতির খুঁটিনাটি"
+
+# Machine translation, not reviewed.
+msgid "Tilt"
+msgstr "হেলানো"
+
+# Machine translation, not reviewed.
+msgid "Curve"
+msgstr "বক্রতা"
+
+# Machine translation, not reviewed.
+msgid "Pull"
+msgstr "টান"
+
+# Machine translation, not reviewed.
+msgid "How strongly icons snap to the pointer"
+msgstr "আইকন কতটা জোরে পয়েন্টারের দিকে আকৃষ্ট হয়"
+
+# Machine translation, not reviewed.
+msgid "Stretch"
+msgstr "টেনে লম্বা করা"
+
+# Machine translation, not reviewed.
+msgid "Squash"
+msgstr "চেপে চ্যাপটা করা"
+
+# Machine translation, not reviewed.
+msgid "Card Angle"
+msgstr "কার্ডের কোণ"
+
+# Machine translation, not reviewed.
+msgid "Window Previews"
+msgstr "উইন্ডো প্রিভিউ"
+
+# Machine translation, not reviewed.
+msgid "Preview on Hover"
+msgstr "পয়েন্টার রাখলে প্রিভিউ"
+
+# Machine translation, not reviewed.
+msgid "Window thumbnails above the icon"
+msgstr "আইকনের উপরে উইন্ডোর থাম্বনেইল"
+
+# Machine translation, not reviewed.
+msgid "Pick Window on Click"
+msgstr "ক্লিক করে উইন্ডো বাছুন"
+
+# Machine translation, not reviewed.
+msgid "Clicking an app with several windows shows their previews to choose from"
+msgstr "একাধিক উইন্ডোযুক্ত অ্যাপে ক্লিক করলে বেছে নেওয়ার জন্য সেগুলোর প্রিভিউ দেখায়"
+
+# Machine translation, not reviewed.
+msgid "Thumbnail Width"
+msgstr "থাম্বনেইলের প্রস্থ"
+
+# Machine translation, not reviewed.
+msgid "Peek"
+msgstr "উঁকি"
+
+# Machine translation, not reviewed.
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "থাম্বনেইলের উপর পয়েন্টার রাখলে অন্য উইন্ডোগুলো ফিকে করুন"
+
+# Machine translation, not reviewed.
+msgid "Peek Fade"
+msgstr "উঁকির সময় ফিকে ভাব"
+
+# Machine translation, not reviewed.
+msgid "Mouse &amp; Keyboard"
+msgstr "মাউস &amp; কীবোর্ড"
+
+# Machine translation, not reviewed.
+msgid "New Window"
+msgstr "নতুন উইন্ডো"
+
+# Machine translation, not reviewed.
+msgid "Open another window of an app"
+msgstr "কোনো অ্যাপের আরেকটি উইন্ডো খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Ctrl + Click"
+msgstr "Ctrl + ক্লিক"
+
+# Machine translation, not reviewed.
+msgid "Middle Click"
+msgstr "মাঝের বোতামে ক্লিক"
+
+# Machine translation, not reviewed.
+msgid "Both"
+msgstr "উভয়"
+
+# Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "মাঝের বোতামে ক্লিক করে বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "ডকে দেখানো অ্যাপটির উইন্ডোগুলো বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Right-Click Context Menu"
+msgstr "ডান-ক্লিক প্রসঙ্গ মেনু"
+
+# Machine translation, not reviewed.
+msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+msgstr "ডকের আইকনে ডান-ক্লিক করলে প্রসঙ্গ মেনু দেখান। অ্যাপ গ্রিড বোতামের মেনু সবসময় থাকে"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Dock"
+msgstr "ডকের উপর স্ক্রল"
+
+# Machine translation, not reviewed.
+msgid "Switch workspaces"
+msgstr "ওয়ার্কস্পেস বদলান"
+
+# Machine translation, not reviewed.
+msgid "Scroll on Icon"
+msgstr "আইকনের উপর স্ক্রল"
+
+# Machine translation, not reviewed.
+msgid "Cycle through that app’s windows"
+msgstr "ঐ অ্যাপের উইন্ডোগুলোতে পর্যায়ক্রমে ঘুরুন"
+
+# Machine translation, not reviewed.
+msgid "Quick Launch"
+msgstr "দ্রুত চালু"
+
+# Machine translation, not reviewed.
+msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+msgstr "Super + 1–9 ডকের প্রথম নয়টি অ্যাপ খোলে। এই কীগুলো GNOME শর্টকাটের জন্য ব্যবহার করতে চাইলে বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Show Overview at Login"
+msgstr "লগইনের সময় ওভারভিউ দেখান"
+
+# Machine translation, not reviewed.
+msgid "Turn off to start on the desktop"
+msgstr "ডেস্কটপে শুরু করতে বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Apps on the Dock"
+msgstr "ডকের অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Also show open apps that are not pinned"
+msgstr "পিন না করা খোলা অ্যাপগুলোও দেখান"
+
+# Machine translation, not reviewed.
+msgid "This Workspace Only"
+msgstr "শুধু এই ওয়ার্কস্পেস"
+
+# Machine translation, not reviewed.
+msgid "Show only apps open on the current workspace"
+msgstr "শুধু বর্তমান ওয়ার্কস্পেসে খোলা অ্যাপ দেখান"
+
+# Machine translation, not reviewed.
+msgid "Lock Order"
+msgstr "ক্রম লক করুন"
+
+# Machine translation, not reviewed.
+msgid "Stop icons from being dragged around"
+msgstr "আইকন টেনে সরানো বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Abstract Dark"
+msgstr "অ্যাবস্ট্র্যাক্ট ডার্ক"
+
+# Machine translation, not reviewed.
+msgid "Aurora Borealis"
+msgstr "অরোরা বোরিয়ালিস"
+
+# Machine translation, not reviewed.
+msgid "Sunset Glow"
+msgstr "সূর্যাস্তের আভা"
+
+# Machine translation, not reviewed.
+msgid "Cyberpunk Neon"
+msgstr "সাইবারপাঙ্ক নিয়ন"
+
+# Machine translation, not reviewed.
+msgid "Minimal Slate"
+msgstr "মিনিমাল স্লেট"
+
+# Machine translation, not reviewed.
+msgid "Crystal"
+msgstr "স্ফটিক"
+
+# Machine translation, not reviewed.
+msgid "Frosted"
+msgstr "ঘষা কাচ"
+
+# Machine translation, not reviewed.
+msgid "Vivid"
+msgstr "উজ্জ্বল"
+
+# Machine translation, not reviewed.
+msgid "Midnight"
+msgstr "মধ্যরাত"
+
+# Machine translation, not reviewed.
+msgid "Blur off"
+msgstr "ব্লার বন্ধ"
+
+# Machine translation, not reviewed.
+msgid "Static blur"
+msgstr "স্থির ব্লার"
+
+# Machine translation, not reviewed.
+msgid "Dynamic blur"
+msgstr "ডায়নামিক ব্লার"
+
+# Machine translation, not reviewed.
+msgid "Blur"
+msgstr "ব্লার"
+
+# Machine translation, not reviewed.
+msgid "Blur Material"
+msgstr "ব্লারের উপাদান"
+
+# Machine translation, not reviewed.
+msgid "Frosted glass behind the dock, menus and panels"
+msgstr "ডক, মেনু ও প্যানেলের পেছনে ঘষা কাচ"
+
+# Machine translation, not reviewed.
+msgid "Mode"
+msgstr "মোড"
+
+# Machine translation, not reviewed.
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "ডকের পেছনের উইন্ডো ও ওয়ালপেপার সাথে সাথে অনুসরণ করে"
+
+# Machine translation, not reviewed.
+msgid "Static"
+msgstr "স্থির"
+
+# Machine translation, not reviewed.
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "একটি স্থির ছবি একবারই ব্লার করে। ব্যাটারি ও GPU-র উপর সবচেয়ে কম চাপ"
+
+# Machine translation, not reviewed.
+msgid "The image that static blur is made from"
+msgstr "যে ছবি থেকে স্থির ব্লার তৈরি হয়"
+
+# Machine translation, not reviewed.
+msgid "Presets"
+msgstr "প্রিসেট"
+
+# Machine translation, not reviewed.
+msgid "Your Photo"
+msgstr "আপনার ছবি"
+
+# Machine translation, not reviewed.
+msgid "Choose…"
+msgstr "বেছে নিন…"
+
+# Machine translation, not reviewed.
+msgid "Remove photo"
+msgstr "ছবি সরান"
+
+# Machine translation, not reviewed.
+msgid "Pick another image to replace it"
+msgstr "এর বদলে অন্য ছবি বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "একটি ছবি বেছে নিন এবং এর কোন ফালিটি ডকের পেছনে থাকবে তা ঠিক করুন"
+
+# Machine translation, not reviewed.
+msgid "Glass"
+msgstr "কাচ"
+
+# Machine translation, not reviewed.
+msgid "Start from a look, then fine-tune"
+msgstr "একটি চেহারা দিয়ে শুরু করুন, তারপর সূক্ষ্মভাবে ঠিক করুন"
+
+msgid "Tint"
+msgstr "টিন্ট (Tint)"
+
+# Machine translation, not reviewed.
+msgid "Colour washed over the glass"
+msgstr "কাচের উপর বোলানো রঙ"
+
+# Machine translation, not reviewed.
+msgid "Tint Strength"
+msgstr "টিন্টের তীব্রতা"
+
+# Machine translation, not reviewed.
+msgid "How much of the tint shows"
+msgstr "টিন্ট কতটা দেখা যাবে"
+
+# Machine translation, not reviewed.
+msgid "How soft the background becomes"
+msgstr "পটভূমি কতটা ঝাপসা হবে"
+
+# Machine translation, not reviewed.
+msgid "Vibrancy"
+msgstr "প্রাণবন্ততা"
+
+# Machine translation, not reviewed.
+msgid "Colour saturation seen through the glass"
+msgstr "কাচের ভেতর দিয়ে দেখা রঙের সম্পৃক্তি"
+
+# Machine translation, not reviewed.
+msgid "Brightness"
+msgstr "উজ্জ্বলতা"
+
+# Machine translation, not reviewed.
+msgid "Darker glass on the left, lighter on the right"
+msgstr "বামে গাঢ় কাচ, ডানে হালকা"
+
+# Machine translation, not reviewed.
+msgid "Menus"
+msgstr "মেনু"
+
+# Machine translation, not reviewed.
+msgid "The start menu, right-click menus and popups"
+msgstr "স্টার্ট মেনু, ডান-ক্লিক মেনু ও পপআপ"
+
+# Machine translation, not reviewed.
+msgid "Menu Background"
+msgstr "মেনুর পটভূমি"
+
+# Machine translation, not reviewed.
+msgid "Glass on the left, solid dark on the right"
+msgstr "বামে কাচ, ডানে নিরেট গাঢ়"
+
+# Machine translation, not reviewed.
+msgid "Edge Light"
+msgstr "প্রান্তের আলো"
+
+# Machine translation, not reviewed.
+msgid "A thin highlight along the rim of the glass"
+msgstr "কাচের কিনারা বরাবর একটি সরু হাইলাইট"
+
+# Machine translation, not reviewed.
+msgid "Strength of the rim highlight"
+msgstr "কিনারার হাইলাইটের তীব্রতা"
+
+# Machine translation, not reviewed.
+msgid "Light Direction"
+msgstr "আলোর দিক"
+
+# Machine translation, not reviewed.
+msgid "Where the light falls from"
+msgstr "আলো কোন দিক থেকে পড়ে"
+
+# Machine translation, not reviewed.
+msgid "Images"
+msgstr "ছবি"
+
+# Machine translation, not reviewed.
+msgid "Choose a Background Photo"
+msgstr "পটভূমির ছবি বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Choose the Strip Behind the Dock"
+msgstr "ডকের পেছনের ফালিটি বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Cancel"
+msgstr "বাতিল করুন"
+
+# Machine translation, not reviewed.
+msgid "Use This"
+msgstr "এটি ব্যবহার করুন"
+
+# Machine translation, not reviewed.
+msgid "Primary monitor"
+msgstr "প্রাথমিক মনিটর"
+
+# Machine translation, not reviewed.
+msgid "Monitor"
+msgstr "মনিটর"
+
+# Machine translation, not reviewed.
+msgid "Screen that shows the dock"
+msgstr "যে পর্দায় ডক দেখানো হয়"
+
+# Machine translation, not reviewed.
+msgid "Set Shortcut"
+msgstr "শর্টকাট নির্ধারণ করুন"
+
+# Machine translation, not reviewed.
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"একটি কী সমন্বয় চাপুন, যেমন Super+Alt+I\n"
+"Esc বাতিল করে, Backspace মুছে ফেলে"
+
+# Machine translation, not reviewed.
+msgid "Toggle Shortcut"
+msgstr "টগল করার শর্টকাট"
+
+# Machine translation, not reviewed.
+msgid "Switch independent mode from the keyboard"
+msgstr "কীবোর্ড থেকে স্বাধীন মোড চালু বা বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Remove shortcut"
+msgstr "শর্টকাট সরান"
+
+# Machine translation, not reviewed.
+msgid "Layout"
+msgstr "বিন্যাস"
+
+# Machine translation, not reviewed.
+msgid "Screen Edge"
+msgstr "পর্দার প্রান্ত"
+
+# Machine translation, not reviewed.
+msgid "Where the dock lives"
+msgstr "ডক কোথায় থাকবে"
+
+msgid "Bottom"
+msgstr "নিচে"
+
+# Machine translation, not reviewed.
+msgid "Left"
+msgstr "বামে"
+
+# Machine translation, not reviewed.
+msgid "Right"
+msgstr "ডানে"
+
+msgid "Top"
+msgstr "উপরে"
+
+# Machine translation, not reviewed.
+msgid "Monitors"
+msgstr "মনিটরসমূহ"
+
+# Machine translation, not reviewed.
+msgid "Every Monitor"
+msgstr "প্রতিটি মনিটর"
+
+# Machine translation, not reviewed.
+msgid "Show a dock on each connected screen"
+msgstr "সংযুক্ত প্রতিটি পর্দায় একটি ডক দেখান"
+
+# Machine translation, not reviewed.
+msgid "Apps per Monitor"
+msgstr "মনিটর অনুযায়ী অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "প্রতিটি ডক শুধু নিজের পর্দায় খোলা অ্যাপ দেখায়"
+
+# Machine translation, not reviewed.
+msgid "Floating dock or a bar across the whole edge"
+msgstr "ভাসমান ডক, অথবা পুরো প্রান্ত জুড়ে একটি বার"
+
+# Machine translation, not reviewed.
+msgid "Full Width"
+msgstr "পূর্ণ প্রস্থ"
+
+# Machine translation, not reviewed.
+msgid "Stretch the dock from edge to edge"
+msgstr "ডকটি এক প্রান্ত থেকে অন্য প্রান্ত পর্যন্ত বিস্তৃত করুন"
+
+# Machine translation, not reviewed.
+msgid "Icon Alignment"
+msgstr "আইকনের সারিবদ্ধতা"
+
+# Machine translation, not reviewed.
+msgid "Where icons sit along the full-width bar"
+msgstr "পূর্ণ প্রস্থের বারে আইকনগুলো কোথায় থাকবে"
+
+# Machine translation, not reviewed.
+msgid "Start"
+msgstr "শুরুতে"
+
+# Machine translation, not reviewed.
+msgid "Center"
+msgstr "মাঝখানে"
+
+# Machine translation, not reviewed.
+msgid "End"
+msgstr "শেষে"
+
+# Machine translation, not reviewed.
+msgid "Size &amp; Spacing"
+msgstr "আকার &amp; ব্যবধান"
+
+# Machine translation, not reviewed.
+msgid "Icon Size"
+msgstr "আইকনের আকার"
+
+# Machine translation, not reviewed.
+msgid "Icon Gap"
+msgstr "আইকনের ফাঁক"
+
+# Machine translation, not reviewed.
+msgid "Extra room above and below the icons"
+msgstr "আইকনের উপরে ও নিচে বাড়তি জায়গা"
+
+# Machine translation, not reviewed.
+msgid "End Padding"
+msgstr "দুই মাথার প্যাডিং"
+
+# Machine translation, not reviewed.
+msgid "Room at both ends of the dock"
+msgstr "ডকের দুই মাথায় ফাঁকা জায়গা"
+
+# Machine translation, not reviewed.
+msgid "Edge Gap"
+msgstr "প্রান্তের ফাঁক"
+
+# Machine translation, not reviewed.
+msgid "Distance from the screen edge"
+msgstr "পর্দার প্রান্ত থেকে দূরত্ব"
+
+# Machine translation, not reviewed.
+msgid "Independent Dock"
+msgstr "স্বাধীন ডক"
+
+# Machine translation, not reviewed.
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "GNOME-এর প্রিয় তালিকা থেকে আলাদা, নিজস্ব পিন করা অ্যাপ ও লঞ্চার"
+
+# Machine translation, not reviewed.
+msgid "Show in Overview"
+msgstr "ওভারভিউতে দেখান"
+
+# Machine translation, not reviewed.
+msgid "Keep the dock on the left side during the overview"
+msgstr "ওভারভিউ চলাকালে ডক বাম পাশে রাখুন"
+
+# Machine translation, not reviewed.
+msgid "Your Own Icon"
+msgstr "আপনার নিজের আইকন"
+
+# Machine translation, not reviewed.
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "বর্গাকার ছবি, 256 বা 512 px (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Back to the default icon"
+msgstr "ডিফল্ট আইকনে ফিরে যান"
+
+# Machine translation, not reviewed.
+msgid "Choose a Launcher Icon"
+msgstr "লঞ্চার আইকন বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Modules"
+msgstr "মডিউল"
+
+# Machine translation, not reviewed.
+msgid "App Launcher"
+msgstr "অ্যাপ লঞ্চার"
+
+# Machine translation, not reviewed.
+msgid "Opens your list of applications"
+msgstr "আপনার অ্যাপ্লিকেশনের তালিকা খোলে"
+
+# Machine translation, not reviewed.
+msgid "Position"
+msgstr "অবস্থান"
+
+# Machine translation, not reviewed.
+msgid "Far Edge"
+msgstr "দূরের প্রান্ত"
+
+# Machine translation, not reviewed.
+msgid "Classic Grid Icon"
+msgstr "ক্লাসিক গ্রিড আইকন"
+
+# Machine translation, not reviewed.
+msgid "Dotted grid instead of the dock logo"
+msgstr "ডকের লোগোর বদলে বিন্দু দেওয়া গ্রিড"
+
+# Machine translation, not reviewed.
+msgid "Grid Icon Colour"
+msgstr "গ্রিড আইকনের রঙ"
+
+# Machine translation, not reviewed.
+msgid "Show Desktop"
+msgstr "ডেস্কটপ দেখান"
+
+# Machine translation, not reviewed.
+msgid "One click hides every window"
+msgstr "এক ক্লিকে সব উইন্ডো লুকায়"
+
+# Machine translation, not reviewed.
+msgid "Strip Width"
+msgstr "ফালির প্রস্থ"
+
+# Machine translation, not reviewed.
+msgid "The thin strip at the end of the bar"
+msgstr "বারের শেষ মাথার সরু ফালি"
+
+# Machine translation, not reviewed.
+msgid "Strip Colour"
+msgstr "ফালির রঙ"
+
+# Machine translation, not reviewed.
+msgid "Strip Opacity"
+msgstr "ফালির অস্বচ্ছতা"
+
+# Machine translation, not reviewed.
+msgid "Places"
+msgstr "স্থানসমূহ"
+
+# Machine translation, not reviewed.
+msgid "Shortcuts that open in your file manager"
+msgstr "আপনার ফাইল ব্যবস্থাপকে খোলে এমন শর্টকাট"
+
+# Machine translation, not reviewed.
+msgid "Home"
+msgstr "হোম"
+
+# Machine translation, not reviewed.
+msgid "Downloads"
+msgstr "ডাউনলোড"
+
+# Machine translation, not reviewed.
+msgid "Documents"
+msgstr "নথিপত্র"
+
+# Machine translation, not reviewed.
+msgid "Pictures"
+msgstr "ছবি"
+
+# Machine translation, not reviewed.
+msgid "Videos"
+msgstr "ভিডিও"
+
+# Machine translation, not reviewed.
+msgid "Music"
+msgstr "সঙ্গীত"
+
+# Machine translation, not reviewed.
+msgid "USB &amp; Other Drives"
+msgstr "USB &amp; অন্যান্য ড্রাইভ"
+
+# Machine translation, not reviewed.
+msgid "Appear while they are connected"
+msgstr "সংযুক্ত থাকা অবস্থায় দেখা যায়"
+
+# Machine translation, not reviewed.
+msgid "Recycle Bin"
+msgstr "রিসাইকেল বিন"
+
+# Machine translation, not reviewed.
+msgid "Your Folders"
+msgstr "আপনার ফোল্ডার"
+
+# Machine translation, not reviewed.
+msgid "Any folder you like, with its own name and icon"
+msgstr "আপনার পছন্দমতো যেকোনো ফোল্ডার, নিজস্ব নাম ও আইকনসহ"
+
+# Machine translation, not reviewed.
+msgid "System Folder (Default)"
+msgstr "সিস্টেম ফোল্ডার (ডিফল্ট)"
+
+# Machine translation, not reviewed.
+msgid "Public Share"
+msgstr "সর্বজনীন শেয়ার"
+
+# Machine translation, not reviewed.
+msgid "Templates"
+msgstr "টেমপ্লেট"
+
+# Machine translation, not reviewed.
+msgid "Desktop"
+msgstr "ডেস্কটপ"
+
+# Machine translation, not reviewed.
+msgid "Projects / Code"
+msgstr "প্রকল্প / কোড"
+
+# Machine translation, not reviewed.
+msgid "Cloud / Remote"
+msgstr "ক্লাউড / দূরবর্তী"
+
+# Machine translation, not reviewed.
+msgid "Edit Quick Folder"
+msgstr "কুইক ফোল্ডার সম্পাদনা"
+
+# Machine translation, not reviewed.
+msgid "Add Quick Folder"
+msgstr "কুইক ফোল্ডার যোগ করুন"
+
+# Machine translation, not reviewed.
+msgid "Update"
+msgstr "হালনাগাদ করুন"
+
+# Machine translation, not reviewed.
+msgid "Add"
+msgstr "যোগ করুন"
+
+# Machine translation, not reviewed.
+msgid "Folder Name (e.g. Workspace)"
+msgstr "ফোল্ডারের নাম (যেমন ওয়ার্কস্পেস)"
+
+# Machine translation, not reviewed.
+msgid "Folder Path"
+msgstr "ফোল্ডারের পাথ"
+
+# Machine translation, not reviewed.
+msgid "Browse folder..."
+msgstr "ফোল্ডার ব্রাউজ করুন..."
+
+# Machine translation, not reviewed.
+msgid "Select Folder"
+msgstr "ফোল্ডার বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Preset System Icon"
+msgstr "প্রিসেট সিস্টেম আইকন"
+
+# Machine translation, not reviewed.
+msgid "Custom Image File"
+msgstr "নিজস্ব ছবি ফাইল"
+
+# Machine translation, not reviewed.
+msgid "Custom Emoji"
+msgstr "নিজস্ব ইমোজি"
+
+# Machine translation, not reviewed.
+msgid "Icon Type"
+msgstr "আইকনের ধরণ"
+
+# Machine translation, not reviewed.
+msgid "Select Preset Icon"
+msgstr "প্রিসেট আইকন বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Select Image File"
+msgstr "ছবি ফাইল বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO ফরম্যাট"
+
+# Machine translation, not reviewed.
+msgid "Browse..."
+msgstr "ব্রাউজ করুন..."
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon Image"
+msgstr "ফোল্ডারের নিজস্ব আইকনের ছবি বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Images (.png, .svg, .ico)"
+msgstr "ছবি (.png, .svg, .ico)"
+
+# Machine translation, not reviewed.
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "ইমোজি লিখুন (কেবল 1টি ইমোজি দেওয়া যাবে)"
+
+# Machine translation, not reviewed.
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "কেবল 1টি ইমোজি দেওয়া যাবে। একাধিক ইমোজি সমর্থিত নয়।"
+
+# Machine translation, not reviewed.
+msgid "Custom Folder"
+msgstr "নিজস্ব ফোল্ডার"
+
+# Machine translation, not reviewed.
+msgid "Edit folder"
+msgstr "ফোল্ডার সম্পাদনা"
+
+# Machine translation, not reviewed.
+msgid "Remove folder"
+msgstr "ফোল্ডার সরান"
+
+# Machine translation, not reviewed.
+msgid "Clock"
+msgstr "ঘড়ি"
+
+# Machine translation, not reviewed.
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "ডকে তারিখ ও সময়। পাশের ডকে লুকানো থাকে"
+
+# Machine translation, not reviewed.
+msgid "24-Hour Time"
+msgstr "24-ঘণ্টার সময়"
+
+# Machine translation, not reviewed.
+msgid "Text Size"
+msgstr "লেখার আকার"
+
+# Machine translation, not reviewed.
+msgid "Backup"
+msgstr "ব্যাকআপ"
+
+# Machine translation, not reviewed.
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "আপনার সেটিংস, পিন করা অ্যাপ ও ফোল্ডার একটি ফাইলে"
+
+# Machine translation, not reviewed.
+msgid "Export"
+msgstr "রপ্তানি"
+
+# Machine translation, not reviewed.
+msgid "Save everything to a file"
+msgstr "সবকিছু একটি ফাইলে সংরক্ষণ করুন"
+
+# Machine translation, not reviewed.
+msgid "Export…"
+msgstr "রপ্তানি করুন…"
+
+# Machine translation, not reviewed.
+msgid "Import"
+msgstr "আমদানি"
+
+# Machine translation, not reviewed.
+msgid "Load a file you exported before"
+msgstr "আগে রপ্তানি করা একটি ফাইল লোড করুন"
+
+# Machine translation, not reviewed.
+msgid "Import…"
+msgstr "আমদানি করুন…"
+
+# Machine translation, not reviewed.
+msgid "Start Over"
+msgstr "নতুন করে শুরু"
+
+# Machine translation, not reviewed.
+msgid "Put every Tare Dock setting back to its default"
+msgstr "Tare Dock-এর প্রতিটি সেটিং ডিফল্টে ফিরিয়ে নিন"
+
+# Machine translation, not reviewed.
+msgid "Reset All…"
+msgstr "সব রিসেট করুন…"
+
+# Machine translation, not reviewed.
+msgid "Export Tare Dock Settings"
+msgstr "Tare Dock সেটিংস রপ্তানি করুন"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock settings (JSON)"
+msgstr "Tare Dock সেটিংস (JSON)"
+
+# Machine translation, not reviewed.
+msgid "Import Tare Dock Settings"
+msgstr "Tare Dock সেটিংস আমদানি করুন"
+
+# Machine translation, not reviewed.
+msgid "Reset Every Setting?"
+msgstr "সব সেটিং রিসেট করবেন?"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr "Tare Dock প্রথম দিনের চেহারায় ফিরে যাবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।"
+
+# Machine translation, not reviewed.
+msgid "Nothing"
+msgstr "কিছুই না"
+
+# Machine translation, not reviewed.
+msgid "Play or Pause"
+msgstr "চালান বা বিরতি দিন"
+
+# Machine translation, not reviewed.
+msgid "Next Track"
+msgstr "পরবর্তী ট্র্যাক"
+
+# Machine translation, not reviewed.
+msgid "Previous Track"
+msgstr "পূর্ববর্তী ট্র্যাক"
+
+# Machine translation, not reviewed.
+msgid "Open Big Player"
+msgstr "বড় প্লেয়ার খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Show or Hide Player"
+msgstr "প্লেয়ার দেখান বা লুকান"
+
+# Machine translation, not reviewed.
+msgid "Music Pill"
+msgstr "মিউজিক পিল"
+
+# Machine translation, not reviewed.
+msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+msgstr "ডকে এখন যা বাজছে: আর্টওয়ার্ক, নিয়ন্ত্রণ ও সরাসরি লিরিক। Spotify, ব্রাউজার ও অন্যান্য মিউজিক প্লেয়ারের সাথে কাজ করে"
+
+# Machine translation, not reviewed.
+msgid "Placement"
+msgstr "অবস্থান"
+
+# Machine translation, not reviewed.
+msgid "Before Apps"
+msgstr "অ্যাপের আগে"
+
+# Machine translation, not reviewed.
+msgid "At the start of the dock"
+msgstr "ডকের শুরুতে"
+
+# Machine translation, not reviewed.
+msgid "After Apps"
+msgstr "অ্যাপের পরে"
+
+# Machine translation, not reviewed.
+msgid "At the end of the dock"
+msgstr "ডকের শেষে"
+
+# Machine translation, not reviewed.
+msgid "Look"
+msgstr "চেহারা"
+
+# Machine translation, not reviewed.
+msgid "Track Progress"
+msgstr "ট্র্যাকের অগ্রগতি"
+
+# Machine translation, not reviewed.
+msgid "Where the progress line is drawn"
+msgstr "অগ্রগতির রেখা কোথায় আঁকা হবে"
+
+# Machine translation, not reviewed.
+msgid "Around the Pill"
+msgstr "পিলের চারপাশে"
+
+# Machine translation, not reviewed.
+msgid "Around the Artwork"
+msgstr "আর্টওয়ার্কের চারপাশে"
+
+# Machine translation, not reviewed.
+msgid "Previous Button"
+msgstr "পূর্ববর্তী বোতাম"
+
+# Machine translation, not reviewed.
+msgid "Appears when hovering the pill"
+msgstr "পিলের উপর পয়েন্টার রাখলে দেখা যায়"
+
+# Machine translation, not reviewed.
+msgid "Next Button"
+msgstr "পরবর্তী বোতাম"
+
+# Machine translation, not reviewed.
+msgid "Force Next Track"
+msgstr "জোর করে পরবর্তী ট্র্যাক"
+
+# Machine translation, not reviewed.
+msgid "If the player cannot skip, jump to the end of the track so it moves on"
+msgstr "প্লেয়ার এড়িয়ে যেতে না পারলে ট্র্যাকের শেষে চলে যান, যাতে পরেরটি শুরু হয়"
+
+# Machine translation, not reviewed.
+msgid "Live Lyrics"
+msgstr "সরাসরি লিরিক"
+
+# Machine translation, not reviewed.
+msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "গান বাজার সাথে সাথে পিলে তার লিরিক দেখান। লিরিক আসে lrclib.net থেকে"
+
+# Machine translation, not reviewed.
+msgid "Mouse"
+msgstr "মাউস"
+
+# Machine translation, not reviewed.
+msgid "What the pill does when you click or scroll on it"
+msgstr "পিলে ক্লিক বা স্ক্রল করলে যা হবে"
+
+# Machine translation, not reviewed.
+msgid "Click"
+msgstr "ক্লিক"
+
+# Machine translation, not reviewed.
+msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+msgstr "ডাবল ক্লিক থেকে আলাদা করে বুঝতে একটু অপেক্ষা করে, যদি না ডাবল ক্লিকে কিছুই না হয়"
+
+# Machine translation, not reviewed.
+msgid "Double Click"
+msgstr "ডাবল ক্লিক"
+
+# Machine translation, not reviewed.
+msgid "Right Click"
+msgstr "ডান ক্লিক"
+
+# Machine translation, not reviewed.
+msgid "Scroll"
+msgstr "স্ক্রল"
+
+# Machine translation, not reviewed.
+msgid "Change Volume"
+msgstr "ভলিউম বদলান"
+
+# Machine translation, not reviewed.
+msgid "Seek 5 Seconds"
+msgstr "5 সেকেন্ড আগেপিছে যান"
+
+# Machine translation, not reviewed.
+msgid "Next or Previous Track"
+msgstr "পরবর্তী বা পূর্ববর্তী ট্র্যাক"
+
+# Machine translation, not reviewed.
+msgid "On First Search"
+msgstr "প্রথম অনুসন্ধানে"
+
+# Machine translation, not reviewed.
+msgid "When the Menu Opens"
+msgstr "মেনু খোলার সময়"
+
+# Machine translation, not reviewed.
+msgid "At Login"
+msgstr "লগইনের সময়"
+
+# Machine translation, not reviewed.
+msgid "System Default"
+msgstr "সিস্টেম ডিফল্ট"
+
+# Machine translation, not reviewed.
+msgid "Date Format"
+msgstr "তারিখের বিন্যাস"
+
+# Machine translation, not reviewed.
+msgid "How the date under the clock is written"
+msgstr "ঘড়ির নিচের তারিখ কীভাবে লেখা হবে"
+
+# Machine translation, not reviewed.
+msgid "Search Engine"
+msgstr "সার্চ ইঞ্জিন"
+
+# Machine translation, not reviewed.
+msgid "Provider used for web searches in the Start Menu"
+msgstr "স্টার্ট মেনুতে ওয়েব অনুসন্ধানের সেবাদাতা"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Custom Search Address (%s is the search text)"
+msgstr "নিজস্ব অনুসন্ধান ঠিকানা (%s হলো অনুসন্ধানের লেখা)"
+
+# Machine translation, not reviewed.
+msgid "Panel"
+msgstr "প্যানেল"
+
+# Machine translation, not reviewed.
+msgid "Panel Mode"
+msgstr "প্যানেল মোড"
+
+# Machine translation, not reviewed.
+msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+msgstr "GNOME-এর উপরের বার ডকে নিয়ে আসে: ওয়ার্কস্পেস, ট্রে, কুইক সেটিংস ও ঘড়ি এক বারে"
+
+# Machine translation, not reviewed.
+msgid "Panel Layout"
+msgstr "প্যানেল বিন্যাস"
+
+# Machine translation, not reviewed.
+msgid "Workspace Indicator"
+msgstr "ওয়ার্কস্পেস নির্দেশক"
+
+# Machine translation, not reviewed.
+msgid "Show the workspace pills at the start of the panel"
+msgstr "প্যানেলের শুরুতে ওয়ার্কস্পেস পিল দেখান"
+
+# Machine translation, not reviewed.
+msgid "Where app icons and the start menu button sit"
+msgstr "অ্যাপ আইকন ও স্টার্ট মেনু বোতাম কোথায় থাকবে"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "ডায়নামিক প্যানেল (ডক + প্যানেল)"
+
+# Machine translation, not reviewed.
+msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+msgstr "সব প্যানেল অ্যাপলেট ও নিয়ন্ত্রণ রেখে প্যানেলকে ভাসমান ডকের মতো তার বিষয়বস্তুর মাপে ছোট করুন"
+
+# Machine translation, not reviewed.
+msgid "Dynamic Panel"
+msgstr "ডায়নামিক প্যানেল"
+
+# Machine translation, not reviewed.
+msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "প্যানেলে ডকের ধাঁচের সংহত পটভূমি, গোল কোণ ও বর্ডার ব্যবহার করুন"
+
+# Machine translation, not reviewed.
+msgid "Panel Length"
+msgstr "প্যানেলের দৈর্ঘ্য"
+
+# Machine translation, not reviewed.
+msgid "0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% দিলে বিষয়বস্তু অনুযায়ী নিজে থেকেই মাপ নেয়; বেশি মান নিজস্ব সর্বনিম্ন দৈর্ঘ্য ঠিক করে"
+
+# Machine translation, not reviewed.
+msgid "Auto"
+msgstr "স্বয়ংক্রিয়"
+
+# Machine translation, not reviewed.
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "পর্দার প্রান্ত বরাবর ডায়নামিক প্যানেলের অবস্থান"
+
+# Machine translation, not reviewed.
+msgid "Start Menu"
+msgstr "স্টার্ট মেনু"
+
+# Machine translation, not reviewed.
+msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr "প্যানেল মোডে অ্যাপ গ্রিড বোতাম থেকে, আর স্বাধীন মোডে সবসময় খোলে"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Start Menu"
+msgstr "Tare Dock স্টার্ট মেনু"
+
+# Machine translation, not reviewed.
+msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+msgstr "পিন করা অ্যাপ, সাম্প্রতিক অ্যাপ ও ফাইল, অনুসন্ধান, লক ও পাওয়ার। এর বদলে GNOME-এর অ্যাপ গ্রিড খুলতে বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Recent Apps"
+msgstr "সাম্প্রতিক অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Show the apps you use most under Pinned"
+msgstr "সবচেয়ে বেশি ব্যবহার করা অ্যাপ “পিন করা”-র নিচে দেখান"
+
+# Machine translation, not reviewed.
+msgid "Continue Where You Left Off"
+msgstr "যেখানে ছেড়েছিলেন সেখান থেকে চালিয়ে যান"
+
+# Machine translation, not reviewed.
+msgid "Show the files you opened recently"
+msgstr "সম্প্রতি খোলা ফাইলগুলো দেখান"
+
+# Machine translation, not reviewed.
+msgid "Recent Files"
+msgstr "সাম্প্রতিক ফাইল"
+
+# Machine translation, not reviewed.
+msgid "How many files Continue where you left off shows"
+msgstr "“যেখানে ছেড়েছিলেন সেখান থেকে চালিয়ে যান”-এ কয়টি ফাইল দেখাবে"
+
+# Machine translation, not reviewed.
+msgid "Search Providers"
+msgstr "অনুসন্ধান প্রদানকারী"
+
+# Machine translation, not reviewed.
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "ক্যারেক্টার, ক্যালেন্ডার ও ক্যালকুলেটরের মতো অ্যাপ থেকে ফলাফল"
+
+# Machine translation, not reviewed.
+msgid "Search Files"
+msgstr "ফাইল অনুসন্ধান"
+
+# Machine translation, not reviewed.
+msgid "Find files and folders in your home folder by name"
+msgstr "নাম দিয়ে আপনার হোম ফোল্ডারের ফাইল ও ফোল্ডার খুঁজুন"
+
+# Machine translation, not reviewed.
+msgid "Look for Files"
+msgstr "ফাইল খোঁজা"
+
+# Machine translation, not reviewed.
+msgid "When the list of your files is made"
+msgstr "আপনার ফাইলের তালিকা কখন তৈরি হবে"
+
+# Machine translation, not reviewed.
+msgid "Include Other Drives"
+msgstr "অন্য ড্রাইভ অন্তর্ভুক্ত করুন"
+
+# Machine translation, not reviewed.
+msgid "Also look in folders of your home that are on a network share or another disk"
+msgstr "আপনার হোমের যেসব ফোল্ডার নেটওয়ার্ক শেয়ার বা অন্য ডিস্কে আছে সেগুলোতেও খুঁজুন"
+
+# Machine translation, not reviewed.
+msgid "Read File Types"
+msgstr "ফাইলের ধরণ পড়ুন"
+
+# Machine translation, not reviewed.
+msgid "Open the files shown to tell what they are. When off, the name alone decides"
+msgstr "দেখানো ফাইলগুলো কী তা জানতে সেগুলো খুলে দেখুন। বন্ধ থাকলে শুধু নাম দেখে ঠিক করা হয়"
+
+# Machine translation, not reviewed.
+msgid "Web Search"
+msgstr "ওয়েব অনুসন্ধান"
+
+# Machine translation, not reviewed.
+msgid "Offer to search the web for what you type"
+msgstr "আপনি যা টাইপ করেন তা ওয়েবে খোঁজার প্রস্তাব দিন"
+
+# Machine translation, not reviewed.
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "এগুলো GNOME-এর নিজস্ব ঘড়ি সেটিংস, তাই লক স্ক্রিনও এগুলো মেনে চলে"
+
+# Machine translation, not reviewed.
+msgid "Date"
+msgstr "তারিখ"
+
+# Machine translation, not reviewed.
+msgid "Second line under the time"
+msgstr "সময়ের নিচের দ্বিতীয় লাইন"
+
+# Machine translation, not reviewed.
+msgid "Seconds"
+msgstr "সেকেন্ড"
+
+# Machine translation, not reviewed.
+msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+msgstr "অন্য এক্সটেনশনের ছোট আইকনগুলো তীরচিহ্নের পেছনে থাকে। CPU বা নেটওয়ার্ক গতির মতো চওড়াগুলো বারেই থাকে"
+
+# Machine translation, not reviewed.
+msgid "Show Tray Icons Inline"
+msgstr "ট্রে আইকন সরাসরি দেখান"
+
+# Machine translation, not reviewed.
+msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "ট্রে আইকন তীরচিহ্নের পেছনে গুটিয়ে না রেখে সরাসরি বারে দেখান"
+
+# Machine translation, not reviewed.
+msgid "Tidy Up Tray"
+msgstr "ট্রে গুছিয়ে নিন"
+
+# Machine translation, not reviewed.
+msgid "Undo every move and reorder made from the tray"
+msgstr "ট্রে থেকে করা সব সরানো ও ক্রম বদল বাতিল করুন"
+
+# Machine translation, not reviewed.
+msgid "Pin an icon to the bar"
+msgstr "বারে একটি আইকন পিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "চওড়া অ্যাপলেট পিন করতে, ক্রম বদলাতে বা ট্রেতে সরাতে তীরচিহ্ন থেকে ট্রে খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+msgstr "কোনো স্টাইল এখানে দেখতে সেটি বেছে নিন, তারপর প্রয়োগ করুন। পরেও যেকোনো সেটিং বদলাতে পারবেন"
+
+# Machine translation, not reviewed.
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
+# Machine translation, not reviewed.
+msgid "Styles"
+msgstr "স্টাইল"
+
+# Machine translation, not reviewed.
+msgid "Reset to Preset"
+msgstr "প্রিসেটে রিসেট করুন"
+
+# Machine translation, not reviewed.
+msgid "Not applied yet"
+msgstr "এখনও প্রয়োগ করা হয়নি"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Current style: %s, with your own changes"
+msgstr "বর্তমান স্টাইল: %s, আপনার নিজের পরিবর্তনসহ"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Current style: %s"
+msgstr "বর্তমান স্টাইল: %s"
+
+# Machine translation, not reviewed.
+msgid "Reset all in this group"
+msgstr "এই গ্রুপের সব রিসেট করুন"
+
+# Machine translation, not reviewed.
+msgid "Stack"
+msgstr "স্ট্যাক"
+
+# Machine translation, not reviewed.
+msgid "Unpack Stack"
+msgstr "স্ট্যাক খুলে ছড়ান"
+
+# Machine translation, not reviewed.
+msgid "Close All Apps"
+msgstr "সব অ্যাপ বন্ধ করুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Delete %s"
+msgstr "%s মুছুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Add to %s"
+msgstr "%s-এ যোগ করুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Open %s"
+msgstr "%s খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Tare Dock"
+msgstr "Tare Dock থেকে আনপিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Pin to Tare Dock"
+msgstr "Tare Dock-এ পিন করুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Remove from %s"
+msgstr "%s থেকে সরান"
+
+# Machine translation, not reviewed.
+msgid "Close All Windows"
+msgstr "সব উইন্ডো বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Close Folder"
+msgstr "ফোল্ডার বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Quit"
+msgstr "প্রস্থান"
+
+# Machine translation, not reviewed.
+msgid "Tare Dock Settings"
+msgstr "Tare Dock সেটিংস"
+
+# Machine translation, not reviewed.
+msgid "Unable to launch app"
+msgstr "অ্যাপ চালু করা যায়নি"
+
+# Machine translation, not reviewed.
+msgid "Launch Using Integrated Graphics Card"
+msgstr "ইন্টিগ্রেটেড গ্রাফিক্স কার্ড ব্যবহার করে চালু করুন"
+
+# Machine translation, not reviewed.
+msgid "Launch Using Discrete Graphics Card"
+msgstr "ডিসক্রিট গ্রাফিক্স কার্ড ব্যবহার করে চালু করুন"
+
+# Machine translation, not reviewed.
+msgid "Eject"
+msgstr "বের করুন"
+
+# Machine translation, not reviewed.
+msgid "Unmount"
+msgstr "আনমাউন্ট করুন"
+
+# Machine translation, not reviewed.
+msgid "Safely Remove Drive"
+msgstr "ড্রাইভ নিরাপদে সরান"
+
+# Machine translation, not reviewed.
+msgid "Disconnect Drive"
+msgstr "ড্রাইভ বিচ্ছিন্ন করুন"
+
+# Machine translation, not reviewed.
+msgid "Stop Multi-disk Device"
+msgstr "মাল্টি-ডিস্ক ডিভাইস থামান"
+
+# Machine translation, not reviewed.
+msgid "Lock Device"
+msgstr "ডিভাইস লক করুন"
+
+# Machine translation, not reviewed.
+msgid "Stop"
+msgstr "থামান"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to eject “%s”"
+msgstr "“%s” বের করা যায়নি"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to unmount “%s”"
+msgstr "“%s” আনমাউন্ট করা যায়নি"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Unable to stop “%s”"
+msgstr "“%s” থামানো যায়নি"
+
+# Machine translation, not reviewed.
+msgid "Format…"
+msgstr "ফরম্যাট…"
+
+# Machine translation, not reviewed.
+msgid "Trash Settings…"
+msgstr "ট্র্যাশ সেটিংস…"
+
+msgid "Properties"
+msgstr "বৈশিষ্ট্যসমূহ"
+
+# Machine translation, not reviewed.
+msgid "Empty Trash?"
+msgstr "ট্র্যাশ খালি করবেন?"
+
+# Machine translation, not reviewed.
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"আপনি কি নিশ্চিত যে ট্র্যাশের সব আইটেম স্থায়ীভাবে মুছে ফেলতে চান?\n"
+"এই কাজ পূর্বাবস্থায় ফেরানো যাবে না।"
+
+# Machine translation, not reviewed.
+msgid "Empty Trash"
+msgstr "ট্র্যাশ খালি করুন"
+
+# Machine translation, not reviewed.
+msgid "Checking Trash..."
+msgstr "ট্র্যাশ পরীক্ষা করা হচ্ছে..."
+
+# Machine translation, not reviewed.
+msgid "Trash is Empty"
+msgstr "ট্র্যাশ খালি"
+
+# Machine translation, not reviewed.
+msgid "Window"
+msgstr "উইন্ডো"
+
+# Machine translation, not reviewed.
+msgid "Recently used"
+msgstr "সম্প্রতি ব্যবহৃত"
+
+# Machine translation, not reviewed.
+msgid "Smileys & Emotion"
+msgstr "স্মাইলি ও আবেগ"
+
+# Machine translation, not reviewed.
+msgid "People & Body"
+msgstr "মানুষ ও শরীর"
+
+# Machine translation, not reviewed.
+msgid "Animals & Nature"
+msgstr "প্রাণী ও প্রকৃতি"
+
+# Machine translation, not reviewed.
+msgid "Food & Drink"
+msgstr "খাদ্য ও পানীয়"
+
+# Machine translation, not reviewed.
+msgid "Travel & Places"
+msgstr "ভ্রমণ ও স্থান"
+
+# Machine translation, not reviewed.
+msgid "Activities"
+msgstr "কার্যকলাপ"
+
+# Machine translation, not reviewed.
+msgid "Objects"
+msgstr "বস্তু"
+
+# Machine translation, not reviewed.
+msgid "Symbols"
+msgstr "প্রতীক"
+
+# Machine translation, not reviewed.
+msgid "Flags"
+msgstr "পতাকা"
+
+# Machine translation, not reviewed.
+msgid "No emojis found"
+msgstr "কোনো ইমোজি পাওয়া যায়নি"
+
+# Machine translation, not reviewed.
+msgid "Search emoji"
+msgstr "ইমোজি খুঁজুন"
+
+# Machine translation, not reviewed.
+msgid "Pick an emoji to use it often"
+msgstr "প্রায়ই ব্যবহার করতে একটি ইমোজি বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Search results"
+msgstr "অনুসন্ধানের ফলাফল"
+
+# Machine translation, not reviewed.
+msgid "Rename folder"
+msgstr "ফোল্ডারের নাম বদলান"
+
+# Machine translation, not reviewed.
+msgid "Background color"
+msgstr "পটভূমির রঙ"
+
+# Machine translation, not reviewed.
+msgid "Letter style"
+msgstr "অক্ষরের স্টাইল"
+
+# Machine translation, not reviewed.
+msgid "Custom image"
+msgstr "নিজস্ব ছবি"
+
+# Machine translation, not reviewed.
+msgid "Emoji icon"
+msgstr "ইমোজি আইকন"
+
+# Machine translation, not reviewed.
+msgid "Reset style"
+msgstr "স্টাইল রিসেট করুন"
+
+# Machine translation, not reviewed.
+msgid "Folder name"
+msgstr "ফোল্ডারের নাম"
+
+# Machine translation, not reviewed.
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+# Machine translation, not reviewed.
+msgid "zenity is required for file selection dialogs."
+msgstr "ফাইল বাছাই ডায়ালগের জন্য zenity প্রয়োজন।"
+
+# Machine translation, not reviewed.
+msgid "Select Custom Folder Icon"
+msgstr "ফোল্ডারের নিজস্ব আইকন বেছে নিন"
+
+# Machine translation, not reviewed.
+msgid "Applications"
+msgstr "অ্যাপ্লিকেশন"
+
+# Machine translation, not reviewed.
+msgid "Date & Time"
+msgstr "তারিখ ও সময়"
+
+# Machine translation, not reviewed.
+msgid "Lyrics"
+msgstr "লিরিক"
+
+# Machine translation, not reviewed.
+msgid "Shuffle"
+msgstr "এলোমেলো"
+
+# Machine translation, not reviewed.
+msgid "Repeat"
+msgstr "পুনরাবৃত্তি"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics earlier"
+msgstr "লিরিক আগে দেখান"
+
+# Machine translation, not reviewed.
+msgid "Show lyrics later"
+msgstr "লিরিক পরে দেখান"
+
+# Machine translation, not reviewed.
+msgid "All apps"
+msgstr "সব অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Switch between list and grid"
+msgstr "তালিকা ও গ্রিডের মধ্যে বদলান"
+
+# Machine translation, not reviewed.
+msgid "Pinned"
+msgstr "পিন করা"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Page %d"
+msgstr "পাতা %d"
+
+# Machine translation, not reviewed.
+msgid "Open"
+msgstr "খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Start"
+msgstr "স্টার্ট থেকে আনপিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Recent apps"
+msgstr "সাম্প্রতিক অ্যাপ"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%dটি উইন্ডো"
+msgstr[1] "%dটি উইন্ডো"
+
+# Machine translation, not reviewed.
+msgid "Continue where you left off"
+msgstr "যেখানে ছেড়েছিলেন সেখান থেকে চালিয়ে যান"
+
+# Machine translation, not reviewed.
+msgid "Folder"
+msgstr "ফোল্ডার"
+
+# Machine translation, not reviewed.
+msgid "Settings"
+msgstr "সেটিংস"
+
+# Machine translation, not reviewed.
+msgid "Lock"
+msgstr "লক করুন"
+
+# Machine translation, not reviewed.
+msgid "Power Off / Log Out"
+msgstr "বন্ধ করুন / লগ আউট"
+
+# Machine translation, not reviewed.
+msgid "Switch User"
+msgstr "ব্যবহারকারী বদলান"
+
+# Machine translation, not reviewed.
+msgid "Suspend"
+msgstr "সাসপেন্ড"
+
+# Machine translation, not reviewed.
+msgid "Hibernate"
+msgstr "হাইবারনেট"
+
+# Machine translation, not reviewed.
+msgid "Restart"
+msgstr "রিস্টার্ট"
+
+# Machine translation, not reviewed.
+msgid "Power Off"
+msgstr "বন্ধ করুন"
+
+# Machine translation, not reviewed.
+msgid "Log Out"
+msgstr "লগ আউট"
+
+# Machine translation, not reviewed.
+msgid "Type a command to run"
+msgstr "চালানোর জন্য একটি কমান্ড টাইপ করুন"
+
+# Machine translation, not reviewed.
+msgid "Command"
+msgstr "কমান্ড"
+
+# Machine translation, not reviewed.
+msgid "Run in Terminal · Enter"
+msgstr "টার্মিনালে চালান · Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Ctrl+Enter"
+msgstr "পটভূমিতে চালান · Ctrl+Enter"
+
+# Machine translation, not reviewed.
+msgid "Run in Background · Enter"
+msgstr "পটভূমিতে চালান · Enter"
+
+# Machine translation, not reviewed.
+msgid "Apps"
+msgstr "অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "App"
+msgstr "অ্যাপ"
+
+# Machine translation, not reviewed.
+msgid "Files"
+msgstr "ফাইল"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "No results for “%s”"
+msgstr "“%s”-এর কোনো ফলাফল নেই"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Search %s for “%s”"
+msgstr "%s-এ “%s” খুঁজুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "ওয়েবে “%s” খুঁজুন"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Opens in %s"
+msgstr "%s-এ খোলে"
+
+# Machine translation, not reviewed.
+msgid "Opens in your browser"
+msgstr "আপনার ব্রাউজারে খোলে"
+
+# Machine translation, not reviewed.
+msgid "Web"
+msgstr "ওয়েব"
+
+# Machine translation, not reviewed.
+msgid "Calculator"
+msgstr "ক্যালকুলেটর"
+
+# Machine translation, not reviewed.
+msgid "Open in Calculator"
+msgstr "ক্যালকুলেটরে খুলুন"
+
+# Machine translation, not reviewed.
+msgid "Pin to Start"
+msgstr "স্টার্টে পিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Best match · App"
+msgstr "সেরা মিল · অ্যাপ"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "আরও %dটি দেখান"
+msgstr[1] "আরও %dটি দেখান"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dock"
+msgstr "ডকে পিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dock"
+msgstr "ডক থেকে আনপিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Pin to Dynamic Panel"
+msgstr "ডায়নামিক প্যানেলে পিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Dynamic Panel"
+msgstr "ডায়নামিক প্যানেল থেকে আনপিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Pin to Panel"
+msgstr "প্যানেলে পিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Unpin from Panel"
+msgstr "প্যানেল থেকে আনপিন করুন"
+
+# Machine translation, not reviewed.
+msgid "Show in Files"
+msgstr "ফাইল অ্যাপে দেখান"
+
+# Machine translation, not reviewed.
+msgid "Rename"
+msgstr "নাম বদলান"
+
+# Machine translation, not reviewed.
+msgid "Remove from Folder"
+msgstr "ফোল্ডার থেকে সরান"
+
+# Machine translation, not reviewed.
+msgid "Search apps, files and settings"
+msgstr "অ্যাপ, ফাইল ও সেটিংস খুঁজুন"
+
+# Machine translation, not reviewed.
+msgid "Back"
+msgstr "পিছনে"
+
+# Machine translation, not reviewed.
+msgid "Just now"
+msgstr "এইমাত্র"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d মিনিট আগে"
+msgstr[1] "%d মিনিট আগে"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d ঘণ্টা আগে"
+msgstr[1] "%d ঘণ্টা আগে"
+
+# Machine translation, not reviewed.
+msgid "Yesterday"
+msgstr "গতকাল"
+
+# Machine translation, not reviewed.
+#, javascript-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d দিন আগে"
+msgstr[1] "%d দিন আগে"

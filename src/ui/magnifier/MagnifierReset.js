@@ -181,43 +181,49 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
     state.structureChanged = false;
 }
 
+// Stops every timer and frame callback of a dock. It touches no actor, so it is safe while the
+// dock is being destroyed.
+export function stopMagnifierTimers(state) {
+    if (state.timers) {
+        if (state.leaveCheckId) state.timers.remove(state.leaveCheckId);
+        if (state.postClickTimerId) state.timers.remove(state.postClickTimerId);
+        if (state.suppressTimerId) state.timers.remove(state.suppressTimerId);
+        if (state.tooltipWatchId) state.timers.remove(state.tooltipWatchId);
+        if (state.tooltipDelayId) state.timers.remove(state.tooltipDelayId);
+        if (state.tooltipLeaveIdleId) state.timers.remove(state.tooltipLeaveIdleId);
+
+        state.timers.destroy();
+        state.timers = null;
+    }
+
+    state.leaveCheckId = 0;
+    state.postClickTimerId = 0;
+    state.suppressTimerId = 0;
+    state.tooltipWatchId = 0;
+    state.tooltipDelayId = 0;
+    state.tooltipLeaveIdleId = 0;
+
+    if (state.ticker) {
+        state.ticker.destroy();
+        state.ticker = null;
+    }
+    if (state.tooltipTicker) {
+        state.tooltipTicker.destroy();
+        state.tooltipTicker = null;
+    }
+    if (state.dragTicker) {
+        state.dragTicker.destroy();
+        state.dragTicker = null;
+    }
+}
+
 export function teardownMagnification(dockActor) {
     const state = dockState(dockActor);
     if (isActorAlive(dockActor)) {
         state.suppressZoom = false;
         resetMagnification(dockActor, 0, false);
 
-        if (state.timers) {
-            if (state.leaveCheckId) state.timers.remove(state.leaveCheckId);
-            if (state.postClickTimerId) state.timers.remove(state.postClickTimerId);
-            if (state.suppressTimerId) state.timers.remove(state.suppressTimerId);
-            if (state.tooltipWatchId) state.timers.remove(state.tooltipWatchId);
-            if (state.tooltipDelayId) state.timers.remove(state.tooltipDelayId);
-            if (state.tooltipLeaveIdleId) state.timers.remove(state.tooltipLeaveIdleId);
-
-            state.timers.destroy();
-            state.timers = null;
-        }
-
-        state.leaveCheckId = 0;
-        state.postClickTimerId = 0;
-        state.suppressTimerId = 0;
-        state.tooltipWatchId = 0;
-        state.tooltipDelayId = 0;
-        state.tooltipLeaveIdleId = 0;
-
-        if (state.ticker) {
-            state.ticker.destroy();
-            state.ticker = null;
-        }
-        if (state.tooltipTicker) {
-            state.tooltipTicker.destroy();
-            state.tooltipTicker = null;
-        }
-        if (state.dragTicker) {
-            state.dragTicker.destroy();
-            state.dragTicker = null;
-        }
+        stopMagnifierTimers(state);
 
         global.stage.disconnectObject(dockActor);
         forgetAwayReach(dockActor);

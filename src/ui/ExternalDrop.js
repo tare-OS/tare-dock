@@ -50,6 +50,7 @@ export function sourceDelegate(source) {
 export function isSlotButton(btn) {
     const styleClass = btn.style_class || '';
     return !btn._isStatic &&
+        !btn._delegate?.app?.is_module &&
         !btn._isGridBtn &&
         !btn._isMusicPill &&
         !styleClass.includes('dock-separator') &&
@@ -151,6 +152,11 @@ class ExternalDrop {
         return holder.id ? Shell.AppSystem.get_default().lookup_app(holder.id) : null;
     }
 
+    // The dock has the apps in its folders already, but one that is dragged out of a folder gets a place of its own.
+    _isWelcome(source, app) {
+        return Boolean(sourceDelegate(source).isFolderItem) || !this._dockUI.appManager.hasApp(app);
+    }
+
     _isVertical() {
         const position = this._dockUI.dockPosition;
         return position === 'LEFT' || position === 'RIGHT';
@@ -168,7 +174,7 @@ class ExternalDrop {
         this._shrink(dragActor);
 
         const [x, y] = global.get_pointer();
-        if (this._overDock(x, y) && !this._dockUI.appManager.hasApp(app)) this._hover(x, y);
+        if (this._overDock(x, y) && this._isWelcome(source, app)) this._hover(x, y);
         else this._end();
 
         return DND.DragMotionResult.CONTINUE;
@@ -404,7 +410,7 @@ class ExternalDrop {
     _drop(source) {
         const app = this._externalApp(source);
         const { appManager } = this._dockUI;
-        if (app === null || Settings.lockIcons || appManager.hasApp(app)) {
+        if (app === null || Settings.lockIcons || !this._isWelcome(source, app)) {
             this._end();
             return false;
         }
@@ -428,10 +434,20 @@ class ExternalDrop {
         const appId = app.get_id();
         keys.splice(insertAt, 0, appId);
 
-        appManager.addApp(app);
+        const { isFolderItem, folderId } = sourceDelegate(source);
+        if (isFolderItem) this._takeOutOfFolder(folderId, appId, keys);
+        else appManager.addApp(app);
         saveDockLayout(this._dockUI, keys, appId);
         this._land();
         return true;
+    }
+
+    // A folder with one app left is no folder any more: that app takes its place in the keys.
+    _takeOutOfFolder(folderId, appId, keys) {
+        const { appManager, folderManager } = this._dockUI;
+        const inFolder = appManager.getFolders().find(folder => folder.id === folderId).apps.filter(id => id !== appId);
+        folderManager.removeAppFromFolder(folderId, appId);
+        if (inFolder.length <= 1) keys.splice(keys.indexOf(`folder:${folderId}`), 1, ...inFolder);
     }
 }
 

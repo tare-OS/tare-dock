@@ -105,6 +105,22 @@ export default class DhruvaExtension extends Extension {
         this._isShortcutRegistered = true;
     }
 
+    /**
+     * For other extensions, such as Tare Task Switcher, which find it on this extension's
+     * "stateObj": keeps the docks on or off the screen until releaseDocks() is called.
+     *
+     * @param {'shown'|'hidden'} hold where the docks are to stay
+     * @param {number|null} monitorIndex only hold the dock on this monitor; null holds them all
+     */
+    holdDocks(hold, monitorIndex = null) {
+        this._monitorController?.holdDocks(hold, monitorIndex);
+    }
+
+    /** Leaves the docks to their own auto-hide again. Does nothing when they are not held. */
+    releaseDocks() {
+        this._monitorController?.releaseDocks();
+    }
+
     disable() {
         if (this._isShortcutRegistered) Main.wm.removeKeybinding(SHORTCUT_KEY);
         this._isShortcutRegistered = false;

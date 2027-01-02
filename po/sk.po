@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Obojaký"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Zatváranie kliknutím stredným tlačidlom"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Zatvorí tie okná aplikácie, ktoré dok zobrazuje"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Kontextová ponuka pravého tlačidla"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Nastaviť skratku"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Stlačte kombináciu klávesov, napr. Super+Alt+I\nEsc zruší, Backspace vymaže"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Stlačte kombináciu klávesov, napr. Super+Alt+I\n"
+"Esc zruší, Backspace vymaže"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Poskytovateľ hľadania na webe v ponuke Štart"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Vlastná adresa hľadania (%s je hľadaný text)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Zatiaľ nepoužité"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Aktuálny štýl: %s, s vlastnými zmenami"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Aktuálny štýl: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Zavrieť všetky aplikácie"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Odstrániť %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Pridať do %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Otvoriť %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Pripnúť do Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Odstrániť z %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Zastaviť"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Nepodarilo sa vysunúť „%s“"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Nepodarilo sa odpojiť „%s“"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Nie je možné zastaviť jednotku „%s“"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Vyprázdniť kôš?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Naozaj chcete natrvalo odstrániť všetky položky v koši?\nTúto akciu nemožno vrátiť."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Naozaj chcete natrvalo odstrániť všetky položky v koši?\n"
+"Túto akciu nemožno vrátiť."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Pripnuté"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Strana %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Nedávne aplikácie"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d okien"
@@ -2357,18 +2386,22 @@ msgid "Files"
 msgstr "Súbory"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Žiadne výsledky pre „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Hľadať na %s „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Hľadať na webe „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Otvorí sa v %s"
 
@@ -2397,6 +2430,7 @@ msgid "Best match · App"
 msgstr "Najlepší výsledok · Aplikácia"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Zobraziť %d ďalších"
@@ -2452,6 +2486,7 @@ msgid "Just now"
 msgstr "Práve teraz"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "pred %d min"
@@ -2459,6 +2494,7 @@ msgstr[1] "pred %d min"
 msgstr[2] "pred %d min"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "Pred %d hodinami"
@@ -2470,6 +2506,7 @@ msgid "Yesterday"
 msgstr "Včera"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "Pred %d dňami"

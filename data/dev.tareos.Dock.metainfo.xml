@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What Tare Store says of this extension. Tare's package puts it in /usr/share/metainfo. -->
+<component type="desktop-application">
+  <id>dev.tareos.Dock</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Tare Dock</name>
+  <summary>Keep your apps in a dock</summary>
+  <description>
+    <p>Tare Dock is the dock of Tare’s desktop. It holds the apps you pin and the ones that are open, on any edge of the screen and on any monitor.</p>
+    <p>Icons zoom under the pointer and show previews of their windows. The dock can group apps in folders, hide when it is in the way, and show a clock, the Recycle Bin, your drives and the song that is playing. The lyrics of a song come from lrclib.net.</p>
+    <p>It is an extension of GNOME Shell, for every account of this computer. After you install or uninstall it, log out and back in to see the change. To do without it in your account alone, switch it off in Extension Manager.</p>
+    <p>Tare Dock is a fork of Dhruva by NarkAgni, whose contributors did not make it and do not support it.</p>
+  </description>
+  <launchable type="desktop-id">dev.tareos.Dock.desktop</launchable>
+  <icon type="stock">dev.tareos.Dock</icon>
+  <categories>
+    <category>Settings</category>
+    <category>DesktopSettings</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Icons zoom under the pointer</caption>
+      <image type="source" width="1600" height="900">https://raw.githubusercontent.com/tare-OS/tare-dock/main/media/screenshot.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>An icon shows previews of its windows</caption>
+      <image type="source" width="1600" height="900">https://raw.githubusercontent.com/tare-OS/tare-dock/main/media/screenshot-preview.png</image>
+    </screenshot>
+  </screenshots>
+  <developer id="dev.tareos">
+    <name>Tare</name>
+  </developer>
+  <url type="homepage">https://github.com/tare-OS/tare-dock</url>
+  <url type="bugtracker">https://github.com/tare-OS/tare-dock/issues</url>
+  <url type="vcs-browser">https://github.com/tare-OS/tare-dock</url>
+  <content_rating type="oars-1.1"/>
+</component>

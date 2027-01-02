@@ -136,13 +136,11 @@ export default class PanelIntegrator {
         });
         setBoxVertical(this._workspaceIndicator, this._isVertical());
 
-        const { height, radius } = panelItemMetrics();
         const btn = new St.Button({
             child: this._workspaceIndicator,
             style_class: 'panel-button',
             can_focus: false,
             track_hover: true,
-            style: `min-height: ${height}px; padding: 0 10px; border-radius: ${radius}px;`,
             y_align: Clutter.ActorAlign.CENTER,
             x_align: Clutter.ActorAlign.CENTER,
         });
@@ -157,12 +155,35 @@ export default class PanelIntegrator {
         }, btn);
 
         this._overviewBtn = btn;
+        this._styleOwnButtons();
         this._updateWorkspacePills();
         return btn;
     }
 
-    _buildSecondaryClock() {
+    _styleOwnButtons() {
         const { height, radius } = panelItemMetrics();
+        if (isActorAlive(this._overviewBtn))
+            this._overviewBtn.set_style(`min-height: ${height}px; padding: 0 10px; border-radius: ${radius}px;`);
+        if (isActorAlive(this._secondaryClockBtn)) {
+            this._secondaryClockBtn.set_style(this._isVertical()
+                ? `min-width: ${height}px; padding: 6px 4px; border-radius: ${radius}px;`
+                : `min-height: ${height}px; padding: 0 8px; border-radius: ${radius}px;`);
+        }
+    }
+
+    /** What stands on the panel is as high as the icons, so it follows their size. */
+    syncIconSize() {
+        if (!this._isIntegrated) return;
+        this._styleOwnButtons();
+        if (this.isPanelHost) {
+            this.quickSettings.syncIconSize();
+            this.dateMenu.syncIconSize();
+            this.refreshApplets();
+        }
+        this.dockUI.updateLayout();
+    }
+
+    _buildSecondaryClock() {
         this._secondaryClockSettings = new Gio.Settings({ schema: 'org.gnome.desktop.interface' });
         const isVertical = this._isVertical();
         this._secondaryClock = new ClockBox(this._secondaryClockSettings, this.dockUI.settings, isVertical);
@@ -185,9 +206,6 @@ export default class PanelIntegrator {
             reactive: true,
             can_focus: false,
             track_hover: true,
-            style: isVertical
-                ? `min-width: ${height}px; padding: 6px 4px; border-radius: ${radius}px;`
-                : `min-height: ${height}px; padding: 0 8px; border-radius: ${radius}px;`,
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -197,6 +215,7 @@ export default class PanelIntegrator {
         }, this);
 
         this._secondaryClockBtn = btn;
+        this._styleOwnButtons();
         return btn;
     }
 

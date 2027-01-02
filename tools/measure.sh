@@ -49,6 +49,17 @@ COUNTING_APP="org.gnome.Calculator.desktop"
 NOTIFYING_APP="org.gnome.TextEditor.desktop"
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
 GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
+# GNOME Shell's own, once for each app window still open when it exits: Mutter destroys those
+# windows after the shell's global object is gone, and the shell's compositor plugin asks for it.
+# A GObject critical follows each, and that one GJS_CRITICAL counts.
+GNOME_WINDOW_AT_EXIT="shell_global_get: assertion 'the_object' failed"
+# GNOME Shell's own five, which come with a key press of the driver: with the first one, and on a
+# busy computer with a later one as well. A headless shell with no extension prints them too.
+GNOME_AT_KEY_PRESS="g_settings_get_value: assertion 'G_IS_SETTINGS \(settings\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_get_type: assertion 'value != NULL' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_type_is_subtype_of: assertion 'g_variant_type_check \(type\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_get_boolean: assertion 'g_variant_is_of_type \(value, G_VARIANT_TYPE_BOOLEAN\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_unref: assertion 'value != NULL' failed"
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # A second extension that reads what the dock shows (tools/probe). A scenario's
@@ -98,15 +109,26 @@ SCENARIOS=(
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
+	"middle-click:Running apps clicked on the dock with the middle button, with \"Middle Click to Close\" off and on: which windows are left"
+	"blur-follows:Windows opened and closed, which makes the dock wider and narrower again, with hover zoom off and on: whether the blur follows its background"
+	"drop-modules:An app dropped on the folders and the Trash on the dock, and one of the dock's own icons dragged over them: where it lands"
+	"second-dock:An app started from the dock on each of two monitors: the way its window opens"
 	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
 	"drag-cancel:An icon dragged off the dock and along it, each time called off with Escape: pinned apps and their order"
 	"drag-fast:An icon dragged along the dock faster than the icons make room, with hover zoom on and off: where it lands"
 	"folder-cancel:Apps dragged inside a folder, out of it and off the dock with it, each time called off with Escape: the folder, the dock and the favourites"
+	"folder-use:A dock folder that stays open while an app is moved in it, apps start and quit, one is dragged in from the dock and one out onto it"
+	"folder-pair:One of the two apps in a dock folder dropped on the dock: where both land, and that the folder is gone"
+	"folder-style:The look of a dock folder reset, then a slider moved right before the folder closes: what the sliders show and what is saved"
+	"folder-large:A dock folder of 60 apps opened and scrolled to its end: where it stands and whether the last app can be started"
 	"folder-drag:An app moved inside a folder and one taken out of it, then the folder dropped off the dock, with an app in it that is not installed"
 	"missing-apps:Icons moved, unpinned and pinned while one favourite is not installed, which then is installed again: its place"
 	"own-apps:Icons moved and unpinned on a dock with a list of apps of its own, one of them not installed: that list, and GNOME's, which stays as it is"
+	"order-kept:The dock switched off and on again, with a folder between the icons, and once with a damaged file: the order on the dock and in its file"
 	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
 	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
+	"start-menu-use:The start menu with a large folder: an app dragged out, the wheel, the arrows and typing on after them: what it shows at each step"
+	"start-recent:The start menu opened, and again after a recent file was saved once more: the time on its card"
 	"applet-order:Icons of other extensions moved on the panel and in the tray while one of them is away, which then is back: its place"
 	"dodge-drag:A window dragged with the mouse over the dock and away again, without letting go: when the dock hides and comes back"
 	"menu-closed:The hidden dock called up over a maximized window, an app menu or a folder opened on it and closed away from it: the dock hides again"
@@ -116,13 +138,22 @@ SCENARIOS=(
 	"effect-overlap:A window restored while it is being minimized, the other way round, and the dock switched off meanwhile: what is left of the window effects"
 	"fade-overlap:Show desktop pressed again while the windows still fade out or in: what is left of the fade"
 	"preview-gone:A window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards: the cards and the large preview"
+	"preview-drop:Two apps of the app grid dragged onto each other after the large preview was left, hopped between and clicked: whether they make a folder"
 	"zoom-leave:The pointer leaves the dock in 15 ways, through menus, folders and with a button held down: icons that stay zoomed"
 	"panel-space:Texts of other extensions that get longer and shorter, an icon added on the left, and more workspaces: whether all of it has its place on the panel"
 	"panel-keyboard:Two keyboard layouts, then one, then panel mode off: the layout shown on the panel"
 	"tray-stays:Icons moved between tray and panel, and other extensions coming and going, while the tray or a menu is open: whether it stays open"
+	"tray-changes:The icon size changed, the tray tidied up from the settings, and icons that come and go while a menu in the tray is open"
+	"banners:A notification in panel mode, before and after another extension moves GNOME's banners: where it shows"
+	"applet-drag:An icon of another extension dragged along the panel while a new one arrives, then panel mode switched off after two of them went away"
 	"tray-clicks:A tray icon after a drag that was called off, and clicked with each mouse button and slowly: what reaches it"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
+	"trash-empty:The Trash emptied from its menu on the dock: the question before it, and what Cancel, Escape and the button do"
+	"preview-buttons:A window maximized, restored, minimized and closed with the buttons on its card, in the preview and in the app menu"
+	"accent-color:The accent color changed while two apps on the dock have a badge: whether the badges follow, and keep a color of their own"
+	"monitor-off:The second monitor, then the first, switched off and on again: where the docks are and whether they still work"
+	"start-find:An app, a file and a sum typed into the start menu: what is found and what opens"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -596,14 +627,15 @@ scenario_start_search() {
 	sleep 3
 	echo "    after login, menu never opened: $(index_counts)"
 	drive home move:1064,1040 sleep:400
-	drive click:left
+	# Each pause keeps the driver's devices until the busy shell has heard of them; see the README.
+	drive click:left sleep:300
 	sleep 2
 	echo "    menu open, nothing typed: $(index_counts)"
-	drive key:z key:z
+	drive key:z key:z sleep:300
 	sleep 3
 	shot 1-results
 	echo "    \"zz\" typed: $(index_counts)"
-	drive key:Escape
+	drive key:Escape sleep:300
 	sleep 1
 }
 
@@ -732,6 +764,120 @@ scenario_app_drop() {
 	drop_app plain
 }
 
+settings_middle_click() {
+	WITH_PROBE=1
+	stand_in_apps 3
+}
+
+scenario_middle_click() {
+	local x y
+	ext_set new-window-action ctrl-click
+	gtk-launch tare-app-1.desktop >/dev/null 2>&1 &
+	gtk-launch tare-app-2.desktop >/dev/null 2>&1 &
+	sleep 3.5
+	expect "two apps run" "2" "$(state '.windows | length')"
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1200
+	expect "switched off: a middle click closes nothing" "2" "$(state '.windows | length')"
+	ext_set middle-click-close true
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1500
+	expect "switched on: it closes that app" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1500
+	expect "an app that does not run stays closed" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	drive move:0,-400 sleep:600
+	read -r x y <<<"$(icon 2)"
+	ext_set new-window-action middle-click
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:2000
+	expect "set to open windows, it still does that" "Stand-in 2 Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+settings_blur_follows() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set blur-enabled true
+}
+
+# blur_place <label>: whether the blur is where the dock's background is.
+blur_place() {
+	expect "$1: the blur is behind the whole dock and nothing else" \
+		"$(state '.background | "\(.x),\(.y) \(.width)x\(.height)"')" "$(state '.blur | "\(.x),\(.y) \(.width)x\(.height)"')"
+}
+
+scenario_blur_follows() {
+	local zoom count width
+	for zoom in false true; do
+		ext_set hover-zoom "${zoom}"
+		sleep 1
+		width=$(state .background.width)
+		blur_place "zoom ${zoom}, at rest"
+		for count in 1 2 3; do
+			open_window "perf a"
+			sleep 1.8
+			expect "zoom ${zoom}, window ${count}: the dock got wider" "true" "$([ "$(state .background.width)" -gt "${width}" ] && echo true)"
+			blur_place "zoom ${zoom}, window ${count} open"
+			close_windows
+			sleep 1.2
+			expect "zoom ${zoom}, window ${count}: the dock is as it was" "${width}" "$(state .background.width)"
+			blur_place "zoom ${zoom}, window ${count} closed"
+		done
+	done
+	shot closed
+}
+
+settings_drop_modules() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set show-home true
+	ext_set show-downloads true
+	ext_set show-trash true
+}
+
+# room_made <film> <from> <to>: the most room between two neighbours, of the icons with these numbers, right
+# before the drop. Icons are 52 px apart, up to 82 while they are zoomed.
+# shellcheck disable=SC2016
+room_made() {
+	filmed "$1" '[.frames[].state | select(.dock.isDragging)] | last | .icons[('"$2"' - 1):'"$3"'] | map(.cx)
+		| [range(1; length) as $i | .[$i] - .[$i - 1]] | max'
+}
+
+# The dock has 3 apps, then the folders and the Trash.
+scenario_drop_modules() {
+	local from x y x2 y2 label zoom order
+	order=$(state '[.icons[].id][3:6] | join(" ")')
+	for zoom in false true; do
+		label="zoom-${zoom}"
+		ext_set hover-zoom "${zoom}"
+		gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop', 'tare-app-2.desktop', 'tare-app-3.desktop']"
+		probe_request show-apps
+		sleep 2
+		from=$(probe_value grid-app '"\(.x) \(.y)"')
+		read -r x y <<<"${from}"
+		read -r x2 y2 <<<"$(place '.icons[5]')"
+		film "${label}" 560,840 800x240 50
+		drive home "move:${x},${y}" sleep:500 press:left sleep:300 \
+			"sweep:$((x2 - x)),$((y2 - y)),40,12" sleep:900 release:left sleep:1500
+		film_stop
+		expect "${label}: room is made behind the apps" "true" "$([ "$(room_made "${label}" 3 4)" -gt 100 ] && echo true)"
+		expect "${label}: none is made among the folders" "true" "$([ "$(room_made "${label}" 4 7)" -lt 100 ] && echo true)"
+		expect "${label}: dropped behind the apps" "1 2 3" "$(short '[.icons[].id][0:3]')"
+		expect "${label}: the folders are behind it" "${order}" "$(state '[.icons[].id][4:7] | join(" ")')"
+		shot "${label}"
+		drive key:Escape sleep:600 key:Escape sleep:900
+	done
+
+	drive move:0,-500 sleep:600
+	read -r x y <<<"$(icon 1)"
+	read -r x2 y2 <<<"$(place '.icons[6]')"
+	film inside 560,840 800x240 50
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 sweep:0,-12,3,20 sleep:200 \
+		"sweep:$((x2 - x)),$((y2 - y + 12)),30,15" sleep:900 release:left sleep:1500 home sleep:600
+	film_stop
+	expect "an icon dragged over the folders stays among the apps" "${order}" \
+		"$(filmed inside '[.frames[].state | select(.dock.isDragging)] | last | [.icons[].id][4:7] | join(" ")')"
+	expect "let go there: the last app" "tare-app-1.desktop" "$(state '.icons[3].id')"
+	shot inside
+}
+
 settings_tools_check() {
 	WITH_PROBE=1
 	stand_in_apps 4
@@ -796,6 +942,35 @@ scenario_tools_check() {
 	sleep 2
 	# GNOME switched the probe off and on as well, and the film ended with it.
 	expect "the dock is back after another extension went" "true" "$(state '.dock.opacity == 255')"
+}
+
+settings_second_dock() {
+	WITH_PROBE=1
+	MONITOR_COUNT=2
+	stand_in_apps 3
+	ext_set show-on-all-monitors true
+	# Slow, so that the film has more than a few pictures of it.
+	ext_set window-effect-speed 1500
+}
+
+# Both monitors are as large, so the docks have their icons in the same places.
+scenario_second_dock() {
+	local x y monitor left
+	for monitor in first second; do
+		left=0
+		[ "${monitor}" = first ] || left=1920
+		read -r x y <<<"$(icon 1)"
+		film "${monitor}" "$((left + 700)),900" 500x180 30
+		drive home "move:$((x + left)),${y}" sleep:600 click:left sleep:100 move:0,-400 sleep:3000
+		film_stop
+		expect "${monitor} dock: the window opens on its monitor" "true" "$(state '.windows[0].x >= '"${left}"' and .windows[0].x < '"$((left + 1920))")"
+		expect "${monitor} dock: it comes out of the icon" "true" "$(filmed "${monitor}" '[.frames[].state.windows[]?.progress[]] | length > 2')"
+		expect "${monitor} dock: GNOME's own animation is not played as well" "true" \
+			"$(filmed "${monitor}" '[.frames[].state.windows[]? | select(.isShown) | .scale] | all(. == 1)')"
+		shot "${monitor}"
+		drive key:Alt_L+F4 sleep:1500
+		expect "${monitor} dock: closed again" "0" "$(state '.windows | length')"
+	done
 }
 
 settings_drag_cancel() {
@@ -980,6 +1155,129 @@ scenario_folder_cancel() {
 	expect "folder-itself: the folder stays closed" "null" "$(state .open.folder)"
 }
 
+settings_folder_use() {
+	settings_folder_drag
+}
+
+scenario_folder_use() {
+	local x y x2 y2
+	open_folder
+	read -r x y <<<"$(in_folder 1)"
+	read -r x2 y2 <<<"$(in_folder 2)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	read -r x y <<<"$(in_folder 3)"
+	drive home "move:${x},${y}" sleep:600
+	expect "an icon still lights up after one was moved" "true" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .isLit')"
+
+	open_window "Stand-in 3" --app=tare-app-3
+	sleep 2
+	expect "the folder is still open" "true" "$(state '.open.folder != null')"
+	expect "an app that starts gets its dot" "1" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .dots')"
+	close_windows
+	sleep 1.5
+	expect "an app that quits loses its dot" "0" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .dots')"
+
+	read -r x y <<<"$(icon 5)"
+	read -r x2 y2 <<<"$(in_folder 1)"
+	probe_request "slow 4" >/dev/null
+	film into 560,440 800x640 20
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	film_stop
+	probe_request "slow 1" >/dev/null
+	expect "dragged from the dock into the open folder" "gone 2 1 3 5" "$(short '.folders[0].apps')"
+	expect "its icon does not come back to the dock for a moment" "false" \
+		"$(filmed into 'any(.frames[].state | select(any(.folders[0].apps[]; . == "tare-app-5.desktop")) | (.icons + .leavingIcons)[]; .id == "tare-app-5.desktop" and .opacity > 0)')"
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(in_folder 2)"
+	read -r x2 y2 <<<"$(icon 4)"
+	drag_icon "${x}" "${y}" "$((x2 - 20))" "${y2}"
+	expect "dropped on the dock, an app lands there" "2 4 folder:stand-ins" "$(on_dock)"
+	expect "and has left the folder" "gone 1 3 5" "$(short '.folders[0].apps')"
+	shot 1-on-the-dock
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(icon 4)"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:3000
+	expect "a click on another app closes the folder" "null" "$(state .open.folder)"
+	expect "and starts that app" "Stand-in 4" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+settings_folder_pair() {
+	settings_folder_drag
+	ext_set app-folders "[${STAND_IN_FOLDER/\"tare-gone.desktop\",\"tare-app-2.desktop\",/}]"
+}
+
+scenario_folder_pair() {
+	local x y x2 y2
+	open_folder
+	expect "the folder has two apps" "1 3" "$(short '[.folderIcons[].id]')"
+	read -r x y <<<"$(in_folder 3)"
+	read -r x2 y2 <<<"$(icon 4)"
+	drag_icon "${x}" "${y}" "$((x2 - 20))" "${y2}"
+	expect "the app lands where it was dropped, the other one in place of the folder" "3 4 5 2 1" "$(on_dock)"
+	expect "the folder is gone" "0 null" "$(state '"\(.folders | length) \(.open.folder)"')"
+}
+
+settings_folder_style() {
+	settings_folder_drag
+	ext_set app-folders "[${STAND_IN_FOLDER/\"icon\"/\"plateOpacity\":51,\"plateColor\":\"#ff0000\",\"icon\"}]"
+}
+
+# click_folder <name>: what has that name in the folder that is open.
+click_folder() {
+	local x y
+	read -r x y <<<"$(probe_value "find $1" '.found | last | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:"${2:-800}"
+}
+
+# saved_opacity: how solid the plate of the folder is by what is saved, or null when it has the usual look.
+saved_opacity() {
+	gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" app-folders | sed "s/^'//; s/'$//" | jq '.[0].plateOpacity'
+}
+
+scenario_folder_style() {
+	local x y
+	open_folder
+	expect "the slider has the saved value" "0.2" "$(state '.folderSliders[0].value')"
+	click_folder 'Reset style'
+	expect "reset: nothing of the old look is saved" "null" "$(saved_opacity)"
+	expect "reset: the slider goes back" "true" "$(state '.folderSliders[0].value != 0.2')"
+	click_folder 'Background color'
+	shot 1-reset
+	# The folder fades out for almost as long as the slider waits to save. Without animations it goes at once.
+	gsettings set org.gnome.desktop.interface enable-animations false
+	read -r x y <<<"$(state '.folderSliders[0].place | "\(.x + 20) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 click:left key:Escape sleep:1000
+	expect "the folder is closed" "null" "$(state .open.folder)"
+	expect "a slider moved right before that is saved" "true" "$([ "$(saved_opacity)" = null ] && echo false || echo true)"
+}
+
+settings_folder_large() {
+	local i ids=""
+	WITH_PROBE=1
+	stand_in_apps 60
+	for ((i = 1; i <= 60; i++)); do
+		ids="${ids:+${ids},}\"tare-app-${i}.desktop\""
+	done
+	ext_set icon-size 90
+	ext_set app-folders '[{"id":"crowd","name":"Crowd","icon":"folder","apps":['"${ids}"']}]'
+}
+
+scenario_folder_large() {
+	local x y
+	open_folder
+	shot 1-open
+	expect "the folder stays below the top bar" "true" "$(state '.open.folder.y >= .workArea.y')"
+	expect "the folder stands above the dock" "true" "$(state '(.open.folder.y + .open.folder.height) <= .background.y')"
+	read -r x y <<<"$(state '.open.folder | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 scroll:30 sleep:800
+	shot 2-end
+	read -r x y <<<"$(in_folder 60)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:3000
+	expect "the last app can be reached and started" "Stand-in 60" "$(state '.windows | map(.title) | join(" ")')"
+}
+
 scenario_folder_drag() {
 	local x y x2 y2
 	open_folder
@@ -992,8 +1290,15 @@ scenario_folder_drag() {
 
 	[ "$(state '.open.folder != null')" = "true" ] || open_folder
 	read -r x y <<<"$(in_folder 2)"
+	probe_request "slow 4" >/dev/null
+	film taken-out 560,840 800x240 30
 	drag_icon "${x}" "${y}" "$((x - 100))" "$((y - 500))"
+	film_stop
+	probe_request "slow 1" >/dev/null
 	check_folder taken-out "gone 3 1" "4 5 folder:stand-ins 2" "4 5 2 gone 3 1"
+	# Each icon on its way from the place it had to its new one.
+	expect "taken-out: the icons slide to make room" "true" \
+		"$(filmed taken-out '[.frames[].state.icons[] | select(.id == "tare-app-4.desktop") | .x] | unique | length > 4')"
 	drive key:Escape sleep:600
 
 	# Off the dock and let go there, the folder goes and its apps take its place.
@@ -1075,6 +1380,56 @@ scenario_own_apps() {
 	expect "GNOME's favourites are left alone" "4 3 2 1" "$(short .savedFavorites)"
 }
 
+SAVED_ORDER='["tare-app-1.desktop","folder:stand-ins","tare-app-2.desktop","tare-app-3.desktop"]'
+
+settings_order_kept() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	# The dock gives a folder with this old icon name another one as it starts, and saves it.
+	ext_set app-folders '[{"id":"stand-ins","name":"Stand-ins","icon":"folder-symbolic","apps":["tare-app-4.desktop","tare-app-5.desktop"]}]'
+	mkdir -p "${XDG_CONFIG_HOME}/${UUID}"
+	echo "${SAVED_ORDER}" >"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+}
+
+order_file() {
+	jq -r 'map(sub("^tare-app-"; "") | sub("[.]desktop$"; "")) | join(" ")' "${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+}
+
+# restart_dock: switches every extension off and on again, as GNOME does when the screen is locked.
+restart_dock() {
+	local enabled
+	enabled=$(gsettings get org.gnome.shell enabled-extensions)
+	gsettings set org.gnome.shell enabled-extensions "[]"
+	sleep 2
+	gsettings set org.gnome.shell enabled-extensions "${enabled}"
+	sleep 4
+}
+
+scenario_order_kept() {
+	local n
+	expect "at the start: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+	expect "at the start: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+	for n in 1 2 3; do
+		ext_set app-folders '[{"id":"stand-ins","name":"Stand-ins","icon":"folder-symbolic","apps":["tare-app-4.desktop","tare-app-5.desktop"]}]'
+		restart_dock
+		expect "switched on again, ${n}: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+		expect "switched on again, ${n}: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+	done
+	shot 1-again
+	ext_set independent-dock true
+	ext_set independent-dock false
+	sleep 2
+	expect "a list of its own on and off: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+	expect "a list of its own on and off: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+
+	gsettings set org.gnome.shell enabled-extensions "[]"
+	sleep 1
+	echo '["tare-app-1.desktop",' >"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+	gsettings set org.gnome.shell enabled-extensions "${ENABLED_EXTENSIONS}"
+	sleep 4
+	expect "a file that cannot be read: on the dock" "1 2 3 folder:stand-ins" "$(on_dock)"
+}
+
 settings_favorites_outside() {
 	WITH_PROBE=1
 	stand_in_apps 5
@@ -1092,7 +1447,7 @@ favorites() {
 }
 
 scenario_favorites_outside() {
-	local x y x2 y2
+	local x y x2 y2 warnings
 	expect "at the start" "1 2 3 folder:stand-ins" "$(on_dock)"
 	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
 	read -r x2 y2 <<<"$(icon 2)"
@@ -1116,6 +1471,18 @@ scenario_favorites_outside() {
 	drag_icon "${x}" "${y}" "${x2}" "${y2}"
 	expect "then moved on the dock: icons" "folder:stand-ins 3 2 1" "$(on_dock)"
 	expect "then moved on the dock: GNOME's favourites" "3 2 1 4 5" "$(short .savedFavorites)"
+
+	# Slow, so that the icon still fades out when the dock goes.
+	warnings=$(criticals_count)
+	probe_request "slow 5"
+	gsettings set org.gnome.shell favorite-apps "['tare-app-3.desktop', 'tare-app-4.desktop', 'tare-app-5.desktop']"
+	sleep 0.4
+	expect "unpinned: the icons fade out" "2" "$(state '.leavingIcons | length')"
+	switch_dock off
+	sleep 1
+	expect "switched off meanwhile: no warnings in the log" "${warnings}" "$(criticals_count)"
+	switch_dock on
+	sleep 3
 }
 
 settings_start_order() {
@@ -1164,6 +1531,114 @@ scenario_start_order() {
 	drag_icon "${x}" "${y}" "${x2}" "${y2}"
 	expect "moved: the folder" "gone 5 4 3" "$(start_folder)"
 	shot 4-folder-moved
+}
+
+settings_start_menu_use() {
+	local i ids=""
+	WITH_PROBE=1
+	stand_in_apps 40
+	for ((i = 6; i <= 40; i++)); do
+		ids="${ids:+${ids},}\"tare-app-${i}.desktop\""
+	done
+	gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop', 'tare-app-2.desktop']"
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu-pinned "['tare-app-1.desktop', 'smfolder:few', 'smfolder:crowd', 'tare-app-2.desktop']"
+	ext_set start-menu-folders '[{"id":"few","name":"A few","apps":["tare-app-1.desktop","tare-app-3.desktop","tare-app-4.desktop","tare-app-5.desktop"]},{"id":"crowd","name":"Crowd","apps":['"${ids}"']}]'
+	# Files that are found by two letters as well as by three.
+	mkdir -p "${HOME}/perf-files"
+	for i in {1..30}; do
+		printf 'plain words in a file\n' >"${HOME}/perf-files/zzz-notes${i}.txt"
+	done
+}
+
+# open_start_menu: with the button on the dock.
+open_start_menu() {
+	local x y
+	read -r x y <<<"$(place '.icons[] | select(.id == "app-grid")')"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:1800
+}
+
+# click_start_menu <number|name>: what has that name in the start menu.
+click_start_menu() {
+	local x y
+	read -r x y <<<"$(start_menu "$1")"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+}
+
+scenario_start_menu_use() {
+	local x y x2 y2 menu
+	open_start_menu
+	menu=$(state '.startMenu.menu | "\(.y) \(.height)"')
+
+	click_start_menu 'A few'
+	shot 1-folder
+	expect "a folder opens in the middle of the menu" "true" \
+		"$(state '.startMenu | (.folder.cx - .menu.cx) | fabs <= 1')"
+	drive key:Right sleep:300
+	x=$(state '.startMenu.focus.x')
+	drive key:Right sleep:300
+	expect "the arrows move in the folder" "true" "$([ "$(state '.startMenu.focus.x')" -gt "${x}" ] && echo true || echo false)"
+
+	read -r x y <<<"$(start_menu 'Stand-in 4')"
+	read -r x2 y2 <<<"$(state '.startMenu | "\(.folder.cx) \(.folder.y + .folder.height + 40)"')"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	expect "dragged out of the folder: what is in it" "1 3 5" "$(start_folder)"
+	expect "dragged out of the folder: the pins" "1 smfolder:few 4 smfolder:crowd 2" "$(start_pins)"
+	read -r x y <<<"$(start_menu 'Stand-in 1')"
+	drive home "move:${x},${y}" sleep:400 click:right sleep:800
+	click_start_menu 'Remove from Folder'
+	expect "an app that is pinned too is taken out: the pins" "1 smfolder:few 4 smfolder:crowd 2" "$(start_pins)"
+	drive key:Escape sleep:600
+
+	click_start_menu 'Crowd'
+	shot 2-crowd
+	expect "the menu stays where it is with a large folder" "${menu}" "$(state '.startMenu.menu | "\(.y) \(.height)"')"
+	read -r x y <<<"$(state '.startMenu.menu | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:300 scroll:20 sleep:800
+	shot 3-crowd-end
+	expect "the end of a large folder can be reached" "true" "$([ "$(state '.startMenu.folderScroll')" -gt 100 ] && echo true || echo false)"
+	drive key:Escape sleep:600
+
+	drive key:z key:z sleep:3000
+	read -r x y <<<"$(state '.startMenu.menu | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:300 scroll:5 sleep:800
+	expect "the results scroll" "true" "$([ "$(state '.startMenu.resultsScroll')" -gt 50 ] && echo true || echo false)"
+	drive key:z sleep:2000
+	expect "other results start at the top" "0" "$(state '.startMenu.resultsScroll')"
+	drive key:Down sleep:200 key:Down sleep:300
+	expect "the arrows leave the search box" "false" "$(state '.startMenu.isTyping')"
+	drive type:zx key:BackSpace sleep:1500
+	expect "typing goes on in the search box" "zzzz true" "$(state '.startMenu | "\(.text) \(.isTyping)"')"
+	shot 4-typed-on
+}
+
+settings_start_recent() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu-continue true
+	printf 'plain words in a file\n' >"${HOME}/letter.txt"
+	recently_used "3 days ago"
+}
+
+# recently_used <when>: GNOME's list of recent files, with one file that was opened then.
+recently_used() {
+	local time
+	time=$(date -u -d "$1" +%Y-%m-%dT%H:%M:%SZ)
+	printf '<?xml version="1.0" encoding="UTF-8"?>\n<xbel version="1.0">\n<bookmark href="file://%s/letter.txt" added="%s" modified="%s" visited="%s"></bookmark>\n</xbel>\n' \
+		"${HOME}" "${time}" "${time}" "${time}" >"${XDG_DATA_HOME}/recently-used.xbel"
+}
+
+scenario_start_recent() {
+	open_start_menu
+	expect "the card has the time of the file" "TXT · 3 days ago" "$(probe_value 'find 3 days ago' '.found[0].text')"
+	drive key:Escape sleep:1000
+	recently_used "now"
+	sleep 1
+	open_start_menu
+	expect "the same file, saved again" "TXT · Just now" "$(probe_value 'find TXT ·' '.found[0].text')"
 }
 
 settings_applet_order() {
@@ -1450,6 +1925,128 @@ scenario_tray_stays() {
 	ext_set hybrid-panel-mode false
 	sleep 2
 	expect "panel mode off: the top bar is as it was" "${bar}" "$(state '.topBar | join(" | ")')"
+}
+
+settings_tray_changes() {
+	settings_tray_stays
+	ext_set hybrid-panel-mode true
+}
+
+scenario_tray_changes() {
+	local x y size key
+	probe_request "applet add load right CPU"
+	probe_request "applet add four right icon:face-smile-symbolic"
+	probe_request "applet add five right icon:face-cool-symbolic"
+	probe_request "applet add drawn right picture"
+	sleep 2
+
+	size=$(($(gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" icon-size) + 16))
+	ext_set icon-size "${size}"
+	sleep 2
+	expect "larger icons: every part of the panel is as high as they are" "" \
+		"$(state '[.panelParts[] | select(.name != "workspaces" and .height != '"$((size + 4))"') | "\(.name) is \(.height)"] | join(", ")')"
+	expect "larger icons: everything has its place" "" "$(misplaced)"
+	shot 1-larger
+
+	open_tray
+	expect "the picture is in the tray" "true" "$(state .applets.drawn.isShown)"
+	shot 2-tray
+	click_text "Manage tray"
+	click_text "Show on panel"
+	expect "one shown on the panel" "1" "$(state '[.panelParts[] | select(.name | IN("four", "five", "drawn"))] | length')"
+	click_text "Done"
+	for key in tray-panel-indicators tray-wide-indicators tray-order; do
+		gsettings --schemadir "${EXT_DIR}/schemas" reset "${SCHEMA_ID}" "${key}"
+	done
+	sleep 1.5
+	expect "tidied up in the settings: none on the panel" "0" "$(state '[.panelParts[] | select(.name | IN("four", "five", "drawn"))] | length')"
+
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	menu_stays "a tray icon clicked" four
+	probe_request "applet add six right icon:face-wink-symbolic"
+	sleep 1.5
+	menu_stays "another icon for the tray" four
+	shot 3-menu
+	drive key:Escape sleep:1200
+	expect "the menu closed: the new icon is in the tray" "true" "$(state .applets.six.isShown)"
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	probe_request "applet remove six"
+	sleep 1.5
+	menu_stays "an icon gone from the tray" four
+	shot 4-gone
+	probe_request "applet remove four"
+	sleep 1.5
+	expect "gone with its menu open: the others stay" "true true" "$(state '"\(.open.tray != null) \(.applets.five.isShown)"')"
+	shot 5-after
+	drive key:Escape sleep:600
+	expect "Escape closes the tray" "true" "$(state '.open.tray == null')"
+
+	open_window "perf a"
+	sleep 2.5
+	open_tray
+	drive key:Escape sleep:600
+	expect "Escape closes it over a window too" "true" "$(state '.open.tray == null')"
+	expect "then the window has the keys again" "true" "$(state '.windows[0].isFocused')"
+}
+
+settings_banners() {
+	settings_tray_changes
+}
+
+# The panel is at the bottom, with the clock at its right end.
+scenario_banners() {
+	local place
+	gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+		--method org.freedesktop.Notifications.Notify tare 0 "" "First" "Above the clock" "[]" "{'urgency': <byte 2>}" 5000 >/dev/null
+	sleep 2
+	place='.banner | if . == null then "gone" elif .y > 540 then "above the panel" elif .x > 1200 then "top right" else "elsewhere" end'
+	expect "a banner comes up above the panel" "above the panel" "$(state "${place}")"
+	shot 1-panel
+	probe_request banners-right
+	sleep 1.5
+	expect "another extension moves the banners to the right" "top right" "$(state "${place}")"
+	shot 2-right
+}
+
+settings_applet_drag() {
+	settings_tray_changes
+	ext_set panel-applet-order "['one', 'two', 'three', 'later']"
+}
+
+scenario_applet_drag() {
+	local x y x2 _ name driver warnings
+	# GNOME writes some of its own while it starts.
+	warnings=$(criticals_count)
+	for name in three two one; do
+		probe_request "applet add ${name} right Icon ${name}"
+	done
+	sleep 2
+	expect "at the start" "one two three" "$(applets one two three)"
+	read -r x y <<<"$(applet one)"
+	read -r x2 y2 <<<"$(applet three)"
+	film drag 560,840 1100x240 40
+	drive home "move:${x},${y}" sleep:500 hold:Control_L sleep:100 press:left sleep:200 \
+		"sweep:$((x2 - x)),0,20,15" sleep:1500 sweep:4,0,2,15 sleep:300 release:left sleep:100 free:Control_L sleep:1200 &
+	driver=$!
+	sleep 2
+	probe_request "applet add later right Later"
+	wait "${driver}"
+	film_stop
+	expect "an icon came meanwhile: the order" "two three one later" "$(applets one two three later)"
+	expect "an icon came meanwhile: everything has its place" "" "$(misplaced)"
+	expect "an icon came meanwhile: the one that is dragged stays at the pointer" "true" \
+		"$(filmed drag '[.frames[].state.applets.one.cx] | .[(map(. > '"$((x2 - 12))"') | index(true)):] | min > '"$((x2 - 30))")"
+	shot 1-dropped
+
+	probe_request "applet remove two"
+	probe_request "applet remove three"
+	sleep 1
+	ext_set hybrid-panel-mode false
+	sleep 2
+	expect "panel mode off: the icons that are left are back" "true" "$(state '.topBar | join(" ") | contains("one") and contains("later")')"
+	expect "no new warnings in the log" "${warnings}" "$(criticals_count)"
 }
 
 settings_tray_clicks() {
@@ -1920,6 +2517,67 @@ scenario_preview_gone() {
 	close_windows
 }
 
+settings_preview_drop() {
+	settings_preview_gone
+	# The dock has to stay in reach while a maximized window is open.
+	ext_set hide-mode none
+}
+
+grid_folders() {
+	gsettings get org.gnome.desktop.app-folders folder-children | grep -o "'[^']*'" | wc -l
+}
+
+# makes_folder <label>: drags an app of the app grid onto its neighbour and checks that GNOME makes
+# a folder of the two. Anything of the dock that is left over the grid, seen or not, takes the drop.
+makes_folder() {
+	local before x y x2 y2
+	before=$(grid_folders)
+	probe_request show-apps
+	sleep 1.5
+	read -r x y x2 y2 <<<"$(probe_value grid-pair '"\(.from.x) \(.from.y) \(.to.x) \(.to.y)"')"
+	drive home "move:${x},${y}" sleep:400 press:left sleep:300 \
+		"sweep:$((x2 - x)),$((y2 - y)),30,15" sleep:900 release:left sleep:1000
+	expect "$1: two apps of the grid make a folder" "$((before + 1))" "$(grid_folders)"
+	shot "$1"
+	drive key:Escape sleep:600 key:Escape sleep:1000
+}
+
+# The large preview is as big as its window, here a maximized one, so it covers the app grid.
+scenario_preview_drop() {
+	local x y x1 y1 x2 y2
+	makes_folder before-any-preview
+	gjs -m "${HERE}/window.js" "Report one" maximized --app=tare-app-1 >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+	sleep 1.5
+	gjs -m "${HERE}/window.js" "Report two" --app=tare-app-1 >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+	sleep 1.5
+
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:1500
+	read -r x1 y1 <<<"$(card "Report one")"
+	read -r x2 y2 <<<"$(card "Report two")"
+	drive "move:$((x1 - x)),$((y1 - y))" sleep:1300
+	expect "the large preview shows" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	drive home sleep:1500
+	makes_folder preview-left
+
+	# Quickly from card to card, so that one preview starts while the other still fades.
+	drive home "move:${x},${y}" sleep:1500 "move:$((x1 - x)),$((y1 - y))" sleep:700 \
+		"move:$((x2 - x1)),$((y2 - y1))" sleep:120 "move:$((x1 - x2)),$((y1 - y2))" sleep:1500
+	expect "it shows again after it was away" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	shot large-again
+	# Off the card and back onto it while the preview fades out.
+	drive home sleep:250 "move:${x},${y}" sleep:1200 "move:$((x1 - x)),$((y1 - y))" sleep:1300
+	expect "it shows again after it was left for a moment" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	drive home sleep:1500
+	makes_folder previews-in-a-row
+
+	drive home "move:${x},${y}" sleep:1500 "move:$((x1 - x)),$((y1 - y))" sleep:1300 click:left sleep:1200
+	makes_folder preview-clicked
+	close_windows
+}
+
 settings_zoom_leave() {
 	settings_folder_drag
 	ext_set hover-zoom true
@@ -2006,6 +2664,286 @@ scenario_late_dock() {
 
 # None of these changes an icon: they are read when they are used, or they change only the
 # layout, the badges or the previews.
+# The Trash of this session has its files in the session's own folder, but GNOME's Trash also covers
+# the drives of this computer. cmd_run hides those from this scenario, see hide_drives.
+settings_trash_empty() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	ext_set show-trash true
+}
+
+# in_trash: the names of what is in the Trash.
+in_trash() {
+	gio list trash:/// | LC_ALL=C sort | paste -sd' '
+}
+
+# only_own_trash: stops the run if the Trash has anything but the two files of the scenario. The
+# Trash may take a moment to list a file that was just put there.
+only_own_trash() {
+	local _
+	for _ in {1..20}; do
+		[ "$(in_trash)" != "tare-old.txt tare-older.txt" ] || return 0
+		sleep 0.5
+	done
+	die "the Trash lists $(gio list trash:/// | wc -l) things, not the 2 that were put there, so nothing was emptied. If it lists none, run this scenario on its own: see tools/README.md"
+}
+
+# on_screen <words>: whether something on the screen shows them.
+on_screen() {
+	probe_value "find $1" '.found | length > 0'
+}
+
+trash_menu() {
+	local x y
+	read -r x y <<<"$(place '.icons[] | select(.id == "dhruva-sys-trash")')"
+	drive home "move:${x},${y}" sleep:500 click:right sleep:1500
+}
+
+scenario_trash_empty() {
+	local name
+	trash_menu
+	expect "an empty Trash says so" "true" "$(on_screen 'Trash is Empty')"
+	drive key:Escape sleep:800
+	for name in tare-old.txt tare-older.txt; do
+		echo 'plain words in a file' >"${HOME}/${name}"
+		gio trash "${HOME}/${name}"
+	done
+	only_own_trash
+
+	trash_menu
+	shot 1-menu
+	click_text 'Empty Trash'
+	expect "it asks first" "true" "$(on_screen 'Empty Trash?')"
+	shot 2-question
+	drive key:Escape sleep:1200
+	expect "Escape: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "Escape: nothing is deleted" "tare-old.txt tare-older.txt" "$(in_trash)"
+
+	trash_menu
+	click_text 'Empty Trash'
+	click_text 'Cancel'
+	expect "Cancel: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "Cancel: nothing is deleted" "tare-old.txt tare-older.txt" "$(in_trash)"
+
+	trash_menu
+	click_text 'Empty Trash'
+	only_own_trash
+	click_text 'Empty Trash'
+	expect "the button: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "the button: the Trash is empty" "" "$(in_trash)"
+	trash_menu
+	expect "the menu says so" "true" "$(on_screen 'Trash is Empty')"
+	shot 3-empty
+	drive key:Escape sleep:600
+}
+
+settings_preview_buttons() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	# A maximized window must not send the dock away.
+	ext_set hide-mode none
+	ext_set show-apps-preview true
+}
+
+# card_button <preview|menu> <icon>: opens the card of the window and clicks the button with that
+# icon. The buttons show only while the pointer is on the card.
+card_button() {
+	local x y x1 y1 x2 y2 button=()
+	[ "$1" = preview ] || button=(click:right sleep:900)
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:1300 "${button[@]}"
+	read -r x1 y1 <<<"$(card 'Report one')"
+	drive "move:$((x1 - x)),$((y1 - y))" sleep:700
+	read -r x2 y2 <<<"$(probe_value "find $2" '.found | last // empty | "\(.cx) \(.cy)"')"
+	if [ -z "${x2}" ]; then
+		expect "$1: the card has $2" "true" "false"
+		return
+	fi
+	shot "$1-$2"
+	drive "move:$((x2 - x1)),$((y2 - y1))" sleep:400 click:left sleep:600 home sleep:1200
+}
+
+scenario_preview_buttons() {
+	local where
+	for where in preview menu; do
+		gjs -m "${HERE}/window.js" "Report one" --app=tare-app-1 >/dev/null 2>&1 &
+		WINDOW_PIDS+=("$!")
+		sleep 2
+		card_button "${where}" window-maximize-symbolic
+		expect "${where}: maximized" "true" "$(state '.windows[0].isMaximized')"
+		card_button "${where}" window-restore-symbolic
+		expect "${where}: as large as before" "false" "$(state '.windows[0].isMaximized')"
+		card_button "${where}" window-minimize-symbolic
+		expect "${where}: minimized" "true" "$(state '.windows[0].isMinimized')"
+		card_button "${where}" view-fullscreen-symbolic
+		expect "${where}: back on the screen" "false true" "$(state '.windows[0] | "\(.isMinimized) \(.isShown)"')"
+		card_button "${where}" window-close-symbolic
+		expect "${where}: closed" "0" "$(state '.windows | length')"
+		close_windows
+	done
+}
+
+settings_accent_color() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	gsettings set org.gnome.desktop.interface accent-color blue
+	ext_set show-notification-badges true
+	ext_set notification-badge-color-mode accent
+}
+
+# has_color <picture> <x>,<y> <width>x<height> <#rrggbb>: whether that part has the color, in more than a few pixels.
+has_color() {
+	[ "$(gjs -m "${HERE}/count-color.js" "$@")" -gt 20 ] && echo true || echo false
+}
+
+# badge_colors <label> <color of both badges> <color they no longer have>
+badge_colors() {
+	local number x y picture="${REPLAY_DIR}/${1// /-}.png"
+	perf_request "screenshot ${picture}" >/dev/null
+	for number in 1 2; do
+		read -r x y <<<"$(icon "${number}")"
+		expect "$1: badge ${number} has the color" "true false" \
+			"$(has_color "${picture}" "$((x - 6)),$((y - 36))" 36x36 "$2") $(has_color "${picture}" "$((x - 6)),$((y - 36))" 36x36 "$3")"
+	done
+}
+
+# The first app gets its badge from a count it publishes, the second from a notification.
+scenario_accent_color() {
+	drive home
+	gjs -m "${HERE}/notifier.js" tare-app-1.desktop tare-app-2.desktop &
+	local notifier=$!
+	sleep 10
+	badge_colors "blue" '#3584e4' '#3a944a'
+	gsettings set org.gnome.desktop.interface accent-color green
+	sleep 1
+	badge_colors "green" '#3a944a' '#3584e4'
+	ext_set notification-badge-color '#9b30ff'
+	ext_set notification-badge-color-mode custom
+	sleep 1
+	badge_colors "a color of its own" '#9b30ff' '#3a944a'
+	gsettings set org.gnome.desktop.interface accent-color blue
+	sleep 1
+	badge_colors "a color of its own, accent changed" '#9b30ff' '#3584e4'
+	kill "${notifier}" 2>/dev/null || true
+	wait "${notifier}" 2>/dev/null || true
+	sleep 1
+}
+
+settings_monitor_off() {
+	WITH_PROBE=1
+	MONITOR_COUNT=2
+	stand_in_apps 3
+	ext_set show-on-all-monitors true
+}
+
+# monitors <connector...>: the monitors that are on, from left to right. The first one is the primary.
+monitors() {
+	local args=(--logical-monitor --primary --monitor "$1")
+	[ $# -lt 2 ] || args+=(--logical-monitor --monitor "$2" --right-of "$1")
+	gdctl set "${args[@]}" >/dev/null
+	sleep 3
+}
+
+# check_docks <label> <monitors>: whether each of these monitors has one dock, in its middle, and no
+# other has one. The monitors are 1920 wide and side by side.
+check_docks() {
+	expect "$1: a dock in the middle of each monitor" "$2" \
+		"$(state '.docks | sort_by(.monitor) | map(select((.background.cx - .monitor * 1920 - 960 | fabs) <= 2 | not) |= "\(.monitor) is off") | map(.monitor? // .) | join(" ")')"
+	shot "${1// /-}"
+}
+
+# check_opens <label> <left edge of the monitor>: whether an app starts from the dock there.
+check_opens() {
+	local x y
+	read -r x y <<<"$(icon 1)"
+	drive home "move:$((x % 1920 + $2)),${y}" sleep:600 click:left sleep:2500
+	expect "$1: the dock there starts an app" "true" "$(state '.windows | length == 1 and .[0].x >= '"$2"' and .[0].x < '"$(($2 + 1920))")"
+	# Off the dock again, so that no icon is left zoomed.
+	drive key:Alt_L+F4 sleep:1200 home sleep:800
+}
+
+scenario_monitor_off() {
+	local order
+	order=$(on_dock)
+	check_docks "both on" "0 1"
+
+	# A window on the monitor that goes.
+	drive home move:2880,500 sleep:300
+	open_window "perf a"
+	sleep 2
+	expect "the window is on the second monitor" "true" "$(state '.windows[0].x >= 1920')"
+	monitors Meta-0
+	check_docks "second off" "0"
+	expect "second off: its window is on the other one" "true" "$(state '.windows[0] | .x >= 0 and .x < 1920')"
+	close_windows
+	sleep 1
+	check_opens "second off" 0
+
+	monitors Meta-0 Meta-1
+	check_docks "second on again" "0 1"
+	check_opens "second on again" 1920
+	check_opens "second on again, first" 0
+
+	monitors Meta-1
+	check_docks "first off" "0"
+	check_opens "first off" 0
+	monitors Meta-0 Meta-1
+	check_docks "first on again" "0 1"
+	check_opens "first on again" 1920
+	expect "the icons are as they were" "${order}" "$(on_dock)"
+}
+
+# A stand-in editor writes down which file it was asked to open.
+settings_start_find() {
+	local handler="${XDG_DATA_HOME}/tare-perf-open.sh"
+	WITH_PROBE=1
+	stand_in_apps 3
+	gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop']"
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	# shellcheck disable=SC2016
+	printf '#!/bin/sh\necho "$1" >>"%s"\n' "${XDG_RUNTIME_DIR}/tare-perf-opened" >"${handler}"
+	chmod +x "${handler}"
+	printf '[Desktop Entry]\nType=Application\nName=Perf Editor\nExec=%s %%f\nMimeType=text/plain;\n' "${handler}" \
+		>"${XDG_DATA_HOME}/applications/tare-perf-editor.desktop"
+	printf '[Default Applications]\ntext/plain=tare-perf-editor.desktop\n' >"${XDG_CONFIG_HOME}/mimeapps.list"
+	mkdir -p "${HOME}/Papers"
+	printf 'plain words in a file\n' >"${HOME}/Papers/zebra-plan.txt"
+}
+
+opened_files() {
+	paste -sd' ' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || true
+}
+
+scenario_start_find() {
+	open_start_menu
+	drive "type:stand-in 2" sleep:1500
+	expect "app: it is the best match" "true" "$(on_screen 'Best match · App')"
+	shot 1-app
+	drive key:Return sleep:2500
+	expect "app: Enter starts it" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	expect "app: the menu closes" "false" "$(state '.open.start != null')"
+	drive key:Alt_L+F4 sleep:1200
+
+	open_start_menu
+	drive type:zebra sleep:3000
+	expect "file: it is found" "true" "$(on_screen 'zebra-plan.txt')"
+	shot 2-file
+	click_start_menu 'zebra-plan.txt'
+	expect "file: a click opens it" "${HOME}/Papers/zebra-plan.txt" "$(opened_files)"
+	expect "file: the menu closes" "false" "$(state '.open.start != null')"
+	open_start_menu
+	drive type:zebra sleep:2000 key:Return sleep:1500
+	expect "file: so does Enter" "${HOME}/Papers/zebra-plan.txt ${HOME}/Papers/zebra-plan.txt" "$(opened_files)"
+
+	open_start_menu
+	drive "type:12*7" sleep:1500
+	expect "sum: the result is shown" "84" "$(probe_value 'find 84' '[.found[] | select(.type | test("Label"))][0].text')"
+	shot 3-sum
+	drive key:Escape sleep:500 key:Escape sleep:800
+	expect "Escape clears the search, then closes the menu" "false" "$(state '.open.start != null')"
+}
+
 scenario_settings() {
 	local pair renders
 	for pair in click-effect=magic-lamp context-menu-size=200 minimize-effect=snake window-effect-speed=400 \
@@ -2136,6 +3074,11 @@ proc_pss_kb() {
 
 log_count() {
 	grep -c -E "$1" "${PERF_WORK}/shell.log" || true
+}
+
+# criticals_count: the critical warnings in the log so far, without GNOME's own for a key press.
+criticals_count() {
+	grep -E "${GJS_CRITICAL}" "${PERF_WORK}/shell.log" | grep -c -v -E "${GNOME_AT_KEY_PRESS}" || true
 }
 
 # Saves a picture of the screen as <name>.png in the folder PERF_SHOTS names; does nothing without it.
@@ -2294,7 +3237,7 @@ cmd_inside() {
 	pss_before=$(proc_pss_kb)
 	errors_before=$(log_count 'JS ERROR')
 	warnings_before=$(log_count 'accounting')
-	criticals_before=$(log_count "${GJS_CRITICAL}")
+	criticals_before=$(criticals_count)
 	started=${EPOCHREALTIME/,/.}
 
 	echo "--> Running scenario '${scenario}'..."
@@ -2310,13 +3253,13 @@ cmd_inside() {
 	pss=$(proc_pss_kb)
 	errors=$(($(log_count 'JS ERROR') - errors_before))
 	warnings=$(($(log_count 'accounting') - warnings_before))
-	criticals_end=$(log_count "${GJS_CRITICAL}")
+	criticals_end=$(criticals_count)
 
 	# The shell is stopped before the result is written, so that what it logs on its way out
 	# is counted too. A shell that shuts down does not disable its extensions first: it
 	# destroys every actor, the dock's included, and the dock's own cleanup runs inside that.
 	stop_shell
-	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end))
+	criticals_shutdown=$(($(criticals_count) - criticals_end - $(log_count "${GNOME_WINDOW_AT_EXIT}")))
 
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then
@@ -2407,6 +3350,25 @@ clean_up() {
 	echo "    could not delete $1" >&2
 }
 
+# hide_drives: prints the arguments for bwrap that put an empty folder over every trash folder outside
+# the session, and over the places where drives are mounted. Without them, emptying the Trash in a
+# session would also empty the trash folders on the drives of this computer.
+hide_drives() {
+	local mount folder
+	for folder in /run/media /media /mnt; do
+		[ ! -d "${folder}" ] || printf '%s\n' --tmpfs "$(readlink -f "${folder}")"
+	done
+	while read -r mount; do
+		mount=$(printf '%b' "${mount}")
+		case "${mount}" in
+		/run/media/* | /media/* | /mnt/*) continue ;;
+		esac
+		for folder in "${mount%/}/.Trash" "${mount%/}/.Trash-$(id -u)"; do
+			[ ! -d "${folder}" ] || printf '%s\n' --tmpfs "${folder}"
+		done
+	done < <(findmnt -rn -o TARGET)
+}
+
 cmd_run() {
 	local scenario="${1:-}" label="${2:-}"
 	[ -n "${scenario}" ] || die "which scenario? Try: $0 list"
@@ -2414,7 +3376,12 @@ cmd_run() {
 	require_tools
 	[ -n "${label}" ] || label=$(default_label)
 
-	local work out
+	local work out box=()
+	if [ "${scenario}" = trash-empty ]; then
+		command -v bwrap >/dev/null 2>&1 || die "bwrap is required for this scenario: it keeps the drives of this computer out of it."
+		mapfile -t box < <(hide_drives)
+		box=(bwrap --dev-bind / / "${box[@]}")
+	fi
 	work=$(mktemp -d "${TMPDIR:-/tmp}/tare-dock-perf.XXXXXX")
 	# shellcheck disable=SC2064
 	trap "clean_up '${work}'" EXIT
@@ -2435,7 +3402,7 @@ cmd_run() {
 		XDG_RUNTIME_DIR="${work}/run" \
 		TARE_DOCK_PERF=1 \
 		PERF_WORK="${work}" \
-		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
+		"${box[@]}" dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
 		echo "--- last lines of the shell log ---" >&2
 		tail -n 20 "${work}/shell.log" >&2 || true
 		# What the scenario itself gave as the reason.

@@ -23,6 +23,8 @@
  */
 
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
+import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -33,7 +35,27 @@ import { isSeen } from './inspect.js';
 
 // A text that starts with this names an icon to show instead, as most tray apps have.
 const ICON_PREFIX = 'icon:';
+// Some tray apps send a picture instead, which the icon then draws without having a name.
+const PICTURE = 'picture';
 const BUTTON_NAMES = { 1: 'left', 2: 'middle', 3: 'right' };
+
+function pictureIcon() {
+    const size = 16;
+    const pixels = new Uint8Array(size * size * 4).fill(255);
+    const content = St.ImageContent.new_with_preferred_size(size, size);
+    content.set_bytes(global.stage.context.get_backend().get_cogl_context(), new GLib.Bytes(pixels),
+        Cogl.PixelFormat.RGBA_8888, size, size, size * 4);
+    const icon = new St.Icon({ icon_size: size });
+    icon.content = content;
+    return icon;
+}
+
+function makeLabel(text) {
+    if (text === PICTURE) return pictureIcon();
+    if (text.startsWith(ICON_PREFIX))
+        return new St.Icon({ icon_name: text.slice(ICON_PREFIX.length), style_class: 'system-status-icon' });
+    return new St.Label({ text, y_align: Clutter.ActorAlign.CENTER });
+}
 
 export class Applets {
     constructor() {
@@ -43,9 +65,7 @@ export class Applets {
     add(name, side, text) {
         if (this._items.has(name)) throw new Error(`there is an applet "${name}" already`);
         const button = new PanelMenu.Button(0.5, name);
-        const label = text.startsWith(ICON_PREFIX)
-            ? new St.Icon({ icon_name: text.slice(ICON_PREFIX.length), style_class: 'system-status-icon' })
-            : new St.Label({ text, y_align: Clutter.ActorAlign.CENTER });
+        const label = makeLabel(text);
         button.add_child(label);
         button.menu.addAction(`${name} entry`, () => {});
         const item = { button, label, opened: 0, clicks: [] };

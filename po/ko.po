@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "모두"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "가운데 클릭으로 닫기"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Dock에 표시되는 해당 앱의 창을 닫습니다"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "오른쪽 클릭 컨텍스트 메뉴"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "바로 가기 설정"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "키 조합을 누르세요. 예: Super+Alt+I\nEsc는 취소, Backspace는 지우기"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"키 조합을 누르세요. 예: Super+Alt+I\n"
+"Esc는 취소, Backspace는 지우기"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "시작 메뉴에서 웹 검색에 쓰는 서비스"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "사용자 검색 주소(%s은(는) 검색어)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "아직 적용하지 않음"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "현재 스타일: %s, 직접 바꾼 내용 있음"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "현재 스타일: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "모든 앱 닫기"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "%s 삭제"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "%s에 추가"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "%s 앱 열기"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Tare Dock에 고정"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "%s에서 제거"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "중지"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "“%s”을(를) 꺼낼 수 없습니다"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "“%s” 마운트를 해제할 수 없음"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "“%s”을(를) 중지할 수 없습니다"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "휴지통을 비울까요?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "휴지통의 모든 항목을 완전히 삭제할까요?\n이 동작은 되돌릴 수 없습니다."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"휴지통의 모든 항목을 완전히 삭제할까요?\n"
+"이 동작은 되돌릴 수 없습니다."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "고정됨"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "%d페이지"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "최근 앱"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "창 %d개"
@@ -2355,18 +2384,22 @@ msgid "Files"
 msgstr "파일"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "“%s”에 대한 결과가 없습니다"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "%s에서 “%s” 검색"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "웹에서 “%s” 검색"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "%s에서 열림"
 
@@ -2395,6 +2428,7 @@ msgid "Best match · App"
 msgstr "가장 알맞은 결과 · 앱"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "%d개 더 표시"
@@ -2448,11 +2482,13 @@ msgid "Just now"
 msgstr "방금"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d분 전"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d시간 전"
@@ -2462,6 +2498,7 @@ msgid "Yesterday"
 msgstr "어제"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d일 전"

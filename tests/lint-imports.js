@@ -17,7 +17,7 @@
 */
 
 
-// Checks that no file imports across a boundary it must not cross. Run it with "make lint".
+// Checks that no file imports across a boundary it must not cross. Run it with "make check".
 // What a boundary is, and why, is in "tests/lib/importRules.js".
 
 import Gio from 'gi://Gio';

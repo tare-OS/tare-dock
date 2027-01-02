@@ -23,7 +23,7 @@ import GLib from 'gi://GLib';
 
 import { lyricsCachePath } from '../../../core/DataPaths.js';
 import { Perf } from '../../../core/Perf.js';
-import { lyricsQueries, titlesMatch, cacheKey } from './LyricsQuery.js';
+import { lyricsQueries, pickSong, cacheKey } from './LyricsQuery.js';
 import { PendingCalls } from '../../../core/PendingCalls.js';
 import { SharedInstance } from '../../../core/SharedInstance.js';
 
@@ -35,7 +35,6 @@ Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_cont
 export const USER_AGENT = 'TareDock (https://github.com/tare-OS/tare-dock)';
 
 const MAX_CACHED_SONGS = 300;
-const DURATION_TOLERANCE_S = 3;
 const API_URL = 'https://lrclib.net/api';
 
 const LRC_LINE_RE = /\[(\d{2}):(\d{2})(?:[.:](\d{2,3}))?\](.*)/;
@@ -165,13 +164,7 @@ export class LyricsClient {
         if (!Array.isArray(list)) return null;
 
         // A search also returns the artist's other songs; their lyrics would be shown out of time.
-        const sameTrack = list.filter(item => titlesMatch(item.trackName, title));
-        const isSameLength = item => durationSec <= 0 || Math.abs(item.duration - durationSec) < DURATION_TOLERANCE_S;
-        return entryFrom(
-            sameTrack.find(item => item.syncedLyrics && isSameLength(item)) ||
-            sameTrack.find(item => item.syncedLyrics) ||
-            sameTrack.find(item => item.plainLyrics && isSameLength(item)) ||
-            sameTrack.find(item => item.plainLyrics));
+        return entryFrom(pickSong(list, { title, artist }, durationSec));
     }
 
     // Calls the listener with (title, artist, offsetMs) when a song's offset changes; returns the way to leave.

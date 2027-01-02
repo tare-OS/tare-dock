@@ -151,7 +151,6 @@ function getCrispEmojiIcon(emojiText, size) {
 
 export function buildModules(dockUI, iconSize) {
     const systemModules = [];
-    let clockModule = null;
     let gridModule = null;
     let desktopModule = null;
     const isVertical = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
@@ -421,7 +420,7 @@ export function buildModules(dockUI, iconSize) {
         systemModules.push(buildTrashModule(dockUI, createBtn, toggleAppWindow));
     }
 
-    clockModule = buildClockModule(dockUI);
+    const clockModule = buildClockModule(dockUI);
 
     return {
         systemModules,

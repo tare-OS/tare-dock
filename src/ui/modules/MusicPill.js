@@ -1063,7 +1063,12 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 return;
             }
 
-            if (artUrl === this._lastArtUrl || artUrl === this._pendingArtUrl) return;
+            if (artUrl === this._pendingArtUrl) return;
+            if (artUrl === this._lastArtUrl) {
+                // Back on the song that is shown: a cover still on its way is for another one.
+                this._pendingArtUrl = null;
+                return;
+            }
             this._pendingArtUrl = artUrl;
 
             let localPath = artUrl;
@@ -1214,7 +1219,7 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 const readMore = () => {
                     if (!this._cancellable) return;
                     enumerator.next_files_async(64, GLib.PRIORITY_LOW, this._cancellable, (e, filesRes) => {
-                        let infos = [];
+                        let infos;
                         try {
                             infos = e.next_files_finish(filesRes);
                         } catch (_err) {

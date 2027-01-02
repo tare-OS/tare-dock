@@ -25,7 +25,7 @@ import { getTrayPreferenceKey, savedOrder } from './TrayIndicatorId.js';
 
 
 const SYSTEM_INDICATORS = [
-    'activities', 'aggregateMenu', 'quickSettings', 'dateMenu', 'appMenu',
+    'activities', 'quickSettings', 'dateMenu',
     'a11y', 'screenShield', 'dwellClick', 'system', 'power',
     'volume', 'network', 'bluetooth', 'input-method', 'ibus',
     'tiling-assistant@leleat-on-github',
@@ -75,7 +75,7 @@ export function visualLeaves(actor, leaves = []) {
     if (!isActorAlive(actor) || !actor.visible) return leaves;
 
     if ('icon_size' in actor) {
-        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon) leaves.push(actor);
+        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon || actor.content) leaves.push(actor);
     } else if ('clutter_text' in actor) {
         if (actor.text && actor.text.trim()) leaves.push(actor);
     } else if ('get_surface_size' in actor || 'source' in actor || actor.content) {

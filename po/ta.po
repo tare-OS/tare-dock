@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "இரண்டும்"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "மூட நடுச் சொடுக்கு"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "டாக் காட்டும் பயன்பாட்டின் சாளரங்களை மூடு"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "வலச் சொடுக்குச் சூழல் பட்டி"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "குறுக்குவழியை அமை"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "ஒரு விசைச் சேர்க்கையை அழுத்தவும், எ.கா. Super+Alt+I\nEsc ரத்து செய்யும், Backspace அழிக்கும்"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"ஒரு விசைச் சேர்க்கையை அழுத்தவும், எ.கா. Super+Alt+I\n"
+"Esc ரத்து செய்யும், Backspace அழிக்கும்"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "தொடக்கப் பட்டியில் வலைத் தேடலுக்குப் பயன்படும் சேவை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "தனிப்பயன் தேடல் முகவரி (%s என்பது தேடல் உரை)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "இன்னும் செயல்படுத்தப்படவில்லை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "தற்போதைய பாணி: %s, உங்கள் சொந்த மாற்றங்களுடன்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "தற்போதைய பாணி: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "எல்லாச் செயலிகளையும் மூடு"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "%s ஐ அழி"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "%s இல் சேர்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Open %s"
 msgstr "%s ஐத் திற"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Tare Dock இல் பொருத்து"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "%s இலிருந்து நீக்கு"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "நிறுத்து"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "\"%s\" ஐ வெளியேற்ற முடியவில்லை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "“%s” ஐ இறக்க முடியவில்லை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "“%s” ஐ நிறுத்த முடியவில்லை"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "குப்பைத்தொட்டியைக் காலி செய்யவா?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "குப்பைத்தொட்டியில் உள்ள எல்லாவற்றையும் நிரந்தரமாக அழிக்க விரும்புகிறீர்களா?\nஇந்தச் செயலை மீளமைக்க முடியாது."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"குப்பைத்தொட்டியில் உள்ள எல்லாவற்றையும் நிரந்தரமாக அழிக்க விரும்புகிறீர்களா?\n"
+"இந்தச் செயலை மீளமைக்க முடியாது."
 
 # Machine translation, not reviewed.
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "பொருத்தியவை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "பக்கம் %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "சமீபத்திய செயலிகள்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d சாளரம்"
@@ -2356,18 +2385,22 @@ msgid "Files"
 msgstr "கோப்புகள்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "“%s” க்கு முடிவுகள் இல்லை"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "%s இல் “%s” ஐத் தேடு"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "வலையில் “%s” ஐத் தேடு"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "%s இல் திறக்கும்"
 
@@ -2396,6 +2429,7 @@ msgid "Best match · App"
 msgstr "சிறந்த பொருத்தம் · செயலி"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "மேலும் %d காட்டு"
@@ -2450,12 +2484,14 @@ msgid "Just now"
 msgstr "இப்போதுதான்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d நிமிடம் முன்"
 msgstr[1] "%d நிமிடங்கள் முன்"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d மணிநேரம் முன்"
@@ -2466,6 +2502,7 @@ msgid "Yesterday"
 msgstr "நேற்று"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d நாள் முன்"

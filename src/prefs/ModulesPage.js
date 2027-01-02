@@ -36,11 +36,6 @@ function getGraphemeCount(str) {
     return Array.from(segmenter.segment(str)).length;
 }
 
-function presentDialog(window, dialog, isGnome45) {
-    if (isGnome45) dialog.present();
-    else dialog.present(window);
-}
-
 function replaceGridIcon(settings, sourceFile, iconDir, cancellable = null) {
     if (cancellable && cancellable.is_cancelled()) return;
     const ext = sourceFile.get_basename().split('.').pop().toLowerCase();
@@ -218,24 +213,10 @@ export function buildModulesPage(prefs, window, settings) {
         const isEditing = (Number.isFinite(editIndex) && editIndex >= 0);
         const folderToEdit = isEditing ? customFolders[editIndex] : null;
 
-        const isGnome45 = !Adw.AlertDialog;
-        let dialog;
-
         const headingTitle = isEditing ? _('Edit Quick Folder') : _('Add Quick Folder');
         const actionLabel = isEditing ? _('Update') : _('Add');
 
-        if (isGnome45) {
-            dialog = new Adw.MessageDialog({
-                heading: headingTitle,
-                transient_for: window,
-                modal: true
-            });
-        } else {
-            dialog = new Adw.AlertDialog({
-                heading: headingTitle
-            });
-        }
-
+        const dialog = new Adw.AlertDialog({ heading: headingTitle });
         dialog.add_response('cancel', _('Cancel'));
         dialog.add_response('confirm', actionLabel);
         dialog.set_response_appearance('confirm', Adw.ResponseAppearance.SUGGESTED);
@@ -276,7 +257,7 @@ export function buildModulesPage(prefs, window, settings) {
                 let folder;
                 try {
                     folder = dlg.select_folder_finish(res);
-                } catch (e) {
+                } catch (_e) {
                     return;
                 }
                 if (folder) {
@@ -354,7 +335,7 @@ export function buildModulesPage(prefs, window, settings) {
                 let file;
                 try {
                     file = dlg.open_finish(res);
-                } catch (e) {
+                } catch (_e) {
                     return;
                 }
                 if (!cancellable || cancellable.is_cancelled()) return;
@@ -457,7 +438,7 @@ export function buildModulesPage(prefs, window, settings) {
         vbox.append(errorLabel);
         dialog.set_extra_child(vbox);
 
-        dialog.connect('response', (dlg, response) => {
+        dialog.connect('response', (_dialog, response) => {
             if (response === 'confirm') {
                 const activeMode = modeRow.get_selected();
 
@@ -468,11 +449,7 @@ export function buildModulesPage(prefs, window, settings) {
                     if (emojiCount > 1) {
                         emojiInput.add_css_class('error');
                         errorLabel.set_visible(true);
-                        if (isGnome45) {
-                            dialog.present();
-                        } else {
-                            dialog.present(window);
-                        }
+                        dialog.present(window);
                         return;
                     }
                 }
@@ -506,15 +483,9 @@ export function buildModulesPage(prefs, window, settings) {
                 settings.set_string('custom-folders', JSON.stringify(customFolders));
                 buildFolderList();
             }
-
-            if (isGnome45) dlg.close();
         });
 
-        if (isGnome45) {
-            dialog.present();
-        } else {
-            dialog.present(window);
-        }
+        dialog.present(window);
     };
 
     const buildFolderList = () => {
@@ -760,19 +731,15 @@ function importConfig(window, settings, uuid, cancellable = null) {
 }
 
 function confirmResetAll(window, settings) {
-    const isGnome45 = !Adw.AlertDialog;
     const heading = _('Reset Every Setting?');
     const body = _('Tare Dock goes back to how it looked on day one. This cannot be undone.');
-    const dialog = isGnome45
-        ? new Adw.MessageDialog({ heading, body, transient_for: window, modal: true })
-        : new Adw.AlertDialog({ heading, body });
+    const dialog = new Adw.AlertDialog({ heading, body });
 
     dialog.add_response('cancel', _('Cancel'));
     dialog.add_response('reset', _('Reset'));
     dialog.set_response_appearance('reset', Adw.ResponseAppearance.DESTRUCTIVE);
-    dialog.connect('response', (dlg, response) => {
+    dialog.connect('response', (_dialog, response) => {
         if (response === 'reset') settings.list_keys().forEach(key => settings.reset(key));
-        if (isGnome45) dlg.close();
     });
-    presentDialog(window, dialog, isGnome45);
+    dialog.present(window);
 }

@@ -29,7 +29,7 @@ import {
     getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground,
     getDockReachRect, isInsideReach, rememberAwayReach, forgetAwayReach, isPointerKnownAway,
 } from './MagnifierMath.js';
-import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
+import { resetMagnification, stopMagnifierTimers, teardownMagnification } from './MagnifierReset.js';
 import { clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 import { Perf } from '../../core/Perf.js';
 import { dockState } from '../../core/DockState.js';
@@ -168,6 +168,10 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
         _checkPointerLeave(dockActor, settings);
         return Clutter.EVENT_PROPAGATE;
     }, dockActor);
+
+    // A shell that shuts down destroys the dock without disabling the extension, and goes on
+    // running timers for a moment. None of this dock's may fire once it is gone.
+    dockActor.connectObject('destroy', () => stopMagnifierTimers(state), dockActor);
 
     // The pointer is on the dock itself, whatever was remembered about its reach.
     dockActor.connectObject('enter-event', () => {

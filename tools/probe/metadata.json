@@ -2,5 +2,5 @@
   "name": "Tare Dock probe",
   "description": "Test helper for tools/measure.sh. It plays scripted zoom frames into Tare Dock and writes down what the dock shows. It is never packed or installed.",
   "uuid": "tare-dock-probe@tare-os",
-  "shell-version": ["50", "51"]
+  "shell-version": ["51"]
 }

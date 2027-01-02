@@ -31,13 +31,15 @@ import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { savedOrder } from './TrayIndicatorId.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox } from '../Compat.js';
+import { getPanelBoxes, getPanelLeftBox } from '../Compat.js';
 import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
 
 
 const CFG = HYBRID_PANEL_CONFIG;
 const RESYNC_SETTLE_MS = 120;
 const ORDER_KEY = 'panel-applet-order';
+// The settings window can empty these ("Tidy Up Tray").
+const TRAY_KEYS = ['tray-panel-indicators', 'tray-wide-indicators', 'tray-order'];
 
 const TRAY_ARROW_ICONS = {
     BOTTOM: ['pan-up-symbolic', 'pan-down-symbolic'],
@@ -73,6 +75,7 @@ export default class ExtensionAppletsManager {
         this._watchedIndicators = new Set();
 
         Main.extensionManager.connectObject('extension-state-changed', () => this._queueResync(), this);
+        for (const key of TRAY_KEYS) this.dockUI.settings.connectObject(`changed::${key}`, () => this._queueResync(), this);
     }
 
     createBox(isVertical) {
@@ -120,7 +123,6 @@ export default class ExtensionAppletsManager {
             y_align: Clutter.ActorAlign.CENTER,
         });
         this._arrowButton.connectObject('clicked', () => this._toggleTray(), this);
-        this._styleArrowButton();
         this._setTrayOpen(false);
 
         this._reorder.watch(this.box, child => child !== this._arrowButton);
@@ -128,8 +130,8 @@ export default class ExtensionAppletsManager {
 
         for (const panelBox of getPanelBoxes()) {
             panelBox.connectObject(
-                CHILD_ADDED_SIGNAL, () => this._queueResync(),
-                CHILD_REMOVED_SIGNAL, () => this._queueResync(),
+                'child-added', () => this._queueResync(),
+                'child-removed', () => this._queueResync(),
                 this);
         }
 
@@ -288,6 +290,7 @@ export default class ExtensionAppletsManager {
 
     // An icon that stays on the panel is left alone: taking it out for a moment closes its menu.
     _populate() {
+        this._styleArrowButton();
         const wanted = this._collectApplets();
         const { height } = panelItemMetrics();
         const isKept = applet => applet.height === height &&
@@ -359,6 +362,8 @@ export default class ExtensionAppletsManager {
         if (!isActorAlive(this.box)) return;
         if (this._resyncId) this.timers.remove(this._resyncId);
         this._resyncId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, RESYNC_SETTLE_MS, () => {
+            // Taking icons away now would let go of the one that is dragged, or close its menu.
+            if (this._reorder.isDragging || this._trayMenu?.isInUse) return GLib.SOURCE_CONTINUE;
             this._resyncId = 0;
             this._watchIndicators();
             if (!this._isSnapshotCurrent()) this.panelIntegrator.refreshApplets();
@@ -405,6 +410,7 @@ export default class ExtensionAppletsManager {
     destroy() {
         this.restore();
         Main.extensionManager.disconnectObject(this);
+        this.dockUI.settings.disconnectObject(this);
         if (this.timers) {
             this.timers.destroy();
             this.timers = null;

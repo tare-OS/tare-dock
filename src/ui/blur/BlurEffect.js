@@ -21,21 +21,9 @@ import St from 'gi://St';
 import Cogl from 'gi://Cogl';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
-import { PACKAGE_VERSION } from 'resource:///org/gnome/shell/misc/config.js';
 
 import { BLUR_DECLARATIONS, BLUR_CODE } from './shaders.js';
 
-
-const SHELL_MAJOR = parseInt(PACKAGE_VERSION.split('.')[0], 10);
-const USE_STATIC_SNIPPET = SHELL_MAJOR >= 51;
-
-const FULL_FRAGMENT_SHADER = `
-${BLUR_DECLARATIONS}
-
-void main() {
-${BLUR_CODE}
-}
-`;
 
 function getStaticBlurSnippet() {
     const snippet = Cogl.Snippet.new(
@@ -47,22 +35,10 @@ function getStaticBlurSnippet() {
     return snippet;
 }
 
-const BlurShaderBase = USE_STATIC_SNIPPET
-    ? GObject.registerClass({ GTypeName: 'TareDockBlurShaderBase' },
-        class BlurShaderBase extends Clutter.ShaderEffect {
-            vfunc_get_static_snippet() {
-                return getStaticBlurSnippet();
-            }
-        })
-    : Clutter.ShaderEffect;
-
 export const BlurEffect = GObject.registerClass({ GTypeName: 'TareDockBlurEffect' },
-class BlurEffect extends BlurShaderBase {
+class BlurEffect extends Clutter.ShaderEffect {
     _init(params = {}) {
         super._init();
-
-        if (!USE_STATIC_SNIPPET)
-            this.set_shader_source(FULL_FRAGMENT_SHADER);
 
         const { direction = 0 } = params;
         this._direction = direction;
@@ -91,6 +67,10 @@ class BlurEffect extends BlurShaderBase {
         this._arrow = { side: 0, pos: 0, width: 0, height: 0 };
 
         this._pushAllUniforms();
+    }
+
+    vfunc_get_static_snippet() {
+        return getStaticBlurSnippet();
     }
 
     vfunc_paint_target(...args) {

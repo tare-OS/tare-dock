@@ -4,6 +4,8 @@
 set -euo pipefail
 
 packages=(
+	appstream
+	desktop-file-utils
 	gettext
 	gir1.2-gdkpixbuf-2.0
 	gir1.2-soup-3.0

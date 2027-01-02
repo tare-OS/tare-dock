@@ -299,7 +299,7 @@ Everything is done with `make` from the project folder:
 | --- | --- |
 | `make build` | Collect the files that ship in `build/` and compile the translations |
 | `make install` | Install your local copy into GNOME Shell |
-| `make lint` | Check that the build runner has every library the tests load, that no file imports across a boundary, and that the code asks the dock's state only for fields it has |
+| `make lint` | Check that the build runner has every library the tests load, that no file imports across a boundary, that the code asks the dock's state only for fields it has, and that the store's description and the launcher are valid |
 | `make test` | Run the unit tests |
 | `make pack` | Run lint and the tests, then build the extension zip in `build/` |
 | `make uninstall` | Remove the local install |
@@ -307,6 +307,8 @@ Everything is done with `make` from the project folder:
 | `make help` | List these commands |
 
 Each command prints a `✓` or `✗` for every step it runs. The tests name only the ones that fail. To also see the commands behind the steps and the name of every test, add `V=1`, as in `make V=1 test`.
+
+`data` has what Tare Store shows about the dock and a launcher that opens its settings, and `icons/logo.svg` is its icon. They ship in the zip, and Tare's package installs them.
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.
 

@@ -1,5 +1,5 @@
 # Tests, installs and packs Tare Dock. Run "make" to list the targets.
-# Needs: gjs (lint, test), msgfmt (build, install, pack), glib-compile-schemas (install), zip (pack)
+# Needs: appstreamcli, desktop-file-validate (lint), gjs (lint, test), msgfmt (build, install, pack), glib-compile-schemas (install), zip (pack)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -12,7 +12,7 @@ STAGE := build/$(UUID)
 ZIP := build/$(UUID).zip
 
 # Everything that ships, besides the schemas and the compiled translations.
-SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons LICENSE
+SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons data LICENSE
 
 .DEFAULT_GOAL := help
 .PHONY: help lint test install uninstall pack clean build
@@ -45,6 +45,8 @@ step = trap 'printf "%b\n" "   $(RED)✗$(RESET) $(1)" >&2' ERR; \
 # The package that has a tool, where the two are not named alike.
 package_msgfmt := gettext
 package_glib-compile-schemas := libglib2.0-bin
+package_appstreamcli := appstream
+package_desktop-file-validate := desktop-file-utils
 
 # need-<tool> stops with the package to install when the tool is missing.
 # A target lists these first, so that a missing tool is reported before any work is done.
@@ -54,11 +56,13 @@ need-%:
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-lint: need-gjs ## Check the libraries the tests load, which file imports which and the dock state's fields
+lint: need-gjs need-appstreamcli need-desktop-file-validate ## Check the libraries the tests load, which file imports which, the dock state's fields and what the store reads
 	@$(SAY) "$(CYAN)🔎 Checking the imports...$(RESET)"
 	$(call step,Library check,gjs -m tests/lint-libraries.js)
 	$(call step,Import boundaries,gjs -m tests/lint-imports.js)
 	$(call step,Dock state fields,gjs -m tests/lint-state.js)
+	$(call step,Store description,appstreamcli validate --no-net data/*.metainfo.xml)
+	$(call step,Launcher,desktop-file-validate data/*.desktop)
 
 test: need-gjs ## Run the unit tests
 	@$(SAY) "$(CYAN)🧪 Running the unit tests...$(RESET)"

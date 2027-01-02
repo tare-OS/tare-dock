@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="788.4000000000001 390.336 766.5 755.136" id="svg1" version="1.1" style="max-height: 500px" width="766.5" height="755.136">
-  <defs id="defs1"/>
-  <g id="g1">
-    <path d="m 1188.502,413.82031 c -9.8446,-0.25288 -15.4708,0.0312 -15.4708,0.0312 l -362.30073,1.13477 -1.11328,712.35352 202.56251,-347.85157 -54.63868,-101.38086 a 38.826254,38.826254 0 0 1 40.3496,-56.75195 l 113.70318,18.29883 92.7832,-97.16602 a 29.35849,29.35849 0 0 1 21.9902,-9.07422 29.35849,29.35849 0 0 1 28.2519,24.82813 l 20.6856,132.74804 112.0762,53.88672 a 34.291232,34.291232 0 0 1 0.6328,61.4961 l -110.9434,56.17968 -15.9277,118.14649 a 36.829092,36.829092 0 0 1 -62.6055,21.05673 l -84.0879,-84.5079 -225.11522,223.2286 285.96872,-0.8868 c 0,0 357.7598,23.8492 357.7598,-360.03126 0,-335.89538 -275.6486,-363.96812 -344.5605,-365.73828 z" style="fill:#ff2a2a;fill-opacity:1" id="path6"/>
-  </g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<!-- Tare's mark, a brass weight, on a bar: the dock. Tare's other extensions have the same mark and another shape. -->
+<defs>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.32"/></filter>
+<filter id="ss" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.35"/></filter>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77757e"/><stop offset="1" stop-color="#3d3846"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe189"/><stop offset="1" stop-color="#e5a50a"/></linearGradient>
+<mask id="t" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="#fff"/><path transform="translate(64 49) scale(1.28) translate(-32 -32)" d="M28 14V40a8 8 0 0 0 8 8h7M17 26H44" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></mask>
+</defs>
+<g filter="url(#sh)"><rect x="8" y="80" width="112" height="32" rx="16" fill="url(#g)"/></g>
+<path d="M24 81.5H104" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/><g filter="url(#ss)"><circle cx="64" cy="49" r="36" fill="url(#y)" mask="url(#t)"/></g>
+<circle cx="26" cy="97" r="5" fill="#f6f5f4"/><circle cx="102" cy="97" r="5" fill="#f6f5f4"/>
 </svg>

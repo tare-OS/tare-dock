@@ -1,0 +1,11 @@
+# Opens the extension's settings. Tare Store needs a launcher to list the extension; the app grid does not show it.
+[Desktop Entry]
+Type=Application
+Name=Tare Dock
+Comment=Change the settings of the dock
+Keywords=dock;panel;launcher;taskbar;extension;
+Exec=gnome-extensions prefs tare-dock@tare-os
+Icon=dev.tareos.Dock
+Terminal=false
+NoDisplay=true
+Categories=GNOME;GTK;Settings;DesktopSettings;

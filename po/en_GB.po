@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,875 +16,1203 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # From GNOME's own translation (nautilus).
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/DragDrop.js:246
+#: src/ui/context-menu/AppContextMenu.js:55
+#: src/ui/modules/SystemFoldersModule.js:91
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "New Folder"
 
+#: src/core/panel/TrayMenu.js:243 src/core/panel/TrayMenu.js:252
 msgid "Manage tray"
 msgstr "Manage tray"
 
+#: src/core/panel/TrayMenu.js:243 src/prefs/PanelPage.js:554
 msgid "Tray"
 msgstr "Tray"
 
+#: src/core/panel/TrayMenu.js:250
 msgid "Done"
 msgstr "Done"
 
+#: src/core/panel/TrayMenu.js:376 src/core/panel/TrayMenu.js:550
 msgid "No icons in the tray"
 msgstr "No icons in the tray"
 
+#: src/core/panel/TrayMenu.js:550
 msgid "In tray"
 msgstr "In tray"
 
+#: src/core/panel/TrayMenu.js:554
 msgid "Show on panel"
 msgstr "Show on panel"
 
+#: src/core/panel/TrayMenu.js:558
 msgid "On panel"
 msgstr "On panel"
 
+#: src/core/panel/TrayMenu.js:558
 msgid "Nothing on the panel"
 msgstr "Nothing on the panel"
 
+#: src/core/panel/TrayMenu.js:559
 msgid "Move to tray"
 msgstr "Move to tray"
 
+#: src/core/panel/TrayMenu.js:566
 msgid "Wide applets get their own row in the tray"
 msgstr "Wide applets get their own row in the tray"
 
+#: src/core/panel/TrayMenu.js:571 src/prefs/ModulesPage.js:739
+#: src/prefs/PanelPage.js:563
 msgid "Reset"
 msgstr "Reset"
 
+#: src/prefs/AboutPage.js:28
 msgid "About"
 msgstr "About"
 
+#: src/prefs/AboutPage.js:60
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "A beautifully crafted, highly customisable dock for GNOME Shell"
 
+#: src/prefs/AboutPage.js:78
 msgid "Links"
 msgstr "Links"
 
+#: src/prefs/AboutPage.js:101
 msgid "GitHub Repository"
 msgstr "GitHub Repository"
 
+#: src/prefs/AboutPage.js:102
 msgid "Based on Dhruva"
 msgstr "Based on Dhruva"
 
+#: src/prefs/AboutPage.js:107
 msgid "Credits"
 msgstr "Credits"
 
+#: src/prefs/AboutPage.js:112
 msgid "Author of Dhruva, the dock this one is built on"
 msgstr "Author of Dhruva, the dock this one is built on"
 
+#: src/prefs/AboutPage.js:117
 msgid "Features"
 msgstr "Features"
 
 # Machine translation, not reviewed.
-msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "Per-app running indicators · Hover zoom magnification · Window minimise effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Wastebasket, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
+#: src/prefs/AboutPage.js:118
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"Per-app running indicators · Hover zoom magnification · Window minimise "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Wastebasket, "
+"Desktop button &amp; App Grid · Workspace isolation · Aero Peek window "
+"previews · Lock icons to prevent accidental reorder"
 
+#: src/prefs/AboutPage.js:123
 msgid "Disclaimer"
 msgstr "Disclaimer"
 
+#: src/prefs/AboutPage.js:124
 msgid "Tare Dock is an independent open-source project."
 msgstr "Tare Dock is an independent open-source project."
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:33
 msgid "Custom Color"
 msgstr "Custom Colour"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:34
 msgid "Wallpaper Color"
 msgstr "Wallpaper Colour"
 
+#: src/prefs/AppearancePage.js:35
 msgid "Carbon"
 msgstr "Carbon"
 
+#: src/prefs/AppearancePage.js:36
 msgid "Nord"
 msgstr "Nord"
 
+#: src/prefs/AppearancePage.js:37
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+#: src/prefs/AppearancePage.js:38
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
+#: src/prefs/AppearancePage.js:39
 msgid "Ash Glass"
 msgstr "Ash Glass"
 
+#: src/prefs/AppearancePage.js:40
 msgid "Dracula"
 msgstr "Dracula"
 
+#: src/prefs/AppearancePage.js:41
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
+#: src/prefs/AppearancePage.js:42
 msgid "Aurora"
 msgstr "Aurora"
 
+#: src/prefs/AppearancePage.js:43
 msgid "Sunset"
 msgstr "Sunset"
 
+#: src/prefs/AppearancePage.js:44
 msgid "Slate Ocean"
 msgstr "Slate Ocean"
 
+#: src/prefs/AppearancePage.js:235
 msgid "Appearance"
 msgstr "Appearance"
 
+#: src/prefs/AppearancePage.js:244
 msgid "Your Dock"
 msgstr "Your Dock"
 
+#: src/prefs/AppearancePage.js:244
 msgid "Changes show up here as you make them"
 msgstr "Changes show up here as you make them"
 
+#: src/prefs/AppearancePage.js:247 src/prefs/AppearancePage.js:279
+#: src/prefs/BlurPage.js:308
 msgid "Background"
 msgstr "Background"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:249
 msgid "Theme"
 msgstr "Theme"
 
+#: src/prefs/AppearancePage.js:249
 msgid "A ready palette, or your own colours"
 msgstr "A ready palette, or your own colours"
 
+#: src/prefs/AppearancePage.js:252
 msgid "Matching your wallpaper"
 msgstr "Matching your wallpaper"
 
+#: src/prefs/AppearancePage.js:253
 msgid "Dock and indicator colours follow the current wallpaper"
 msgstr "Dock and indicator colours follow the current wallpaper"
 
+#: src/prefs/AppearancePage.js:261 src/prefs/AppearancePage.js:310
+#: src/prefs/AppearancePage.js:325 src/prefs/AppearancePage.js:342
 msgid "Colour"
 msgstr "Colour"
 
+#: src/prefs/AppearancePage.js:262
 msgid "Gradient"
 msgstr "Gradient"
 
+#: src/prefs/AppearancePage.js:262
 msgid "Blend into a second colour"
 msgstr "Blend into a second colour"
 
+#: src/prefs/AppearancePage.js:263
 msgid "Second Colour"
 msgstr "Second Colour"
 
+#: src/prefs/AppearancePage.js:264
 msgid "Direction"
 msgstr "Direction"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:265
 msgid "Vertical"
 msgstr "Vertical"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:266
 msgid "Horizontal"
 msgstr "Horizontal"
 
+#: src/prefs/AppearancePage.js:268 src/prefs/AppearancePage.js:343
 msgid "Opacity"
 msgstr "Opacity"
 
+#: src/prefs/AppearancePage.js:268
 msgid "Background opacity of dock and panel"
 msgstr "Background opacity of dock and panel"
 
+#: src/prefs/AppearancePage.js:269
 msgid "Menu &amp; Popup Opacity"
 msgstr "Menu &amp; Popup Opacity"
 
+#: src/prefs/AppearancePage.js:270
 msgid "Background opacity of context menus, folders, tray and overflow popups"
 msgstr "Background opacity of context menus, folders, tray and overflow popups"
 
+#: src/prefs/AppearancePage.js:281
 msgid "Blur is on"
 msgstr "Blur is on"
 
+#: src/prefs/AppearancePage.js:282
 msgid "The dock is made of glass now. Its look is set on the Blur page"
 msgstr "The dock is made of glass now. Its look is set on the Blur page"
 
+#: src/prefs/AppearancePage.js:286 src/prefs/LayoutPage.js:211
 msgid "Shape"
 msgstr "Shape"
 
+#: src/prefs/AppearancePage.js:288 src/prefs/PanelPage.js:497
 msgid "Corner Radius"
 msgstr "Corner Radius"
 
+#: src/prefs/AppearancePage.js:289
 msgid "Outline"
 msgstr "Outline"
 
+#: src/prefs/AppearancePage.js:289
 msgid "Line around the dock, 0 hides it"
 msgstr "Line around the dock, 0 hides it"
 
+#: src/prefs/AppearancePage.js:291
 msgid "Outline Colour"
 msgstr "Outline Colour"
 
+#: src/prefs/AppearancePage.js:292
 msgid "Outline Opacity"
 msgstr "Outline Opacity"
 
+#: src/prefs/AppearancePage.js:299 src/prefs/BehaviorPage.js:230
 msgid "Running Apps"
 msgstr "Running Apps"
 
+#: src/prefs/AppearancePage.js:302
 msgid "Indicators"
 msgstr "Indicators"
 
+#: src/prefs/AppearancePage.js:302
 msgid "Marks under apps that are open"
 msgstr "Marks under apps that are open"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:303
 msgid "Style"
 msgstr "Style"
 
+#: src/prefs/AppearancePage.js:304
 msgid "Dot"
 msgstr "Dot"
 
+#: src/prefs/AppearancePage.js:305
 msgid "Dash"
 msgstr "Dash"
 
+#: src/prefs/AppearancePage.js:306
 msgid "Line"
 msgstr "Line"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:307
 msgid "Square"
 msgstr "Square"
 
+#: src/prefs/AppearancePage.js:308 src/prefs/BlurPage.js:296
 msgid "Dynamic"
 msgstr "Dynamic"
 
+#: src/prefs/AppearancePage.js:311
 msgid "From Icon"
 msgstr "From Icon"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/AppearancePage.js:312 src/prefs/AppearancePage.js:327
+#: src/prefs/BlurPage.js:443 src/prefs/PanelPage.js:61
 msgid "Custom"
 msgstr "Custom"
 
+#: src/prefs/AppearancePage.js:314 src/prefs/AppearancePage.js:329
 msgid "Custom Colour"
 msgstr "Custom Colour"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/AppearancePage.js:315
 msgid "Size"
 msgstr "Size"
 
+#: src/prefs/AppearancePage.js:316 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:497
 msgid "Glow"
 msgstr "Glow"
 
+#: src/prefs/AppearancePage.js:316
 msgid "A soft light around the indicator"
 msgstr "A soft light around the indicator"
 
+#: src/prefs/AppearancePage.js:324
 msgid "Notification Badges"
 msgstr "Notification Badges"
 
+#: src/prefs/AppearancePage.js:324
 msgid "Unread counts on app icons"
 msgstr "Unread counts on app icons"
 
+#: src/prefs/AppearancePage.js:326
 msgid "Accent"
 msgstr "Accent"
 
+#: src/prefs/AppearancePage.js:332
 msgid "Preview Box Opacity"
 msgstr "Preview Box Opacity"
 
+#: src/prefs/AppearancePage.js:333
 msgid "Background of the hover preview and app highlight"
 msgstr "Background of the hover preview and app highlight"
 
+#: src/prefs/AppearancePage.js:337
 msgid "Separators"
 msgstr "Separators"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:339 src/prefs/LayoutPage.js:226
 msgid "Thickness"
 msgstr "Thickness"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:340
 msgid "Length"
 msgstr "Length"
 
+#: src/prefs/AppearancePage.js:340
 msgid "Share of the dock height"
 msgstr "Share of the dock height"
 
+#: src/prefs/AppearancePage.js:346
 msgid "Between Pinned and Running"
 msgstr "Between Pinned and Running"
 
+#: src/prefs/AppearancePage.js:346
 msgid "Divides your pinned apps from other open apps"
 msgstr "Divides your pinned apps from other open apps"
 
+#: src/prefs/AppearancePage.js:348
 msgid "Before Modules"
 msgstr "Before Modules"
 
+#: src/prefs/AppearancePage.js:348
 msgid "Divides apps from clock, launcher and folders"
 msgstr "Divides apps from clock, launcher and folders"
 
+#: src/prefs/AppearancePage.js:350
 msgid "Before Top Bar Items"
 msgstr "Before Top Bar Items"
 
+#: src/prefs/AppearancePage.js:350
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr ""
+"Centred between icons and the top bar status area in dynamic panel mode"
 
+#: src/prefs/BehaviorPage.js:37
 msgid "Smart"
 msgstr "Smart"
 
+#: src/prefs/BehaviorPage.js:37
 msgid "Hides when the active window touches the dock"
 msgstr "Hides when the active window touches the dock"
 
+#: src/prefs/BehaviorPage.js:38
 msgid "Dodge Windows"
 msgstr "Dodge Windows"
 
+#: src/prefs/BehaviorPage.js:38
 msgid "Hides when any window touches the dock"
 msgstr "Hides when any window touches the dock"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Maximized"
 msgstr "Maximised"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Hides when a window is maximized"
 msgstr "Hides when a window is maximised"
 
+#: src/prefs/BehaviorPage.js:40
 msgid "Always"
 msgstr "Always"
 
+#: src/prefs/BehaviorPage.js:40
 msgid "Stays hidden until you reach the screen edge"
 msgstr "Stays hidden until you reach the screen edge"
 
+#: src/prefs/BehaviorPage.js:41
 msgid "Never"
 msgstr "Never"
 
+#: src/prefs/BehaviorPage.js:41
 msgid "The dock is always visible"
 msgstr "The dock is always visible"
 
+#: src/prefs/BehaviorPage.js:45
 msgid "Show"
 msgstr "Show"
 
+#: src/prefs/BehaviorPage.js:45
 msgid "Reveals at the screen edge like on the desktop"
 msgstr "Reveals at the screen edge like on the desktop"
 
+#: src/prefs/BehaviorPage.js:46
 msgid "Delayed"
 msgstr "Delayed"
 
+#: src/prefs/BehaviorPage.js:46
 msgid "Needs a longer push at the screen edge"
 msgstr "Needs a longer push at the screen edge"
 
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
 msgid "Hidden"
 msgstr "Hidden"
 
+#: src/prefs/BehaviorPage.js:47
 msgid "Stays hidden until the app leaves fullscreen"
 msgstr "Stays hidden until the app leaves fullscreen"
 
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:138
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:306
 msgid "None"
 msgstr "None"
 
+#: src/prefs/BehaviorPage.js:52
 msgid "Bounce"
 msgstr "Bounce"
 
+#: src/prefs/BehaviorPage.js:53
 msgid "Jump"
 msgstr "Jump"
 
+#: src/prefs/BehaviorPage.js:54
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
+#: src/prefs/BehaviorPage.js:55
 msgid "Spin"
 msgstr "Spin"
 
+#: src/prefs/BehaviorPage.js:56
 msgid "Flip"
 msgstr "Flip"
 
+#: src/prefs/BehaviorPage.js:57
 msgid "Squeeze"
 msgstr "Squeeze"
 
+#: src/prefs/BehaviorPage.js:59
 msgid "Shake"
 msgstr "Shake"
 
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:164
 msgid "Jelly"
 msgstr "Jelly"
 
+#: src/prefs/BehaviorPage.js:61
 msgid "Tada"
 msgstr "Tada"
 
+#: src/prefs/BehaviorPage.js:62
 msgid "Swing"
 msgstr "Swing"
 
+#: src/prefs/BehaviorPage.js:63
 msgid "Dim"
 msgstr "Dim"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:64
 msgid "Move Up"
 msgstr "Move Up"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:65
 msgid "Move Down"
 msgstr "Move Down"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:66
 msgid "Move Left"
 msgstr "Move Left"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:67
 msgid "Move Right"
 msgstr "Move Right"
 
+#: src/prefs/BehaviorPage.js:68
 msgid "Enlarge"
 msgstr "Enlarge"
 
+#: src/prefs/BehaviorPage.js:69
 msgid "Shrink"
 msgstr "Shrink"
 
+#: src/prefs/BehaviorPage.js:70
 msgid "Roll (Wheel)"
 msgstr "Roll (Wheel)"
 
+#: src/prefs/BehaviorPage.js:71
 msgid "Squish (Drop)"
 msgstr "Squish (Drop)"
 
+#: src/prefs/BehaviorPage.js:72
 msgid "Zoom Fade (Ghost)"
 msgstr "Zoom Fade (Ghost)"
 
+#: src/prefs/BehaviorPage.js:73
 msgid "3D Spin (Coin)"
 msgstr "3D Spin (Coin)"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:79
 msgid "Behavior"
 msgstr "Behaviour"
 
+#: src/prefs/BehaviorPage.js:94
 msgid "Auto-Hide"
 msgstr "Auto-Hide"
 
+#: src/prefs/BehaviorPage.js:94
 msgid "When the dock steps out of the way"
 msgstr "When the dock steps out of the way"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:95
 msgid "Hide"
 msgstr "Hide"
 
+#: src/prefs/BehaviorPage.js:100
 msgid "Stays Visible"
 msgstr "Stays Visible"
 
+#: src/prefs/BehaviorPage.js:101
 msgid "Part of the dock left on screen when it hides"
 msgstr "Part of the dock left on screen when it hides"
 
+#: src/prefs/BehaviorPage.js:104
 msgid "In Fullscreen"
 msgstr "In Fullscreen"
 
+#: src/prefs/BehaviorPage.js:108
 msgid "Fullscreen Edge Push"
 msgstr "Fullscreen Edge Push"
 
+#: src/prefs/BehaviorPage.js:109
 msgid "Never shorter than the normal edge push"
 msgstr "Never shorter than the normal edge push"
 
+#: src/prefs/BehaviorPage.js:114
 msgid "Games and Hidden Pointers"
 msgstr "Games and Hidden Pointers"
 
-msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
+#: src/prefs/BehaviorPage.js:115
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
 
+#: src/prefs/BehaviorPage.js:120
 msgid "Auto-Hide Timing"
 msgstr "Auto-Hide Timing"
 
+#: src/prefs/BehaviorPage.js:122
 msgid "Hide After"
 msgstr "Hide After"
 
+#: src/prefs/BehaviorPage.js:123
 msgid "Show After"
 msgstr "Show After"
 
+#: src/prefs/BehaviorPage.js:124
 msgid "Edge Push"
 msgstr "Edge Push"
 
+#: src/prefs/BehaviorPage.js:124
 msgid "How long to rest the pointer at the edge"
 msgstr "How long to rest the pointer at the edge"
 
+#: src/prefs/BehaviorPage.js:126
 msgid "Slide Duration"
 msgstr "Slide Duration"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:130
 msgid "Animations"
 msgstr "Animations"
 
+#: src/prefs/BehaviorPage.js:131
 msgid "On Click"
 msgstr "On Click"
 
+#: src/prefs/BehaviorPage.js:131
 msgid "How an icon reacts when clicked"
 msgstr "How an icon reacts when clicked"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:132
 msgid "Minimize"
 msgstr "Minimise"
 
+#: src/prefs/BehaviorPage.js:132
 msgid "How windows fly into the dock"
 msgstr "How windows fly into the dock"
 
+#: src/prefs/BehaviorPage.js:133
 msgid "Magic Lamp"
 msgstr "Magic Lamp"
 
+#: src/prefs/BehaviorPage.js:134
 msgid "Snake"
 msgstr "Snake"
 
+#: src/prefs/BehaviorPage.js:135
 msgid "Vortex (Black Hole)"
 msgstr "Vortex (Black Hole)"
 
+#: src/prefs/BehaviorPage.js:136
 msgid "Origami (3D Fold)"
 msgstr "Origami (3D Fold)"
 
+#: src/prefs/BehaviorPage.js:137
 msgid "Jelly (Squash & Stretch)"
 msgstr "Jelly (Squash & Stretch)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:140
 msgid "Minimize Duration"
 msgstr "Minimise Duration"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:143
 msgid "Minimize into Thumbnails"
 msgstr "Minimise into Thumbnails"
 
 # Machine translation, not reviewed.
-msgid "Minimized windows get their own live preview in the dock, next to the Trash"
-msgstr "Minimised windows get their own live preview in the dock, next to the Wastebasket"
+#: src/prefs/BehaviorPage.js:144
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"Minimised windows get their own live preview in the dock, next to the "
+"Wastebasket"
 
+#: src/prefs/BehaviorPage.js:150
 msgid "Hover Animation"
 msgstr "Hover Animation"
 
+#: src/prefs/BehaviorPage.js:151
 msgid "Animate the icon background under the pointer"
 msgstr "Animate the icon background under the pointer"
 
+#: src/prefs/BehaviorPage.js:154
 msgid "Hover Zoom"
 msgstr "Hover Zoom"
 
+#: src/prefs/BehaviorPage.js:154
 msgid "Icons grow as the pointer passes over them"
 msgstr "Icons grow as the pointer passes over them"
 
+#: src/prefs/BehaviorPage.js:155
 msgid "Magnify on Hover"
 msgstr "Magnify on Hover"
 
+#: src/prefs/BehaviorPage.js:159
 msgid "Motion"
 msgstr "Motion"
 
+#: src/prefs/BehaviorPage.js:159
 msgid "The shape of the wave"
 msgstr "The shape of the wave"
 
+#: src/prefs/BehaviorPage.js:160
 msgid "Fluid"
 msgstr "Fluid"
 
+#: src/prefs/BehaviorPage.js:161
 msgid "Domino"
 msgstr "Domino"
 
+#: src/prefs/BehaviorPage.js:162
 msgid "Cylinder"
 msgstr "Cylinder"
 
+#: src/prefs/BehaviorPage.js:163
 msgid "Magnetic"
 msgstr "Magnetic"
 
+#: src/prefs/BehaviorPage.js:165
 msgid "Coverflow"
 msgstr "Coverflow"
 
+#: src/prefs/BehaviorPage.js:167
 msgid "Zoom"
 msgstr "Zoom"
 
+#: src/prefs/BehaviorPage.js:167
 msgid "Largest size an icon reaches"
 msgstr "Largest size an icon reaches"
 
+#: src/prefs/BehaviorPage.js:169
 msgid "Smoothness"
 msgstr "Smoothness"
 
+#: src/prefs/BehaviorPage.js:169
 msgid "How softly icons follow the pointer"
 msgstr "How softly icons follow the pointer"
 
+#: src/prefs/BehaviorPage.js:171
 msgid "Spread"
 msgstr "Spread"
 
+#: src/prefs/BehaviorPage.js:171
 msgid "How many neighbours react"
 msgstr "How many neighbours react"
 
+#: src/prefs/BehaviorPage.js:173
 msgid "Lift"
 msgstr "Lift"
 
+#: src/prefs/BehaviorPage.js:173
 msgid "How far icons rise towards the pointer"
 msgstr "How far icons rise towards the pointer"
 
+#: src/prefs/BehaviorPage.js:175
 msgid "Make Room"
 msgstr "Make Room"
 
+#: src/prefs/BehaviorPage.js:175
 msgid "Neighbours slide apart for the zoomed icon"
 msgstr "Neighbours slide apart for the zoomed icon"
 
+#: src/prefs/BehaviorPage.js:179
 msgid "Push Strength"
 msgstr "Push Strength"
 
+#: src/prefs/BehaviorPage.js:184
 msgid "Motion Details"
 msgstr "Motion Details"
 
+#: src/prefs/BehaviorPage.js:187
 msgid "Tilt"
 msgstr "Tilt"
 
+#: src/prefs/BehaviorPage.js:188
 msgid "Curve"
 msgstr "Curve"
 
+#: src/prefs/BehaviorPage.js:189
 msgid "Pull"
 msgstr "Pull"
 
+#: src/prefs/BehaviorPage.js:189
 msgid "How strongly icons snap to the pointer"
 msgstr "How strongly icons snap to the pointer"
 
+#: src/prefs/BehaviorPage.js:191
 msgid "Stretch"
 msgstr "Stretch"
 
+#: src/prefs/BehaviorPage.js:192
 msgid "Squash"
 msgstr "Squash"
 
+#: src/prefs/BehaviorPage.js:193
 msgid "Card Angle"
 msgstr "Card Angle"
 
+#: src/prefs/BehaviorPage.js:199
 msgid "Window Previews"
 msgstr "Window Previews"
 
+#: src/prefs/BehaviorPage.js:200
 msgid "Preview on Hover"
 msgstr "Preview on Hover"
 
+#: src/prefs/BehaviorPage.js:200
 msgid "Window thumbnails above the icon"
 msgstr "Window thumbnails above the icon"
 
+#: src/prefs/BehaviorPage.js:201
 msgid "Pick Window on Click"
 msgstr "Pick Window on Click"
 
-msgid "Clicking an app with several windows shows their previews to choose from"
-msgstr "Clicking an app with several windows shows their previews to choose from"
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr ""
+"Clicking an app with several windows shows their previews to choose from"
 
+#: src/prefs/BehaviorPage.js:203
 msgid "Thumbnail Width"
 msgstr "Thumbnail Width"
 
+#: src/prefs/BehaviorPage.js:204
 msgid "Peek"
 msgstr "Peek"
 
+#: src/prefs/BehaviorPage.js:204
 msgid "Fade other windows while hovering a thumbnail"
 msgstr "Fade other windows while hovering a thumbnail"
 
+#: src/prefs/BehaviorPage.js:205
 msgid "Peek Fade"
 msgstr "Peek Fade"
 
+#: src/prefs/BehaviorPage.js:209
 msgid "Mouse &amp; Keyboard"
 msgstr "Mouse &amp; Keyboard"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:210 src/ui/context-menu/AppContextMenu.js:345
+#: src/ui/startmenu/SearchView.js:281 src/ui/startmenu/StartMenu.js:350
 msgid "New Window"
 msgstr "New Window"
 
+#: src/prefs/BehaviorPage.js:210
 msgid "Open another window of an app"
 msgstr "Open another window of an app"
 
+#: src/prefs/BehaviorPage.js:211
 msgid "Ctrl + Click"
 msgstr "Ctrl + Click"
 
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr "Middle Click"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:213
 msgid "Both"
 msgstr "Both"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:215
 msgid "Middle Click to Close"
 msgstr "Middle Click to Close"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:216
 msgid "Close the app’s windows that the dock shows"
 msgstr "Close the app’s windows that the dock shows"
 
+#: src/prefs/BehaviorPage.js:218
 msgid "Right-Click Context Menu"
 msgstr "Right-Click Context Menu"
 
-msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
+#: src/prefs/BehaviorPage.js:219
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
 
+#: src/prefs/BehaviorPage.js:220
 msgid "Scroll on Dock"
 msgstr "Scroll on Dock"
 
+#: src/prefs/BehaviorPage.js:220
 msgid "Switch workspaces"
 msgstr "Switch workspaces"
 
+#: src/prefs/BehaviorPage.js:221
 msgid "Scroll on Icon"
 msgstr "Scroll on Icon"
 
+#: src/prefs/BehaviorPage.js:221
 msgid "Cycle through that app’s windows"
 msgstr "Cycle through that app’s windows"
 
+#: src/prefs/BehaviorPage.js:222
 msgid "Quick Launch"
 msgstr "Quick Launch"
 
-msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
+#: src/prefs/BehaviorPage.js:223
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
 
+#: src/prefs/BehaviorPage.js:226
 msgid "Show Overview at Login"
 msgstr "Show Overview at Login"
 
+#: src/prefs/BehaviorPage.js:227
 msgid "Turn off to start on the desktop"
 msgstr "Turn off to start on the desktop"
 
+#: src/prefs/BehaviorPage.js:229
 msgid "Apps on the Dock"
 msgstr "Apps on the Dock"
 
+#: src/prefs/BehaviorPage.js:230
 msgid "Also show open apps that are not pinned"
 msgstr "Also show open apps that are not pinned"
 
+#: src/prefs/BehaviorPage.js:231
 msgid "This Workspace Only"
 msgstr "This Workspace Only"
 
+#: src/prefs/BehaviorPage.js:231
 msgid "Show only apps open on the current workspace"
 msgstr "Show only apps open on the current workspace"
 
+#: src/prefs/BehaviorPage.js:232
 msgid "Lock Order"
 msgstr "Lock Order"
 
+#: src/prefs/BehaviorPage.js:232
 msgid "Stop icons from being dragged around"
 msgstr "Stop icons from being dragged around"
 
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "Abstract Dark"
 
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "Aurora Borealis"
 
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "Sunset Glow"
 
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "Cyberpunk Neon"
 
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "Minimal Slate"
 
+#: src/prefs/BlurPage.js:52
 msgid "Crystal"
 msgstr "Crystal"
 
+#: src/prefs/BlurPage.js:53
 msgid "Frosted"
 msgstr "Frosted"
 
+#: src/prefs/BlurPage.js:54
 msgid "Vivid"
 msgstr "Vivid"
 
+#: src/prefs/BlurPage.js:55
 msgid "Midnight"
 msgstr "Midnight"
 
+#: src/prefs/BlurPage.js:246
 msgid "Blur off"
 msgstr "Blur off"
 
+#: src/prefs/BlurPage.js:247
 msgid "Static blur"
 msgstr "Static blur"
 
+#: src/prefs/BlurPage.js:247
 msgid "Dynamic blur"
 msgstr "Dynamic blur"
 
+#: src/prefs/BlurPage.js:266 src/prefs/BlurPage.js:480
 msgid "Blur"
 msgstr "Blur"
 
+#: src/prefs/BlurPage.js:283
 msgid "Blur Material"
 msgstr "Blur Material"
 
+#: src/prefs/BlurPage.js:283
 msgid "Frosted glass behind the dock, menus and panels"
 msgstr "Frosted glass behind the dock, menus and panels"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BlurPage.js:291
 msgid "Mode"
 msgstr "Mode"
 
+#: src/prefs/BlurPage.js:297
 msgid "Follows windows and wallpaper behind the dock in real time"
 msgstr "Follows windows and wallpaper behind the dock in real time"
 
+#: src/prefs/BlurPage.js:302
 msgid "Static"
 msgstr "Static"
 
+#: src/prefs/BlurPage.js:303
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
 msgstr "Blurs a fixed image once. Lightest on battery and GPU"
 
+#: src/prefs/BlurPage.js:308
 msgid "The image that static blur is made from"
 msgstr "The image that static blur is made from"
 
+#: src/prefs/BlurPage.js:310 src/prefs/PresetsPage.js:55
+#: src/prefs/PresetsPage.js:59
 msgid "Presets"
 msgstr "Presets"
 
+#: src/prefs/BlurPage.js:311 src/prefs/BlurPage.js:366
 msgid "Your Photo"
 msgstr "Your Photo"
 
+#: src/prefs/BlurPage.js:376 src/prefs/ModulesPage.js:62
 msgid "Choose…"
 msgstr "Choose…"
 
+#: src/prefs/BlurPage.js:381
 msgid "Remove photo"
 msgstr "Remove photo"
 
+#: src/prefs/BlurPage.js:394
 msgid "Pick another image to replace it"
 msgstr "Pick another image to replace it"
 
+#: src/prefs/BlurPage.js:395
 msgid "Pick an image and choose which strip of it sits behind the dock"
 msgstr "Pick an image and choose which strip of it sits behind the dock"
 
+#: src/prefs/BlurPage.js:409
 msgid "Glass"
 msgstr "Glass"
 
+#: src/prefs/BlurPage.js:409
 msgid "Start from a look, then fine-tune"
 msgstr "Start from a look, then fine-tune"
 
+#: src/prefs/BlurPage.js:477
 msgid "Tint"
 msgstr "Tint"
 
+#: src/prefs/BlurPage.js:477
 msgid "Colour washed over the glass"
 msgstr "Colour washed over the glass"
 
+#: src/prefs/BlurPage.js:478
 msgid "Tint Strength"
 msgstr "Tint Strength"
 
+#: src/prefs/BlurPage.js:478
 msgid "How much of the tint shows"
 msgstr "How much of the tint shows"
 
+#: src/prefs/BlurPage.js:480
 msgid "How soft the background becomes"
 msgstr "How soft the background becomes"
 
+#: src/prefs/BlurPage.js:482
 msgid "Vibrancy"
 msgstr "Vibrancy"
 
+#: src/prefs/BlurPage.js:482
 msgid "Colour saturation seen through the glass"
 msgstr "Colour saturation seen through the glass"
 
+#: src/prefs/BlurPage.js:484
 msgid "Brightness"
 msgstr "Brightness"
 
+#: src/prefs/BlurPage.js:484
 msgid "Darker glass on the left, lighter on the right"
 msgstr "Darker glass on the left, lighter on the right"
 
+#: src/prefs/BlurPage.js:488
 msgid "Menus"
 msgstr "Menus"
 
+#: src/prefs/BlurPage.js:488
 msgid "The start menu, right-click menus and popups"
 msgstr "The start menu, right-click menus and popups"
 
+#: src/prefs/BlurPage.js:490
 msgid "Menu Background"
 msgstr "Menu Background"
 
+#: src/prefs/BlurPage.js:491
 msgid "Glass on the left, solid dark on the right"
 msgstr "Glass on the left, solid dark on the right"
 
+#: src/prefs/BlurPage.js:495
 msgid "Edge Light"
 msgstr "Edge Light"
 
+#: src/prefs/BlurPage.js:495
 msgid "A thin highlight along the rim of the glass"
 msgstr "A thin highlight along the rim of the glass"
 
+#: src/prefs/BlurPage.js:497
 msgid "Strength of the rim highlight"
 msgstr "Strength of the rim highlight"
 
+#: src/prefs/BlurPage.js:499
 msgid "Light Direction"
 msgstr "Light Direction"
 
+#: src/prefs/BlurPage.js:499
 msgid "Where the light falls from"
 msgstr "Where the light falls from"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BlurPage.js:528 src/prefs/ModulesPage.js:75
 msgid "Images"
 msgstr "Images"
 
+#: src/prefs/BlurPage.js:533
 msgid "Choose a Background Photo"
 msgstr "Choose a Background Photo"
 
+#: src/prefs/BlurPage.js:583
 msgid "Choose the Strip Behind the Dock"
 msgstr "Choose the Strip Behind the Dock"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BlurPage.js:584 src/prefs/ModulesPage.js:220
+#: src/prefs/ModulesPage.js:738 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:321
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src/prefs/BlurPage.js:585
 msgid "Use This"
 msgstr "Use This"
 
+#: src/prefs/LayoutPage.js:71
 msgid "Primary monitor"
 msgstr "Primary monitor"
 
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
 msgid "Monitor"
 msgstr "Monitor"
 
+#: src/prefs/LayoutPage.js:79
 msgid "Screen that shows the dock"
 msgstr "Screen that shows the dock"
 
+#: src/prefs/LayoutPage.js:101
 msgid "Set Shortcut"
 msgstr "Set Shortcut"
 
+#: src/prefs/LayoutPage.js:119
 msgid ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
@@ -892,793 +1220,1097 @@ msgstr ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
 
+#: src/prefs/LayoutPage.js:154
 msgid "Toggle Shortcut"
 msgstr "Toggle Shortcut"
 
+#: src/prefs/LayoutPage.js:155
 msgid "Switch independent mode from the keyboard"
 msgstr "Switch independent mode from the keyboard"
 
+#: src/prefs/LayoutPage.js:162
 msgid "Remove shortcut"
 msgstr "Remove shortcut"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/LayoutPage.js:187
 msgid "Layout"
 msgstr "Layout"
 
+#: src/prefs/LayoutPage.js:194
 msgid "Screen Edge"
 msgstr "Screen Edge"
 
+#: src/prefs/LayoutPage.js:194
 msgid "Where the dock lives"
 msgstr "Where the dock lives"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/LayoutPage.js:196
 msgid "Bottom"
 msgstr "Bottom"
 
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
 msgid "Left"
 msgstr "Left"
 
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
 msgid "Right"
 msgstr "Right"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/LayoutPage.js:199
 msgid "Top"
 msgstr "Top"
 
+#: src/prefs/LayoutPage.js:202
 msgid "Monitors"
 msgstr "Monitors"
 
+#: src/prefs/LayoutPage.js:203
 msgid "Every Monitor"
 msgstr "Every Monitor"
 
+#: src/prefs/LayoutPage.js:203
 msgid "Show a dock on each connected screen"
 msgstr "Show a dock on each connected screen"
 
+#: src/prefs/LayoutPage.js:205
 msgid "Apps per Monitor"
 msgstr "Apps per Monitor"
 
+#: src/prefs/LayoutPage.js:206
 msgid "Each dock shows only the apps open on its own screen"
 msgstr "Each dock shows only the apps open on its own screen"
 
+#: src/prefs/LayoutPage.js:211
 msgid "Floating dock or a bar across the whole edge"
 msgstr "Floating dock or a bar across the whole edge"
 
+#: src/prefs/LayoutPage.js:212
 msgid "Full Width"
 msgstr "Full Width"
 
+#: src/prefs/LayoutPage.js:212
 msgid "Stretch the dock from edge to edge"
 msgstr "Stretch the dock from edge to edge"
 
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
 msgid "Icon Alignment"
 msgstr "Icon Alignment"
 
+#: src/prefs/LayoutPage.js:214
 msgid "Where icons sit along the full-width bar"
 msgstr "Where icons sit along the full-width bar"
 
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:141
+#: src/prefs/ModulesPage.js:605 src/prefs/PanelPage.js:450
 msgid "Start"
 msgstr "Start"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493
 msgid "Center"
 msgstr "Centre"
 
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:142
+#: src/prefs/ModulesPage.js:606 src/prefs/PanelPage.js:452
 msgid "End"
 msgstr "End"
 
+#: src/prefs/LayoutPage.js:222
 msgid "Size &amp; Spacing"
 msgstr "Size &amp; Spacing"
 
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:149
 msgid "Icon Size"
 msgstr "Icon Size"
 
+#: src/prefs/LayoutPage.js:225
 msgid "Icon Gap"
 msgstr "Icon Gap"
 
+#: src/prefs/LayoutPage.js:226
 msgid "Extra room above and below the icons"
 msgstr "Extra room above and below the icons"
 
+#: src/prefs/LayoutPage.js:228
 msgid "End Padding"
 msgstr "End Padding"
 
+#: src/prefs/LayoutPage.js:229
 msgid "Room at both ends of the dock"
 msgstr "Room at both ends of the dock"
 
+#: src/prefs/LayoutPage.js:230
 msgid "Edge Gap"
 msgstr "Edge Gap"
 
+#: src/prefs/LayoutPage.js:231
 msgid "Distance from the screen edge"
 msgstr "Distance from the screen edge"
 
+#: src/prefs/LayoutPage.js:235
 msgid "Independent Dock"
 msgstr "Independent Dock"
 
+#: src/prefs/LayoutPage.js:236
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
 msgstr "Its own pinned apps and launcher, separate from GNOME favourites"
 
+#: src/prefs/LayoutPage.js:240
 msgid "Show in Overview"
 msgstr "Show in Overview"
 
+#: src/prefs/LayoutPage.js:241
 msgid "Keep the dock on the left side during the overview"
 msgstr "Keep the dock on the left side during the overview"
 
+#: src/prefs/ModulesPage.js:56
 msgid "Your Own Icon"
 msgstr "Your Own Icon"
 
+#: src/prefs/ModulesPage.js:57
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
 msgstr "Square image, 256 or 512 px (.png, .svg, .ico)"
 
+#: src/prefs/ModulesPage.js:65
 msgid "Back to the default icon"
 msgstr "Back to the default icon"
 
+#: src/prefs/ModulesPage.js:80
 msgid "Choose a Launcher Icon"
 msgstr "Choose a Launcher Icon"
 
+#: src/prefs/ModulesPage.js:115
 msgid "Modules"
 msgstr "Modules"
 
+#: src/prefs/ModulesPage.js:132
 msgid "App Launcher"
 msgstr "App Launcher"
 
+#: src/prefs/ModulesPage.js:132
 msgid "Opens your list of applications"
 msgstr "Opens your list of applications"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/ModulesPage.js:139 src/prefs/ModulesPage.js:604
+#: src/prefs/PanelPage.js:490
 msgid "Position"
 msgstr "Position"
 
+#: src/prefs/ModulesPage.js:140
 msgid "Far Edge"
 msgstr "Far Edge"
 
+#: src/prefs/ModulesPage.js:151
 msgid "Classic Grid Icon"
 msgstr "Classic Grid Icon"
 
+#: src/prefs/ModulesPage.js:152
 msgid "Dotted grid instead of the dock logo"
 msgstr "Dotted grid instead of the dock logo"
 
+#: src/prefs/ModulesPage.js:153
 msgid "Grid Icon Colour"
 msgstr "Grid Icon Colour"
 
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "Show Desktop"
 
+#: src/prefs/ModulesPage.js:159
 msgid "One click hides every window"
 msgstr "One click hides every window"
 
+#: src/prefs/ModulesPage.js:165
 msgid "Strip Width"
 msgstr "Strip Width"
 
+#: src/prefs/ModulesPage.js:165
 msgid "The thin strip at the end of the bar"
 msgstr "The thin strip at the end of the bar"
 
+#: src/prefs/ModulesPage.js:167
 msgid "Strip Colour"
 msgstr "Strip Colour"
 
+#: src/prefs/ModulesPage.js:168
 msgid "Strip Opacity"
 msgstr "Strip Opacity"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/ModulesPage.js:176
 msgid "Places"
 msgstr "Places"
 
+#: src/prefs/ModulesPage.js:176
 msgid "Shortcuts that open in your file manager"
 msgstr "Shortcuts that open in your file manager"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:177 src/prefs/ModulesPage.js:199
+#: src/ui/modules/SystemFoldersModule.js:34
 msgid "Home"
 msgstr "Home"
 
+#: src/prefs/ModulesPage.js:178 src/prefs/ModulesPage.js:200
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Downloads"
 msgstr "Downloads"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:179 src/prefs/ModulesPage.js:201
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Documents"
 msgstr "Documents"
 
+#: src/prefs/ModulesPage.js:180 src/prefs/ModulesPage.js:202
+#: src/ui/modules/SystemFoldersModule.js:57
 msgid "Pictures"
 msgstr "Pictures"
 
+#: src/prefs/ModulesPage.js:181 src/prefs/ModulesPage.js:203
+#: src/ui/modules/SystemFoldersModule.js:58
 msgid "Videos"
 msgstr "Videos"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:59
 msgid "Music"
 msgstr "Music"
 
+#: src/prefs/ModulesPage.js:183
 msgid "USB &amp; Other Drives"
 msgstr "USB &amp; Other Drives"
 
+#: src/prefs/ModulesPage.js:183
 msgid "Appear while they are connected"
 msgstr "Appear while they are connected"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:184 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "Wastebasket"
 
+#: src/prefs/ModulesPage.js:186
 msgid "Your Folders"
 msgstr "Your Folders"
 
+#: src/prefs/ModulesPage.js:186
 msgid "Any folder you like, with its own name and icon"
 msgstr "Any folder you like, with its own name and icon"
 
+#: src/prefs/ModulesPage.js:198
 msgid "System Folder (Default)"
 msgstr "System Folder (Default)"
 
+#: src/prefs/ModulesPage.js:205
 msgid "Public Share"
 msgstr "Public Share"
 
+#: src/prefs/ModulesPage.js:206
 msgid "Templates"
 msgstr "Templates"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:207
 msgid "Desktop"
 msgstr "Desktop"
 
+#: src/prefs/ModulesPage.js:208
 msgid "Projects / Code"
 msgstr "Projects / Code"
 
+#: src/prefs/ModulesPage.js:209
 msgid "Cloud / Remote"
 msgstr "Cloud / Remote"
 
+#: src/prefs/ModulesPage.js:216
 msgid "Edit Quick Folder"
 msgstr "Edit Quick Folder"
 
+#: src/prefs/ModulesPage.js:216 src/prefs/ModulesPage.js:568
 msgid "Add Quick Folder"
 msgstr "Add Quick Folder"
 
+#: src/prefs/ModulesPage.js:217
 msgid "Update"
 msgstr "Update"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:217
 msgid "Add"
 msgstr "Add"
 
+#: src/prefs/ModulesPage.js:231
 msgid "Folder Name (e.g. Workspace)"
 msgstr "Folder Name (e.g. Workspace)"
 
+#: src/prefs/ModulesPage.js:238
 msgid "Folder Path"
 msgstr "Folder Path"
 
+#: src/prefs/ModulesPage.js:248
 msgid "Browse folder..."
 msgstr "Browse folder..."
 
+#: src/prefs/ModulesPage.js:254
 msgid "Select Folder"
 msgstr "Select Folder"
 
+#: src/prefs/ModulesPage.js:277
 msgid "Preset System Icon"
 msgstr "Preset System Icon"
 
+#: src/prefs/ModulesPage.js:278
 msgid "Custom Image File"
 msgstr "Custom Image File"
 
+#: src/prefs/ModulesPage.js:279
 msgid "Custom Emoji"
 msgstr "Custom Emoji"
 
+#: src/prefs/ModulesPage.js:283
 msgid "Icon Type"
 msgstr "Icon Type"
 
+#: src/prefs/ModulesPage.js:289
 msgid "Select Preset Icon"
 msgstr "Select Preset Icon"
 
+#: src/prefs/ModulesPage.js:294
 msgid "Select Image File"
 msgstr "Select Image File"
 
+#: src/prefs/ModulesPage.js:295
 msgid "PNG, SVG, ICO format"
 msgstr "PNG, SVG, ICO format"
 
+#: src/prefs/ModulesPage.js:315
 msgid "Browse..."
 msgstr "Browse..."
 
+#: src/prefs/ModulesPage.js:321
 msgid "Select Custom Folder Icon Image"
 msgstr "Select Custom Folder Icon Image"
 
+#: src/prefs/ModulesPage.js:324
 msgid "Images (.png, .svg, .ico)"
 msgstr "Images (.png, .svg, .ico)"
 
+#: src/prefs/ModulesPage.js:371
 msgid "Enter Emoji (Only 1 emoji allowed)"
 msgstr "Enter Emoji (Only 1 emoji allowed)"
 
+#: src/prefs/ModulesPage.js:375
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
 msgstr "Only 1 emoji is allowed. Multiple emojis are not supported."
 
+#: src/prefs/ModulesPage.js:458 src/ui/modules/SystemFoldersModule.js:89
 msgid "Custom Folder"
 msgstr "Custom Folder"
 
+#: src/prefs/ModulesPage.js:538
 msgid "Edit folder"
 msgstr "Edit folder"
 
+#: src/prefs/ModulesPage.js:549
 msgid "Remove folder"
 msgstr "Remove folder"
 
+#: src/prefs/ModulesPage.js:583 src/prefs/PanelPage.js:546
 msgid "Clock"
 msgstr "Clock"
 
+#: src/prefs/ModulesPage.js:583
 msgid "Date and time on the dock. Hidden on side docks"
 msgstr "Date and time on the dock. Hidden on side docks"
 
+#: src/prefs/ModulesPage.js:608 src/prefs/PanelPage.js:288
 msgid "24-Hour Time"
 msgstr "24-Hour Time"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:609
 msgid "Text Size"
 msgstr "Text Size"
 
+#: src/prefs/ModulesPage.js:615
 msgid "Backup"
 msgstr "Backup"
 
+#: src/prefs/ModulesPage.js:615
 msgid "Your settings, pinned apps and folders in one file"
 msgstr "Your settings, pinned apps and folders in one file"
 
+#: src/prefs/ModulesPage.js:616
 msgid "Export"
 msgstr "Export"
 
+#: src/prefs/ModulesPage.js:616
 msgid "Save everything to a file"
 msgstr "Save everything to a file"
 
+#: src/prefs/ModulesPage.js:617
 msgid "Export…"
 msgstr "Export…"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:622
 msgid "Import"
 msgstr "Import"
 
+#: src/prefs/ModulesPage.js:622
 msgid "Load a file you exported before"
 msgstr "Load a file you exported before"
 
+#: src/prefs/ModulesPage.js:623
 msgid "Import…"
 msgstr "Import…"
 
+#: src/prefs/ModulesPage.js:630
 msgid "Start Over"
 msgstr "Start Over"
 
+#: src/prefs/ModulesPage.js:631
 msgid "Put every Tare Dock setting back to its default"
 msgstr "Put every Tare Dock setting back to its default"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:633
 msgid "Reset All…"
 msgstr "Reset All…"
 
+#: src/prefs/ModulesPage.js:644
 msgid "Export Tare Dock Settings"
 msgstr "Export Tare Dock Settings"
 
+#: src/prefs/ModulesPage.js:687
 msgid "Tare Dock settings (JSON)"
 msgstr "Tare Dock settings (JSON)"
 
+#: src/prefs/ModulesPage.js:692
 msgid "Import Tare Dock Settings"
 msgstr "Import Tare Dock Settings"
 
+#: src/prefs/ModulesPage.js:734
 msgid "Reset Every Setting?"
 msgstr "Reset Every Setting?"
 
+#: src/prefs/ModulesPage.js:735
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
-msgstr "Tare Dock goes back to how it looked on day one. This cannot be undone."
+msgstr ""
+"Tare Dock goes back to how it looked on day one. This cannot be undone."
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr "Nothing"
 
+#: src/prefs/MusicPillPage.js:35
 msgid "Play or Pause"
 msgstr "Play or Pause"
 
+#: src/prefs/MusicPillPage.js:36
 msgid "Next Track"
 msgstr "Next Track"
 
+#: src/prefs/MusicPillPage.js:37
 msgid "Previous Track"
 msgstr "Previous Track"
 
+#: src/prefs/MusicPillPage.js:38
 msgid "Open Big Player"
 msgstr "Open Big Player"
 
+#: src/prefs/MusicPillPage.js:39
 msgid "Show or Hide Player"
 msgstr "Show or Hide Player"
 
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
 msgid "Music Pill"
 msgstr "Music Pill"
 
-msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
 
+#: src/prefs/MusicPillPage.js:55
 msgid "Placement"
 msgstr "Placement"
 
+#: src/prefs/MusicPillPage.js:57
 msgid "Before Apps"
 msgstr "Before Apps"
 
+#: src/prefs/MusicPillPage.js:57
 msgid "At the start of the dock"
 msgstr "At the start of the dock"
 
+#: src/prefs/MusicPillPage.js:58
 msgid "After Apps"
 msgstr "After Apps"
 
+#: src/prefs/MusicPillPage.js:58
 msgid "At the end of the dock"
 msgstr "At the end of the dock"
 
+#: src/prefs/MusicPillPage.js:62
 msgid "Look"
 msgstr "Look"
 
+#: src/prefs/MusicPillPage.js:63
 msgid "Track Progress"
 msgstr "Track Progress"
 
+#: src/prefs/MusicPillPage.js:63
 msgid "Where the progress line is drawn"
 msgstr "Where the progress line is drawn"
 
+#: src/prefs/MusicPillPage.js:64
 msgid "Around the Pill"
 msgstr "Around the Pill"
 
+#: src/prefs/MusicPillPage.js:65
 msgid "Around the Artwork"
 msgstr "Around the Artwork"
 
+#: src/prefs/MusicPillPage.js:68
 msgid "Previous Button"
 msgstr "Previous Button"
 
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
 msgid "Appears when hovering the pill"
 msgstr "Appears when hovering the pill"
 
+#: src/prefs/MusicPillPage.js:69
 msgid "Next Button"
 msgstr "Next Button"
 
+#: src/prefs/MusicPillPage.js:70
 msgid "Force Next Track"
 msgstr "Force Next Track"
 
+#: src/prefs/MusicPillPage.js:70
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
 msgstr "If the player cannot skip, jump to the end of the track so it moves on"
 
+#: src/prefs/MusicPillPage.js:71
 msgid "Live Lyrics"
 msgstr "Live Lyrics"
 
-msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+#: src/prefs/MusicPillPage.js:71
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr "Mouse"
 
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr "What the pill does when you click or scroll on it"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr "Click"
 
-msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
+#: src/prefs/MusicPillPage.js:76
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr "Double Click"
 
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr "Right Click"
 
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr "Scroll"
 
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr "Change Volume"
 
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr "Seek 5 Seconds"
 
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr "Next or Previous Track"
 
+#: src/prefs/PanelPage.js:44
 msgid "On First Search"
 msgstr "On First Search"
 
+#: src/prefs/PanelPage.js:45
 msgid "When the Menu Opens"
 msgstr "When the Menu Opens"
 
+#: src/prefs/PanelPage.js:46
 msgid "At Login"
 msgstr "At Login"
 
+#: src/prefs/PanelPage.js:65
 msgid "System Default"
 msgstr "System Default"
 
+#: src/prefs/PanelPage.js:332
 msgid "Date Format"
 msgstr "Date Format"
 
+#: src/prefs/PanelPage.js:333
 msgid "How the date under the clock is written"
 msgstr "How the date under the clock is written"
 
+#: src/prefs/PanelPage.js:359
 msgid "Search Engine"
 msgstr "Search Engine"
 
+#: src/prefs/PanelPage.js:360
 msgid "Provider used for web searches in the Start Menu"
 msgstr "Provider used for web searches in the Start Menu"
 
+#: src/prefs/PanelPage.js:365
 #, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Custom Search Address (%s is the search text)"
 
+#: src/prefs/PanelPage.js:430
 msgid "Panel"
 msgstr "Panel"
 
+#: src/prefs/PanelPage.js:438
 msgid "Panel Mode"
 msgstr "Panel Mode"
 
-msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
 
+#: src/prefs/PanelPage.js:445
 msgid "Panel Layout"
 msgstr "Panel Layout"
 
+#: src/prefs/PanelPage.js:446
 msgid "Workspace Indicator"
 msgstr "Workspace Indicator"
 
+#: src/prefs/PanelPage.js:447
 msgid "Show the workspace pills at the start of the panel"
 msgstr "Show the workspace pills at the start of the panel"
 
+#: src/prefs/PanelPage.js:449
 msgid "Where app icons and the start menu button sit"
 msgstr "Where app icons and the start menu button sit"
 
+#: src/prefs/PanelPage.js:455
 msgid "Dynamic Panel (Dock + Panel)"
 msgstr "Dynamic Panel (Dock + Panel)"
 
-msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
 
+#: src/prefs/PanelPage.js:459
 msgid "Dynamic Panel"
 msgstr "Dynamic Panel"
 
-msgid "Use dock-style compact background, rounded corners, and borders for the panel"
-msgstr "Use dock-style compact background, rounded corners, and borders for the panel"
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
 
+#: src/prefs/PanelPage.js:466
 msgid "Panel Length"
 msgstr "Panel Length"
 
-msgid "0% automatically hugs contents; higher values set a custom minimum length"
-msgstr "0% automatically hugs contents; higher values set a custom minimum length"
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0% automatically hugs contents; higher values set a custom minimum length"
 
+#: src/prefs/PanelPage.js:485
 msgid "Auto"
 msgstr "Auto"
 
+#: src/prefs/PanelPage.js:491
 msgid "Placement of the dynamic panel along the screen edge"
 msgstr "Placement of the dynamic panel along the screen edge"
 
+#: src/prefs/PanelPage.js:508
 msgid "Start Menu"
 msgstr "Start Menu"
 
-msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
-msgstr "Opens from the App Grid button in Panel mode and always in Independent mode"
+#: src/prefs/PanelPage.js:508
+msgid ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
 
+#: src/prefs/PanelPage.js:509
 msgid "Tare Dock Start Menu"
 msgstr "Tare Dock Start Menu"
 
-msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
+#: src/prefs/PanelPage.js:510
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
 
+#: src/prefs/PanelPage.js:514
 msgid "Recent Apps"
 msgstr "Recent Apps"
 
+#: src/prefs/PanelPage.js:515
 msgid "Show the apps you use most under Pinned"
 msgstr "Show the apps you use most under Pinned"
 
+#: src/prefs/PanelPage.js:516
 msgid "Continue Where You Left Off"
 msgstr "Continue Where You Left Off"
 
+#: src/prefs/PanelPage.js:517
 msgid "Show the files you opened recently"
 msgstr "Show the files you opened recently"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:518
 msgid "Recent Files"
 msgstr "Recent Files"
 
+#: src/prefs/PanelPage.js:519
 msgid "How many files Continue where you left off shows"
 msgstr "How many files Continue where you left off shows"
 
+#: src/prefs/PanelPage.js:520
 msgid "Search Providers"
 msgstr "Search Providers"
 
+#: src/prefs/PanelPage.js:521
 msgid "Results from apps like Characters, Calendar and Calculator"
 msgstr "Results from apps like Characters, Calendar and Calculator"
 
+#: src/prefs/PanelPage.js:522
 msgid "Search Files"
 msgstr "Search Files"
 
+#: src/prefs/PanelPage.js:523
 msgid "Find files and folders in your home folder by name"
 msgstr "Find files and folders in your home folder by name"
 
+#: src/prefs/PanelPage.js:524
 msgid "Look for Files"
 msgstr "Look for Files"
 
+#: src/prefs/PanelPage.js:525
 msgid "When the list of your files is made"
 msgstr "When the list of your files is made"
 
+#: src/prefs/PanelPage.js:526
 msgid "Include Other Drives"
 msgstr "Include Other Drives"
 
-msgid "Also look in folders of your home that are on a network share or another disk"
-msgstr "Also look in folders of your home that are on a network share or another disk"
+#: src/prefs/PanelPage.js:527
+msgid ""
+"Also look in folders of your home that are on a network share or another disk"
+msgstr ""
+"Also look in folders of your home that are on a network share or another disk"
 
+#: src/prefs/PanelPage.js:528
 msgid "Read File Types"
 msgstr "Read File Types"
 
-msgid "Open the files shown to tell what they are. When off, the name alone decides"
-msgstr "Open the files shown to tell what they are. When off, the name alone decides"
+#: src/prefs/PanelPage.js:529
+msgid ""
+"Open the files shown to tell what they are. When off, the name alone decides"
+msgstr ""
+"Open the files shown to tell what they are. When off, the name alone decides"
 
+#: src/prefs/PanelPage.js:531
 msgid "Web Search"
 msgstr "Web Search"
 
+#: src/prefs/PanelPage.js:532
 msgid "Offer to search the web for what you type"
 msgstr "Offer to search the web for what you type"
 
+#: src/prefs/PanelPage.js:546
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
 msgstr "These are GNOME’s own clock settings, so the lock screen follows too"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:547
 msgid "Date"
 msgstr "Date"
 
+#: src/prefs/PanelPage.js:547
 msgid "Second line under the time"
 msgstr "Second line under the time"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/PanelPage.js:550
 msgid "Seconds"
 msgstr "Seconds"
 
-msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
+#: src/prefs/PanelPage.js:555
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
 
+#: src/prefs/PanelPage.js:556
 msgid "Show Tray Icons Inline"
 msgstr "Show Tray Icons Inline"
 
-msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
-msgstr "Display tray icons directly on the bar instead of collapsed behind the arrow"
+#: src/prefs/PanelPage.js:557
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
 
+#: src/prefs/PanelPage.js:559
 msgid "Tidy Up Tray"
 msgstr "Tidy Up Tray"
 
+#: src/prefs/PanelPage.js:560
 msgid "Undo every move and reorder made from the tray"
 msgstr "Undo every move and reorder made from the tray"
 
+#: src/prefs/PanelPage.js:575
 msgid "Pin an icon to the bar"
 msgstr "Pin an icon to the bar"
 
-msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "Open the tray from the arrow to pin, reorder, or move wide applets into it"
+#: src/prefs/PanelPage.js:576
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
 
-msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
-msgstr "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+#: src/prefs/PresetsPage.js:60
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/PresetsPage.js:64 src/prefs/PresetsPage.js:98
 msgid "Apply"
 msgstr "Apply"
 
+#: src/prefs/PresetsPage.js:79
 msgid "Styles"
 msgstr "Styles"
 
+#: src/prefs/PresetsPage.js:98
 msgid "Reset to Preset"
 msgstr "Reset to Preset"
 
+#: src/prefs/PresetsPage.js:100
 msgid "Not applied yet"
 msgstr "Not applied yet"
 
+#: src/prefs/PresetsPage.js:101
 #, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Current style: %s, with your own changes"
 
+#: src/prefs/PresetsPage.js:102
 #, javascript-format
 msgid "Current style: %s"
 msgstr "Current style: %s"
 
+#: src/prefs/ResetButtons.js:45
 msgid "Reset all in this group"
 msgstr "Reset all in this group"
 
+#: src/ui/context-menu/AppContextMenu.js:56
 msgid "Stack"
 msgstr "Stack"
 
+#: src/ui/context-menu/AppContextMenu.js:194
 msgid "Unpack Stack"
 msgstr "Unpack Stack"
 
+#: src/ui/context-menu/AppContextMenu.js:202
 msgid "Close All Apps"
 msgstr "Close All Apps"
 
+#: src/ui/context-menu/AppContextMenu.js:211
 #, javascript-format
 msgid "Delete %s"
 msgstr "Delete %s"
 
+#: src/ui/context-menu/AppContextMenu.js:265
 #, javascript-format
 msgid "Add to %s"
 msgstr "Add to %s"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:323
 #, javascript-format
 msgid "Open %s"
 msgstr "Open %s"
 
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Unpin from Tare Dock"
 msgstr "Unpin from Tare Dock"
 
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Pin to Tare Dock"
 msgstr "Pin to Tare Dock"
 
+#: src/ui/context-menu/AppContextMenu.js:382
 #, javascript-format
 msgid "Remove from %s"
 msgstr "Remove from %s"
 
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close All Windows"
 msgstr "Close All Windows"
 
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close Folder"
 msgstr "Close Folder"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Quit"
 msgstr "Quit"
 
+#: src/ui/context-menu/AppContextMenu.js:432
 msgid "Tare Dock Settings"
 msgstr "Tare Dock Settings"
 
+#: src/ui/context-menu/AppContextMenu.js:455
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+#: src/ui/startmenu/StartMenu.js:855
 msgid "Unable to launch app"
 msgstr "Unable to launch app"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:466 src/ui/startmenu/StartMenu.js:356
 msgid "Launch Using Integrated Graphics Card"
 msgstr "Launch Using Integrated Graphics Card"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:467 src/ui/startmenu/StartMenu.js:357
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Launch Using Discrete Graphics Card"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:36
 msgid "Eject"
 msgstr "Eject"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:37
 msgid "Unmount"
 msgstr "Unmount"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:40
 msgid "Safely Remove Drive"
 msgstr "Safely Remove Drive"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:41
 msgid "Disconnect Drive"
 msgstr "Disconnect Drive"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:42
 msgid "Stop Multi-disk Device"
 msgstr "Stop Multi-disk Device"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:43
 msgid "Lock Device"
 msgstr "Lock Device"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:44
 msgid "Stop"
 msgstr "Stop"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:49
 #, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Unable to eject “%s”"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:50
 #, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Unable to unmount “%s”"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:51
 #, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Unable to stop “%s”"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:119
 msgid "Format…"
 msgstr "Format…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:125
 msgid "Trash Settings…"
 msgstr "Wastebasket Settings…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:134
 msgid "Properties"
 msgstr "Properties"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "Empty Wastebasket?"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -1687,307 +2319,400 @@ msgstr ""
 "This action cannot be undone."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "Empty Wastebasket"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "Checking Wastebasket..."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "Wastebasket is Empty"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/WindowThumbnailBuilder.js:61
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:299
 msgid "Window"
 msgstr "Window"
 
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "Recently used"
 
+#: src/ui/folder-menu/EmojiPicker.js:53
 msgid "Smileys & Emotion"
 msgstr "Smileys & Emotion"
 
+#: src/ui/folder-menu/EmojiPicker.js:54
 msgid "People & Body"
 msgstr "People & Body"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:55
 msgid "Animals & Nature"
 msgstr "Animals & Nature"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:56
 msgid "Food & Drink"
 msgstr "Food & Drink"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:57
 msgid "Travel & Places"
 msgstr "Travel & Places"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:58
 msgid "Activities"
 msgstr "Activities"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:59
 msgid "Objects"
 msgstr "Objects"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:60
 msgid "Symbols"
 msgstr "Symbols"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:61
 msgid "Flags"
 msgstr "Flags"
 
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
 msgid "No emojis found"
 msgstr "No emojis found"
 
+#: src/ui/folder-menu/EmojiPicker.js:247
 msgid "Search emoji"
 msgstr "Search emoji"
 
+#: src/ui/folder-menu/EmojiPicker.js:352
 msgid "Pick an emoji to use it often"
 msgstr "Pick an emoji to use it often"
 
+#: src/ui/folder-menu/EmojiPicker.js:377
 msgid "Search results"
 msgstr "Search results"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:213
 msgid "Rename folder"
 msgstr "Rename folder"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/FolderMenuBuilder.js:215
 msgid "Background color"
 msgstr "Background colour"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:217
 msgid "Letter style"
 msgstr "Letter style"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:219
 msgid "Custom image"
 msgstr "Custom image"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:226
 msgid "Emoji icon"
 msgstr "Emoji icon"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:228
 msgid "Reset style"
 msgstr "Reset style"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:305
 msgid "Folder name"
 msgstr "Folder name"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/folder-menu/FolderMenuBuilder.js:315
 msgid "Save"
 msgstr "Save"
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:534
 msgid "zenity is required for file selection dialogs."
 msgstr "zenity is required for file selection dialogs."
 
+#: src/ui/folder-menu/FolderMenuBuilder.js:539
 msgid "Select Custom Folder Icon"
 msgstr "Select Custom Folder Icon"
 
+#: src/ui/magnifier/MagnifierFrameTooltip.js:107
+#: src/ui/modules/AppGridModule.js:264
 msgid "Applications"
 msgstr "Applications"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/modules/ClockModule.js:103
 msgid "Date & Time"
 msgstr "Date & Time"
 
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr "Lyrics"
 
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr "Shuffle"
 
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr "Repeat"
 
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr "Show lyrics earlier"
 
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr "Show lyrics later"
 
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "All apps"
 
+#: src/ui/startmenu/AllAppsView.js:66
 msgid "Switch between list and grid"
 msgstr "Switch between list and grid"
 
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "Pinned"
 
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "Page %d"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "Open"
 
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "Unpin from Start"
 
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "Recent apps"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d window"
 msgstr[1] "%d windows"
 
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "Continue where you left off"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "Folder"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "Settings"
 
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "Lock"
 
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "Power Off / Log Out"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "Switch User"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "Suspend"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "Hibernate"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "Restart"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "Power Off"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "Log Out"
 
+#: src/ui/startmenu/SearchView.js:161
 msgid "Type a command to run"
 msgstr "Type a command to run"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/startmenu/SearchView.js:165
 msgid "Command"
 msgstr "Command"
 
+#: src/ui/startmenu/SearchView.js:168
 msgid "Run in Terminal · Enter"
 msgstr "Run in Terminal · Enter"
 
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Ctrl+Enter"
 msgstr "Run in Background · Ctrl+Enter"
 
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Enter"
 msgstr "Run in Background · Enter"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/SearchView.js:195
 msgid "Apps"
 msgstr "Apps"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:196
 msgid "App"
 msgstr "App"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:199
 msgid "Files"
 msgstr "Files"
 
+#: src/ui/startmenu/SearchView.js:216
 #, javascript-format
 msgid "No results for “%s”"
 msgstr "No results for “%s”"
 
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Search %s for “%s”"
 
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Search the web for “%s”"
 
+#: src/ui/startmenu/SearchView.js:228
 #, javascript-format
 msgid "Opens in %s"
 msgstr "Opens in %s"
 
+#: src/ui/startmenu/SearchView.js:228
 msgid "Opens in your browser"
 msgstr "Opens in your browser"
 
+#: src/ui/startmenu/SearchView.js:231
 msgid "Web"
 msgstr "Web"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/SearchView.js:259
 msgid "Calculator"
 msgstr "Calculator"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/ui/startmenu/SearchView.js:266
 msgid "Open in Calculator"
 msgstr "Open in Calculator"
 
+#: src/ui/startmenu/SearchView.js:284 src/ui/startmenu/StartMenu.js:363
 msgid "Pin to Start"
 msgstr "Pin to Start"
 
+#: src/ui/startmenu/SearchView.js:296
 msgid "Best match · App"
 msgstr "Best match · App"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:330
 #, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Show %d more"
 msgstr[1] "Show %d more"
 
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Pin to Dock"
 msgstr "Pin to Dock"
 
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Unpin from Dock"
 msgstr "Unpin from Dock"
 
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Pin to Dynamic Panel"
 msgstr "Pin to Dynamic Panel"
 
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Unpin from Dynamic Panel"
 msgstr "Unpin from Dynamic Panel"
 
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Pin to Panel"
 msgstr "Pin to Panel"
 
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Unpin from Panel"
 msgstr "Unpin from Panel"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:405
 msgid "Show in Files"
 msgstr "Show in Files"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:473
 msgid "Rename"
 msgstr "Rename"
 
+#: src/ui/startmenu/StartMenu.js:535
 msgid "Remove from Folder"
 msgstr "Remove from Folder"
 
+#: src/ui/startmenu/StartMenu.js:926
 msgid "Search apps, files and settings"
 msgstr "Search apps, files and settings"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:958
 msgid "Back"
 msgstr "Back"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:453
 msgid "Just now"
 msgstr "Just now"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:456
 #, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
@@ -1995,6 +2720,7 @@ msgstr[0] "%d min ago"
 msgstr[1] "%d min ago"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:460
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2002,10 +2728,12 @@ msgstr[0] "%d hour ago"
 msgstr[1] "%d hours ago"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 msgid "Yesterday"
 msgstr "Yesterday"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"

@@ -299,6 +299,7 @@ Everything is done with `make` from the project folder:
 | `make check` | Check that the build runner has every library the tests load, that no file imports across a boundary, that the code asks the dock's state only for fields it has, that the schemas, the translations, the store's description and the launcher are valid, and that the shell scripts pass ShellCheck and shfmt |
 | `make test` | Run the unit tests |
 | `make pack` | Run the checks and the tests, then build the extension zip in `build/` |
+| `make mergepo` | Update the translations in `po/` from the source |
 | `make uninstall` | Remove the local install |
 | `make clean` | Remove build files |
 | `make help` | List these commands |
@@ -314,6 +315,8 @@ Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main`
 To measure what a change costs in CPU, memory and redraws, and to check that the hover zoom still looks the same after one, see [tools](tools/README.md).
 
 The translations are in `po/`, one file for each of the 38 languages. Many of them were made by a machine and carry the comment `Machine translation, not reviewed.`: when you correct one, remove its comment. The texts that GNOME already had were written by its translators, and their comment names where they come from.
+
+After you change a text in the source, run `make mergepo`. It needs `xgettext` and `msgmerge`, both in the `gettext` package. It writes the template `po/tare-dock@tare-os.pot` again and brings every `po/<language>.po` in line with it. A text that changed has to be translated again.
 
 <details>
 <summary><b>Unit tests</b></summary>

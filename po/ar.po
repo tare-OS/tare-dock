@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,1120 +13,1446 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 # From GNOME's own translation (nautilus).
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/DragDrop.js:246
+#: src/ui/context-menu/AppContextMenu.js:55
+#: src/ui/modules/SystemFoldersModule.js:91
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "مجلّد جديد"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/core/panel/TrayMenu.js:252
 msgid "Manage tray"
 msgstr "إدارة الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/prefs/PanelPage.js:554
 msgid "Tray"
 msgstr "الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:250
 msgid "Done"
 msgstr "تم"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:376 src/core/panel/TrayMenu.js:550
 msgid "No icons in the tray"
 msgstr "لا توجد أيقونات في الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:550
 msgid "In tray"
 msgstr "في الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:554
 msgid "Show on panel"
 msgstr "الإظهار في اللوحة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "On panel"
 msgstr "في اللوحة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "Nothing on the panel"
 msgstr "لا شيء في اللوحة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:559
 msgid "Move to tray"
 msgstr "النقل إلى الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:566
 msgid "Wide applets get their own row in the tray"
 msgstr "تحصل البريمجات العريضة على صف خاص بها في الحافة"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:571 src/prefs/ModulesPage.js:739
+#: src/prefs/PanelPage.js:563
 msgid "Reset"
 msgstr "إعادة تعيين"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:28
 msgid "About"
 msgstr "حول"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:60
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "مرسى متقن الصنع وواسع التخصيص لـ GNOME Shell"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:78
 msgid "Links"
 msgstr "روابط"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:101
 msgid "GitHub Repository"
 msgstr "مستودع GitHub"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:102
 msgid "Based on Dhruva"
 msgstr "مبني على Dhruva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:107
 msgid "Credits"
 msgstr "شكر وتقدير"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:112
 msgid "Author of Dhruva, the dock this one is built on"
 msgstr "مؤلف Dhruva، المرسى الذي بُني عليه هذا المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:117
 msgid "Features"
 msgstr "الميزات"
 
 # Machine translation, not reviewed.
-msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "مؤشرات تشغيل لكل تطبيق · تكبير عند المرور · تأثيرات تصغير النوافذ (المصباح السحري والأفعى والدوّامة &amp; غيرها) · حركات النقر على الأيقونات (ارتداد وهلام ونبض &amp; أكثر من 20 نمطًا) · إخفاء ذكي مع إظهار بالدفع عند الحافة · سمة الحرباء (ألوان خلفية الشاشة) · مرسى بالعرض الكامل · دعم عدة شاشات · مجلدات مخصصة وسلة مهملات وزر سطح المكتب &amp; شبكة التطبيقات · فصل مساحات العمل · معاينة النوافذ Aero Peek · قفل الأيقونات لمنع إعادة الترتيب بالخطأ"
+#: src/prefs/AboutPage.js:118
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"مؤشرات تشغيل لكل تطبيق · تكبير عند المرور · تأثيرات تصغير النوافذ (المصباح "
+"السحري والأفعى والدوّامة &amp; غيرها) · حركات النقر على الأيقونات (ارتداد "
+"وهلام ونبض &amp; أكثر من 20 نمطًا) · إخفاء ذكي مع إظهار بالدفع عند الحافة · "
+"سمة الحرباء (ألوان خلفية الشاشة) · مرسى بالعرض الكامل · دعم عدة شاشات · "
+"مجلدات مخصصة وسلة مهملات وزر سطح المكتب &amp; شبكة التطبيقات · فصل مساحات "
+"العمل · معاينة النوافذ Aero Peek · قفل الأيقونات لمنع إعادة الترتيب بالخطأ"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:123
 msgid "Disclaimer"
 msgstr "إخلاء المسؤولية"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:124
 msgid "Tare Dock is an independent open-source project."
 msgstr "Tare Dock مشروع مستقل ومفتوح المصدر."
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:33
 msgid "Custom Color"
 msgstr "لون مخصص"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:34
 msgid "Wallpaper Color"
 msgstr "لون خلفية الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:35
 msgid "Carbon"
 msgstr "كربون"
 
+#: src/prefs/AppearancePage.js:36
 msgid "Nord"
 msgstr "Nord"
 
+#: src/prefs/AppearancePage.js:37
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+#: src/prefs/AppearancePage.js:38
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:39
 msgid "Ash Glass"
 msgstr "زجاج رمادي"
 
+#: src/prefs/AppearancePage.js:40
 msgid "Dracula"
 msgstr "Dracula"
 
+#: src/prefs/AppearancePage.js:41
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:42
 msgid "Aurora"
 msgstr "الشفق"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:43
 msgid "Sunset"
 msgstr "الغروب"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:44
 msgid "Slate Ocean"
 msgstr "محيط أردوازي"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:235
 msgid "Appearance"
 msgstr "المظهر"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Your Dock"
 msgstr "المرسى الخاص بك"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Changes show up here as you make them"
 msgstr "تظهر التغييرات هنا فور إجرائها"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:247 src/prefs/AppearancePage.js:279
+#: src/prefs/BlurPage.js:308
 msgid "Background"
 msgstr "الخلفية"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:249
 msgid "Theme"
 msgstr "السمة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:249
 msgid "A ready palette, or your own colours"
 msgstr "لوحة ألوان جاهزة أو ألوانك الخاصة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:252
 msgid "Matching your wallpaper"
 msgstr "مطابق لخلفية الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:253
 msgid "Dock and indicator colours follow the current wallpaper"
 msgstr "تتبع ألوان المرسى والمؤشرات خلفية الشاشة الحالية"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:261 src/prefs/AppearancePage.js:310
+#: src/prefs/AppearancePage.js:325 src/prefs/AppearancePage.js:342
 msgid "Colour"
 msgstr "اللون"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Gradient"
 msgstr "تدرّج"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Blend into a second colour"
 msgstr "الامتزاج بلون ثانٍ"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:263
 msgid "Second Colour"
 msgstr "اللون الثاني"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:264
 msgid "Direction"
 msgstr "الاتجاه"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:265
 msgid "Vertical"
 msgstr "عمودي"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:266
 msgid "Horizontal"
 msgstr "أفقي"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268 src/prefs/AppearancePage.js:343
 msgid "Opacity"
 msgstr "العتامة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268
 msgid "Background opacity of dock and panel"
 msgstr "عتامة خلفية المرسى واللوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:269
 msgid "Menu &amp; Popup Opacity"
 msgstr "عتامة القوائم &amp; النوافذ المنبثقة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:270
 msgid "Background opacity of context menus, folders, tray and overflow popups"
 msgstr "عتامة خلفية قوائم السياق والمجلدات والحافة ونوافذ العناصر الزائدة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:281
 msgid "Blur is on"
 msgstr "التمويه مفعّل"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:282
 msgid "The dock is made of glass now. Its look is set on the Blur page"
 msgstr "المرسى مصنوع من الزجاج الآن. يُضبط مظهره في صفحة التمويه"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:286 src/prefs/LayoutPage.js:211
 msgid "Shape"
 msgstr "الشكل"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:288 src/prefs/PanelPage.js:497
 msgid "Corner Radius"
 msgstr "نصف قطر الزوايا"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Outline"
 msgstr "الإطار"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Line around the dock, 0 hides it"
 msgstr "خط حول المرسى، والقيمة 0 تخفيه"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:291
 msgid "Outline Colour"
 msgstr "لون الإطار"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:292
 msgid "Outline Opacity"
 msgstr "عتامة الإطار"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:299 src/prefs/BehaviorPage.js:230
 msgid "Running Apps"
 msgstr "التطبيقات المشغّلة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Indicators"
 msgstr "المؤشرات"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Marks under apps that are open"
 msgstr "علامات أسفل التطبيقات المفتوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:303
 msgid "Style"
 msgstr "النمط"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:304
 msgid "Dot"
 msgstr "نقطة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:305
 msgid "Dash"
 msgstr "شرطة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:306
 msgid "Line"
 msgstr "خط"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:307
 msgid "Square"
 msgstr "مربّع"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:308 src/prefs/BlurPage.js:296
 msgid "Dynamic"
 msgstr "ديناميكي"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:311
 msgid "From Icon"
 msgstr "من الأيقونة"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:312 src/prefs/AppearancePage.js:327
+#: src/prefs/BlurPage.js:443 src/prefs/PanelPage.js:61
 msgid "Custom"
 msgstr "لون مخصّص"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:314 src/prefs/AppearancePage.js:329
 msgid "Custom Colour"
 msgstr "لون مخصص"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/AppearancePage.js:315
 msgid "Size"
 msgstr "الحجم"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:497
 msgid "Glow"
 msgstr "توهّج"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316
 msgid "A soft light around the indicator"
 msgstr "ضوء ناعم حول المؤشر"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Notification Badges"
 msgstr "شارات الإشعارات"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Unread counts on app icons"
 msgstr "عدد غير المقروء على أيقونات التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:326
 msgid "Accent"
 msgstr "لون التمييز"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:332
 msgid "Preview Box Opacity"
 msgstr "عتامة مربع المعاينة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:333
 msgid "Background of the hover preview and app highlight"
 msgstr "خلفية المعاينة وتمييز التطبيق"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:337
 msgid "Separators"
 msgstr "الفواصل"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:339 src/prefs/LayoutPage.js:226
 msgid "Thickness"
 msgstr "السماكة"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/prefs/AppearancePage.js:340
 msgid "Length"
 msgstr "الطول"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:340
 msgid "Share of the dock height"
 msgstr "نسبة من ارتفاع المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Between Pinned and Running"
 msgstr "بين المثبتة والمشغّلة"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Divides your pinned apps from other open apps"
 msgstr "يفصل تطبيقاتك المثبتة عن التطبيقات المفتوحة الأخرى"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Before Modules"
 msgstr "قبل الوحدات"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Divides apps from clock, launcher and folders"
 msgstr "يفصل التطبيقات عن الساعة والمشغّل والمجلدات"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Before Top Bar Items"
 msgstr "قبل عناصر الشريط العلوي"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "في المنتصف بين الأيقونات ومنطقة الحالة في الشريط العلوي، في وضع اللوحة الديناميكية"
+msgstr ""
+"في المنتصف بين الأيقونات ومنطقة الحالة في الشريط العلوي، في وضع اللوحة "
+"الديناميكية"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Smart"
 msgstr "ذكي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Hides when the active window touches the dock"
 msgstr "يختفي عندما تلمس النافذة النشطة المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Dodge Windows"
 msgstr "تفادي النوافذ"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Hides when any window touches the dock"
 msgstr "يختفي عندما تلمس أي نافذة المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Maximized"
 msgstr "مكبّرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Hides when a window is maximized"
 msgstr "يختفي عندما تكون هناك نافذة مكبّرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Always"
 msgstr "دائمًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Stays hidden until you reach the screen edge"
 msgstr "يبقى مخفيًا حتى تصل إلى حافة الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "Never"
 msgstr "أبدًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "The dock is always visible"
 msgstr "المرسى ظاهر دائمًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Show"
 msgstr "إظهار"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Reveals at the screen edge like on the desktop"
 msgstr "يظهر عند حافة الشاشة كما على سطح المكتب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Delayed"
 msgstr "متأخر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Needs a longer push at the screen edge"
 msgstr "يحتاج إلى دفع أطول عند حافة الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
 msgid "Hidden"
 msgstr "مخفي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47
 msgid "Stays hidden until the app leaves fullscreen"
 msgstr "يبقى مخفيًا حتى يغادر التطبيق ملء الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:138
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:306
 msgid "None"
 msgstr "لا شيء"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:52
 msgid "Bounce"
 msgstr "ارتداد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:53
 msgid "Jump"
 msgstr "قفز"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:54
 msgid "Heartbeat"
 msgstr "نبض"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:55
 msgid "Spin"
 msgstr "دوران"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:56
 msgid "Flip"
 msgstr "انقلاب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:57
 msgid "Squeeze"
 msgstr "ضغط"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:59
 msgid "Shake"
 msgstr "اهتزاز"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:164
 msgid "Jelly"
 msgstr "هلام"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:61
 msgid "Tada"
 msgstr "تادا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:62
 msgid "Swing"
 msgstr "تأرجح"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:63
 msgid "Dim"
 msgstr "تعتيم"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:64
 msgid "Move Up"
 msgstr "انقل لأعلى"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:65
 msgid "Move Down"
 msgstr "انقل لأسفل"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:66
 msgid "Move Left"
 msgstr "انقل إلى اليسار"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:67
 msgid "Move Right"
 msgstr "انقل إلى اليمين"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:68
 msgid "Enlarge"
 msgstr "تكبير"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:69
 msgid "Shrink"
 msgstr "تصغير"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:70
 msgid "Roll (Wheel)"
 msgstr "تدحرج (عجلة)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:71
 msgid "Squish (Drop)"
 msgstr "انسحاق (قطرة)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:72
 msgid "Zoom Fade (Ghost)"
 msgstr "تكبير وتلاشٍ (شبح)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:73
 msgid "3D Spin (Coin)"
 msgstr "دوران ثلاثي الأبعاد (عملة)"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:79
 msgid "Behavior"
 msgstr "السلوك"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "Auto-Hide"
 msgstr "الإخفاء التلقائي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "When the dock steps out of the way"
 msgstr "متى يبتعد المرسى عن الطريق"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:95
 msgid "Hide"
 msgstr "إخفاء"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:100
 msgid "Stays Visible"
 msgstr "يبقى ظاهرًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:101
 msgid "Part of the dock left on screen when it hides"
 msgstr "جزء المرسى الذي يبقى على الشاشة عند إخفائه"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:104
 msgid "In Fullscreen"
 msgstr "في ملء الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:108
 msgid "Fullscreen Edge Push"
 msgstr "الدفع عند الحافة في ملء الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:109
 msgid "Never shorter than the normal edge push"
 msgstr "لا يكون أقصر أبدًا من الدفع المعتاد عند الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:114
 msgid "Games and Hidden Pointers"
 msgstr "الألعاب والمؤشرات المخفية"
 
 # Machine translation, not reviewed.
-msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "التطبيقات التي تخفي المؤشر، مثل معظم الألعاب ومشغلات الفيديو، لا تستدعي المرسى. للألعاب ذات المؤشر الخاص، اختر «مخفي» ضمن «في ملء الشاشة»"
+#: src/prefs/BehaviorPage.js:115
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"التطبيقات التي تخفي المؤشر، مثل معظم الألعاب ومشغلات الفيديو، لا تستدعي "
+"المرسى. للألعاب ذات المؤشر الخاص، اختر «مخفي» ضمن «في ملء الشاشة»"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:120
 msgid "Auto-Hide Timing"
 msgstr "توقيت الإخفاء التلقائي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:122
 msgid "Hide After"
 msgstr "الإخفاء بعد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:123
 msgid "Show After"
 msgstr "الإظهار بعد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "Edge Push"
 msgstr "الدفع عند الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "How long to rest the pointer at the edge"
 msgstr "مدة إبقاء المؤشر عند الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:126
 msgid "Slide Duration"
 msgstr "مدة الانزلاق"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:130
 msgid "Animations"
 msgstr "الحركات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "On Click"
 msgstr "عند النقر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "How an icon reacts when clicked"
 msgstr "كيف تستجيب الأيقونة عند النقر عليها"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:132
 msgid "Minimize"
 msgstr "صغّر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:132
 msgid "How windows fly into the dock"
 msgstr "كيف تطير النوافذ إلى المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:133
 msgid "Magic Lamp"
 msgstr "المصباح السحري"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:134
 msgid "Snake"
 msgstr "الأفعى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:135
 msgid "Vortex (Black Hole)"
 msgstr "الدوّامة (ثقب أسود)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:136
 msgid "Origami (3D Fold)"
 msgstr "أوريغامي (طي ثلاثي الأبعاد)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:137
 msgid "Jelly (Squash & Stretch)"
 msgstr "هلام (انضغاط & تمدد)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:140
 msgid "Minimize Duration"
 msgstr "مدة التصغير"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:143
 msgid "Minimize into Thumbnails"
 msgstr "التصغير إلى مصغّرات"
 
 # Machine translation, not reviewed.
-msgid "Minimized windows get their own live preview in the dock, next to the Trash"
-msgstr "تحصل النوافذ المصغّرة على معاينة حية خاصة بها في المرسى، بجانب سلة المهملات"
+#: src/prefs/BehaviorPage.js:144
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"تحصل النوافذ المصغّرة على معاينة حية خاصة بها في المرسى، بجانب سلة المهملات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:150
 msgid "Hover Animation"
 msgstr "الحركة عند المرور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:151
 msgid "Animate the icon background under the pointer"
 msgstr "تحريك خلفية الأيقونة تحت المؤشر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Hover Zoom"
 msgstr "التكبير عند المرور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Icons grow as the pointer passes over them"
 msgstr "تكبر الأيقونات عند مرور المؤشر فوقها"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:155
 msgid "Magnify on Hover"
 msgstr "تكبير عند المرور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "Motion"
 msgstr "أسلوب الحركة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "The shape of the wave"
 msgstr "شكل الموجة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:160
 msgid "Fluid"
 msgstr "انسيابي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:161
 msgid "Domino"
 msgstr "دومينو"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:162
 msgid "Cylinder"
 msgstr "أسطوانة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:163
 msgid "Magnetic"
 msgstr "مغناطيسي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:165
 msgid "Coverflow"
 msgstr "Coverflow"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Zoom"
 msgstr "التكبير"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Largest size an icon reaches"
 msgstr "أكبر حجم تصل إليه الأيقونة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "Smoothness"
 msgstr "النعومة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "How softly icons follow the pointer"
 msgstr "مدى نعومة تتبع الأيقونات للمؤشر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "Spread"
 msgstr "الامتداد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "How many neighbours react"
 msgstr "عدد الأيقونات المجاورة التي تستجيب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "Lift"
 msgstr "الارتفاع"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "How far icons rise towards the pointer"
 msgstr "مدى ارتفاع الأيقونات نحو المؤشر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Make Room"
 msgstr "إفساح المجال"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Neighbours slide apart for the zoomed icon"
 msgstr "تتباعد الأيقونات المجاورة لإفساح المجال للأيقونة المكبّرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:179
 msgid "Push Strength"
 msgstr "قوة الدفع"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:184
 msgid "Motion Details"
 msgstr "تفاصيل الحركة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:187
 msgid "Tilt"
 msgstr "الميل"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:188
 msgid "Curve"
 msgstr "الانحناء"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "Pull"
 msgstr "الجذب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "How strongly icons snap to the pointer"
 msgstr "مدى قوة انجذاب الأيقونات إلى المؤشر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:191
 msgid "Stretch"
 msgstr "التمدد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:192
 msgid "Squash"
 msgstr "الانضغاط"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:193
 msgid "Card Angle"
 msgstr "زاوية البطاقات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:199
 msgid "Window Previews"
 msgstr "معاينات النوافذ"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Preview on Hover"
 msgstr "المعاينة عند المرور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Window thumbnails above the icon"
 msgstr "مصغّرات النوافذ فوق الأيقونة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:201
 msgid "Pick Window on Click"
 msgstr "اختيار النافذة عند النقر"
 
 # Machine translation, not reviewed.
-msgid "Clicking an app with several windows shows their previews to choose from"
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
 msgstr "النقر على تطبيق له عدة نوافذ يعرض معايناتها للاختيار منها"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:203
 msgid "Thumbnail Width"
 msgstr "عرض المصغّرات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Peek"
 msgstr "نظرة خاطفة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Fade other windows while hovering a thumbnail"
 msgstr "تعتيم النوافذ الأخرى عند المرور فوق مصغّرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:205
 msgid "Peek Fade"
 msgstr "التعتيم أثناء النظرة الخاطفة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:209
 msgid "Mouse &amp; Keyboard"
 msgstr "الفأرة &amp; لوحة المفاتيح"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:210 src/ui/context-menu/AppContextMenu.js:345
+#: src/ui/startmenu/SearchView.js:281 src/ui/startmenu/StartMenu.js:350
 msgid "New Window"
 msgstr "نافذة جديدة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:210
 msgid "Open another window of an app"
 msgstr "فتح نافذة أخرى للتطبيق"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:211
 msgid "Ctrl + Click"
 msgstr "Ctrl + نقر"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr "النقر الأوسط"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/BehaviorPage.js:213
 msgid "Both"
 msgstr "كلاهما"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:215
 msgid "Middle Click to Close"
 msgstr "النقر الأوسط للإغلاق"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:216
 msgid "Close the app’s windows that the dock shows"
 msgstr "أغلق نوافذ التطبيق التي يعرضها المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:218
 msgid "Right-Click Context Menu"
 msgstr "قائمة السياق بالزر الأيمن"
 
 # Machine translation, not reviewed.
-msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "إظهار قائمة السياق عند النقر بالزر الأيمن على أيقونات المرسى. يحتفظ زر شبكة التطبيقات بقائمته دائمًا"
+#: src/prefs/BehaviorPage.js:219
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"إظهار قائمة السياق عند النقر بالزر الأيمن على أيقونات المرسى. يحتفظ زر شبكة "
+"التطبيقات بقائمته دائمًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Scroll on Dock"
 msgstr "التمرير فوق المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Switch workspaces"
 msgstr "التبديل بين مساحات العمل"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Scroll on Icon"
 msgstr "التمرير فوق الأيقونة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Cycle through that app’s windows"
 msgstr "التنقل بين نوافذ ذلك التطبيق"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:222
 msgid "Quick Launch"
 msgstr "التشغيل السريع"
 
 # Machine translation, not reviewed.
-msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "Super + 1–9 يفتح أول تسعة تطبيقات في المرسى. عطّله لاستخدام هذه المفاتيح لاختصارات GNOME"
+#: src/prefs/BehaviorPage.js:223
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 يفتح أول تسعة تطبيقات في المرسى. عطّله لاستخدام هذه المفاتيح "
+"لاختصارات GNOME"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:226
 msgid "Show Overview at Login"
 msgstr "إظهار النظرة العامة عند تسجيل الدخول"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:227
 msgid "Turn off to start on the desktop"
 msgstr "أوقفه لتبدأ من سطح المكتب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:229
 msgid "Apps on the Dock"
 msgstr "التطبيقات في المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:230
 msgid "Also show open apps that are not pinned"
 msgstr "إظهار التطبيقات المفتوحة غير المثبتة أيضًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "This Workspace Only"
 msgstr "مساحة العمل هذه فقط"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "Show only apps open on the current workspace"
 msgstr "إظهار التطبيقات المفتوحة في مساحة العمل الحالية فقط"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Lock Order"
 msgstr "قفل الترتيب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Stop icons from being dragged around"
 msgstr "منع سحب الأيقونات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "تجريد داكن"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "الشفق القطبي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "وهج الغروب"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "نيون سايبربانك"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "أردواز بسيط"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:52
 msgid "Crystal"
 msgstr "بلّور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:53
 msgid "Frosted"
 msgstr "متجمّد"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:54
 msgid "Vivid"
 msgstr "زاهٍ"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:55
 msgid "Midnight"
 msgstr "منتصف الليل"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:246
 msgid "Blur off"
 msgstr "بلا تمويه"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Static blur"
 msgstr "تمويه ثابت"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Dynamic blur"
 msgstr "تمويه ديناميكي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:266 src/prefs/BlurPage.js:480
 msgid "Blur"
 msgstr "التمويه"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Blur Material"
 msgstr "مادة التمويه"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Frosted glass behind the dock, menus and panels"
 msgstr "زجاج مصنفر خلف المرسى والقوائم واللوحات"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:291
 msgid "Mode"
 msgstr "الوضع"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:297
 msgid "Follows windows and wallpaper behind the dock in real time"
 msgstr "يتبع النوافذ وخلفية الشاشة وراء المرسى في الوقت الفعلي"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:302
 msgid "Static"
 msgstr "ثابت"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:303
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
 msgstr "يموّه صورة ثابتة مرة واحدة. الأخف على البطارية و GPU"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:308
 msgid "The image that static blur is made from"
 msgstr "الصورة التي يُصنع منها التمويه الثابت"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:310 src/prefs/PresetsPage.js:55
+#: src/prefs/PresetsPage.js:59
 msgid "Presets"
 msgstr "أنماط جاهزة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:311 src/prefs/BlurPage.js:366
 msgid "Your Photo"
 msgstr "صورتك"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:376 src/prefs/ModulesPage.js:62
 msgid "Choose…"
 msgstr "اختيار…"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:381
 msgid "Remove photo"
 msgstr "إزالة الصورة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:394
 msgid "Pick another image to replace it"
 msgstr "اختر صورة أخرى لتحل محلها"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:395
 msgid "Pick an image and choose which strip of it sits behind the dock"
 msgstr "اختر صورة وحدد الشريط منها الذي يكون خلف المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Glass"
 msgstr "الزجاج"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Start from a look, then fine-tune"
 msgstr "ابدأ من مظهر جاهز ثم اضبطه بدقة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Tint"
 msgstr "الصبغة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Colour washed over the glass"
 msgstr "لون يغطي الزجاج"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "Tint Strength"
 msgstr "قوة الصبغة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "How much of the tint shows"
 msgstr "مقدار ما يظهر من الصبغة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:480
 msgid "How soft the background becomes"
 msgstr "مدى نعومة الخلفية"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Vibrancy"
 msgstr "الحيوية"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Colour saturation seen through the glass"
 msgstr "تشبّع الألوان المرئية عبر الزجاج"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Brightness"
 msgstr "السطوع"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Darker glass on the left, lighter on the right"
 msgstr "زجاج أغمق في اليسار، وأفتح في اليمين"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "Menus"
 msgstr "القوائم"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "The start menu, right-click menus and popups"
 msgstr "قائمة ابدأ وقوائم الزر الأيمن والنوافذ المنبثقة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:490
 msgid "Menu Background"
 msgstr "خلفية القوائم"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:491
 msgid "Glass on the left, solid dark on the right"
 msgstr "زجاج في اليسار، وداكن مصمت في اليمين"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "Edge Light"
 msgstr "ضوء الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "A thin highlight along the rim of the glass"
 msgstr "لمعة رفيعة على طول حافة الزجاج"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:497
 msgid "Strength of the rim highlight"
 msgstr "قوة لمعة الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Light Direction"
 msgstr "اتجاه الضوء"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Where the light falls from"
 msgstr "من أين يأتي الضوء"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BlurPage.js:528 src/prefs/ModulesPage.js:75
 msgid "Images"
 msgstr "صور"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:533
 msgid "Choose a Background Photo"
 msgstr "اختر صورة للخلفية"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:583
 msgid "Choose the Strip Behind the Dock"
 msgstr "اختر الشريط خلف المرسى"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BlurPage.js:584 src/prefs/ModulesPage.js:220
+#: src/prefs/ModulesPage.js:738 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:321
 msgid "Cancel"
 msgstr "ألغِ"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:585
 msgid "Use This"
 msgstr "استخدام هذه"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:71
 msgid "Primary monitor"
 msgstr "الشاشة الرئيسية"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
 msgid "Monitor"
 msgstr "الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:79
 msgid "Screen that shows the dock"
 msgstr "الشاشة التي تعرض المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:101
 msgid "Set Shortcut"
 msgstr "تعيين اختصار"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:119
 msgid ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
@@ -1135,996 +1461,1289 @@ msgstr ""
 "Esc للإلغاء، و Backspace للمسح"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:154
 msgid "Toggle Shortcut"
 msgstr "اختصار التبديل"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:155
 msgid "Switch independent mode from the keyboard"
 msgstr "تبديل الوضع المستقل من لوحة المفاتيح"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:162
 msgid "Remove shortcut"
 msgstr "إزالة الاختصار"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:187
 msgid "Layout"
 msgstr "التخطيط"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Screen Edge"
 msgstr "حافة الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Where the dock lives"
 msgstr "مكان المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:196
 msgid "Bottom"
 msgstr "أسفل"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
 msgid "Left"
 msgstr "يسار"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
 msgid "Right"
 msgstr "يمين"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:199
 msgid "Top"
 msgstr "أعلى"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:202
 msgid "Monitors"
 msgstr "الشاشات"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Every Monitor"
 msgstr "كل الشاشات"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Show a dock on each connected screen"
 msgstr "إظهار مرسى على كل شاشة متصلة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:205
 msgid "Apps per Monitor"
 msgstr "التطبيقات حسب الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:206
 msgid "Each dock shows only the apps open on its own screen"
 msgstr "يعرض كل مرسى التطبيقات المفتوحة على شاشته فقط"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:211
 msgid "Floating dock or a bar across the whole edge"
 msgstr "مرسى عائم أو شريط على امتداد الحافة كلها"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Full Width"
 msgstr "العرض الكامل"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Stretch the dock from edge to edge"
 msgstr "تمديد المرسى من الحافة إلى الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
 msgid "Icon Alignment"
 msgstr "محاذاة الأيقونات"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:214
 msgid "Where icons sit along the full-width bar"
 msgstr "مكان الأيقونات على الشريط بالعرض الكامل"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:141
+#: src/prefs/ModulesPage.js:605 src/prefs/PanelPage.js:450
 msgid "Start"
 msgstr "البداية"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493
 msgid "Center"
 msgstr "الوسط"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:142
+#: src/prefs/ModulesPage.js:606 src/prefs/PanelPage.js:452
 msgid "End"
 msgstr "النهاية"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:222
 msgid "Size &amp; Spacing"
 msgstr "الحجم &amp; التباعد"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:149
 msgid "Icon Size"
 msgstr "حجم الأيقونة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:225
 msgid "Icon Gap"
 msgstr "التباعد بين الأيقونات"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:226
 msgid "Extra room above and below the icons"
 msgstr "مساحة إضافية فوق الأيقونات وتحتها"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:228
 msgid "End Padding"
 msgstr "هامش الطرفين"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:229
 msgid "Room at both ends of the dock"
 msgstr "مساحة عند طرفي المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:230
 msgid "Edge Gap"
 msgstr "البعد عن الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:231
 msgid "Distance from the screen edge"
 msgstr "المسافة من حافة الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:235
 msgid "Independent Dock"
 msgstr "مرسى مستقل"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:236
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
 msgstr "تطبيقات مثبتة ومشغّل خاصة به، منفصلة عن مفضلة GNOME"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:240
 msgid "Show in Overview"
 msgstr "الإظهار في النظرة العامة"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:241
 msgid "Keep the dock on the left side during the overview"
 msgstr "إبقاء المرسى في الجانب الأيسر أثناء النظرة العامة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:56
 msgid "Your Own Icon"
 msgstr "أيقونتك الخاصة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:57
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
 msgstr "صورة مربعة، 256 أو 512 px (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:65
 msgid "Back to the default icon"
 msgstr "العودة إلى الأيقونة الافتراضية"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:80
 msgid "Choose a Launcher Icon"
 msgstr "اختر أيقونة للمشغّل"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:115
 msgid "Modules"
 msgstr "الوحدات"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "App Launcher"
 msgstr "مشغّل التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "Opens your list of applications"
 msgstr "يفتح قائمة تطبيقاتك"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:139 src/prefs/ModulesPage.js:604
+#: src/prefs/PanelPage.js:490
 msgid "Position"
 msgstr "الموضع"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:140
 msgid "Far Edge"
 msgstr "أقصى الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:151
 msgid "Classic Grid Icon"
 msgstr "أيقونة الشبكة التقليدية"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:152
 msgid "Dotted grid instead of the dock logo"
 msgstr "شبكة منقطة بدلًا من شعار المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:153
 msgid "Grid Icon Colour"
 msgstr "لون أيقونة الشبكة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "إظهار سطح المكتب"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159
 msgid "One click hides every window"
 msgstr "نقرة واحدة تخفي كل النوافذ"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "Strip Width"
 msgstr "عرض الشريط الرفيع"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "The thin strip at the end of the bar"
 msgstr "الشريط الرفيع في نهاية اللوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:167
 msgid "Strip Colour"
 msgstr "لون الشريط الرفيع"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:168
 msgid "Strip Opacity"
 msgstr "عتامة الشريط الرفيع"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:176
 msgid "Places"
 msgstr "الأماكن"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:176
 msgid "Shortcuts that open in your file manager"
 msgstr "اختصارات تُفتح في مدير الملفات"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:177 src/prefs/ModulesPage.js:199
+#: src/ui/modules/SystemFoldersModule.js:34
 msgid "Home"
 msgstr "المنزل"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:178 src/prefs/ModulesPage.js:200
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Downloads"
 msgstr "التنزيلات"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:179 src/prefs/ModulesPage.js:201
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Documents"
 msgstr "مستندات"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:180 src/prefs/ModulesPage.js:202
+#: src/ui/modules/SystemFoldersModule.js:57
 msgid "Pictures"
 msgstr "صور"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:181 src/prefs/ModulesPage.js:203
+#: src/ui/modules/SystemFoldersModule.js:58
 msgid "Videos"
 msgstr "الفيديو"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:59
 msgid "Music"
 msgstr "موسيقى"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "USB &amp; Other Drives"
 msgstr "USB &amp; أقراص أخرى"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "Appear while they are connected"
 msgstr "تظهر ما دامت متصلة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:184 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "سلة المهملات"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Your Folders"
 msgstr "مجلداتك"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Any folder you like, with its own name and icon"
 msgstr "أي مجلد تريده، باسمه وأيقونته الخاصين"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:198
 msgid "System Folder (Default)"
 msgstr "مجلد النظام (افتراضي)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:205
 msgid "Public Share"
 msgstr "المشاركة العامة"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:206
 msgid "Templates"
 msgstr "القوالب"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:207
 msgid "Desktop"
 msgstr "سطح المكتب"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:208
 msgid "Projects / Code"
 msgstr "المشاريع / الشيفرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:209
 msgid "Cloud / Remote"
 msgstr "السحابة / عن بعد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216
 msgid "Edit Quick Folder"
 msgstr "تحرير مجلد سريع"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216 src/prefs/ModulesPage.js:568
 msgid "Add Quick Folder"
 msgstr "إضافة مجلد سريع"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:217
 msgid "Update"
 msgstr "تحديث"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:217
 msgid "Add"
 msgstr "أضف"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:231
 msgid "Folder Name (e.g. Workspace)"
 msgstr "اسم المجلد (مثل: العمل)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:238
 msgid "Folder Path"
 msgstr "مسار المجلد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:248
 msgid "Browse folder..."
 msgstr "تصفح المجلدات…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:254
 msgid "Select Folder"
 msgstr "اختيار المجلد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:277
 msgid "Preset System Icon"
 msgstr "أيقونة نظام جاهزة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:278
 msgid "Custom Image File"
 msgstr "ملف صورة مخصص"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:279
 msgid "Custom Emoji"
 msgstr "إيموجي مخصص"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:283
 msgid "Icon Type"
 msgstr "نوع الأيقونة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:289
 msgid "Select Preset Icon"
 msgstr "اختيار أيقونة جاهزة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:294
 msgid "Select Image File"
 msgstr "اختيار ملف صورة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:295
 msgid "PNG, SVG, ICO format"
 msgstr "صيغة PNG أو SVG أو ICO"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:315
 msgid "Browse..."
 msgstr "تصفح…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:321
 msgid "Select Custom Folder Icon Image"
 msgstr "اختيار صورة لأيقونة المجلد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:324
 msgid "Images (.png, .svg, .ico)"
 msgstr "الصور (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:371
 msgid "Enter Emoji (Only 1 emoji allowed)"
 msgstr "أدخل إيموجي (يُسمح بإيموجي واحد فقط)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:375
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
 msgstr "يُسمح بإيموجي واحد فقط. لا يُدعم أكثر من إيموجي."
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:458 src/ui/modules/SystemFoldersModule.js:89
 msgid "Custom Folder"
 msgstr "مجلد مخصص"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:538
 msgid "Edit folder"
 msgstr "تحرير المجلد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:549
 msgid "Remove folder"
 msgstr "إزالة المجلد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583 src/prefs/PanelPage.js:546
 msgid "Clock"
 msgstr "الساعة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583
 msgid "Date and time on the dock. Hidden on side docks"
 msgstr "التاريخ والوقت في المرسى. مخفيان في المراسي الجانبية"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:608 src/prefs/PanelPage.js:288
 msgid "24-Hour Time"
 msgstr "نظام 24 ساعة"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:609
 msgid "Text Size"
 msgstr "حجم النص"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Backup"
 msgstr "النسخ الاحتياطي"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Your settings, pinned apps and folders in one file"
 msgstr "إعداداتك وتطبيقاتك المثبتة ومجلداتك في ملف واحد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Export"
 msgstr "التصدير"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Save everything to a file"
 msgstr "حفظ كل شيء في ملف"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:617
 msgid "Export…"
 msgstr "تصدير…"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:622
 msgid "Import"
 msgstr "استورد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:622
 msgid "Load a file you exported before"
 msgstr "تحميل ملف صدّرته من قبل"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:623
 msgid "Import…"
 msgstr "استيراد…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:630
 msgid "Start Over"
 msgstr "البدء من جديد"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:631
 msgid "Put every Tare Dock setting back to its default"
 msgstr "إعادة كل إعدادات Tare Dock إلى قيمها الافتراضية"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:633
 msgid "Reset All…"
 msgstr "صفّر الكل…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:644
 msgid "Export Tare Dock Settings"
 msgstr "تصدير إعدادات Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:687
 msgid "Tare Dock settings (JSON)"
 msgstr "إعدادات Tare Dock ‏(JSON)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:692
 msgid "Import Tare Dock Settings"
 msgstr "استيراد إعدادات Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:734
 msgid "Reset Every Setting?"
 msgstr "أتريد إعادة تعيين كل الإعدادات؟"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:735
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
 msgstr "يعود Tare Dock إلى مظهره في اليوم الأول. لا يمكن التراجع عن هذا."
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr "لا تفعل شيئا"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:35
 msgid "Play or Pause"
 msgstr "تشغيل أو إيقاف مؤقت"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:36
 msgid "Next Track"
 msgstr "المقطع التالي"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:37
 msgid "Previous Track"
 msgstr "المقطع السابق"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:38
 msgid "Open Big Player"
 msgstr "فتح المشغّل الكبير"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:39
 msgid "Show or Hide Player"
 msgstr "إظهار المشغّل أو إخفاؤه"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
 msgid "Music Pill"
 msgstr "الموسيقى"
 
 # Machine translation, not reviewed.
-msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "ما يُشغّل الآن في المرسى: الغلاف والأزرار والكلمات الحية. تعمل مع Spotify والمتصفحات ومشغلات الموسيقى الأخرى"
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"ما يُشغّل الآن في المرسى: الغلاف والأزرار والكلمات الحية. تعمل مع Spotify "
+"والمتصفحات ومشغلات الموسيقى الأخرى"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:55
 msgid "Placement"
 msgstr "المكان"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "Before Apps"
 msgstr "قبل التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "At the start of the dock"
 msgstr "في بداية المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "After Apps"
 msgstr "بعد التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "At the end of the dock"
 msgstr "في نهاية المرسى"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:62
 msgid "Look"
 msgstr "الشكل"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Track Progress"
 msgstr "تقدم المقطع"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Where the progress line is drawn"
 msgstr "أين يُرسم خط التقدم"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:64
 msgid "Around the Pill"
 msgstr "حول الكبسولة"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:65
 msgid "Around the Artwork"
 msgstr "حول الغلاف"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68
 msgid "Previous Button"
 msgstr "زر السابق"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
 msgid "Appears when hovering the pill"
 msgstr "يظهر عند المرور فوق الكبسولة"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:69
 msgid "Next Button"
 msgstr "زر التالي"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "Force Next Track"
 msgstr "فرض المقطع التالي"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
 msgstr "إذا تعذّر على المشغّل التخطي، ينتقل إلى نهاية المقطع ليتابع إلى التالي"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:71
 msgid "Live Lyrics"
 msgstr "الكلمات الحية"
 
 # Machine translation, not reviewed.
-msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "إظهار كلمات الأغنية على الكبسولة أثناء تشغيلها. تأتي الكلمات من lrclib.net"
+#: src/prefs/MusicPillPage.js:71
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"إظهار كلمات الأغنية على الكبسولة أثناء تشغيلها. تأتي الكلمات من lrclib.net"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr "الفأرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr "ما تفعله الكبسولة عند النقر أو التمرير عليها"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr "نقر"
 
 # Machine translation, not reviewed.
-msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "ينتظر لحظة لتمييزه عن النقر المزدوج، إلا إذا كان النقر المزدوج لا يفعل شيئًا"
+#: src/prefs/MusicPillPage.js:76
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"ينتظر لحظة لتمييزه عن النقر المزدوج، إلا إذا كان النقر المزدوج لا يفعل شيئًا"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr "نقر مزدوج"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr "النقر بالزر الأيمن"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr "التمرير"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr "تغيير مستوى الصوت"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr "التقديم أو الترجيع 5 ثوانٍ"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr "المقطع التالي أو السابق"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:44
 msgid "On First Search"
 msgstr "عند أول بحث"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:45
 msgid "When the Menu Opens"
 msgstr "عند فتح القائمة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:46
 msgid "At Login"
 msgstr "عند الولوج"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:65
 msgid "System Default"
 msgstr "افتراضي النظام"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:332
 msgid "Date Format"
 msgstr "تنسيق التاريخ"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:333
 msgid "How the date under the clock is written"
 msgstr "كيف يُكتب التاريخ أسفل الساعة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:359
 msgid "Search Engine"
 msgstr "محرك البحث"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:360
 msgid "Provider used for web searches in the Start Menu"
 msgstr "المزوّد المستخدم للبحث في الويب من قائمة ابدأ"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:365
 #, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "عنوان بحث مخصص (%s هو نص البحث)"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:430
 msgid "Panel"
 msgstr "اللوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:438
 msgid "Panel Mode"
 msgstr "وضع اللوحة"
 
 # Machine translation, not reviewed.
-msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "ينقل شريط GNOME العلوي إلى المرسى: مساحات العمل والحافة والإعدادات السريعة والساعة في شريط واحد"
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"ينقل شريط GNOME العلوي إلى المرسى: مساحات العمل والحافة والإعدادات السريعة "
+"والساعة في شريط واحد"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:445
 msgid "Panel Layout"
 msgstr "تخطيط اللوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:446
 msgid "Workspace Indicator"
 msgstr "مؤشر مساحات العمل"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:447
 msgid "Show the workspace pills at the start of the panel"
 msgstr "إظهار كبسولات مساحات العمل في بداية اللوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:449
 msgid "Where app icons and the start menu button sit"
 msgstr "مكان أيقونات التطبيقات وزر قائمة ابدأ"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:455
 msgid "Dynamic Panel (Dock + Panel)"
 msgstr "لوحة ديناميكية (مرسى + لوحة)"
 
 # Machine translation, not reviewed.
-msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "تقليص اللوحة لتناسب محتواها كمرسى عائم مع إبقاء كل البريمجات وعناصر التحكم"
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"تقليص اللوحة لتناسب محتواها كمرسى عائم مع إبقاء كل البريمجات وعناصر التحكم"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:459
 msgid "Dynamic Panel"
 msgstr "لوحة ديناميكية"
 
 # Machine translation, not reviewed.
-msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
 msgstr "استخدام خلفية مدمجة وزوايا مستديرة وحدود كما في المرسى للّوحة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:466
 msgid "Panel Length"
 msgstr "طول اللوحة"
 
 # Machine translation, not reviewed.
-msgid "0% automatically hugs contents; higher values set a custom minimum length"
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
 msgstr "0% يناسب المحتوى تلقائيًا، والقيم الأعلى تحدد أدنى طول"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:485
 msgid "Auto"
 msgstr "تلقائي"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:491
 msgid "Placement of the dynamic panel along the screen edge"
 msgstr "مكان اللوحة الديناميكية على امتداد حافة الشاشة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:508
 msgid "Start Menu"
 msgstr "قائمة ابدأ"
 
 # Machine translation, not reviewed.
-msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
+#: src/prefs/PanelPage.js:508
+msgid ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
 msgstr "تُفتح من زر شبكة التطبيقات في وضع اللوحة، ودائمًا في الوضع المستقل"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:509
 msgid "Tare Dock Start Menu"
 msgstr "قائمة ابدأ من Tare Dock"
 
 # Machine translation, not reviewed.
-msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "التطبيقات المثبتة والتطبيقات والملفات الأخيرة والبحث والقفل والطاقة. عطّلها لفتح شبكة تطبيقات GNOME بدلًا منها"
+#: src/prefs/PanelPage.js:510
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"التطبيقات المثبتة والتطبيقات والملفات الأخيرة والبحث والقفل والطاقة. عطّلها "
+"لفتح شبكة تطبيقات GNOME بدلًا منها"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:514
 msgid "Recent Apps"
 msgstr "التطبيقات الأخيرة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:515
 msgid "Show the apps you use most under Pinned"
 msgstr "إظهار أكثر تطبيقاتك استخدامًا أسفل المثبتة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:516
 msgid "Continue Where You Left Off"
 msgstr "تابع من حيث توقفت"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:517
 msgid "Show the files you opened recently"
 msgstr "إظهار الملفات التي فتحتها مؤخرًا"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:518
 msgid "Recent Files"
 msgstr "الملفات الحديثة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:519
 msgid "How many files Continue where you left off shows"
 msgstr "عدد الملفات التي يعرضها قسم «تابع من حيث توقفت»"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:520
 msgid "Search Providers"
 msgstr "مزوّدو البحث"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:521
 msgid "Results from apps like Characters, Calendar and Calculator"
 msgstr "نتائج من تطبيقات مثل المحارف والتقويم والآلة الحاسبة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:522
 msgid "Search Files"
 msgstr "البحث في الملفات"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:523
 msgid "Find files and folders in your home folder by name"
 msgstr "العثور على الملفات والمجلدات في مجلد المنزل بالاسم"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:524
 msgid "Look for Files"
 msgstr "البحث عن الملفات"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:525
 msgid "When the list of your files is made"
 msgstr "متى تُعدّ قائمة ملفاتك"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:526
 msgid "Include Other Drives"
 msgstr "تضمين الأقراص الأخرى"
 
 # Machine translation, not reviewed.
-msgid "Also look in folders of your home that are on a network share or another disk"
+#: src/prefs/PanelPage.js:527
+msgid ""
+"Also look in folders of your home that are on a network share or another disk"
 msgstr "البحث أيضًا في مجلدات منزلك الموجودة على مشاركة شبكية أو قرص آخر"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:528
 msgid "Read File Types"
 msgstr "قراءة أنواع الملفات"
 
 # Machine translation, not reviewed.
-msgid "Open the files shown to tell what they are. When off, the name alone decides"
+#: src/prefs/PanelPage.js:529
+msgid ""
+"Open the files shown to tell what they are. When off, the name alone decides"
 msgstr "فتح الملفات المعروضة لمعرفة نوعها. عند التعطيل، يحدده الاسم وحده"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:531
 msgid "Web Search"
 msgstr "البحث في الويب"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:532
 msgid "Offer to search the web for what you type"
 msgstr "عرض البحث في الويب عما تكتبه"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:546
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
 msgstr "هذه إعدادات ساعة GNOME نفسها، لذا تتبعها شاشة القفل أيضًا"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:547
 msgid "Date"
 msgstr "التاريخ"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:547
 msgid "Second line under the time"
 msgstr "سطر ثانٍ أسفل الوقت"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/prefs/PanelPage.js:550
 msgid "Seconds"
 msgstr "ثانية"
 
 # Machine translation, not reviewed.
-msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "توجد الأيقونات الصغيرة من الامتدادات الأخرى خلف السهم. وتبقى العريضة، مثل CPU أو سرعة الشبكة، في الشريط"
+#: src/prefs/PanelPage.js:555
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"توجد الأيقونات الصغيرة من الامتدادات الأخرى خلف السهم. وتبقى العريضة، مثل "
+"CPU أو سرعة الشبكة، في الشريط"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:556
 msgid "Show Tray Icons Inline"
 msgstr "إظهار الأيقونات في الشريط"
 
 # Machine translation, not reviewed.
-msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
+#: src/prefs/PanelPage.js:557
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
 msgstr "إظهار أيقونات الحافة مباشرة في الشريط بدلًا من طيها خلف السهم"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:559
 msgid "Tidy Up Tray"
 msgstr "ترتيب الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:560
 msgid "Undo every move and reorder made from the tray"
 msgstr "التراجع عن كل نقل وإعادة ترتيب أُجريا من الحافة"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:575
 msgid "Pin an icon to the bar"
 msgstr "تثبيت أيقونة في الشريط"
 
 # Machine translation, not reviewed.
-msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "افتح الحافة من السهم لتثبيت البريمجات العريضة أو إعادة ترتيبها أو نقلها إليها"
+#: src/prefs/PanelPage.js:576
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"افتح الحافة من السهم لتثبيت البريمجات العريضة أو إعادة ترتيبها أو نقلها إليها"
 
 # Machine translation, not reviewed.
-msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
+#: src/prefs/PresetsPage.js:60
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
 msgstr "اختر نمطًا لتراه هنا، ثم طبّقه. يمكنك بعد ذلك تغيير أي إعداد"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/PresetsPage.js:64 src/prefs/PresetsPage.js:98
 msgid "Apply"
 msgstr "طبّق"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:79
 msgid "Styles"
 msgstr "الأنماط"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:98
 msgid "Reset to Preset"
 msgstr "العودة إلى الإعداد الجاهز"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:100
 msgid "Not applied yet"
 msgstr "لم يُطبّق بعد"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:101
 #, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "النمط الحالي: %s، مع تغييراتك"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:102
 #, javascript-format
 msgid "Current style: %s"
 msgstr "النمط الحالي: %s"
 
 # Machine translation, not reviewed.
+#: src/prefs/ResetButtons.js:45
 msgid "Reset all in this group"
 msgstr "إعادة ضبط كل ما في هذه المجموعة"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:56
 msgid "Stack"
 msgstr "رزمة"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:194
 msgid "Unpack Stack"
 msgstr "تفكيك الرزمة"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:202
 msgid "Close All Apps"
 msgstr "إغلاق كل التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:211
 #, javascript-format
 msgid "Delete %s"
 msgstr "حذف %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:265
 #, javascript-format
 msgid "Add to %s"
 msgstr "إضافة إلى %s"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/AppContextMenu.js:323
 #, javascript-format
 msgid "Open %s"
 msgstr "افتح %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Unpin from Tare Dock"
 msgstr "إلغاء التثبيت من Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Pin to Tare Dock"
 msgstr "التثبيت في Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:382
 #, javascript-format
 msgid "Remove from %s"
 msgstr "إزالة من %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close All Windows"
 msgstr "إغلاق كل النوافذ"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close Folder"
 msgstr "إغلاق المجلد"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Quit"
 msgstr "أنْهِ"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:432
 msgid "Tare Dock Settings"
 msgstr "إعدادات Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:455
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+#: src/ui/startmenu/StartMenu.js:855
 msgid "Unable to launch app"
 msgstr "تعذر تشغيل التطبيق"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:466 src/ui/startmenu/StartMenu.js:356
 msgid "Launch Using Integrated Graphics Card"
 msgstr "التشغيل باستخدام بطاقة الرسوميات المدمجة"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:467 src/ui/startmenu/StartMenu.js:357
 msgid "Launch Using Discrete Graphics Card"
 msgstr "التشغيل باستخدام بطاقة الرسوميات المنفصلة"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:36
 msgid "Eject"
 msgstr "أخرِج"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:37
 msgid "Unmount"
 msgstr "افصل"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:40
 msgid "Safely Remove Drive"
 msgstr "أزِل السواقة بأمان"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:41
 msgid "Disconnect Drive"
 msgstr "افصل السواقة"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:42
 msgid "Stop Multi-disk Device"
 msgstr "أوقف السواقة متعددة الأقراص"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:43
 msgid "Lock Device"
 msgstr "أوصد الجهاز"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:44
 msgid "Stop"
 msgstr "أوقِف"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:49
 #, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "تعذّر إخراج «%s»"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:50
 #, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "تعذر فصْل «%s»"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:51
 #, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "تعذّر وقف «%s»"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:119
 msgid "Format…"
 msgstr "التهيئة…"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/PlaceActionsHandler.js:125
 msgid "Trash Settings…"
 msgstr "إعدادات سلة المهملات…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:134
 msgid "Properties"
 msgstr "الخصائص"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "أأفرغ المهملات؟"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -2133,175 +2752,224 @@ msgstr ""
 "لا يمكن التراجع عن هذا الإجراء."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "أفرغ المهملات"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "يفحص سلة المهملات…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "المهملات فارغة"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/WindowThumbnailBuilder.js:61
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:299
 msgid "Window"
 msgstr "نافذة"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "المستخدمة مؤخرًا"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:53
 msgid "Smileys & Emotion"
 msgstr "الوجوه & المشاعر"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:54
 msgid "People & Body"
 msgstr "الأشخاص & الجسم"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:55
 msgid "Animals & Nature"
 msgstr "حيوانات و طبيعة"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:56
 msgid "Food & Drink"
 msgstr "طعام و شراب"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:57
 msgid "Travel & Places"
 msgstr "سفر و أماكن"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:58
 msgid "Activities"
 msgstr "أنشطة"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:59
 msgid "Objects"
 msgstr "أشياء"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:60
 msgid "Symbols"
 msgstr "رموز"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:61
 msgid "Flags"
 msgstr "أعلام"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
 msgid "No emojis found"
 msgstr "لم يُعثر على إيموجي"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:247
 msgid "Search emoji"
 msgstr "البحث عن إيموجي"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:352
 msgid "Pick an emoji to use it often"
 msgstr "اختر إيموجي لاستخدامه كثيرًا"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:377
 msgid "Search results"
 msgstr "نتائج البحث"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:213
 msgid "Rename folder"
 msgstr "تغيير اسم المجلد"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:215
 msgid "Background color"
 msgstr "لون الخلفية"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:217
 msgid "Letter style"
 msgstr "نمط الحرف"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:219
 msgid "Custom image"
 msgstr "صورة مخصصة"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:226
 msgid "Emoji icon"
 msgstr "أيقونة إيموجي"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:228
 msgid "Reset style"
 msgstr "إعادة تعيين النمط"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:305
 msgid "Folder name"
 msgstr "اسم المجلد"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/folder-menu/FolderMenuBuilder.js:315
 msgid "Save"
 msgstr "احفظ"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:534
 msgid "zenity is required for file selection dialogs."
 msgstr "يلزم zenity لنوافذ اختيار الملفات."
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:539
 msgid "Select Custom Folder Icon"
 msgstr "اختيار أيقونة مخصصة للمجلد"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/magnifier/MagnifierFrameTooltip.js:107
+#: src/ui/modules/AppGridModule.js:264
 msgid "Applications"
 msgstr "التطبيقات"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/modules/ClockModule.js:103
 msgid "Date & Time"
 msgstr "التاريخ والوقت"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr "الكلمات"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr "عشوائي"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr "تكرار"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr "إظهار الكلمات أبكر"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr "إظهار الكلمات لاحقًا"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "كل التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:66
 msgid "Switch between list and grid"
 msgstr "التبديل بين القائمة والشبكة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "المثبتة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "الصفحة %d"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "افتح"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "إلغاء التثبيت من قائمة ابدأ"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "التطبيقات الأخيرة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
@@ -2313,126 +2981,157 @@ msgstr[4] "%d نافذة"
 msgstr[5] "%d نافذة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "تابع من حيث توقفت"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "مجلد"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "الإعدادات"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "قفل"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "إيقاف التشغيل / الخروج"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "بدّل المستخدم"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "علّق"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "إسبات"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "أعِد التشغيل"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "أطفئ الحاسوب"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "اخرج"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:161
 msgid "Type a command to run"
 msgstr "اكتب أمرًا لتشغيله"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/startmenu/SearchView.js:165
 msgid "Command"
 msgstr "الأمر"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:168
 msgid "Run in Terminal · Enter"
 msgstr "التشغيل في الطرفية · Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Ctrl+Enter"
 msgstr "التشغيل في الخلفية · Ctrl+Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Enter"
 msgstr "التشغيل في الخلفية · Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:195
 msgid "Apps"
 msgstr "التطبيقات"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:196
 msgid "App"
 msgstr "تطبيق"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:199
 msgid "Files"
 msgstr "ملفات"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:216
 #, javascript-format
 msgid "No results for “%s”"
 msgstr "لا توجد نتائج عن «%s»"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search %s for “%s”"
 msgstr "البحث في %s عن «%s»"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search the web for “%s”"
 msgstr "البحث في الويب عن «%s»"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 #, javascript-format
 msgid "Opens in %s"
 msgstr "يُفتح في %s"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 msgid "Opens in your browser"
 msgstr "يُفتح في متصفحك"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:231
 msgid "Web"
 msgstr "الويب"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/SearchView.js:259
 msgid "Calculator"
 msgstr "الحاسبة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:266
 msgid "Open in Calculator"
 msgstr "الفتح في الآلة الحاسبة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:284 src/ui/startmenu/StartMenu.js:363
 msgid "Pin to Start"
 msgstr "التثبيت في قائمة ابدأ"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:296
 msgid "Best match · App"
 msgstr "أفضل تطابق · تطبيق"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:330
 #, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
@@ -2444,54 +3143,67 @@ msgstr[4] "إظهار %d إضافية"
 msgstr[5] "إظهار %d إضافية"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Pin to Dock"
 msgstr "التثبيت في المرسى"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Unpin from Dock"
 msgstr "إلغاء التثبيت من المرسى"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Pin to Dynamic Panel"
 msgstr "التثبيت في اللوحة الديناميكية"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Unpin from Dynamic Panel"
 msgstr "إلغاء التثبيت من اللوحة الديناميكية"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Pin to Panel"
 msgstr "التثبيت في اللوحة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Unpin from Panel"
 msgstr "إلغاء التثبيت من اللوحة"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:405
 msgid "Show in Files"
 msgstr "الإظهار في الملفات"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:473
 msgid "Rename"
 msgstr "غيّر الاسم"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:535
 msgid "Remove from Folder"
 msgstr "إزالة من المجلد"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:926
 msgid "Search apps, files and settings"
 msgstr "البحث في التطبيقات والملفات والإعدادات"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:958
 msgid "Back"
 msgstr "إلى الخلف"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:453
 msgid "Just now"
 msgstr "الآن"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:456
 #, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
@@ -2503,6 +3215,7 @@ msgstr[4] "قبل %d د"
 msgstr[5] "قبل %d د"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:460
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2514,10 +3227,12 @@ msgstr[4] "منذ %d ساعة"
 msgstr[5] "منذ %d ساعة"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 msgid "Yesterday"
 msgstr "أمس"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"

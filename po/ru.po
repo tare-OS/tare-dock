@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dhruva Dock 3.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-10-05 21:55+0530\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -1613,7 +1613,7 @@ msgstr "Сетка из точек вместо логотипа дока"
 msgid "Grid Icon Colour"
 msgstr "Цвет значка сетки"
 
-#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:411
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "Показать рабочий стол"
 
@@ -2646,7 +2646,7 @@ msgid "Window"
 msgstr "Окно"
 
 # Machine translation, not reviewed.
-#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:360
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "Недавно использованные"
 
@@ -2799,7 +2799,7 @@ msgid "Show lyrics later"
 msgstr "Показывать текст позже"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:127
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "Все приложения"
 
@@ -2809,35 +2809,35 @@ msgid "Switch between list and grid"
 msgstr "Переключить между списком и сеткой"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:127
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "Закреплённые"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:177
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "Страница %d"
 
 # From GNOME's own translation (nautilus).
-#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
 #: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "Открыть"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:315 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
 #: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "Открепить от меню «Пуск»"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:343
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "Недавние приложения"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:360
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
@@ -2846,58 +2846,58 @@ msgstr[1] "%d окна"
 msgstr[2] "%d окон"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:400
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "Продолжить с того же места"
 
 # From GNOME's own translation (nautilus).
-#: src/ui/startmenu/HomeView.js:407
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "Папка"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:447 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
 #: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "Настройки"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:448
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "Заблокировать"
 
 # Machine translation, not reviewed.
-#: src/ui/startmenu/HomeView.js:449
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "Выключить / Завершить сеанс"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:459
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "Сменить пользователя"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:460
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "Режим ожидания"
 
 # From GNOME's own translation (gtk40).
-#: src/ui/startmenu/HomeView.js:461
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "Гибернация"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:462
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "Перезапустить"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:463
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "Выключить"
 
 # From GNOME's own translation (gnome-shell).
-#: src/ui/startmenu/HomeView.js:464
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "Выйти"
 

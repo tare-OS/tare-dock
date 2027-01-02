@@ -1,12 +1,17 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the tare-dock@tare-os package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: tare-dock\n"
+"Project-Id-Version: tare-dock@tare-os\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1357,7 +1362,7 @@ msgstr ""
 msgid "Grid Icon Colour"
 msgstr ""
 
-#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:411
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr ""
 
@@ -2215,7 +2220,7 @@ msgstr ""
 msgid "Window"
 msgstr ""
 
-#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:360
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr ""
 
@@ -2340,7 +2345,7 @@ msgstr ""
 msgid "Show lyrics later"
 msgstr ""
 
-#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:127
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr ""
 
@@ -2348,78 +2353,78 @@ msgstr ""
 msgid "Switch between list and grid"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:127
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:177
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
 #: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:315 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
 #: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:343
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:360
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui/startmenu/HomeView.js:400
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:407
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:447 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
 #: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:448
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:449
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:459
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:460
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:461
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:462
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:463
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr ""
 
-#: src/ui/startmenu/HomeView.js:464
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr ""
 

@@ -1,6 +1,6 @@
 # Tests, installs and packs Tare Dock. Run "make" to list the targets.
 # Needs: glib-compile-schemas and msgfmt (check, build, install, pack), shellcheck, shfmt, appstreamcli and desktop-file-validate (check),
-#        gjs (check, test), zip (pack)
+#        gjs (check, test), zip (pack), xgettext and msgmerge (mergepo)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -15,10 +15,15 @@ ZIP := build/$(UUID).zip
 # Everything that ships, besides the schemas and the compiled translations.
 SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons data LICENSE
 
+# What has text to translate. Sorted, so that the template keeps its order.
+POT_FILE := po/$(UUID).pot
+PO_FILES := $(wildcard po/*.po)
+TRANSLATABLE := extension.js prefs.js $(sort $(shell find src -name '*.js'))
+
 SCRIPTS := tools/measure.sh .github/scripts/install-build-tools.sh .github/scripts/stamp-version.sh
 
 .DEFAULT_GOAL := help
-.PHONY: help check test install uninstall pack clean build
+.PHONY: help check test install uninstall pack mergepo clean build
 
 # Quiet by default: a target prints what it is doing and a ✓ or ✗ for each step.
 # "make V=1 <target>" also shows every command, and "make V=1 test" names every test.
@@ -47,6 +52,8 @@ step = trap 'printf "%b\n" "   $(RED)✗$(RESET) $(1)" >&2' ERR; \
 
 # The package that has a tool, where the two are not named alike.
 package_msgfmt := gettext
+package_xgettext := gettext
+package_msgmerge := gettext
 package_glib-compile-schemas := libglib2.0-bin
 package_appstreamcli := appstream
 package_desktop-file-validate := desktop-file-utils
@@ -91,6 +98,11 @@ pack: need-zip need-gjs need-msgfmt check test build ## Run the checks and the t
 	$(call step,Remove the previous zip,$(RM) $(ZIP))
 	$(call step,Zip the build,cd $(STAGE) && zip -qr ../$(UUID).zip .)
 	@$(SAY) "$(GREEN)✅ Packed $(ZIP)$(RESET)"
+
+mergepo: need-xgettext need-msgmerge ## Write the translation template from the source, then update the translations
+	@$(SAY) "$(CYAN)🌍 Updating the translations...$(RESET)"
+	$(call step,Write $(POT_FILE),xgettext --language=JavaScript --from-code=UTF-8 --package-name=$(UUID) -o $(POT_FILE) $(TRANSLATABLE))
+	$(call step,Update the languages,for po in $(PO_FILES); do msgmerge --quiet --no-fuzzy-matching --backup=none --update "$$po" $(POT_FILE); done)
 
 clean: ## Remove build files
 	@$(SAY) "$(CYAN)🧹 Cleaning...$(RESET)"

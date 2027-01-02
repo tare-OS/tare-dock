@@ -88,6 +88,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 
 - Six motions: Fluid, Domino, Cylinder, Magnetic, Jelly and Coverflow.
 - Set the zoom, spread, lift and smoothness, and let neighbours slide apart to make room.
+- With the spread at zero only the icon under the pointer grows.
 - Tooltips and window previews follow the zoomed icon.
 
 </details>

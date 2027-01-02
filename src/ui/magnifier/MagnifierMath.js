@@ -272,7 +272,7 @@ export function getDockReachRect(dockActor, isVertical, settings) {
         const [bx, by] = dockActor.boxActor.get_transformed_position();
         const [bw, bh] = dockActor.boxActor.get_transformed_size();
         const iconSize = Settings.iconSize || 48;
-        const extraReach = iconSize * (Settings.hoverZoomRadius || 3.0);
+        const extraReach = iconSize * Math.max(1, Settings.hoverZoomRadius ?? 3.0);
 
         boundsLeft = isVertical ? bx : bx - extraReach;
         boundsRight = isVertical ? bx + bw : bx + bw + extraReach;

@@ -226,6 +226,12 @@ test('isPointerWithinDockBounds: panel mode reaches past the icon box by the zoo
     assertFalse(isPointerWithinDockBounds(dock, 1235, 1050, false, true));
 }));
 
+test('isPointerWithinDockBounds: panel mode still reaches one icon past the box with no spread', () => withSettings({ 'full-width': true, 'hover-zoom-radius': 0 }, () => {
+    const dock = { boxActor: new FakeActor({ x: 800, y: 1020, width: 320, height: 60 }) };
+    assertTrue(isPointerWithinDockBounds(dock, 734, 1050, false, true));
+    assertFalse(isPointerWithinDockBounds(dock, 733, 1050, false, true));
+}));
+
 test('getDockReachRect: the padded rectangle the pointer is tested against', () => withSettings({}, () => {
     const dock = { get_transformed_position: () => [500, 1000], get_transformed_size: () => [400, 80] };
     assertDeepEqual(getDockReachRect(dock, false, true), { left: 482, right: 918, top: 994, bottom: 1105 });

@@ -322,7 +322,9 @@ export class StartMenu {
             `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
         this._entry.set_style(`background-color: ${entryFill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
-        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
+        // The menu has its padding on the right inside the layer the folder is centred in.
+        this._folderBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px; ` +
+            `margin-right: ${EDGE_PADDING}px;`);
         this._contextBox.set_style(`${popupFill} border: ${strokeWidth}px solid ${colors.stroke};`);
     }
 

@@ -102,6 +102,9 @@ SCENARIOS=(
 	"drag-cancel:An icon dragged off the dock and along it, each time called off with Escape: pinned apps and their order"
 	"drag-fast:An icon dragged along the dock faster than the icons make room, with hover zoom on and off: where it lands"
 	"folder-cancel:Apps dragged inside a folder, out of it and off the dock with it, each time called off with Escape: the folder, the dock and the favourites"
+	"folder-use:A dock folder that stays open while an app is moved in it, apps start and quit, one is dragged in from the dock and one out onto it"
+	"folder-style:The look of a dock folder reset, then a slider moved right before the folder closes: what the sliders show and what is saved"
+	"folder-large:A dock folder of 60 apps opened and scrolled to its end: where it stands and whether the last app can be started"
 	"folder-drag:An app moved inside a folder and one taken out of it, then the folder dropped off the dock, with an app in it that is not installed"
 	"missing-apps:Icons moved, unpinned and pinned while one favourite is not installed, which then is installed again: its place"
 	"own-apps:Icons moved and unpinned on a dock with a list of apps of its own, one of them not installed: that list, and GNOME's, which stays as it is"
@@ -981,6 +984,110 @@ scenario_folder_cancel() {
 	expect "folder-itself: the drag began" "true" "$(filmed folder-itself 'any(.frames[]; .state.dock.isDragging)')"
 	check_folder folder-itself "${apps}" "${icons}" "${favorites}"
 	expect "folder-itself: the folder stays closed" "null" "$(state .open.folder)"
+}
+
+settings_folder_use() {
+	settings_folder_drag
+}
+
+scenario_folder_use() {
+	local x y x2 y2
+	open_folder
+	read -r x y <<<"$(in_folder 1)"
+	read -r x2 y2 <<<"$(in_folder 2)"
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	read -r x y <<<"$(in_folder 3)"
+	drive home "move:${x},${y}" sleep:600
+	expect "an icon still lights up after one was moved" "true" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .isLit')"
+
+	open_window "Stand-in 3" --app=tare-app-3
+	sleep 2
+	expect "the folder is still open" "true" "$(state '.open.folder != null')"
+	expect "an app that starts gets its dot" "1" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .dots')"
+	close_windows
+	sleep 1.5
+	expect "an app that quits loses its dot" "0" "$(state '.folderIcons[] | select(.id == "tare-app-3.desktop") | .dots')"
+
+	read -r x y <<<"$(icon 5)"
+	read -r x2 y2 <<<"$(in_folder 1)"
+	film into 560,440 800x640 40
+	drag_icon "${x}" "${y}" "${x2}" "${y2}"
+	film_stop
+	expect "dragged from the dock into the open folder" "gone 2 1 3 5" "$(short '.folders[0].apps')"
+	expect "its icon does not come back to the dock for a moment" "false" \
+		"$(filmed into '[.frames[].state | select(any(.folders[0].apps[]; . == "tare-app-5.desktop")) | .icons[] | select(.id == "tare-app-5.desktop") | .opacity > 60] | any')"
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(in_folder 2)"
+	read -r x2 y2 <<<"$(icon 4)"
+	drag_icon "${x}" "${y}" "$((x2 - 20))" "${y2}"
+	expect "dropped on the dock, an app lands there" "2 4 folder:stand-ins" "$(on_dock)"
+	expect "and has left the folder" "gone 1 3 5" "$(short '.folders[0].apps')"
+
+	[ "$(state '.open.folder != null')" = "true" ] || open_folder
+	read -r x y <<<"$(icon 4)"
+	drive home "move:${x},${y}" sleep:500 click:left sleep:3000
+	expect "a click on another app closes the folder" "null" "$(state .open.folder)"
+	expect "and starts that app" "Stand-in 4" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+settings_folder_style() {
+	settings_folder_drag
+	ext_set app-folders "[${STAND_IN_FOLDER/\"icon\"/\"plateOpacity\":51,\"plateColor\":\"#ff0000\",\"icon\"}]"
+}
+
+# click_folder <name>: what has that name in the folder that is open.
+click_folder() {
+	local x y
+	read -r x y <<<"$(probe_value "find $1" '.found | last | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:"${2:-800}"
+}
+
+# saved_opacity: how solid the plate of the folder is by what is saved, or null when it has the usual look.
+saved_opacity() {
+	gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" app-folders | sed "s/^'//; s/'$//" | jq '.[0].plateOpacity'
+}
+
+scenario_folder_style() {
+	local x y
+	open_folder
+	expect "the slider has the saved value" "0.2" "$(state '.folderSliders[0].value')"
+	click_folder 'Reset style'
+	expect "reset: nothing of the old look is saved" "null" "$(saved_opacity)"
+	expect "reset: the slider goes back" "true" "$(state '.folderSliders[0].value != 0.2')"
+	click_folder 'Background color'
+	shot 1-reset
+	# The folder fades out for almost as long as the slider waits to save. Without animations it goes at once.
+	gsettings set org.gnome.desktop.interface enable-animations false
+	read -r x y <<<"$(state '.folderSliders[0].place | "\(.x + 20) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 click:left key:Escape sleep:1000
+	expect "the folder is closed" "null" "$(state .open.folder)"
+	expect "a slider moved right before that is saved" "true" "$([ "$(saved_opacity)" = null ] && echo false || echo true)"
+}
+
+settings_folder_large() {
+	local i ids=""
+	WITH_PROBE=1
+	stand_in_apps 60
+	for ((i = 1; i <= 60; i++)); do
+		ids="${ids:+${ids},}\"tare-app-${i}.desktop\""
+	done
+	ext_set icon-size 90
+	ext_set app-folders '[{"id":"crowd","name":"Crowd","icon":"folder","apps":['"${ids}"']}]'
+}
+
+scenario_folder_large() {
+	local x y
+	open_folder
+	shot 1-open
+	expect "the folder stays below the top bar" "true" "$(state '.open.folder.y >= .workArea.y')"
+	expect "the folder stands above the dock" "true" "$(state '(.open.folder.y + .open.folder.height) <= .background.y')"
+	read -r x y <<<"$(state '.open.folder | "\(.cx) \(.cy)"')"
+	drive home "move:${x},${y}" sleep:400 scroll:30 sleep:800
+	shot 2-end
+	read -r x y <<<"$(in_folder 60)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:3000
+	expect "the last app can be reached and started" "Stand-in 60" "$(state '.windows | map(.title) | join(" ")')"
 }
 
 scenario_folder_drag() {

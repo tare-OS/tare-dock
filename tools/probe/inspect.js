@@ -112,7 +112,35 @@ function readFolderIcons(dockUI) {
     return grid.get_children()
         .flatMap(row => row.get_children())
         .filter(button => button._appId)
-        .map(button => ({ id: button._appId, opacity: button.opacity, ...withMiddle(roundedRect(button)) }));
+        .map(button => ({
+            id: button._appId,
+            opacity: button.opacity,
+            isLit: /background-color: rgba/.test(button.get_style() ?? ''),
+            dots: countDots(button),
+            ...withMiddle(roundedRect(button)),
+        }));
+}
+
+/** How many windows the dots under an icon in a folder stand for. */
+function countDots(button) {
+    const dots = button.child?.get_children().find(child => child._isIndicator);
+    return dots ? Math.max(1, dots.get_n_children()) : 0;
+}
+
+/** The sliders for the look of the open folder, its plate and then its letter, with their values from 0 to 1. */
+function readFolderSliders(dockUI) {
+    const sections = dockUI.activeFolderMenu?.builder?._sections ?? [];
+    const find = actor => (typeof actor.value === 'number' ? [actor] : actor.get_children().flatMap(find));
+    return sections.filter(isInPlace).flatMap(find)
+        .map(slider => ({ value: Math.round(slider.value * 100) / 100, place: shownRect(slider) }));
+}
+
+function isInPlace(actor) {
+    try {
+        return actor.get_parent() !== null;
+    } catch {
+        return false;
+    }
 }
 
 /** How many copies of an icon are on the screen that a drag carries, or that fly back after it. */
@@ -187,7 +215,7 @@ export function readState(dockUI, dockState) {
         favorites: appManager.favManager.getFavorites().map(app => app.get_id()),
         // GNOME's own list, which also has the apps that are not installed now.
         savedFavorites: global.settings.get_strv('favorite-apps'),
-        folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps })),
+        folders: appManager.getFolders().map(({ id, name, apps }) => ({ id, name, apps: [...apps] })),
         open: {
             folder: shownRect(dockUI.activeFolderMenu?.menuContainer),
             context: shownRect(dockUI.activeContextMenu?.menuContainer),
@@ -197,6 +225,8 @@ export function readState(dockUI, dockState) {
         },
         startMenu: readStartMenu(startMenu),
         folderIcons: readFolderIcons(dockUI),
+        folderSliders: readFolderSliders(dockUI),
+        folderScroll: Math.round(dockUI.activeFolderMenu?.gridScroll?.vadjustment?.value ?? 0),
         cover: dockUI.boxActor.get_children().find(button => button._isMusicPill)?._lastArtUrl ?? null,
         dragCopies: countDragCopies(),
         peek: readPeek(dockState(actor).peekManager),

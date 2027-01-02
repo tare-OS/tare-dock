@@ -127,8 +127,6 @@ Dock:
 - [ ] **New dock, scroll, start menu and touch options** (`4f5f768`): 30 files, about 414 lines, 8 new settings keys. Not broken down yet; some may already exist here (fullscreen reveal does).
 - [ ] **Size and gap of inline tray icons** (PR #191): 4 files, about 90 lines, two new settings keys. Its defaults would change the look for those who use inline icons now.
 - [ ] **PaperWM monitor handling** (PR #162): 7 files, +168. Its unpinned-app half is already here.
-- [ ] **Display scale on GNOME older than 51** (`cc25548`, `2e8c424`): 30 files. Not needed on 51 (measured at scale 2); `metadata.json` lists 45 to 51 and only 51 is tested.
-- [ ] **Window blur behind the dock on GNOME 50** (PR #133): 1 file, +106. Not tested here.
 
 ## Decisions to make
 

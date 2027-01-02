@@ -265,6 +265,12 @@ each other's answer. A pointer that disappears over a window comes back without
 a cursor, which the dock takes for a game that hides the pointer: end over the
 desktop or the top bar.
 
+The driver's keyboard and pointer also go when `drive` ends. A shell that is
+busy, as it is while the start menu reads 6000 files in `start-search`, hears
+of a click or a key press after the device that sent it is gone, and GNOME's
+own `keyboard.js` then logs a critical warning (`MetaInputDeviceNative ...
+has been already disposed`). End such a `drive` with a short `sleep:300`.
+
 ## Looking at the pictures
 
 `sheet.js` puts pictures next to each other in one: all of a film, or a before

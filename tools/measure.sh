@@ -616,14 +616,15 @@ scenario_start_search() {
 	sleep 3
 	echo "    after login, menu never opened: $(index_counts)"
 	drive home move:1064,1040 sleep:400
-	drive click:left
+	# Each pause keeps the driver's devices until the busy shell has heard of them; see the README.
+	drive click:left sleep:300
 	sleep 2
 	echo "    menu open, nothing typed: $(index_counts)"
-	drive key:z key:z
+	drive key:z key:z sleep:300
 	sleep 3
 	shot 1-results
 	echo "    \"zz\" typed: $(index_counts)"
-	drive key:Escape
+	drive key:Escape sleep:300
 	sleep 1
 }
 

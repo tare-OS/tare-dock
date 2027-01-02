@@ -127,10 +127,10 @@ Dock:
 - [ ] **New dock, scroll, start menu and touch options** (`4f5f768`): 30 files, about 414 lines, 8 new settings keys. Not broken down yet; some may already exist here (fullscreen reveal does).
 - [ ] **Size and gap of inline tray icons** (PR #191): 4 files, about 90 lines, two new settings keys. Its defaults would change the look for those who use inline icons now.
 - [ ] **PaperWM monitor handling** (PR #162): 7 files, +168. Its unpinned-app half is already here.
+- [ ] **Panel Mode next to Tare Topbar.** Running both breaks nothing, but Panel Mode switches off what Tare Topbar is for. Make Tare Topbar stand down in Panel Mode
 
 ## Decisions to make
 
-- [ ] **Panel Mode next to Tare Topbar.** Running both breaks nothing, but Panel Mode switches off what Tare Topbar is for. Options: leave as is; hide Panel Mode in tare-OS; make Tare Topbar stand down in Panel Mode; remove Panel Mode.
 - [ ] **Music pill hover.** Today it only shows the skip buttons. Options: left click opens the player (a setting or the new default); a tooltip; the player popup on hover.
 
 ## Architecture

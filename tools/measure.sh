@@ -1755,7 +1755,6 @@ settings_tray_changes() {
 	ext_set hybrid-panel-mode true
 }
 
-
 scenario_tray_changes() {
 	local x y size key
 	probe_request "applet add load right CPU"

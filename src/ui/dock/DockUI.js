@@ -540,6 +540,8 @@ export default class DockUI {
 
         this._connectSettings(['grid-button-position', 'show-grid-button'], () => this.queueRender('full', true));
 
+        this._connectSettings(['icon-size'], () => this.panelIntegrator?.syncIconSize());
+
         this._connectSettings(['tray-inline'], () => {
             if (this.panelIntegrator) {
                 this.panelIntegrator.refreshApplets();

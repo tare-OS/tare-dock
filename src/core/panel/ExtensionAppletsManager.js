@@ -120,7 +120,6 @@ export default class ExtensionAppletsManager {
             y_align: Clutter.ActorAlign.CENTER,
         });
         this._arrowButton.connectObject('clicked', () => this._toggleTray(), this);
-        this._styleArrowButton();
         this._setTrayOpen(false);
 
         this._reorder.watch(this.box, child => child !== this._arrowButton);
@@ -288,6 +287,7 @@ export default class ExtensionAppletsManager {
 
     // An icon that stays on the panel is left alone: taking it out for a moment closes its menu.
     _populate() {
+        this._styleArrowButton();
         const wanted = this._collectApplets();
         const { height } = panelItemMetrics();
         const isKept = applet => applet.height === height &&

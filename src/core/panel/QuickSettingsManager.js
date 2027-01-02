@@ -64,6 +64,10 @@ export default class QuickSettingsManager {
         this._timeouts = new TimeoutTracker();
     }
 
+    syncIconSize() {
+        if (this.actor) stylePanelItem(this._state, this.actor, false, this._isVertical);
+    }
+
     steal(targetSide, isVertical) {
         this.indicator = Main.panel.statusArea.quickSettings;
         if (!this.indicator) return null;

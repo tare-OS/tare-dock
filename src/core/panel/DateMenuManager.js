@@ -52,6 +52,10 @@ export default class DateMenuManager {
         this.dockUI.settings.connectObject('changed::panel-date-format', () => this._onClockFormatChanged(), this);
     }
 
+    syncIconSize() {
+        if (this.actor) stylePanelItem(this._state, this.actor, false, this._isVertical);
+    }
+
     steal(targetSide, isVertical) {
         this.indicator = Main.panel.statusArea.dateMenu;
         if (!this.indicator) return null;

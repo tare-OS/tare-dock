@@ -38,6 +38,8 @@ import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActo
 const CFG = HYBRID_PANEL_CONFIG;
 const RESYNC_SETTLE_MS = 120;
 const ORDER_KEY = 'panel-applet-order';
+// The settings window can empty these ("Tidy Up Tray").
+const TRAY_KEYS = ['tray-panel-indicators', 'tray-wide-indicators', 'tray-order'];
 
 const TRAY_ARROW_ICONS = {
     BOTTOM: ['pan-up-symbolic', 'pan-down-symbolic'],
@@ -73,6 +75,7 @@ export default class ExtensionAppletsManager {
         this._watchedIndicators = new Set();
 
         Main.extensionManager.connectObject('extension-state-changed', () => this._queueResync(), this);
+        for (const key of TRAY_KEYS) this.dockUI.settings.connectObject(`changed::${key}`, () => this._queueResync(), this);
     }
 
     createBox(isVertical) {
@@ -405,6 +408,7 @@ export default class ExtensionAppletsManager {
     destroy() {
         this.restore();
         Main.extensionManager.disconnectObject(this);
+        this.dockUI.settings.disconnectObject(this);
         if (this.timers) {
             this.timers.destroy();
             this.timers = null;

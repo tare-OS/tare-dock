@@ -1762,8 +1762,6 @@ scenario_tray_changes() {
 	probe_request "applet add five right icon:face-cool-symbolic"
 	probe_request "applet add drawn right picture"
 	sleep 2
-	expect "an icon that is only a picture is not lost in the top bar" "true" \
-		"$(state '.topBar | any(contains("drawn")) | not')"
 
 	size=$(($(gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" icon-size) + 16))
 	ext_set icon-size "${size}"

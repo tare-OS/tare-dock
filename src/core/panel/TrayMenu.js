@@ -31,7 +31,7 @@ import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { visualLeaves } from './TrayManager.js';
 import { NativeActorState } from './NativeActorState.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { connectEscape, isActorAlive, setBoxVertical } from '../Utils.js';
 import { paintMenuBubble } from '../../ui/shared/MenuShape.js';
 import { resolvePopupBubbleColors } from '../../ui/dock/DockThemeResolver.js';
 
@@ -117,6 +117,8 @@ export default class TrayMenu {
             return Clutter.EVENT_STOP;
         }, this);
 
+        connectEscape(this.overlay, () => this.hide(), this);
+
         this.menuContainer = new St.Widget({
             layout_manager: new Clutter.BinLayout(),
             reactive: true,
@@ -143,6 +145,7 @@ export default class TrayMenu {
         Main.layoutManager.addChrome(this.overlay, { affectsStruts: false });
         this.overlay.set_position(0, 0);
         this.overlay.set_size(global.stage.width, global.stage.height);
+        this.overlay.grab_key_focus();
 
         this._updatePosition();
         for (const anchor of [this.sourceBtn, this.panelIntegrator.container])

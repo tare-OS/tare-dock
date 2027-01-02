@@ -1900,6 +1900,15 @@ scenario_tray_changes() {
 	sleep 1.5
 	expect "gone with its menu open: the others stay" "true true" "$(state '"\(.open.tray != null) \(.applets.five.isShown)"')"
 	shot 5-after
+	drive key:Escape sleep:600
+	expect "Escape closes the tray" "true" "$(state '.open.tray == null')"
+
+	open_window "perf a"
+	sleep 2.5
+	open_tray
+	drive key:Escape sleep:600
+	expect "Escape closes it over a window too" "true" "$(state '.open.tray == null')"
+	expect "then the window has the keys again" "true" "$(state '.windows[0].isFocused')"
 }
 
 settings_applet_drag() {

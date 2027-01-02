@@ -28,7 +28,7 @@ import { isActorAlive } from '../../core/Utils.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import {
     vbox, hbox, label, button, pillButton, sectionHeader, appIcon, thumbnail, prettyLocation, rowContent,
-    highlightedLabel, onSecondaryClick, edgeScrollView, AutoHideScrollbar,
+    highlightedLabel, onSecondaryClick, edgeScrollView, scrollAdjustment, AutoHideScrollbar,
 } from './StartMenuWidgets.js';
 
 
@@ -71,7 +71,10 @@ export class SearchView {
     }
 
     setQuery(text) {
-        if (text !== this._query) this._expanded.clear();
+        if (text !== this._query) {
+            this._expanded.clear();
+            scrollAdjustment(this.actor, true).value = 0;
+        }
         this._query = text;
         this._indexedHits = [];
         this._remoteGroups = [];

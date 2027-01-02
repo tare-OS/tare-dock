@@ -140,6 +140,7 @@ SCENARIOS=(
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"trash-empty:The Trash emptied from its menu on the dock: the question before it, and what Cancel, Escape and the button do"
 	"preview-buttons:A window maximized, restored, minimized and closed with the buttons on its card, in the preview and in the app menu"
+	"accent-color:The accent color changed while two apps on the dock have a badge: whether the badges follow, and keep a color of their own"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -2766,6 +2767,52 @@ scenario_preview_buttons() {
 		expect "${where}: closed" "0" "$(state '.windows | length')"
 		close_windows
 	done
+}
+
+settings_accent_color() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	gsettings set org.gnome.desktop.interface accent-color blue
+	ext_set show-notification-badges true
+	ext_set notification-badge-color-mode accent
+}
+
+# has_color <picture> <x>,<y> <width>x<height> <#rrggbb>: whether that part has the color, in more than a few pixels.
+has_color() {
+	[ "$(gjs -m "${HERE}/count-color.js" "$@")" -gt 20 ] && echo true || echo false
+}
+
+# badge_colors <label> <color of both badges> <color they no longer have>
+badge_colors() {
+	local number x y picture="${REPLAY_DIR}/${1// /-}.png"
+	perf_request "screenshot ${picture}" >/dev/null
+	for number in 1 2; do
+		read -r x y <<<"$(icon "${number}")"
+		expect "$1: badge ${number} has the color" "true false" \
+			"$(has_color "${picture}" "$((x - 6)),$((y - 36))" 36x36 "$2") $(has_color "${picture}" "$((x - 6)),$((y - 36))" 36x36 "$3")"
+	done
+}
+
+# The first app gets its badge from a count it publishes, the second from a notification.
+scenario_accent_color() {
+	drive home
+	gjs -m "${HERE}/notifier.js" tare-app-1.desktop tare-app-2.desktop &
+	local notifier=$!
+	sleep 10
+	badge_colors "blue" '#3584e4' '#3a944a'
+	gsettings set org.gnome.desktop.interface accent-color green
+	sleep 1
+	badge_colors "green" '#3a944a' '#3584e4'
+	ext_set notification-badge-color '#9b30ff'
+	ext_set notification-badge-color-mode custom
+	sleep 1
+	badge_colors "a color of its own" '#9b30ff' '#3a944a'
+	gsettings set org.gnome.desktop.interface accent-color blue
+	sleep 1
+	badge_colors "a color of its own, accent changed" '#9b30ff' '#3584e4'
+	kill "${notifier}" 2>/dev/null || true
+	wait "${notifier}" 2>/dev/null || true
+	sleep 1
 }
 
 scenario_settings() {

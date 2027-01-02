@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "两者"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "点击鼠标中键关闭"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "关闭 Dock 所显示的该应用窗口"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "右键上下文菜单"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "设置快捷键"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "按下组合键，例如 Super+Alt+I\nEsc 取消，Backspace 清除"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"按下组合键，例如 Super+Alt+I\n"
+"Esc 取消，Backspace 清除"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "开始菜单中网页搜索使用的服务"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "自定义搜索地址（%s 为搜索文本）"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "尚未应用"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "当前样式：%s，含您自己的更改"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "当前样式：%s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "关闭所有应用"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "删除 %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "添加到 %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "打开 %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "固定到 Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "从 %s 中移除"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "停止"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "无法弹出“%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "无法卸载“%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "无法停止“%s”"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "清空回收站？"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "确定要永久删除回收站中的所有项目吗？\n此操作无法撤消。"
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"确定要永久删除回收站中的所有项目吗？\n"
+"此操作无法撤消。"
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "已固定"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "第 %d 页"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "最近的应用"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d 个窗口"
@@ -2355,18 +2384,22 @@ msgid "Files"
 msgstr "文件"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "没有“%s”的结果"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "在 %s 中搜索“%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "在网页上搜索“%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "在 %s 中打开"
 
@@ -2395,6 +2428,7 @@ msgid "Best match · App"
 msgstr "最佳匹配 · 应用"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "再显示 %d 个"
@@ -2448,11 +2482,13 @@ msgid "Just now"
 msgstr "刚刚"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d 分钟前"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d 小时前"
@@ -2462,6 +2498,7 @@ msgid "Yesterday"
 msgstr "昨天"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 天前"

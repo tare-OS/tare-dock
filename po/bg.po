@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "И двете"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Затваряне със средния бутон"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Затваряне на прозорците на програмата, показани в дока"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Контекстно меню с десен бутон"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Задаване на клавишна комбинация"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Натиснете клавишна комбинация, напр. Super+Alt+I\nEsc отказва, Backspace изчиства"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Натиснете клавишна комбинация, напр. Super+Alt+I\n"
+"Esc отказва, Backspace изчиства"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Доставчик за търсене в мрежата от менюто „Старт“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Собствен адрес за търсене (%s е търсеният текст)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Още не е приложено"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Текущ стил: %s, с ваши промени"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Текущ стил: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Затваряне на всички програми"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Изтриване на %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Добавяне към %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Отваряне на „%s“"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Закачане в Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Премахване от %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Спиране"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Неуспешно изваждане на „%s“"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "„%s“ не може да се демонтира"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "„%s“ не може да се спре"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Изчистване на кошчето?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Наистина ли искате да изтриете окончателно всичко от кошчето?\nТова действие не може да се отмени."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Наистина ли искате да изтриете окончателно всичко от кошчето?\n"
+"Това действие не може да се отмени."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Закачени"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Страница %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Скорошни програми"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d прозорец"
@@ -2356,18 +2385,22 @@ msgid "Files"
 msgstr "Файлове"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Няма резултати за „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Търсене в %s на „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Търсене в мрежата на „%s“"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Отваря се в %s"
 
@@ -2396,6 +2429,7 @@ msgid "Best match · App"
 msgstr "Най-добро съвпадение · Програма"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Показване на още %d"
@@ -2450,12 +2484,14 @@ msgid "Just now"
 msgstr "Сега"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "преди %d мин"
 msgstr[1] "преди %d мин"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "преди %d час"
@@ -2466,6 +2502,7 @@ msgid "Yesterday"
 msgstr "Вчера"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "преди %d ден"

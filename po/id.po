@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Keduanya"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Klik Tengah untuk Menutup"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Tutup jendela aplikasi yang ditampilkan dok"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Menu Konteks Klik Kanan"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Atur Pintasan"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Tekan kombinasi tombol, mis. Super+Alt+I\nEsc membatalkan, Backspace menghapus"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Tekan kombinasi tombol, mis. Super+Alt+I\n"
+"Esc membatalkan, Backspace menghapus"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Penyedia pencarian web di Menu Mulai"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Alamat Pencarian Khusus (%s adalah teks pencarian)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Belum diterapkan"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Gaya saat ini: %s, dengan perubahan Anda sendiri"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Gaya saat ini: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Tutup Semua Aplikasi"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Hapus %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Tambahkan ke %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Buka %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Sematkan ke Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Hapus dari %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Stop"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Tak dapat mengeluarkan \"%s\""
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Tak dapat melepas kait \"%s\""
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Tak bisa menghentikan \"%s\""
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Kosongkan Tong Sampah?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Anda yakin ingin menghapus permanen semua item dari Tong Sampah?\nTindakan ini tidak dapat dibatalkan."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Anda yakin ingin menghapus permanen semua item dari Tong Sampah?\n"
+"Tindakan ini tidak dapat dibatalkan."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Disematkan"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Halaman %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Aplikasi terbaru"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d jendela"
@@ -2355,18 +2384,22 @@ msgid "Files"
 msgstr "Berkas"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Tidak ada hasil untuk “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Cari di %s “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Cari “%s” di web"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Terbuka di %s"
 
@@ -2395,6 +2428,7 @@ msgid "Best match · App"
 msgstr "Paling cocok · Aplikasi"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Tampilkan %d lagi"
@@ -2448,11 +2482,13 @@ msgid "Just now"
 msgstr "Baru saja"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d mnt lalu"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d jam yang lalu"
@@ -2462,6 +2498,7 @@ msgid "Yesterday"
 msgstr "Kemarin"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d hari yang lalu"

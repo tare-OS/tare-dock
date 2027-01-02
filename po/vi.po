@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "Cả hai"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "Bấm chuột giữa để đóng"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Đóng các cửa sổ của ứng dụng mà thanh neo đang hiện"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "Trình đơn ngữ cảnh khi bấm chuột phải"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "Đặt phím tắt"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "Nhấn một tổ hợp phím, ví dụ Super+Alt+I\nEsc để hủy, Backspace để xóa"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Nhấn một tổ hợp phím, ví dụ Super+Alt+I\n"
+"Esc để hủy, Backspace để xóa"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "Nhà cung cấp tìm kiếm web trong trình đơn bắt đầu"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Địa chỉ tìm kiếm tùy chọn (%s là nội dung tìm)"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "Chưa áp dụng"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Kiểu hiện tại: %s, với thay đổi của riêng bạn"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "Kiểu hiện tại: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "Đóng mọi ứng dụng"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "Xóa %s"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "Thêm vào %s"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "Mở %s"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Ghim vào Tare Dock"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "Gỡ khỏi %s"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "Dừng"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Không thể tháo “%s”"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Không thể ngắt kết nối %s"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Không thể ngưng “%s”"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "Dọn thùng rác?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "Bạn có chắc muốn xóa vĩnh viễn mọi mục trong thùng rác không?\nKhông thể hoàn tác thao tác này."
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Bạn có chắc muốn xóa vĩnh viễn mọi mục trong thùng rác không?\n"
+"Không thể hoàn tác thao tác này."
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "Đã ghim"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "Trang %d"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "Ứng dụng gần đây"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d cửa sổ"
@@ -2355,18 +2384,22 @@ msgid "Files"
 msgstr "Tập tin"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Không có kết quả cho “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Tìm trên %s “%s”"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Tìm “%s” trên web"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "Mở trong %s"
 
@@ -2395,6 +2428,7 @@ msgid "Best match · App"
 msgstr "Khớp nhất · Ứng dụng"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "Hiện thêm %d"
@@ -2448,11 +2482,13 @@ msgid "Just now"
 msgstr "Vừa xong"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d phút trước"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d giờ trước"
@@ -2462,6 +2498,7 @@ msgid "Yesterday"
 msgstr "Hôm qua"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d ngày trước"

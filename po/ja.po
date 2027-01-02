@@ -5,6 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 11:07+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -834,6 +835,14 @@ msgid "Both"
 msgstr "両方"
 
 # Machine translation, not reviewed.
+msgid "Middle Click to Close"
+msgstr "中クリックで閉じる"
+
+# Machine translation, not reviewed.
+msgid "Close the app’s windows that the dock shows"
+msgstr "Dock に表示されているそのアプリのウィンドウを閉じます"
+
+# Machine translation, not reviewed.
 msgid "Right-Click Context Menu"
 msgstr "右クリックのコンテキストメニュー"
 
@@ -1118,8 +1127,12 @@ msgid "Set Shortcut"
 msgstr "ショートカットを設定"
 
 # Machine translation, not reviewed.
-msgid "Press a key combination, e.g. Super+Alt+I\nEsc cancels, Backspace clears"
-msgstr "キーの組み合わせを押してください（例: Super+Alt+I）\nEsc でキャンセル、Backspace で消去"
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"キーの組み合わせを押してください（例: Super+Alt+I）\n"
+"Esc でキャンセル、Backspace で消去"
 
 # Machine translation, not reviewed.
 msgid "Toggle Shortcut"
@@ -1754,6 +1767,7 @@ msgid "Provider used for web searches in the Start Menu"
 msgstr "スタートメニューのウェブ検索で使うサービス"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "カスタム検索アドレス（%s は検索する文字列）"
 
@@ -1970,10 +1984,12 @@ msgid "Not applied yet"
 msgstr "まだ適用されていません"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "現在のスタイル: %s（変更あり）"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Current style: %s"
 msgstr "現在のスタイル: %s"
 
@@ -1994,14 +2010,17 @@ msgid "Close All Apps"
 msgstr "すべてのアプリを閉じる"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Delete %s"
 msgstr "%s を削除"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Add to %s"
 msgstr "%s に追加"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "Open %s"
 msgstr "%s を開く"
 
@@ -2014,6 +2033,7 @@ msgid "Pin to Tare Dock"
 msgstr "Tare Dock にピン留め"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Remove from %s"
 msgstr "%s から削除"
 
@@ -2074,14 +2094,17 @@ msgid "Stop"
 msgstr "停止"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "“%s” を取り出せません"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "“%s” をアンマウントできません"
 
 # From GNOME's own translation (nautilus).
+#, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "“%s” を停止できません"
 
@@ -2102,8 +2125,12 @@ msgid "Empty Trash?"
 msgstr "ゴミ箱を空にしますか?"
 
 # Machine translation, not reviewed.
-msgid "Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone."
-msgstr "ゴミ箱のすべての項目を完全に削除しますか？\nこの操作は取り消せません。"
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"ゴミ箱のすべての項目を完全に削除しますか？\n"
+"この操作は取り消せません。"
 
 # From GNOME's own translation (nautilus).
 msgid "Empty Trash"
@@ -2258,6 +2285,7 @@ msgid "Pinned"
 msgstr "ピン留め"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Page %d"
 msgstr "%d ページ"
 
@@ -2274,6 +2302,7 @@ msgid "Recent apps"
 msgstr "最近使ったアプリ"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
 msgstr[0] "%d 個のウィンドウ"
@@ -2355,18 +2384,22 @@ msgid "Files"
 msgstr "ファイル"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "“%s” の検索結果はありません"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search %s for “%s”"
 msgstr "%s で “%s” を検索"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Search the web for “%s”"
 msgstr "ウェブで “%s” を検索"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Opens in %s"
 msgstr "%s で開きます"
 
@@ -2395,6 +2428,7 @@ msgid "Best match · App"
 msgstr "最も一致する結果 · アプリ"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
 msgstr[0] "さらに %d 件表示"
@@ -2448,11 +2482,13 @@ msgid "Just now"
 msgstr "たった今"
 
 # Machine translation, not reviewed.
+#, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
 msgstr[0] "%d 分前"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "%d 時間前"
@@ -2462,6 +2498,7 @@ msgid "Yesterday"
 msgstr "昨日"
 
 # From GNOME's own translation (gnome-shell).
+#, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 日前"

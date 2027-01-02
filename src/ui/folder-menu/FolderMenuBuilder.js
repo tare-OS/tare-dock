@@ -136,15 +136,11 @@ export class FolderMenuBuilder {
     }
 
     buildMenu() {
-        this._sections = [];
         this._hintText = '';
 
-        this.panel.add_child(this._buildHeader());
-        this._plateSection = this._buildPlateSection();
-        this._letterSection = this._buildLetterSection();
-        this.panel.add_child(this._plateSection);
-        this.panel.add_child(this._letterSection);
-
+        this._header = this._buildHeader();
+        this.panel.add_child(this._header);
+        this._buildSections();
         this._updateHeaderState();
 
         this.folderMenu.gridMasterBox = new St.BoxLayout({
@@ -154,6 +150,18 @@ export class FolderMenuBuilder {
         setBoxVertical(this.folderMenu.gridMasterBox, true);
         this.panel.add_child(this.folderMenu.gridMasterBox);
         this.refreshGrid(true);
+    }
+
+    /** The colours and sliders, from what the folder looks like now. */
+    _buildSections() {
+        this._sections?.forEach(section => section.destroy());
+        this._sections = [];
+        this._connectedWidgets = this._connectedWidgets.filter(widget => isActorAlive(widget));
+
+        this._plateSection = this._buildPlateSection();
+        this._letterSection = this._buildLetterSection();
+        this.panel.insert_child_above(this._plateSection, this._header);
+        this.panel.insert_child_above(this._letterSection, this._plateSection);
     }
 
     _buildHeader() {
@@ -490,7 +498,7 @@ export class FolderMenuBuilder {
         delete this.folderData.plateColor;
         delete this.folderData.plateOpacity;
 
-        this._sections.forEach(section => { section.visible = false; });
+        this._buildSections();
         this.folderMenu.gridMasterBox.visible = true;
         this._setFolderIcon('folder');
     }

@@ -81,7 +81,7 @@ Dock folders, in `src/ui/folder-menu/` where no other place is named:
 - [ ] An app dragged out of a folder lands next to the folder and not where it was dropped (by reading, `ExternalDrop.js:407`). About 25 lines.
 - [ ] A large folder can cover the top bar (by reading, `FolderMenu.js:277`). About 35 lines, as it has to scroll.
 - [ ] With several monitors a folder can spill onto the next one (by reading, `FolderMenu.js:276`). About 6 lines.
-- [ ] "Reset style" resets the colour and the sliders but goes on showing the old ones (by reading, `_resetStyle`). About 15 lines.
+- [x] "Reset style" resets the colour and the sliders but goes on showing the old ones (reproduced: `folder-style`).
 - [x] The running dots in an open folder do not follow apps that start or quit (reproduced: `folder-use`).
 - [ ] A change to a folder redraws the dock without its animation (by reading, `FolderManager.js:140`). 3 lines.
 - [x] A slider moved right before the folder closes is not saved (reproduced: `folder-style`, with GNOME's animations off).

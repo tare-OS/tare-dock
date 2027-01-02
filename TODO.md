@@ -58,7 +58,7 @@ A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that s
 
 The start menu files are in `src/ui/startmenu/`.
 
-- [ ] **Calculator gives wrong results** (reproduced with its code run on its own): `1,000+1` gives 2, `50%+1` gives 0, `2026-12-30` gives 1984. In `Calculator.js` a comma always means a decimal point and `%` always a remainder. About 25 lines. Upstream (`5020684`) reads `1,250*2` as 2500, which is wrong where the comma is the decimal sign, so do not copy that part as is.
+- [x] **Calculator gives wrong results** (reproduced with its code run on its own). A single comma before three digits is read the way the language writes numbers; `%` is a percentage unless a number follows.
 - [ ] **Search results keep the old scroll position** (by reading, `SearchView.js:74`). About 3 lines.
 - [ ] **Letters typed after the arrow keys are lost** (by reading, `StartMenu.js:232`). About 20 lines.
 - [ ] **Apps cannot be dragged out of a start menu folder** (by reading, `StartMenu.js:466`): only the folder itself takes a drop. "Remove from Folder" in the menu works. About 12 lines.

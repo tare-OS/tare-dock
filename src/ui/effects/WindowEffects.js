@@ -401,9 +401,9 @@ function _patchWm() {
 
         // With the effect set to None the dock plays no launch animation, so the shell's own is left alone.
         const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
-        if (type !== 'none' && actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
+        if (type !== 'none' && actor.meta_window && _docks.some(dock => dock.pendingLaunches.length > 0)) {
             const identity = getWindowIdentity(actor.meta_window, Shell.WindowTracker.get_default());
-            if (hasPendingLaunchFor(_dockUI.pendingLaunches, identity)) return false;
+            if (_docks.some(dock => hasPendingLaunchFor(dock.pendingLaunches, identity))) return false;
         }
 
         return _origShouldAnimate.call(this, actor, types);

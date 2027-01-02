@@ -213,6 +213,15 @@ function readStartMenu(startMenu) {
     };
 }
 
+/** The monitor each dock is on, where its background is there, and whether it hides. */
+export function readDocks(docks) {
+    return docks.map(dockUI => ({
+        monitor: dockUI.monitorManager.getCurrentMonitor().index,
+        background: shownRect(dockUI.bgActor),
+        isHidden: Boolean(dockUI.autoHideManager?.isHidden),
+    }));
+}
+
 export function readState(dockUI, dockState) {
     const { actor, autoHideManager: autoHide } = dockUI;
     const { appManager } = dockUI;

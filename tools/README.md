@@ -135,6 +135,7 @@ cost of the counters themselves and vary from run to run.
 | `trash-empty` | two files put in the Trash, then "Empty Trash" chosen from the menu of the Trash on the dock 3 times: called off with Escape, with Cancel, and confirmed | all checks `ok`: it asks first, nothing is deleted when it is called off, and the Trash is empty after the button |
 | `preview-buttons` | a window maximized, restored, minimized, brought back and closed with the buttons on its card, in the preview and again in the app menu | all checks `ok`: each button does that to the window |
 | `accent-color` | GNOME's accent color changed while two apps on the dock have a badge, one from a count and one from a notification; then the badges given a color of their own | all checks `ok`: both badges have the accent color each time, and keep their own when the accent changes |
+| `monitor-off` | two monitors; the second switched off and on again, then the first | all checks `ok`: every monitor that is on has one dock in its middle, that dock starts an app there, a window of the monitor that went is on the other one, and the icons are as before |
 
 `trash-empty` needs `bwrap`. GNOME's Trash is not one folder: it also has what
 is in the trash folder of every drive of this computer. The scenario runs in a
@@ -230,7 +231,7 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | Helper | What it does |
 |---|---|
 | `expect <what> <wanted> <found>` | one check |
-| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
+| `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows, and with more monitors where each dock is (`probe/inspect.js`) |
 | `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text, or an icon by its full name, such as `window-close-symbolic` |
 | `on_screen <words>` | whether something on the screen shows that text |
 | `has_color <picture> <x>,<y> <w>x<h> <#rrggbb>` | whether that part of a picture has a color (`count-color.js`) |

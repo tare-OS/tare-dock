@@ -141,6 +141,7 @@ SCENARIOS=(
 	"trash-empty:The Trash emptied from its menu on the dock: the question before it, and what Cancel, Escape and the button do"
 	"preview-buttons:A window maximized, restored, minimized and closed with the buttons on its card, in the preview and in the app menu"
 	"accent-color:The accent color changed while two apps on the dock have a badge: whether the badges follow, and keep a color of their own"
+	"monitor-off:The second monitor, then the first, switched off and on again: where the docks are and whether they still work"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -2813,6 +2814,70 @@ scenario_accent_color() {
 	kill "${notifier}" 2>/dev/null || true
 	wait "${notifier}" 2>/dev/null || true
 	sleep 1
+}
+
+settings_monitor_off() {
+	WITH_PROBE=1
+	MONITOR_COUNT=2
+	stand_in_apps 3
+	ext_set show-on-all-monitors true
+}
+
+# monitors <connector...>: the monitors that are on, from left to right. The first one is the primary.
+monitors() {
+	local args=(--logical-monitor --primary --monitor "$1")
+	[ $# -lt 2 ] || args+=(--logical-monitor --monitor "$2" --right-of "$1")
+	gdctl set "${args[@]}" >/dev/null
+	sleep 3
+}
+
+# check_docks <label> <monitors>: whether each of these monitors has one dock, in its middle, and no
+# other has one. The monitors are 1920 wide and side by side.
+check_docks() {
+	expect "$1: a dock in the middle of each monitor" "$2" \
+		"$(state '.docks | sort_by(.monitor) | map(select((.background.cx - .monitor * 1920 - 960 | fabs) <= 2 | not) |= "\(.monitor) is off") | map(.monitor? // .) | join(" ")')"
+	shot "${1// /-}"
+}
+
+# check_opens <label> <left edge of the monitor>: whether an app starts from the dock there.
+check_opens() {
+	local x y
+	read -r x y <<<"$(icon 1)"
+	drive home "move:$((x % 1920 + $2)),${y}" sleep:600 click:left sleep:2500
+	expect "$1: the dock there starts an app" "true" "$(state '.windows | length == 1 and .[0].x >= '"$2"' and .[0].x < '"$(($2 + 1920))")"
+	# Off the dock again, so that no icon is left zoomed.
+	drive key:Alt_L+F4 sleep:1200 home sleep:800
+}
+
+scenario_monitor_off() {
+	local order
+	order=$(on_dock)
+	check_docks "both on" "0 1"
+
+	# A window on the monitor that goes.
+	drive home move:2880,500 sleep:300
+	open_window "perf a"
+	sleep 2
+	expect "the window is on the second monitor" "true" "$(state '.windows[0].x >= 1920')"
+	monitors Meta-0
+	check_docks "second off" "0"
+	expect "second off: its window is on the other one" "true" "$(state '.windows[0] | .x >= 0 and .x < 1920')"
+	close_windows
+	sleep 1
+	check_opens "second off" 0
+
+	monitors Meta-0 Meta-1
+	check_docks "second on again" "0 1"
+	check_opens "second on again" 1920
+	check_opens "second on again, first" 0
+
+	monitors Meta-1
+	check_docks "first off" "0"
+	check_opens "first off" 0
+	monitors Meta-0 Meta-1
+	check_docks "first on again" "0 1"
+	check_opens "first on again" 1920
+	expect "the icons are as they were" "${order}" "$(on_dock)"
 }
 
 scenario_settings() {

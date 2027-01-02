@@ -59,7 +59,8 @@
  *       drop.<label>.bg.jump.px, so that they are saved with the run.
  *
  *   <id> state
- *       Answers with what the dock and the shell show now, see "inspect.js".
+ *       Answers with what the dock and the shell show now, see "inspect.js". It is about the first
+ *       dock; with more monitors, docks has where each of them is.
  *
  *   <id> find <words>
  *       Answers with the places on the screen that show these words, or the icon with exactly
@@ -92,7 +93,7 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { Applets } from './applets.js';
 import { measureDrop } from './dropFrames.js';
 import { Film } from './film.js';
-import { findText, readState } from './inspect.js';
+import { findText, readDocks, readState } from './inspect.js';
 
 
 const DOCK_UUID = 'tare-dock@tare-os';
@@ -266,7 +267,11 @@ export default class TareDockProbe extends Extension {
 
     async _state() {
         const { dockState } = await this._dockFile('src/core/DockState.js');
-        return { ...readState(await this._firstDock(), dockState), applets: this._applets.read() };
+        return { ...readState(await this._firstDock(), dockState), docks: readDocks(this._docks()), applets: this._applets.read() };
+    }
+
+    _docks() {
+        return Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
     }
 
     async _startFilm(dirPath, [x, y, width, height, everyMs]) {
@@ -274,9 +279,8 @@ export default class TareDockProbe extends Extension {
         // The dock is asked for again in every frame: it is another one after it was switched off and on.
         await this._firstDock();
         const { dockState } = await this._dockFile('src/core/DockState.js');
-        const docks = () => Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
         this._film = new Film(dirPath, { x, y, width, height }, everyMs, () => {
-            const [dockUI] = docks();
+            const [dockUI] = this._docks();
             return dockUI ? { ...readState(dockUI, dockState), applets: this._applets.read() } : null;
         });
         return { filming: true };
@@ -314,7 +318,7 @@ export default class TareDockProbe extends Extension {
         // measure.sh turns the counters on in the running dock. A copy that has them off is a second copy.
         if (!Perf.enabled) throw new Error("the probe loaded a second copy of the dock's code");
 
-        const docks = Main.extensionManager.lookup(DOCK_UUID)?.stateObj?._monitorController?.docks ?? [];
+        const docks = this._docks();
         if (docks.length === 0) throw new Error('the dock has not built a dock yet');
         return docks[0];
     }

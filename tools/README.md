@@ -123,6 +123,8 @@ cost of the counters themselves and vary from run to run.
 | `panel-space` | on the panel: texts of other extensions that get longer and shorter, an icon added on the left, more workspaces, smaller icons | all checks `ok`: every text is whole, also in each picture of a film while it grows, and nothing stands over anything else. Run it with `PERF_SETTINGS="dock-position=LEFT"`, `"full-width=true"` and `PERF_MONITORS=2` as well |
 | `panel-keyboard` | two keyboard layouts, then one, then panel mode switched off | all checks `ok`: the layout is on the panel only while there are two, and back in the top bar afterwards |
 | `tray-stays` | icons moved between the tray and the panel, and other extensions coming and going, while the tray or a menu is open | all checks `ok`: it stays open, and a click elsewhere still closes it |
+| `tray-changes` | the icon size changed in panel mode, an icon moved to the panel and the tray tidied up from the settings; then icons come and go while the menu of one in the tray is open | all checks `ok`: every part of the panel follows the size, the tray holds all icons again, and the menu stays open |
+| `applet-drag` | an icon of another extension dragged along the panel while a new one arrives; then two go away and panel mode is switched off | all checks `ok`: the icon stays at the pointer and lands where it is let go, and nothing is written to the log |
 | `tray-clicks` | a tray icon clicked after a drag that was called off, with each mouse button, and slowly | all checks `ok`: each click reaches the icon once |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 
@@ -213,7 +215,7 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
 | `filmed <name> <jq filter>` | reads what a film saw |
 | `probe_request 'slow <factor>'` | slows the shell's animations, for a film with more of each |
-| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar, with a text or, as `icon:<name>`, an icon (`probe/applets.js`) |
+| `probe_request 'applet add\|text\|remove <name> ...'` | a stand-in for another extension's icon in the top bar, with a text, an icon (`icon:<name>`) or a picture without a name (`picture`) (`probe/applets.js`) |
 | `drag_icon <x> <y> <to-x> <to-y> [last step...]` | a slow drag that is let go at the end, or ends with the steps given; `icon <n>` and `in_folder <n>` give the place of a stand-in app |
 | `on_dock`, `short <jq filter>` | the order of the stand-in apps on the dock, or in any list of the state, as `1 2 gone 3` |
 | `drag_window <name> <x> <y> <dy>`, `while_moving <name> <hidden>` | films a window dragged with Super and the mouse; whether the dock was hidden, or shown, while it still moved |

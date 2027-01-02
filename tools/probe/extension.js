@@ -70,7 +70,7 @@
  *       Makes the shell's animations that many times slower, so that a film gets more of each.
  *       Timers and the hover zoom keep their own pace.
  *
- *   <id> applet add <name> <left|right> <text, or icon:<name of an icon>>
+ *   <id> applet add <name> <left|right> <text, icon:<name of an icon> or picture>
  *   <id> applet text <name> <text>
  *   <id> applet remove <name>
  *       Puts a stand-in for another extension's icon in the top bar, changes its text, takes it

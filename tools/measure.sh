@@ -128,6 +128,8 @@ SCENARIOS=(
 	"panel-space:Texts of other extensions that get longer and shorter, an icon added on the left, and more workspaces: whether all of it has its place on the panel"
 	"panel-keyboard:Two keyboard layouts, then one, then panel mode off: the layout shown on the panel"
 	"tray-stays:Icons moved between tray and panel, and other extensions coming and going, while the tray or a menu is open: whether it stays open"
+	"tray-changes:The icon size changed, the tray tidied up from the settings, and icons that come and go while a menu in the tray is open"
+	"applet-drag:An icon of another extension dragged along the panel while a new one arrives, then panel mode switched off after two of them went away"
 	"tray-clicks:A tray icon after a drag that was called off, and clicked with each mouse button and slowly: what reaches it"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
@@ -1746,6 +1748,100 @@ scenario_tray_stays() {
 	ext_set hybrid-panel-mode false
 	sleep 2
 	expect "panel mode off: the top bar is as it was" "${bar}" "$(state '.topBar | join(" | ")')"
+}
+
+settings_tray_changes() {
+	settings_tray_stays
+	ext_set hybrid-panel-mode true
+}
+
+
+scenario_tray_changes() {
+	local x y size key
+	probe_request "applet add load right CPU"
+	probe_request "applet add four right icon:face-smile-symbolic"
+	probe_request "applet add five right icon:face-cool-symbolic"
+	probe_request "applet add drawn right picture"
+	sleep 2
+	expect "an icon that is only a picture is not lost in the top bar" "true" \
+		"$(state '.topBar | any(contains("drawn")) | not')"
+
+	size=$(($(gsettings --schemadir "${EXT_DIR}/schemas" get "${SCHEMA_ID}" icon-size) + 16))
+	ext_set icon-size "${size}"
+	sleep 2
+	expect "larger icons: every part of the panel is as high as they are" "" \
+		"$(state '[.panelParts[] | select(.name != "workspaces" and .height != '"$((size + 4))"') | "\(.name) is \(.height)"] | join(", ")')"
+	expect "larger icons: everything has its place" "" "$(misplaced)"
+	shot 1-larger
+
+	open_tray
+	expect "the picture is in the tray" "true" "$(state .applets.drawn.isShown)"
+	shot 2-tray
+	click_text "Manage tray"
+	click_text "Show on panel"
+	expect "one shown on the panel" "1" "$(state '[.panelParts[] | select(.name | IN("four", "five", "drawn"))] | length')"
+	click_text "Done"
+	for key in tray-panel-indicators tray-wide-indicators tray-order; do
+		gsettings --schemadir "${EXT_DIR}/schemas" reset "${SCHEMA_ID}" "${key}"
+	done
+	sleep 1.5
+	expect "tidied up in the settings: none on the panel" "0" "$(state '[.panelParts[] | select(.name | IN("four", "five", "drawn"))] | length')"
+
+	read -r x y <<<"$(applet four)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	menu_stays "a tray icon clicked" four
+	probe_request "applet add six right icon:face-wink-symbolic"
+	sleep 1.5
+	menu_stays "another icon for the tray" four
+	shot 3-menu
+	drive key:Escape sleep:1200
+	expect "the menu closed: the new icon is in the tray" "true" "$(state .applets.six.isShown)"
+	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
+	probe_request "applet remove six"
+	sleep 1.5
+	menu_stays "an icon gone from the tray" four
+	shot 4-gone
+	probe_request "applet remove four"
+	sleep 1.5
+	expect "gone with its menu open: the others stay" "true true" "$(state '"\(.open.tray != null) \(.applets.five.isShown)"')"
+	shot 5-after
+}
+
+settings_applet_drag() {
+	settings_tray_changes
+	ext_set panel-applet-order "['one', 'two', 'three', 'later']"
+}
+
+scenario_applet_drag() {
+	local x y x2 _ name driver
+	for name in three two one; do
+		probe_request "applet add ${name} right Icon ${name}"
+	done
+	sleep 2
+	expect "at the start" "one two three" "$(applets one two three)"
+	read -r x y <<<"$(applet one)"
+	read -r x2 y2 <<<"$(applet three)"
+	film drag 560,840 1100x240 40
+	drive home "move:${x},${y}" sleep:500 hold:Control_L sleep:100 press:left sleep:200 \
+		"sweep:$((x2 - x)),0,20,15" sleep:1500 sweep:4,0,2,15 sleep:300 release:left sleep:100 free:Control_L sleep:1200 &
+	driver=$!
+	sleep 2
+	probe_request "applet add later right Later"
+	wait "${driver}"
+	film_stop
+	expect "an icon came meanwhile: the order" "two three one later" "$(applets one two three later)"
+	expect "an icon came meanwhile: everything has its place" "" "$(misplaced)"
+	expect "an icon came meanwhile: the one that is dragged stays at the pointer" "true" \
+		"$(filmed drag '[.frames[].state.applets.one.cx] | .[(map(. > '"$((x2 - 12))"') | index(true)):] | min > '"$((x2 - 30))")"
+	shot 1-dropped
+
+	probe_request "applet remove two"
+	probe_request "applet remove three"
+	sleep 1
+	ext_set hybrid-panel-mode false
+	sleep 2
+	expect "panel mode off: the icons that are left are back" "true" "$(state '.topBar | join(" ") | contains("one") and contains("later")')"
+	expect "no warnings in the log" "0" "$(log_count "${GJS_CRITICAL}")"
 }
 
 settings_tray_clicks() {

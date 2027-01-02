@@ -136,6 +136,7 @@ cost of the counters themselves and vary from run to run.
 | `preview-buttons` | a window maximized, restored, minimized, brought back and closed with the buttons on its card, in the preview and again in the app menu | all checks `ok`: each button does that to the window |
 | `accent-color` | GNOME's accent color changed while two apps on the dock have a badge, one from a count and one from a notification; then the badges given a color of their own | all checks `ok`: both badges have the accent color each time, and keep their own when the accent changes |
 | `monitor-off` | two monitors; the second switched off and on again, then the first | all checks `ok`: every monitor that is on has one dock in its middle, that dock starts an app there, a window of the monitor that went is on the other one, and the icons are as before |
+| `start-find` | an app, a file and a sum typed into the start menu | all checks `ok`: the app is the best match and Enter starts it, a click and Enter open the file with a stand-in editor, and the sum shows its result |
 
 `trash-empty` needs `bwrap`. GNOME's Trash is not one folder: it also has what
 is in the trash folder of every drive of this computer. The scenario runs in a

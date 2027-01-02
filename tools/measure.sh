@@ -142,6 +142,7 @@ SCENARIOS=(
 	"preview-buttons:A window maximized, restored, minimized and closed with the buttons on its card, in the preview and in the app menu"
 	"accent-color:The accent color changed while two apps on the dock have a badge: whether the badges follow, and keep a color of their own"
 	"monitor-off:The second monitor, then the first, switched off and on again: where the docks are and whether they still work"
+	"start-find:An app, a file and a sum typed into the start menu: what is found and what opens"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -2878,6 +2879,57 @@ scenario_monitor_off() {
 	check_docks "first on again" "0 1"
 	check_opens "first on again" 1920
 	expect "the icons are as they were" "${order}" "$(on_dock)"
+}
+
+# A stand-in editor writes down which file it was asked to open.
+settings_start_find() {
+	local handler="${XDG_DATA_HOME}/tare-perf-open.sh"
+	WITH_PROBE=1
+	stand_in_apps 3
+	gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop']"
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	# shellcheck disable=SC2016
+	printf '#!/bin/sh\necho "$1" >>"%s"\n' "${XDG_RUNTIME_DIR}/tare-perf-opened" >"${handler}"
+	chmod +x "${handler}"
+	printf '[Desktop Entry]\nType=Application\nName=Perf Editor\nExec=%s %%f\nMimeType=text/plain;\n' "${handler}" \
+		>"${XDG_DATA_HOME}/applications/tare-perf-editor.desktop"
+	printf '[Default Applications]\ntext/plain=tare-perf-editor.desktop\n' >"${XDG_CONFIG_HOME}/mimeapps.list"
+	mkdir -p "${HOME}/Papers"
+	printf 'plain words in a file\n' >"${HOME}/Papers/zebra-plan.txt"
+}
+
+opened_files() {
+	paste -sd' ' "${XDG_RUNTIME_DIR}/tare-perf-opened" 2>/dev/null || true
+}
+
+scenario_start_find() {
+	open_start_menu
+	drive "type:stand-in 2" sleep:1500
+	expect "app: it is the best match" "true" "$(on_screen 'Best match · App')"
+	shot 1-app
+	drive key:Return sleep:2500
+	expect "app: Enter starts it" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	expect "app: the menu closes" "false" "$(state '.open.start != null')"
+	drive key:Alt_L+F4 sleep:1200
+
+	open_start_menu
+	drive type:zebra sleep:3000
+	expect "file: it is found" "true" "$(on_screen 'zebra-plan.txt')"
+	shot 2-file
+	click_start_menu 'zebra-plan.txt'
+	expect "file: a click opens it" "${HOME}/Papers/zebra-plan.txt" "$(opened_files)"
+	expect "file: the menu closes" "false" "$(state '.open.start != null')"
+	open_start_menu
+	drive type:zebra sleep:2000 key:Return sleep:1500
+	expect "file: so does Enter" "${HOME}/Papers/zebra-plan.txt ${HOME}/Papers/zebra-plan.txt" "$(opened_files)"
+
+	open_start_menu
+	drive "type:12*7" sleep:1500
+	expect "sum: the result is shown" "84" "$(probe_value 'find 84' '[.found[] | select(.type | test("Label"))][0].text')"
+	shot 3-sum
+	drive key:Escape sleep:500 key:Escape sleep:800
+	expect "Escape clears the search, then closes the menu" "false" "$(state '.open.start != null')"
 }
 
 scenario_settings() {

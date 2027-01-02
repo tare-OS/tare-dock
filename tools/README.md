@@ -313,9 +313,11 @@ paths.
   home folder. Scenarios that need those do not exist yet.
 - The shell log of most runs holds five GLib critical lines, starting with
   `g_settings_get_value: assertion 'G_IS_SETTINGS (settings)' failed`. They
-  come from GNOME Shell itself, when the driver's first key press arrives: a
-  headless shell with no extension at all prints them too, and it prints none
-  when no key is sent. They are not counted in `log / gjs_criticals`.
+  come from GNOME Shell itself, when the driver's first key press arrives, and
+  on a busy computer sometimes with a later key press as well: a headless shell
+  with no extension at all prints them too, and it prints none when no key is
+  sent. They are left out of `log / gjs_criticals`, of
+  `gjs_criticals_at_shutdown` and of the scenarios that check for new warnings.
 - Only the GNOME version of this computer is tested, and there is no touch input.
 - The driver's clicks do nothing in the window of an app, such as the dock's
   preferences; the pointer hovers there and the keyboard works. So no scenario

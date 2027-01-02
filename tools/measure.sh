@@ -53,6 +53,13 @@ GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
 # windows after the shell's global object is gone, and the shell's compositor plugin asks for it.
 # A GObject critical follows each, and that one GJS_CRITICAL counts.
 GNOME_WINDOW_AT_EXIT="shell_global_get: assertion 'the_object' failed"
+# GNOME Shell's own five, which come with a key press of the driver: with the first one, and on a
+# busy computer with a later one as well. A headless shell with no extension prints them too.
+GNOME_AT_KEY_PRESS="g_settings_get_value: assertion 'G_IS_SETTINGS \(settings\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_get_type: assertion 'value != NULL' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_type_is_subtype_of: assertion 'g_variant_type_check \(type\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_get_boolean: assertion 'g_variant_is_of_type \(value, G_VARIANT_TYPE_BOOLEAN\)' failed"
+GNOME_AT_KEY_PRESS+="|g_variant_unref: assertion 'value != NULL' failed"
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # A second extension that reads what the dock shows (tools/probe). A scenario's
@@ -1466,14 +1473,14 @@ scenario_favorites_outside() {
 	expect "then moved on the dock: GNOME's favourites" "3 2 1 4 5" "$(short .savedFavorites)"
 
 	# Slow, so that the icon still fades out when the dock goes.
-	warnings=$(log_count "${GJS_CRITICAL}")
+	warnings=$(criticals_count)
 	probe_request "slow 5"
 	gsettings set org.gnome.shell favorite-apps "['tare-app-3.desktop', 'tare-app-4.desktop', 'tare-app-5.desktop']"
 	sleep 0.4
 	expect "unpinned: the icons fade out" "2" "$(state '.leavingIcons | length')"
 	switch_dock off
 	sleep 1
-	expect "switched off meanwhile: no warnings in the log" "${warnings}" "$(log_count "${GJS_CRITICAL}")"
+	expect "switched off meanwhile: no warnings in the log" "${warnings}" "$(criticals_count)"
 	switch_dock on
 	sleep 3
 }
@@ -2011,7 +2018,7 @@ settings_applet_drag() {
 scenario_applet_drag() {
 	local x y x2 _ name driver warnings
 	# GNOME writes some of its own while it starts.
-	warnings=$(log_count "${GJS_CRITICAL}")
+	warnings=$(criticals_count)
 	for name in three two one; do
 		probe_request "applet add ${name} right Icon ${name}"
 	done
@@ -2039,7 +2046,7 @@ scenario_applet_drag() {
 	ext_set hybrid-panel-mode false
 	sleep 2
 	expect "panel mode off: the icons that are left are back" "true" "$(state '.topBar | join(" ") | contains("one") and contains("later")')"
-	expect "no new warnings in the log" "${warnings}" "$(log_count "${GJS_CRITICAL}")"
+	expect "no new warnings in the log" "${warnings}" "$(criticals_count)"
 }
 
 settings_tray_clicks() {
@@ -3069,6 +3076,11 @@ log_count() {
 	grep -c -E "$1" "${PERF_WORK}/shell.log" || true
 }
 
+# criticals_count: the critical warnings in the log so far, without GNOME's own for a key press.
+criticals_count() {
+	grep -E "${GJS_CRITICAL}" "${PERF_WORK}/shell.log" | grep -c -v -E "${GNOME_AT_KEY_PRESS}" || true
+}
+
 # Saves a picture of the screen as <name>.png in the folder PERF_SHOTS names; does nothing without it.
 shot() {
 	[ -n "${PERF_SHOTS:-}" ] || return 0
@@ -3225,7 +3237,7 @@ cmd_inside() {
 	pss_before=$(proc_pss_kb)
 	errors_before=$(log_count 'JS ERROR')
 	warnings_before=$(log_count 'accounting')
-	criticals_before=$(log_count "${GJS_CRITICAL}")
+	criticals_before=$(criticals_count)
 	started=${EPOCHREALTIME/,/.}
 
 	echo "--> Running scenario '${scenario}'..."
@@ -3241,13 +3253,13 @@ cmd_inside() {
 	pss=$(proc_pss_kb)
 	errors=$(($(log_count 'JS ERROR') - errors_before))
 	warnings=$(($(log_count 'accounting') - warnings_before))
-	criticals_end=$(log_count "${GJS_CRITICAL}")
+	criticals_end=$(criticals_count)
 
 	# The shell is stopped before the result is written, so that what it logs on its way out
 	# is counted too. A shell that shuts down does not disable its extensions first: it
 	# destroys every actor, the dock's included, and the dock's own cleanup runs inside that.
 	stop_shell
-	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end - $(log_count "${GNOME_WINDOW_AT_EXIT}")))
+	criticals_shutdown=$(($(criticals_count) - criticals_end - $(log_count "${GNOME_WINDOW_AT_EXIT}")))
 
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then

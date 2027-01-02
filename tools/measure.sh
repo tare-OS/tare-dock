@@ -1810,7 +1810,9 @@ settings_applet_drag() {
 }
 
 scenario_applet_drag() {
-	local x y x2 _ name driver
+	local x y x2 _ name driver warnings
+	# GNOME writes some of its own while it starts.
+	warnings=$(log_count "${GJS_CRITICAL}")
 	for name in three two one; do
 		probe_request "applet add ${name} right Icon ${name}"
 	done
@@ -1838,7 +1840,7 @@ scenario_applet_drag() {
 	ext_set hybrid-panel-mode false
 	sleep 2
 	expect "panel mode off: the icons that are left are back" "true" "$(state '.topBar | join(" ") | contains("one") and contains("later")')"
-	expect "no warnings in the log" "0" "$(log_count "${GJS_CRITICAL}")"
+	expect "no new warnings in the log" "${warnings}" "$(log_count "${GJS_CRITICAL}")"
 }
 
 settings_tray_clicks() {

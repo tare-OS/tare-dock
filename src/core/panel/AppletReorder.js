@@ -47,6 +47,10 @@ export default class AppletReorder {
         this._drag = null;
     }
 
+    get isDragging() {
+        return this._drag !== null;
+    }
+
     watch(box, isMovable) {
         this._boxes.add(box);
         box.connectObject('captured-event', (_actor, event) => this._onPress(box, event, isMovable), this);

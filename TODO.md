@@ -63,7 +63,7 @@ The start menu files are in `src/ui/startmenu/`.
 - [x] **Letters typed after the arrow keys are lost** (reproduced: `start-menu-use`).
 - [x] **Apps cannot be dragged out of a start menu folder** (reproduced: `start-menu-use`): only the folder itself took a drop.
 - [x] **A large start menu folder does not scroll** and pushes the menu off the screen (reproduced: `start-menu-use`).
-- [ ] **Wrong cover after a quick song change** (reproduced: `cover-switch`, which does not fail on every run). By reading, `MusicPill.js:1066` goes back to the first song without calling off the cover still on its way.
+- [x] **Wrong cover after a quick song change** (reproduced: `cover-switch`).
 
 ### Not in one of these yet
 

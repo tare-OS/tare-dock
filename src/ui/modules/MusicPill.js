@@ -1063,7 +1063,12 @@ export const MusicPill = GObject.registerClass({ GTypeName: 'TareDockMusicPill' 
                 return;
             }
 
-            if (artUrl === this._lastArtUrl || artUrl === this._pendingArtUrl) return;
+            if (artUrl === this._pendingArtUrl) return;
+            if (artUrl === this._lastArtUrl) {
+                // Back on the song that is shown: a cover still on its way is for another one.
+                this._pendingArtUrl = null;
+                return;
+            }
             this._pendingArtUrl = artUrl;
 
             let localPath = artUrl;

@@ -108,6 +108,7 @@ SCENARIOS=(
 	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
 	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
 	"start-menu-use:The start menu with a large folder: an app dragged out, the wheel, the arrows and typing on after them: what it shows at each step"
+	"start-recent:The start menu opened, and again after a recent file was saved once more: the time on its card"
 	"applet-order:Icons of other extensions moved on the panel and in the tray while one of them is away, which then is back: its place"
 	"dodge-drag:A window dragged with the mouse over the dock and away again, without letting go: when the dock hides and comes back"
 	"menu-closed:The hidden dock called up over a maximized window, an app menu or a folder opened on it and closed away from it: the dock hides again"
@@ -1246,6 +1247,34 @@ scenario_start_menu_use() {
 	drive type:zx key:BackSpace sleep:1500
 	expect "typing goes on in the search box" "zzzz true" "$(state '.startMenu | "\(.text) \(.isTyping)"')"
 	shot 4-typed-on
+}
+
+settings_start_recent() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	ext_set hybrid-panel-mode true
+	ext_set dynamic-panel true
+	ext_set start-menu-continue true
+	printf 'plain words in a file\n' >"${HOME}/letter.txt"
+	recently_used "3 days ago"
+}
+
+# recently_used <when>: GNOME's list of recent files, with one file that was opened then.
+recently_used() {
+	local time
+	time=$(date -u -d "$1" +%Y-%m-%dT%H:%M:%SZ)
+	printf '<?xml version="1.0" encoding="UTF-8"?>\n<xbel version="1.0">\n<bookmark href="file://%s/letter.txt" added="%s" modified="%s" visited="%s"></bookmark>\n</xbel>\n' \
+		"${HOME}" "${time}" "${time}" "${time}" >"${XDG_DATA_HOME}/recently-used.xbel"
+}
+
+scenario_start_recent() {
+	open_start_menu
+	expect "the card has the time of the file" "TXT · 3 days ago" "$(probe_value 'find 3 days ago' '.found[0].text')"
+	drive key:Escape sleep:1000
+	recently_used "now"
+	sleep 1
+	open_start_menu
+	expect "the same file, saved again" "TXT · Just now" "$(probe_value 'find TXT ·' '.found[0].text')"
 }
 
 settings_applet_order() {

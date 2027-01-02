@@ -39,7 +39,8 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { resolvePopupBubbleColors } from '../dock/DockThemeResolver.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import {
-    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, CONTENT_WIDTH, EDGE_PADDING,
+    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, edgeScrollView, scrollAdjustment,
+    CONTENT_WIDTH, EDGE_PADDING,
 } from './StartMenuWidgets.js';
 
 
@@ -51,6 +52,8 @@ const CONTEXT_MARGIN = 8;
 const FOLDER_COLUMNS = 4;
 const FOLDER_CELL_WIDTH = 116;
 const FOLDER_ICON_SIZE = 48;
+// What a folder has above and below its apps besides the title: padding, spacing, border and a margin.
+const FOLDER_CHROME = 2 * 22 + 12 + 2 + 2 * 8;
 const VIEW_TYPES = { home: HomeView, search: SearchView, all: AllAppsView };
 const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Up, St.DirectionType.UP],
@@ -140,6 +143,7 @@ export class StartMenu {
         this._folderReturnFocus = null;
         this._terminal = undefined;
         this._folderKey = null;
+        this._folderScroll = null;
         this._folderReorder = null;
         this._folderGrid = null;
         this._isOpen = false;
@@ -456,6 +460,7 @@ export class StartMenu {
         const isFirstShow = !this._folderLayer.visible;
         if (isFirstShow && isKeyboardEvent()) this._folderReturnFocus = focus;
 
+        const scrolledTo = this._folderKey === key ? scrollAdjustment(this._folderScroll, true).value : 0;
         this._folderKey = key;
         this._destroyFolderReorder();
         this._folderBox.destroy_all_children();
@@ -493,10 +498,24 @@ export class StartMenu {
             cells.set(app.get_id(), cell);
             row.add_child(cell);
         });
-        this._folderBox.add_child(grid);
+        this._folderScroll = edgeScrollView(grid, 0);
+        this._folderScroll.set_style(`${this._folderScroll.get_style()} max-height: ${this._maxFolderHeight(header)}px;`);
+        this._folderBox.add_child(this._folderScroll);
         this._folderLayer.show();
+        if (scrolledTo > 0) {
+            // Until the list has its size there is nothing to scroll.
+            this._folderScroll.get_allocation_box();
+            scrollAdjustment(this._folderScroll, true).value = scrolledTo;
+        }
 
         if (hadFocus || (isFirstShow && this._folderReturnFocus)) grid.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
+    }
+
+    /** How high the apps of a folder can be, in CSS pixels, before the folder is higher than the menu. */
+    _maxFolderHeight(header) {
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const [, headerHeight] = header.get_preferred_height(-1);
+        return Math.floor((this._content.height - headerHeight) / scale) - FOLDER_CHROME;
     }
 
     _destroyFolderReorder() {
@@ -553,6 +572,7 @@ export class StartMenu {
 
     hideFolder() {
         this._folderKey = null;
+        this._folderScroll = null;
         this._destroyFolderReorder();
         this._folderLayer.hide();
         this._folderGrid = null;

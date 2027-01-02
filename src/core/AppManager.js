@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 
 import { mergeDockOrder, mergeHiddenKeys, sortFavorites } from './DockOrder.js';
+import { OrderedWriter } from './OrderedWriter.js';
 import { Settings } from './SettingsManager.js';
 
 
@@ -35,6 +36,11 @@ const DEFAULT_PINNED_APPS = [
     'org.gnome.Calculator.desktop',
     'org.gnome.TextEditor.desktop'
 ];
+
+// A file that holds no valid JSON throws an error that has no "matches".
+function isIOError(error, code) {
+    return Boolean(error.matches) && error.matches(Gio.IOErrorEnum, code);
+}
 
 export default class AppManager {
     constructor(uuid, settings) {
@@ -49,7 +55,8 @@ export default class AppManager {
         this._unpinnedOrder = [];
         this._dragPinnedIds = new Set();
         this._isLoaded = false;
-        this._cancellable = new Gio.Cancellable();
+        this._cancellable = null;
+        this._writer = new OrderedWriter();
         this._docks = new Set();
         this._stateListeners = new Set();
 
@@ -83,6 +90,10 @@ export default class AppManager {
     }
 
     _loadState() {
+        // A load that still runs would fill in the order of the other mode.
+        this._cancellable?.cancel();
+        this._cancellable = new Gio.Cancellable();
+        this._isLoaded = false;
         this.dockOrder = [];
         this._unpinnedOrder = [];
         this._dragPinnedIds = new Set();
@@ -191,41 +202,22 @@ export default class AppManager {
                 const [success, contents] = obj.load_contents_finish(res);
                 if (success && contents) {
                     const parsed = JSON.parse(new TextDecoder('utf-8').decode(contents));
-                    if (Array.isArray(parsed)) {
-                        this.dockOrder = parsed;
-                        this.notifyStateChanged();
-                    }
+                    if (Array.isArray(parsed)) this.dockOrder = parsed;
                 }
             } catch (e) {
-                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) &&
-                    !e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                if (isIOError(e, Gio.IOErrorEnum.CANCELLED)) return;
+                if (!isIOError(e, Gio.IOErrorEnum.NOT_FOUND)) {
                     console.error(`[Tare Dock] Failed to read dock order JSON: ${e.message}`);
                 }
             }
+            this._isLoaded = true;
+            this.notifyStateChanged();
         });
     }
 
+    /** Until the saved order is read, what the dock has is not the user's and must not replace it. */
     _writeJson(path, data) {
-        if (!this._cancellable) return;
-        GLib.mkdir_with_parents(this.extConfigDir, 0o755);
-
-        const bytes = new GLib.Bytes(new TextEncoder().encode(JSON.stringify(data, null, 2)));
-        Gio.File.new_for_path(path).replace_contents_bytes_async(
-            bytes,
-            null,
-            false,
-            Gio.FileCreateFlags.REPLACE_DESTINATION,
-            this._cancellable,
-            (obj, res) => {
-                try {
-                    obj.replace_contents_finish(res);
-                } catch (e) {
-                    if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                        console.error(`[Tare Dock] Failed to write ${path}: ${e.message}`);
-                    }
-                }
-            }
-        );
+        if (this._isLoaded) this._writer.write(path, JSON.stringify(data, null, 2));
     }
 
     _saveOrder() {
@@ -254,24 +246,24 @@ export default class AppManager {
                         this.independentFolders = Array.isArray(parsed.folders) ? parsed.folders : [];
                     }
 
+                    this._isLoaded = true;
                     this._normalizeFolderIcons();
                     this._syncFolderAppsToPinned();
-                    this._isLoaded = true;
                     loaded = true;
                 }
             } catch (e) {
-                if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
-                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
+                if (isIOError(e, Gio.IOErrorEnum.CANCELLED)) return;
+                if (!isIOError(e, Gio.IOErrorEnum.NOT_FOUND)) {
                     console.error(`[Tare Dock] Failed to read dock state JSON: ${e.message}`);
                 }
             }
 
-            if (!loaded && !this._isLoaded) {
+            if (!loaded) {
+                this._isLoaded = true;
                 this.pinnedApps = [...DEFAULT_PINNED_APPS];
                 this.dockOrder = [...this.pinnedApps];
                 this.independentFolders = [];
                 this.saveDockState();
-                this._isLoaded = true;
             }
 
             this.notifyStateChanged();

@@ -109,6 +109,7 @@ SCENARIOS=(
 	"folder-drag:An app moved inside a folder and one taken out of it, then the folder dropped off the dock, with an app in it that is not installed"
 	"missing-apps:Icons moved, unpinned and pinned while one favourite is not installed, which then is installed again: its place"
 	"own-apps:Icons moved and unpinned on a dock with a list of apps of its own, one of them not installed: that list, and GNOME's, which stays as it is"
+	"order-kept:The dock switched off and on again, with a folder between the icons, and once with a damaged file: the order on the dock and in its file"
 	"favorites-outside:The favourites changed by something other than the dock, with a folder in between: the order on the dock"
 	"start-order:Apps moved among the start menu's pins and in one of its folders while one of them is not installed: the saved order"
 	"start-menu-use:The start menu with a large folder: an app dragged out, the wheel, the arrows and typing on after them: what it shows at each step"
@@ -1210,6 +1211,56 @@ scenario_own_apps() {
 	favorites 4 3 2 1
 	expect "GNOME's favourites changed: icons on the dock" "3 4" "$(on_dock)"
 	expect "GNOME's favourites are left alone" "4 3 2 1" "$(short .savedFavorites)"
+}
+
+SAVED_ORDER='["tare-app-1.desktop","folder:stand-ins","tare-app-2.desktop","tare-app-3.desktop"]'
+
+settings_order_kept() {
+	WITH_PROBE=1
+	stand_in_apps 5
+	# The dock gives a folder with this old icon name another one as it starts, and saves it.
+	ext_set app-folders '[{"id":"stand-ins","name":"Stand-ins","icon":"folder-symbolic","apps":["tare-app-4.desktop","tare-app-5.desktop"]}]'
+	mkdir -p "${XDG_CONFIG_HOME}/${UUID}"
+	echo "${SAVED_ORDER}" >"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+}
+
+order_file() {
+	jq -r 'map(sub("^tare-app-"; "") | sub("[.]desktop$"; "")) | join(" ")' "${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+}
+
+# restart_dock: switches every extension off and on again, as GNOME does when the screen is locked.
+restart_dock() {
+	local enabled
+	enabled=$(gsettings get org.gnome.shell enabled-extensions)
+	gsettings set org.gnome.shell enabled-extensions "[]"
+	sleep 2
+	gsettings set org.gnome.shell enabled-extensions "${enabled}"
+	sleep 4
+}
+
+scenario_order_kept() {
+	local n
+	expect "at the start: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+	expect "at the start: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+	for n in 1 2 3; do
+		ext_set app-folders '[{"id":"stand-ins","name":"Stand-ins","icon":"folder-symbolic","apps":["tare-app-4.desktop","tare-app-5.desktop"]}]'
+		restart_dock
+		expect "switched on again, ${n}: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+		expect "switched on again, ${n}: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+	done
+	shot 1-again
+	ext_set independent-dock true
+	ext_set independent-dock false
+	sleep 2
+	expect "a list of its own on and off: on the dock" "1 folder:stand-ins 2 3" "$(on_dock)"
+	expect "a list of its own on and off: saved" "1 folder:stand-ins 2 3" "$(order_file)"
+
+	gsettings set org.gnome.shell enabled-extensions "[]"
+	sleep 1
+	echo '["tare-app-1.desktop",' >"${XDG_CONFIG_HOME}/${UUID}/dhruva-dock-order.json"
+	gsettings set org.gnome.shell enabled-extensions "${ENABLED_EXTENSIONS}"
+	sleep 4
+	expect "a file that cannot be read: on the dock" "1 2 3 folder:stand-ins" "$(on_dock)"
 }
 
 settings_favorites_outside() {

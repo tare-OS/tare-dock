@@ -103,6 +103,7 @@ SCENARIOS=(
 	"drag-fast:An icon dragged along the dock faster than the icons make room, with hover zoom on and off: where it lands"
 	"folder-cancel:Apps dragged inside a folder, out of it and off the dock with it, each time called off with Escape: the folder, the dock and the favourites"
 	"folder-use:A dock folder that stays open while an app is moved in it, apps start and quit, one is dragged in from the dock and one out onto it"
+	"folder-pair:One of the two apps in a dock folder dropped on the dock: where both land, and that the folder is gone"
 	"folder-style:The look of a dock folder reset, then a slider moved right before the folder closes: what the sliders show and what is saved"
 	"folder-large:A dock folder of 60 apps opened and scrolled to its end: where it stands and whether the last app can be started"
 	"folder-drag:An app moved inside a folder and one taken out of it, then the folder dropped off the dock, with an app in it that is not installed"
@@ -1025,12 +1026,29 @@ scenario_folder_use() {
 	drag_icon "${x}" "${y}" "$((x2 - 20))" "${y2}"
 	expect "dropped on the dock, an app lands there" "2 4 folder:stand-ins" "$(on_dock)"
 	expect "and has left the folder" "gone 1 3 5" "$(short '.folders[0].apps')"
+	shot 1-on-the-dock
 
 	[ "$(state '.open.folder != null')" = "true" ] || open_folder
 	read -r x y <<<"$(icon 4)"
 	drive home "move:${x},${y}" sleep:500 click:left sleep:3000
 	expect "a click on another app closes the folder" "null" "$(state .open.folder)"
 	expect "and starts that app" "Stand-in 4" "$(state '.windows | map(.title) | join(" ")')"
+}
+
+settings_folder_pair() {
+	settings_folder_drag
+	ext_set app-folders "[${STAND_IN_FOLDER/\"tare-gone.desktop\",\"tare-app-2.desktop\",/}]"
+}
+
+scenario_folder_pair() {
+	local x y x2 y2
+	open_folder
+	expect "the folder has two apps" "1 3" "$(short '[.folderIcons[].id]')"
+	read -r x y <<<"$(in_folder 3)"
+	read -r x2 y2 <<<"$(icon 4)"
+	drag_icon "${x}" "${y}" "$((x2 - 20))" "${y2}"
+	expect "the app lands where it was dropped, the other one in place of the folder" "3 4 5 2 1" "$(on_dock)"
+	expect "the folder is gone" "0 null" "$(state '"\(.folders | length) \(.open.folder)"')"
 }
 
 settings_folder_style() {

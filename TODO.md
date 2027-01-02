@@ -78,7 +78,7 @@ Dock folders, in `src/ui/folder-menu/` where no other place is named:
 
 - [x] The hover highlight stays off after an app was moved in the folder (reproduced: `folder-use`).
 - [x] A folder closes as soon as another app on the dock is pressed, so that app cannot be dragged into it and is started instead (reproduced: `folder-use`).
-- [ ] An app dragged out of a folder lands next to the folder and not where it was dropped (by reading, `ExternalDrop.js:407`). About 25 lines.
+- [x] An app dragged out of a folder lands next to the folder and not where it was dropped (reproduced: `folder-use`).
 - [x] A large folder can cover the top bar (reproduced: `folder-large`). It scrolls now.
 - [x] With several monitors a folder can spill onto the next one (by reading; its place is worked out in `FolderPlacement.js` now, which has tests).
 - [x] "Reset style" resets the colour and the sliders but goes on showing the old ones (reproduced: `folder-style`).

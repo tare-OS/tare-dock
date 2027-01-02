@@ -1,6 +1,6 @@
 # Tare Dock to-do
 
-Working list for branch `dev/v1.5.0`, updated on 2026-12-30. Upstream is [NarkAgni/dhruva](https://github.com/NarkAgni/dhruva), checked at `6eed1f6` (v5.3.13). "PR #n" and short hashes refer to upstream.
+Working list for branch `dev/v1.6.0`, updated on 2027-01-02. Upstream is [NarkAgni/dhruva](https://github.com/NarkAgni/dhruva), checked at `c4b7b41` (v5.4.1). "PR #n" and short hashes refer to upstream.
 
 Each item says how sure we are:
 
@@ -10,7 +10,7 @@ Each item says how sure we are:
 
 Tick an item when it is done and delete it once it is released.
 
-Groups 1 to 3 below are done. Group 4 is next; what comes after it has no order yet. Line counts are estimates from reading.
+Only GNOME 51 is supported. Line counts are estimates from reading.
 
 ## Before the release
 
@@ -19,42 +19,17 @@ Groups 1 to 3 below are done. Group 4 is next; what comes after it has no order 
 - [ ] Try the v1.5.0 hiding and window fixes in a live session: drag a window over the dock; open and close a folder on the hidden dock; play a fullscreen video, switch to a maximized window and back; restore a window while it is still being minimized.
 - [ ] Try the v1.5.0 panel and tray fixes in a live session: a second keyboard layout; another extension whose text changes, such as a system meter; "Show on panel" with the tray open; right and middle click on a real tray app.
 - [ ] Try the v1.3.0 ports in a live session: hot corner in Panel Mode (`0532d47`), open animation with the effect set to None (`8f0b9ed`), first preview fade (`ce04378`).
-- [ ] Decide how far to test GNOME older than 51: `metadata.json` lists 45 to 51, and every v1.5.0 fix was only run on 51. Touch was not tried either.
-- [ ] Release v1.5.0 through gh-release-flow (`open-pr`, then merge). Bug fixes only.
+- [ ] Try the v1.6.0 folder fixes in a live session: a folder on a second monitor, a large one scrolled, apps dragged in from the dock and out to a place on it. Touch was not tried.
+- [ ] Try the v1.6.0 panel fixes in a live session: a real tray app that sends a picture, the icon size changed in Panel Mode, a tray menu left open while another app starts.
+- [ ] Look at the question before the Trash is emptied: its last line must not end in "…". Only changed by reading, as the headless session shares the real Trash.
+- [ ] `metadata.json` still lists GNOME 45 to 50, which are no longer supported.
+- [ ] Release v1.6.0 through gh-release-flow (`open-pr`, then merge).
 
-## Bugs, in the order they are being fixed
+## Bugs
 
 A name in `code` after "reproduced" is the scenario in `tools/measure.sh` that shows the fault.
 
-### 1. Dragging and lost apps
-
-- [x] **Escape during a drag removes or moves the app**, on the dock and in folders, and letting go of the button starts one (`f863f73`, reproduced: `drag-cancel`, `folder-cancel`).
-- [x] **A fast drag lands early** (`f863f73`, reproduced: `drag-fast`).
-- [x] **Moving an icon drops or misplaces apps that are not installed at that moment**: GNOME's favourites, dock folders, the start menu's pins and folders, the panel's and the tray's icons (reproduced: `missing-apps`, `folder-drag`, `start-order`, `applet-order`).
-- [x] **Dock ignores favourites changed outside it** (PR #183, reproduced: `favorites-outside`). Pinned apps now follow the order of GNOME's favourites; folders keep their place.
-
-### 2. Hiding, fullscreen and windows
-
-- [x] **Dock does not hide while a window is dragged over it** (reproduced: `dodge-drag`).
-- [x] **Dock stays out after a menu closes** (reproduced: `menu-closed`, `panel-menu-closed`): app menus, folders, the tray and the menu for apps that do not fit.
-- [x] **Fullscreen handling** (PR #185, reproduced: `fullscreen-behind`). A maximized window in front of a fullscreen one counts as fullscreen no longer.
-- [x] **Maximized windows slip behind an always-visible dock after fullscreen** (PR #176, reproduced: `fullscreen-behind`, `fullscreen-space`).
-- [x] **Leftovers of the minimize effect and the previews** (`90dc4a8`, reproduced: `effect-overlap`, `fade-overlap`, `preview-gone`).
-- [x] **Zoom stays stuck after the pointer leaves** (PR #141): not taken. No icon stayed zoomed in 15 ways of leaving, each in 9 set-ups; `zoom-leave` stays as a check.
-- [x] **Overview stays open when the dock is enabled just after start-up** (reproduced: `late-dock`).
-- [x] **Window effects other than magic lamp on GNOME 51**: snake, vortex, crt, origami and jelly pass `effect-overlap` and look right in its pictures.
-
-### 3. Panel and tray
-
-- [x] **Keyboard layout icon missing in Panel Mode** (PR #192, reproduced: `panel-keyboard`).
-- [x] **Text of another extension's icon is cut** when it gets longer (reproduced: `panel-space`). On a panel at the side a text wider than the panel ends in "…" and no longer hangs over its edge.
-- [x] **"Show on panel" closes the tray**, and a menu another extension opened closes by itself (reproduced: `tray-stays`).
-- [x] **Icons on the left get no space** (reproduced: `panel-space`).
-- [x] **Workspace dots** (reproduced: `panel-space`): added dots stood over the first app.
-- [x] **Tray clicks** (reproduced: `tray-clicks`): the click after a cancelled drag was lost, and right and middle click did nothing.
-- [x] **Warning in the log after an icon is moved in the tray** (reproduced: `applet-order`, `gjs_criticals`).
-
-### 4. Start menu and music
+### Start menu and music
 
 The start menu files are in `src/ui/startmenu/`.
 
@@ -64,17 +39,14 @@ The start menu files are in `src/ui/startmenu/`.
 - [x] **Apps cannot be dragged out of a start menu folder** (reproduced: `start-menu-use`): only the folder itself took a drop.
 - [x] **A large start menu folder does not scroll** and pushes the menu off the screen (reproduced: `start-menu-use`).
 - [x] **Wrong cover after a quick song change** (reproduced: `cover-switch`).
-
-### Not in one of these yet
-
-Start menu:
-
 - [x] An app can end up pinned twice: pin one that is in a folder, then take it out of the folder (reproduced: `start-menu-use`).
 - [x] The "Continue" card keeps an old time or picture when a file was saved again (reproduced: `start-recent`).
 - [x] An open folder stands 9 px right of the middle (reproduced: `start-menu-use`).
 - [x] Left and Right move the text cursor and not the selection while a folder is open (reproduced: `start-menu-use`).
 
-Dock folders, in `src/ui/folder-menu/` where no other place is named:
+### Dock folders
+
+In `src/ui/folder-menu/` where no other place is named.
 
 - [x] The hover highlight stays off after an app was moved in the folder (reproduced: `folder-use`).
 - [x] A folder closes as soon as another app on the dock is pressed, so that app cannot be dragged into it and is started instead (reproduced: `folder-use`).
@@ -87,23 +59,29 @@ Dock folders, in `src/ui/folder-menu/` where no other place is named:
 - [x] A slider moved right before the folder closes is not saved (reproduced: `folder-style`, with GNOME's animations off).
 - [x] An icon dropped into a folder shows on the dock for a moment before it goes (reproduced: `folder-use`).
 
-Panel and tray:
+### Panel and tray
 
-- [ ] The tray arrow keeps its old size after the icon size is changed, and the icons of other extensions keep theirs until the panel is next set up again (reproduced).
-- [ ] "Tidy Up Tray" in the settings does nothing until the panel is next set up again (by reading, `DockUI.js` watches only `tray-inline`). About 5 lines.
-- [ ] The open menu of an icon in the tray closes when another icon comes to the tray or leaves it (by reading, `TrayMenu.js`).
-- [ ] Dragging an icon along the panel goes wrong when the panel changes meanwhile (by reading, `PanelIntegrator.js:275`). About 12 lines.
+- [x] The tray arrow, the clock, the quick settings, the workspace dots and the icons of other extensions keep their old size after the icon size is changed (reproduced: `tray-changes`).
+- [x] "Tidy Up Tray" in the settings does nothing until something else changes in the tray (reproduced: `tray-changes`).
+- [x] The open menu of an icon in the tray closes when another icon comes to the tray or leaves it (reproduced: `tray-changes`).
+- [x] An icon that is dragged along the panel falls back when the panel changes meanwhile (reproduced: `applet-drag`).
+- [x] Tray icons that are only a picture stay in the hidden top bar (`53e1471`, PR #195, reproduced: `tray-changes`).
+- [x] Warnings in the log when an icon goes back next to one that went away (`3eaf014`, reproduced: `applet-drag`).
+- [x] Escape does not close the tray (`c6b0077`, reproduced: `tray-changes`).
+- [x] Notification banners are taken back from an extension that moved them (`0d60c4c`, reproduced: `banners`).
 
-Dock:
+### Dock
 
-- [ ] An app can be dropped among the modules of the dock (by reading, `isSlotButton`).
-- [ ] The dock blinks when another extension is switched off, as GNOME then restarts the extensions that came after it (`d3d2811`, by reading, `DockUI.js:826`). About 40 lines, which would read the state of other extensions.
-- [ ] Icons on their way out are destroyed twice when the dock goes (by reading, `DockTransitions.js:397`). Only a warning in the log; 2 lines.
+- [x] **The order of icons and folders is lost at start-up** (`b6a7f9f`, #188, reproduced: `order-kept`).
+- [x] Room is made for an app among the modules of the dock, where it cannot land (reproduced: `drop-modules`).
+- [x] Icons on their way out are destroyed twice when the dock goes (reproduced: `favorites-outside`).
+- [x] **Launches from a second dock** play GNOME's animation as well (`c5cca7c`, PR #134, reproduced: `second-dock`).
+- [x] **Blur stays wide after the dock shrinks** (PR #146): not taken. It does not happen here; `blur-follows` stays as a check.
+- [x] **Close animation lost for windows focused or restored from the dock** (`d1c8500`): not taken. The mark that blocked it is dropped after a second here (by reading).
+- [x] **Empty Trash** (`abe2881`, issue #200): the menu entry was already here; the cut-off question is changed by reading.
+- [x] **Lyrics of an unrelated song** for a film or a series (issue #199).
+- [ ] The dock blinks when another extension is switched off, as GNOME then restarts the extensions that came after it (`d3d2811`, by reading, `DockUI.show()`). About 40 lines for the plain case, which would read the state of other extensions; upstream's version also animates the panel and is much larger.
 - [ ] **Hot corner stays dead in Panel Mode when Tare Topbar is on** (reproduced, 3 runs). Tare Topbar sizes the corner from the top bar's height, which is 0 in Panel Mode, and overrides the dock's fix each time it shows or hides the bar. The fix belongs in Tare Topbar's hiding code (`src/hide/panelVisibilityManager.js`, `_updateHotCorner`); not sized.
-- [ ] **Blur stays wide after the dock shrinks** (PR #146, by reading). Blur matched the background when apps opened; the shrink case was not run. 4 files, +178.
-- [ ] **Launches from a second dock** (PR #134, by reading). Three lines that match a pending launch to the dock on the window's own monitor are missing; the rest of the PR is here.
-- [ ] **Close animation lost for windows focused or restored from the dock** (rest of `d1c8500`, not checked). About 17 lines in `src/ui/effects/WindowEffects.js`.
-- [ ] **Empty Trash dialog** (`abe2881`, not checked). 2 lines in the trash dialog. The headless session sees the real Trash, so this needs a throwaway account or a live check.
 - [ ] The dock cannot be called up over a window that shows no pointer after the last mouse was away, until the pointer has been somewhere else (seen headless in Panel Mode with a maximized window). `_syncPointerCapture` takes it for a game that hides the pointer. Not checked with a real mouse.
 - [ ] **One missed hot corner push after switching Panel Mode off with Tare Topbar on** (seen once in 3 runs, 0 in 3 before the port). Cause unknown.
 
@@ -113,14 +91,13 @@ Dock:
 - [ ] `dc36473` genie shape change: 1 file, about 22 lines, visual only.
 - [ ] `9a01e91` start menu open and close animations: about 190 lines over 7 files. The search fixes are in.
 - [ ] `2642757` music pill: popup polish and the pill animating with the dock. 7 files, about 130 lines, in code reworked here.
-- [ ] `0d60c4c` let other extensions move notification banners in Panel Mode: 1 file, 6 lines.
-- [ ] `c6b0077` tray: Escape closes it (about 3 lines) and a long one scrolls (about 25). The rest of its rework is not needed for either.
+- [ ] `c6b0077` a long tray scrolls: about 25 lines. Needed only with more icons than fit on the screen.
 - [ ] `34f7c90` new background options for the blur: prefs plus one settings key. The overview blur itself is fixed here in another way.
 
 ## Features
 
-- [ ] **Spread down to zero** (PR #182): only the hovered icon zooms. Today the slider stops at 2 and a stored 0 falls back to 3.5. 4 files, +64 −7.
-- [ ] **Middle click closes an app's windows** (PR #184): 4 files, +12, one new settings key.
+- [x] **Spread down to zero** (PR #182): only the hovered icon zooms.
+- [x] **Middle click closes an app's windows** (PR #184): off at first (`middle-click`).
 - [ ] **Focused app's dots stretch into pills** (PR #175): take only the indicator part; the PR also bundles PR #176's fix, shorter tooltip delays and a custom desktop icon.
 - [ ] **Live calendar icon** (PR #123 or PR #77, two competing versions): 10 files +160, or 7 files +384; one new key each.
 - [ ] **Rounded tooltip pointer** (`8721281`): 3 files, about 56 lines.
@@ -131,6 +108,13 @@ Dock:
 
 ## Decisions to make
 
+- [ ] **Upstream's new looks since v5.3.13.** None is a fix, and each changes what people see now:
+  - `8421f35` window card and page dots in the previews: 7 files, +294 −151, one new setting.
+  - `d93056b` context menu with its actions as an icon bar: 6 files, +477 −353. `a605d22` does the same for folders: 3 files, +95 −129.
+  - `7e641a4` the menu for apps that do not fit, split into running and pinned: 4 files, +74 −24. The smallest one.
+  - `734fa96` (also PR #196) icons dragged between the tray and the panel: 9 files, +438 −473, in code reworked here.
+  - `16470c7` progress ring around the cover and lyrics that fill as they are sung: 5 files, +141 −114, in code reworked here.
+- [ ] **Shorter delays**: previews and tooltips after 250 ms and not 600, fading in 100 ms and not 220 (PR #187, 1 file, 2 lines); the context menu after 40 ms and not 150 (PR #186, 1 line).
 - [ ] **Music pill hover.** Today it only shows the skip buttons. Options: left click opens the player (a setting or the new default); a tooltip; the player popup on hover.
 
 ## Architecture
@@ -143,6 +127,7 @@ Large pieces, for after the release. Reusing icons touches the render core and i
 
 ## Upstream watch
 
-- [ ] Own PRs #173 (zoomed icons at 2x) and #174 (music volume scroll): open, merge cleanly, no review. The maintainer has merged no outside PR since 21 November and closed two on 28 December after writing their own fix.
-- [ ] Re-check upstream for commits after `6eed1f6`. Its history has been rewritten twice, so compare by subject, not by hash.
+- [ ] Own PRs #173 (zoomed icons at 2x) and #174 (music volume scroll): still open, but the maintainer has written their own version of both, so they can be closed.
+- [ ] Re-check upstream for commits after `c4b7b41`. Its history has been rewritten twice, so compare by subject, not by hash.
+- [x] Checked and not needed here: PR #141 (no icon stays zoomed, see `zoom-leave`), #146 (see `blur-follows`), and the fix for clicks on X11 (`447a081`, #190). Already here: #127, #128, #129, #130, #138, #157, #176, #183, #185, #192, #197 in part.
 - [ ] Issue #180 (use Blur My Shell's settings for the dock blur): open, no maintainer reply.

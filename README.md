@@ -9,7 +9,7 @@ A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a h
 
 <a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 51"></a>
 <a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/github/v/release/tare-OS/tare-dock?style=flat-square" alt="Latest release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square" alt="GPL-3.0 license"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3_or_later-blue.svg?style=flat-square" alt="GPL-3.0-or-later license"></a>
 
 <p>
 <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
@@ -357,5 +357,5 @@ Part of the translations comes from GNOME's own apps, written by the <a href="ht
 Tare Dock is maintained separately and built specifically for tare-OS, so it is not published on extensions.gnome.org.
 
 <div align="center">
-<sub>Released under the <a href="LICENSE">GPL-3.0 license</a></sub>
+<sub>Released under the <a href="LICENSE">GNU General Public License</a>, version 3 or any later version</sub>
 </div>

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,1117 +16,1444 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 # From GNOME's own translation (nautilus).
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/DragDrop.js:246
+#: src/ui/context-menu/AppContextMenu.js:55
+#: src/ui/modules/SystemFoldersModule.js:91
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "Nová složka"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/core/panel/TrayMenu.js:252
 msgid "Manage tray"
 msgstr "Spravovat oznamovací oblast"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/prefs/PanelPage.js:554
 msgid "Tray"
 msgstr "Oznamovací oblast"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:250
 msgid "Done"
 msgstr "Hotovo"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:376 src/core/panel/TrayMenu.js:550
 msgid "No icons in the tray"
 msgstr "V oznamovací oblasti nejsou žádné ikony"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:550
 msgid "In tray"
 msgstr "V oznamovací oblasti"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:554
 msgid "Show on panel"
 msgstr "Zobrazit na panelu"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "On panel"
 msgstr "Na panelu"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "Nothing on the panel"
 msgstr "Na panelu nic není"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:559
 msgid "Move to tray"
 msgstr "Přesunout do oznamovací oblasti"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:566
 msgid "Wide applets get their own row in the tray"
 msgstr "Široké aplety mají v oznamovací oblasti vlastní řádek"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:571 src/prefs/ModulesPage.js:739
+#: src/prefs/PanelPage.js:563
 msgid "Reset"
 msgstr "Obnovit"
 
 # From Tare Topbar.
+#: src/prefs/AboutPage.js:28
 msgid "About"
 msgstr "O aplikaci"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:60
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "Pečlivě navržený a široce přizpůsobitelný dok pro GNOME Shell"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:78
 msgid "Links"
 msgstr "Odkazy"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:101
 msgid "GitHub Repository"
 msgstr "Repozitář na GitHubu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:102
 msgid "Based on Dhruva"
 msgstr "Založeno na projektu Dhruva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:107
 msgid "Credits"
 msgstr "Poděkování"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:112
 msgid "Author of Dhruva, the dock this one is built on"
 msgstr "Autor doku Dhruva, na kterém je tento postaven"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:117
 msgid "Features"
 msgstr "Funkce"
 
 # Machine translation, not reviewed.
-msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "Ukazatele pro každou aplikaci · Zvětšení při najetí · Efekty při minimalizaci oken (kouzelná lampa, had, vír &amp; další) · Animace kliknutí (odraz, želé, tep srdce &amp; přes 20 stylů) · Chytré skrývání a návrat přitlačením k okraji · Motiv chameleon (barvy z tapety) · Dok přes celou šířku · Více monitorů · Vlastní složky, koš, tlačítko plochy &amp; mřížka aplikací · Oddělení podle pracovních ploch · Náhledy oken Aero Peek · Uzamčení ikon proti náhodnému přesunutí"
+#: src/prefs/AboutPage.js:118
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"Ukazatele pro každou aplikaci · Zvětšení při najetí · Efekty při "
+"minimalizaci oken (kouzelná lampa, had, vír &amp; další) · Animace kliknutí "
+"(odraz, želé, tep srdce &amp; přes 20 stylů) · Chytré skrývání a návrat "
+"přitlačením k okraji · Motiv chameleon (barvy z tapety) · Dok přes celou "
+"šířku · Více monitorů · Vlastní složky, koš, tlačítko plochy &amp; mřížka "
+"aplikací · Oddělení podle pracovních ploch · Náhledy oken Aero Peek · "
+"Uzamčení ikon proti náhodnému přesunutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:123
 msgid "Disclaimer"
 msgstr "Upozornění"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:124
 msgid "Tare Dock is an independent open-source project."
 msgstr "Tare Dock je nezávislý projekt s otevřeným zdrojovým kódem."
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:33
 msgid "Custom Color"
 msgstr "Vlastní barva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:34
 msgid "Wallpaper Color"
 msgstr "Barva tapety"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:35
 msgid "Carbon"
 msgstr "Uhlík"
 
+#: src/prefs/AppearancePage.js:36
 msgid "Nord"
 msgstr "Nord"
 
+#: src/prefs/AppearancePage.js:37
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+#: src/prefs/AppearancePage.js:38
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:39
 msgid "Ash Glass"
 msgstr "Popelavé sklo"
 
+#: src/prefs/AppearancePage.js:40
 msgid "Dracula"
 msgstr "Dracula"
 
+#: src/prefs/AppearancePage.js:41
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:42
 msgid "Aurora"
 msgstr "Polární zář"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:43
 msgid "Sunset"
 msgstr "Západ slunce"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:44
 msgid "Slate Ocean"
 msgstr "Břidlicový oceán"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:235
 msgid "Appearance"
 msgstr "Vzhled"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Your Dock"
 msgstr "Váš dok"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Changes show up here as you make them"
 msgstr "Změny se tu projeví hned"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:247 src/prefs/AppearancePage.js:279
+#: src/prefs/BlurPage.js:308
 msgid "Background"
 msgstr "Pozadí"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:249
 msgid "Theme"
 msgstr "Motiv"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:249
 msgid "A ready palette, or your own colours"
 msgstr "Hotová paleta, nebo vlastní barvy"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:252
 msgid "Matching your wallpaper"
 msgstr "Ladí s tapetou"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:253
 msgid "Dock and indicator colours follow the current wallpaper"
 msgstr "Barvy doku a ukazatelů se řídí aktuální tapetou"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:261 src/prefs/AppearancePage.js:310
+#: src/prefs/AppearancePage.js:325 src/prefs/AppearancePage.js:342
 msgid "Colour"
 msgstr "Barva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Gradient"
 msgstr "Přechod"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Blend into a second colour"
 msgstr "Přechod do druhé barvy"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:263
 msgid "Second Colour"
 msgstr "Druhá barva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:264
 msgid "Direction"
 msgstr "Směr"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:265
 msgid "Vertical"
 msgstr "Svislý"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:266
 msgid "Horizontal"
 msgstr "Vodorovný"
 
 # From Tare Topbar.
+#: src/prefs/AppearancePage.js:268 src/prefs/AppearancePage.js:343
 msgid "Opacity"
 msgstr "Neprůhlednost"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268
 msgid "Background opacity of dock and panel"
 msgstr "Krytí pozadí doku a panelu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:269
 msgid "Menu &amp; Popup Opacity"
 msgstr "Krytí nabídek &amp; vyskakovacích oken"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:270
 msgid "Background opacity of context menus, folders, tray and overflow popups"
-msgstr "Krytí pozadí místních nabídek, složek, oznamovací oblasti a oken s přebytkem"
+msgstr ""
+"Krytí pozadí místních nabídek, složek, oznamovací oblasti a oken s přebytkem"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:281
 msgid "Blur is on"
 msgstr "Rozostření je zapnuté"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:282
 msgid "The dock is made of glass now. Its look is set on the Blur page"
 msgstr "Dok je teď ze skla. Jeho vzhled se nastavuje na stránce Rozostření"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:286 src/prefs/LayoutPage.js:211
 msgid "Shape"
 msgstr "Tvar"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:288 src/prefs/PanelPage.js:497
 msgid "Corner Radius"
 msgstr "Poloměr rohů"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Outline"
 msgstr "Obrys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Line around the dock, 0 hides it"
 msgstr "Čára kolem doku, 0 ji skryje"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:291
 msgid "Outline Colour"
 msgstr "Barva obrysu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:292
 msgid "Outline Opacity"
 msgstr "Krytí obrysu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:299 src/prefs/BehaviorPage.js:230
 msgid "Running Apps"
 msgstr "Spuštěné aplikace"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Indicators"
 msgstr "Ukazatele"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Marks under apps that are open"
 msgstr "Značky pod otevřenými aplikacemi"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:303
 msgid "Style"
 msgstr "Styl"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:304
 msgid "Dot"
 msgstr "Tečka"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:305
 msgid "Dash"
 msgstr "Čárka"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:306
 msgid "Line"
 msgstr "Čára"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:307
 msgid "Square"
 msgstr "Čtverec"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:308 src/prefs/BlurPage.js:296
 msgid "Dynamic"
 msgstr "Dynamický"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:311
 msgid "From Icon"
 msgstr "Podle ikony"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/AppearancePage.js:312 src/prefs/AppearancePage.js:327
+#: src/prefs/BlurPage.js:443 src/prefs/PanelPage.js:61
 msgid "Custom"
 msgstr "Vlastní"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:314 src/prefs/AppearancePage.js:329
 msgid "Custom Colour"
 msgstr "Vlastní barva"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/AppearancePage.js:315
 msgid "Size"
 msgstr "Velikost"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:497
 msgid "Glow"
 msgstr "Záře"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316
 msgid "A soft light around the indicator"
 msgstr "Měkké světlo kolem ukazatele"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Notification Badges"
 msgstr "Odznaky oznámení"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Unread counts on app icons"
 msgstr "Počty nepřečtených na ikonách aplikací"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:326
 msgid "Accent"
 msgstr "Zvýraznění"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:332
 msgid "Preview Box Opacity"
 msgstr "Krytí rámečku náhledu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:333
 msgid "Background of the hover preview and app highlight"
 msgstr "Pozadí náhledu a zvýraznění aplikace"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:337
 msgid "Separators"
 msgstr "Oddělovače"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:339 src/prefs/LayoutPage.js:226
 msgid "Thickness"
 msgstr "Tloušťka"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:340
 msgid "Length"
 msgstr "Délka"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:340
 msgid "Share of the dock height"
 msgstr "Podíl výšky doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Between Pinned and Running"
 msgstr "Mezi připnutými a spuštěnými"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Divides your pinned apps from other open apps"
 msgstr "Odděluje připnuté aplikace od ostatních otevřených"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Before Modules"
 msgstr "Před moduly"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Divides apps from clock, launcher and folders"
 msgstr "Odděluje aplikace od hodin, spouštěče a složek"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Before Top Bar Items"
 msgstr "Před položkami horní lišty"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "V režimu dynamického panelu uprostřed mezi ikonami a stavovou oblastí horní lišty"
+msgstr ""
+"V režimu dynamického panelu uprostřed mezi ikonami a stavovou oblastí horní "
+"lišty"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Smart"
 msgstr "Chytře"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Hides when the active window touches the dock"
 msgstr "Skryje se, když se doku dotkne aktivní okno"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Dodge Windows"
 msgstr "Vyhýbat se oknům"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Hides when any window touches the dock"
 msgstr "Skryje se, když se doku dotkne kterékoli okno"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Maximized"
 msgstr "Maximalizované"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Hides when a window is maximized"
 msgstr "Skryje se, když je některé okno maximalizované"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Always"
 msgstr "Vždy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Stays hidden until you reach the screen edge"
 msgstr "Zůstane skrytý, dokud nedojedete k okraji obrazovky"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "Never"
 msgstr "Nikdy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "The dock is always visible"
 msgstr "Dok je vždy viditelný"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Show"
 msgstr "Zobrazit"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Reveals at the screen edge like on the desktop"
 msgstr "Objeví se u okraje obrazovky stejně jako na ploše"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Delayed"
 msgstr "Se zpožděním"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Needs a longer push at the screen edge"
 msgstr "Vyžaduje delší přitlačení k okraji obrazovky"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
 msgid "Hidden"
 msgstr "Skrytý"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47
 msgid "Stays hidden until the app leaves fullscreen"
 msgstr "Zůstane skrytý, dokud aplikace neopustí celou obrazovku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:138
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:306
 msgid "None"
 msgstr "Žádná"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:52
 msgid "Bounce"
 msgstr "Odraz"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:53
 msgid "Jump"
 msgstr "Skok"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:54
 msgid "Heartbeat"
 msgstr "Tep srdce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:55
 msgid "Spin"
 msgstr "Otočení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:56
 msgid "Flip"
 msgstr "Převrácení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:57
 msgid "Squeeze"
 msgstr "Stisknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:59
 msgid "Shake"
 msgstr "Zatřesení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:164
 msgid "Jelly"
 msgstr "Želé"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:61
 msgid "Tada"
 msgstr "Tadá"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:62
 msgid "Swing"
 msgstr "Houpání"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:63
 msgid "Dim"
 msgstr "Ztmavení"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:64
 msgid "Move Up"
 msgstr "Přesunout výše"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:65
 msgid "Move Down"
 msgstr "Přesunout níže"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:66
 msgid "Move Left"
 msgstr "Posunout doleva"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:67
 msgid "Move Right"
 msgstr "Posunout doprava"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:68
 msgid "Enlarge"
 msgstr "Zvětšení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:69
 msgid "Shrink"
 msgstr "Zmenšení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:70
 msgid "Roll (Wheel)"
 msgstr "Kutálení (kolo)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:71
 msgid "Squish (Drop)"
 msgstr "Rozplácnutí (kapka)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:72
 msgid "Zoom Fade (Ghost)"
 msgstr "Zvětšení a rozplynutí (duch)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:73
 msgid "3D Spin (Coin)"
 msgstr "3D otočení (mince)"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:79
 msgid "Behavior"
 msgstr "Chování"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "Auto-Hide"
 msgstr "Automatické skrývání"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "When the dock steps out of the way"
 msgstr "Kdy dok ustoupí z cesty"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:95
 msgid "Hide"
 msgstr "Skrýt"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:100
 msgid "Stays Visible"
 msgstr "Zůstane vidět"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:101
 msgid "Part of the dock left on screen when it hides"
 msgstr "Část doku, která po skrytí zůstane na obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:104
 msgid "In Fullscreen"
 msgstr "Na celé obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:108
 msgid "Fullscreen Edge Push"
 msgstr "Přitlačení k okraji na celé obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:109
 msgid "Never shorter than the normal edge push"
 msgstr "Nikdy kratší než běžné přitlačení k okraji"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:114
 msgid "Games and Hidden Pointers"
 msgstr "Hry a skryté ukazatele"
 
 # Machine translation, not reviewed.
-msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "Aplikace, které skrývají ukazatel, jako většina her a přehrávačů videa, dok nevyvolají. U her s vlastním ukazatelem zvolte Skrytý v části Na celé obrazovce"
+#: src/prefs/BehaviorPage.js:115
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"Aplikace, které skrývají ukazatel, jako většina her a přehrávačů videa, dok "
+"nevyvolají. U her s vlastním ukazatelem zvolte Skrytý v části Na celé "
+"obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:120
 msgid "Auto-Hide Timing"
 msgstr "Časy automatického skrývání"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:122
 msgid "Hide After"
 msgstr "Skrýt po"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:123
 msgid "Show After"
 msgstr "Zobrazit po"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "Edge Push"
 msgstr "Tlak na okraj"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "How long to rest the pointer at the edge"
 msgstr "Jak dlouho ponechat ukazatel u okraje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:126
 msgid "Slide Duration"
 msgstr "Doba vysunutí"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:130
 msgid "Animations"
 msgstr "Animace"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "On Click"
 msgstr "Při kliknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "How an icon reacts when clicked"
 msgstr "Jak ikona reaguje na kliknutí"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:132
 msgid "Minimize"
 msgstr "Minimalizovat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:132
 msgid "How windows fly into the dock"
 msgstr "Jak okna vlétají do doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:133
 msgid "Magic Lamp"
 msgstr "Kouzelná lampa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:134
 msgid "Snake"
 msgstr "Had"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:135
 msgid "Vortex (Black Hole)"
 msgstr "Vír (černá díra)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:136
 msgid "Origami (3D Fold)"
 msgstr "Origami (3D skládání)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:137
 msgid "Jelly (Squash & Stretch)"
 msgstr "Želé (zmáčknutí & natažení)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:140
 msgid "Minimize Duration"
 msgstr "Doba minimalizace"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:143
 msgid "Minimize into Thumbnails"
 msgstr "Minimalizovat do miniatur"
 
 # Machine translation, not reviewed.
-msgid "Minimized windows get their own live preview in the dock, next to the Trash"
+#: src/prefs/BehaviorPage.js:144
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
 msgstr "Minimalizovaná okna mají v doku vedle koše vlastní živý náhled"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:150
 msgid "Hover Animation"
 msgstr "Animace při najetí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:151
 msgid "Animate the icon background under the pointer"
 msgstr "Animovat pozadí ikony pod ukazatelem"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Hover Zoom"
 msgstr "Zvětšení při najetí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Icons grow as the pointer passes over them"
 msgstr "Ikony rostou, když přes ně přejíždí ukazatel"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:155
 msgid "Magnify on Hover"
 msgstr "Zvětšovat při najetí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "Motion"
 msgstr "Pohyb"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "The shape of the wave"
 msgstr "Tvar vlny"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:160
 msgid "Fluid"
 msgstr "Plynulý"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:161
 msgid "Domino"
 msgstr "Domino"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:162
 msgid "Cylinder"
 msgstr "Válec"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:163
 msgid "Magnetic"
 msgstr "Magnetický"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:165
 msgid "Coverflow"
 msgstr "Coverflow"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Zoom"
 msgstr "Zvětšení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Largest size an icon reaches"
 msgstr "Největší velikost, které ikona dosáhne"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "Smoothness"
 msgstr "Hladkost"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "How softly icons follow the pointer"
 msgstr "Jak měkce ikony sledují ukazatel"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "Spread"
 msgstr "Rozsah"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "How many neighbours react"
 msgstr "Kolik sousedních ikon reaguje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "Lift"
 msgstr "Zdvih"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "How far icons rise towards the pointer"
 msgstr "Jak vysoko ikony stoupají k ukazateli"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Make Room"
 msgstr "Udělat místo"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Neighbours slide apart for the zoomed icon"
 msgstr "Sousední ikony se zvětšené rozestoupí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:179
 msgid "Push Strength"
 msgstr "Síla odsunutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:184
 msgid "Motion Details"
 msgstr "Podrobnosti pohybu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:187
 msgid "Tilt"
 msgstr "Náklon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:188
 msgid "Curve"
 msgstr "Zakřivení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "Pull"
 msgstr "Přitažlivost"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "How strongly icons snap to the pointer"
 msgstr "Jak silně ikony přilnou k ukazateli"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:191
 msgid "Stretch"
 msgstr "Natažení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:192
 msgid "Squash"
 msgstr "Zmáčknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:193
 msgid "Card Angle"
 msgstr "Úhel karet"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:199
 msgid "Window Previews"
 msgstr "Náhledy oken"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Preview on Hover"
 msgstr "Náhled při najetí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Window thumbnails above the icon"
 msgstr "Miniatury oken nad ikonou"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:201
 msgid "Pick Window on Click"
 msgstr "Výběr okna při kliknutí"
 
 # Machine translation, not reviewed.
-msgid "Clicking an app with several windows shows their previews to choose from"
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
 msgstr "Kliknutí na aplikaci s více okny zobrazí jejich náhledy k výběru"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:203
 msgid "Thumbnail Width"
 msgstr "Šířka miniatur"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Peek"
 msgstr "Nakouknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Fade other windows while hovering a thumbnail"
 msgstr "Při najetí na miniaturu zprůhlednit ostatní okna"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:205
 msgid "Peek Fade"
 msgstr "Zprůhlednění při nakouknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:209
 msgid "Mouse &amp; Keyboard"
 msgstr "Myš &amp; klávesnice"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:210 src/ui/context-menu/AppContextMenu.js:345
+#: src/ui/startmenu/SearchView.js:281 src/ui/startmenu/StartMenu.js:350
 msgid "New Window"
 msgstr "Nové okno"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:210
 msgid "Open another window of an app"
 msgstr "Otevření dalšího okna aplikace"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:211
 msgid "Ctrl + Click"
 msgstr "Ctrl + kliknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr "Prostřední tlačítko"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:213
 msgid "Both"
 msgstr "Obojí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:215
 msgid "Middle Click to Close"
 msgstr "Zavírat kliknutím prostředním tlačítkem"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:216
 msgid "Close the app’s windows that the dock shows"
 msgstr "Zavře ta okna aplikace, která dok zobrazuje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:218
 msgid "Right-Click Context Menu"
 msgstr "Místní nabídka pravého tlačítka"
 
 # Machine translation, not reviewed.
-msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "Zobrazovat místní nabídku po kliknutí pravým tlačítkem na ikony doku. Tlačítko mřížky aplikací má svou nabídku vždy"
+#: src/prefs/BehaviorPage.js:219
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"Zobrazovat místní nabídku po kliknutí pravým tlačítkem na ikony doku. "
+"Tlačítko mřížky aplikací má svou nabídku vždy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Scroll on Dock"
 msgstr "Posouvání kolečkem na doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Switch workspaces"
 msgstr "Přepnout pracovní plochu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Scroll on Icon"
 msgstr "Posouvání kolečkem na ikoně"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Cycle through that app’s windows"
 msgstr "Procházet okna této aplikace"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:222
 msgid "Quick Launch"
 msgstr "Rychlé spuštění"
 
 # Machine translation, not reviewed.
-msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "Super + 1–9 otevře prvních devět aplikací v doku. Vypněte, chcete-li tyto klávesy používat pro zkratky GNOME"
+#: src/prefs/BehaviorPage.js:223
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 otevře prvních devět aplikací v doku. Vypněte, chcete-li tyto "
+"klávesy používat pro zkratky GNOME"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:226
 msgid "Show Overview at Login"
 msgstr "Zobrazit přehled po přihlášení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:227
 msgid "Turn off to start on the desktop"
 msgstr "Vypněte, chcete-li začínat na ploše"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:229
 msgid "Apps on the Dock"
 msgstr "Aplikace v doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:230
 msgid "Also show open apps that are not pinned"
 msgstr "Zobrazovat i otevřené aplikace, které nejsou připnuté"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "This Workspace Only"
 msgstr "Jen tato pracovní plocha"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "Show only apps open on the current workspace"
 msgstr "Zobrazovat jen aplikace otevřené na aktuální pracovní ploše"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Lock Order"
 msgstr "Uzamknout pořadí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Stop icons from being dragged around"
 msgstr "Zabránit přetahování ikon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "Tmavá abstrakce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "Severní záře"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "Zář západu slunce"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "Kyberpunkový neon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "Minimalistická břidlice"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:52
 msgid "Crystal"
 msgstr "Křišťál"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:53
 msgid "Frosted"
 msgstr "Ojíněné"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:54
 msgid "Vivid"
 msgstr "Živé"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:55
 msgid "Midnight"
 msgstr "Půlnoc"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:246
 msgid "Blur off"
 msgstr "Rozostření vypnuto"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Static blur"
 msgstr "Statické rozostření"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Dynamic blur"
 msgstr "Dynamické rozostření"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:266 src/prefs/BlurPage.js:480
 msgid "Blur"
 msgstr "Rozostření"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Blur Material"
 msgstr "Materiál rozostření"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Frosted glass behind the dock, menus and panels"
 msgstr "Matné sklo za dokem, nabídkami a panely"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BlurPage.js:291
 msgid "Mode"
 msgstr "Režim"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:297
 msgid "Follows windows and wallpaper behind the dock in real time"
 msgstr "Sleduje okna a tapetu za dokem v reálném čase"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:302
 msgid "Static"
 msgstr "Statické"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:303
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
 msgstr "Rozostří pevný obrázek jen jednou. Nejšetrnější k baterii a GPU"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:308
 msgid "The image that static blur is made from"
 msgstr "Obrázek, ze kterého se statické rozostření vytvoří"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:310 src/prefs/PresetsPage.js:55
+#: src/prefs/PresetsPage.js:59
 msgid "Presets"
 msgstr "Předvolby"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:311 src/prefs/BlurPage.js:366
 msgid "Your Photo"
 msgstr "Vaše fotka"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:376 src/prefs/ModulesPage.js:62
 msgid "Choose…"
 msgstr "Vybrat…"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:381
 msgid "Remove photo"
 msgstr "Odebrat fotku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:394
 msgid "Pick another image to replace it"
 msgstr "Vyberte jiný obrázek, který ji nahradí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:395
 msgid "Pick an image and choose which strip of it sits behind the dock"
 msgstr "Vyberte obrázek a pruh, který bude za dokem"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Glass"
 msgstr "Sklo"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Start from a look, then fine-tune"
 msgstr "Začněte vzhledem a pak ho dolaďte"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Tint"
 msgstr "Zabarvení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Colour washed over the glass"
 msgstr "Barva nanesená na sklo"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "Tint Strength"
 msgstr "Síla zabarvení"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "How much of the tint shows"
 msgstr "Jak moc je zabarvení vidět"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:480
 msgid "How soft the background becomes"
 msgstr "Jak měkké bude pozadí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Vibrancy"
 msgstr "Živost"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Colour saturation seen through the glass"
 msgstr "Sytost barev viděných skrz sklo"
 
 # From Tare Topbar.
+#: src/prefs/BlurPage.js:484
 msgid "Brightness"
 msgstr "Jas"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Darker glass on the left, lighter on the right"
 msgstr "Vlevo tmavší sklo, vpravo světlejší"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "Menus"
 msgstr "Nabídky"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "The start menu, right-click menus and popups"
 msgstr "Nabídka Start, místní nabídky a vyskakovací okna"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:490
 msgid "Menu Background"
 msgstr "Pozadí nabídek"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:491
 msgid "Glass on the left, solid dark on the right"
 msgstr "Vlevo sklo, vpravo plná tmavá"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "Edge Light"
 msgstr "Světlo na hraně"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "A thin highlight along the rim of the glass"
 msgstr "Tenký odlesk podél hrany skla"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:497
 msgid "Strength of the rim highlight"
 msgstr "Síla odlesku na hraně"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Light Direction"
 msgstr "Směr světla"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Where the light falls from"
 msgstr "Odkud světlo dopadá"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BlurPage.js:528 src/prefs/ModulesPage.js:75
 msgid "Images"
 msgstr "Obrázky"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:533
 msgid "Choose a Background Photo"
 msgstr "Výběr fotky na pozadí"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:583
 msgid "Choose the Strip Behind the Dock"
 msgstr "Výběr pruhu za dokem"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BlurPage.js:584 src/prefs/ModulesPage.js:220
+#: src/prefs/ModulesPage.js:738 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:321
 msgid "Cancel"
 msgstr "Zrušit"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:585
 msgid "Use This"
 msgstr "Použít"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:71
 msgid "Primary monitor"
 msgstr "Hlavní monitor"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
 msgid "Monitor"
 msgstr "Monitor"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:79
 msgid "Screen that shows the dock"
 msgstr "Obrazovka, na které je dok"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:101
 msgid "Set Shortcut"
 msgstr "Nastavit zkratku"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:119
 msgid ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
@@ -1135,996 +1462,1305 @@ msgstr ""
 "Esc zruší, Backspace vymaže"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:154
 msgid "Toggle Shortcut"
 msgstr "Zkratka pro přepnutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:155
 msgid "Switch independent mode from the keyboard"
 msgstr "Přepínat nezávislý režim z klávesnice"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:162
 msgid "Remove shortcut"
 msgstr "Odebrat zkratku"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/LayoutPage.js:187
 msgid "Layout"
 msgstr "Rozvržení"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Screen Edge"
 msgstr "Okraj obrazovky"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Where the dock lives"
 msgstr "Kde dok sídlí"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:196
 msgid "Bottom"
 msgstr "Dole"
 
 # From Tare Topbar.
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
 msgid "Left"
 msgstr "Vlevo"
 
 # From Tare Topbar.
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
 msgid "Right"
 msgstr "Vpravo"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:199
 msgid "Top"
 msgstr "Nahoře"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:202
 msgid "Monitors"
 msgstr "Monitory"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Every Monitor"
 msgstr "Všechny monitory"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Show a dock on each connected screen"
 msgstr "Zobrazit dok na každé připojené obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:205
 msgid "Apps per Monitor"
 msgstr "Aplikace podle monitoru"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:206
 msgid "Each dock shows only the apps open on its own screen"
 msgstr "Každý dok zobrazuje jen aplikace otevřené na své obrazovce"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:211
 msgid "Floating dock or a bar across the whole edge"
 msgstr "Plovoucí dok, nebo lišta přes celý okraj"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Full Width"
 msgstr "Celá šířka"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Stretch the dock from edge to edge"
 msgstr "Roztáhnout dok od okraje k okraji"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
 msgid "Icon Alignment"
 msgstr "Zarovnání ikon"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:214
 msgid "Where icons sit along the full-width bar"
 msgstr "Kde jsou ikony na liště přes celou šířku"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:141
+#: src/prefs/ModulesPage.js:605 src/prefs/PanelPage.js:450
 msgid "Start"
 msgstr "Začátek"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493
 msgid "Center"
 msgstr "Uprostřed"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:142
+#: src/prefs/ModulesPage.js:606 src/prefs/PanelPage.js:452
 msgid "End"
 msgstr "Konec"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:222
 msgid "Size &amp; Spacing"
 msgstr "Velikost &amp; mezery"
 
 # From Tare Topbar.
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:149
 msgid "Icon Size"
 msgstr "Velikost ikony"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:225
 msgid "Icon Gap"
 msgstr "Mezera mezi ikonami"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:226
 msgid "Extra room above and below the icons"
 msgstr "Místo navíc nad ikonami a pod nimi"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:228
 msgid "End Padding"
 msgstr "Odsazení na koncích"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:229
 msgid "Room at both ends of the dock"
 msgstr "Místo na obou koncích doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:230
 msgid "Edge Gap"
 msgstr "Mezera od okraje"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:231
 msgid "Distance from the screen edge"
 msgstr "Vzdálenost od okraje obrazovky"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:235
 msgid "Independent Dock"
 msgstr "Nezávislý dok"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:236
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
 msgstr "Vlastní připnuté aplikace a spouštěč, oddělené od oblíbených v GNOME"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:240
 msgid "Show in Overview"
 msgstr "Zobrazit v přehledu"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:241
 msgid "Keep the dock on the left side during the overview"
 msgstr "Ponechat dok během přehledu na levé straně"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:56
 msgid "Your Own Icon"
 msgstr "Vlastní ikona"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:57
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
 msgstr "Čtvercový obrázek, 256 nebo 512 px (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:65
 msgid "Back to the default icon"
 msgstr "Zpět k výchozí ikoně"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:80
 msgid "Choose a Launcher Icon"
 msgstr "Výběr ikony spouštěče"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:115
 msgid "Modules"
 msgstr "Moduly"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "App Launcher"
 msgstr "Spouštěč aplikací"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "Opens your list of applications"
 msgstr "Otevře seznam aplikací"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/ModulesPage.js:139 src/prefs/ModulesPage.js:604
+#: src/prefs/PanelPage.js:490
 msgid "Position"
 msgstr "Pozice"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:140
 msgid "Far Edge"
 msgstr "Úplný okraj"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:151
 msgid "Classic Grid Icon"
 msgstr "Klasická ikona mřížky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:152
 msgid "Dotted grid instead of the dock logo"
 msgstr "Tečkovaná mřížka místo loga doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:153
 msgid "Grid Icon Colour"
 msgstr "Barva ikony mřížky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "Zobrazit plochu"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159
 msgid "One click hides every window"
 msgstr "Jedno kliknutí skryje všechna okna"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "Strip Width"
 msgstr "Šířka proužku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "The thin strip at the end of the bar"
 msgstr "Tenký proužek na konci lišty"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:167
 msgid "Strip Colour"
 msgstr "Barva proužku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:168
 msgid "Strip Opacity"
 msgstr "Krytí proužku"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/ModulesPage.js:176
 msgid "Places"
 msgstr "Umístění"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:176
 msgid "Shortcuts that open in your file manager"
 msgstr "Zástupci, kteří se otevřou ve správci souborů"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:177 src/prefs/ModulesPage.js:199
+#: src/ui/modules/SystemFoldersModule.js:34
 msgid "Home"
 msgstr "Domů"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:178 src/prefs/ModulesPage.js:200
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Downloads"
 msgstr "Stažené"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:179 src/prefs/ModulesPage.js:201
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Documents"
 msgstr "Dokumenty"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:180 src/prefs/ModulesPage.js:202
+#: src/ui/modules/SystemFoldersModule.js:57
 msgid "Pictures"
 msgstr "Obrázky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:181 src/prefs/ModulesPage.js:203
+#: src/ui/modules/SystemFoldersModule.js:58
 msgid "Videos"
 msgstr "Videa"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:59
 msgid "Music"
 msgstr "Hudba"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "USB &amp; Other Drives"
 msgstr "USB &amp; jiné disky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "Appear while they are connected"
 msgstr "Zobrazují se, dokud jsou připojené"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:184 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "Koš"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Your Folders"
 msgstr "Vaše složky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Any folder you like, with its own name and icon"
 msgstr "Jakákoli složka s vlastním názvem a ikonou"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:198
 msgid "System Folder (Default)"
 msgstr "Systémová složka (výchozí)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:205
 msgid "Public Share"
 msgstr "Veřejné"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:206
 msgid "Templates"
 msgstr "Šablony"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:207
 msgid "Desktop"
 msgstr "Plocha"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:208
 msgid "Projects / Code"
 msgstr "Projekty / kód"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:209
 msgid "Cloud / Remote"
 msgstr "Cloud / vzdálené"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216
 msgid "Edit Quick Folder"
 msgstr "Upravit rychlou složku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216 src/prefs/ModulesPage.js:568
 msgid "Add Quick Folder"
 msgstr "Přidat rychlou složku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:217
 msgid "Update"
 msgstr "Aktualizovat"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:217
 msgid "Add"
 msgstr "Přidat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:231
 msgid "Folder Name (e.g. Workspace)"
 msgstr "Název složky (např. Práce)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:238
 msgid "Folder Path"
 msgstr "Cesta ke složce"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:248
 msgid "Browse folder..."
 msgstr "Procházet složky…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:254
 msgid "Select Folder"
 msgstr "Vybrat složku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:277
 msgid "Preset System Icon"
 msgstr "Předvolená systémová ikona"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:278
 msgid "Custom Image File"
 msgstr "Vlastní soubor obrázku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:279
 msgid "Custom Emoji"
 msgstr "Vlastní emoji"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:283
 msgid "Icon Type"
 msgstr "Typ ikony"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:289
 msgid "Select Preset Icon"
 msgstr "Vybrat předvolenou ikonu"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:294
 msgid "Select Image File"
 msgstr "Vybrat soubor obrázku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:295
 msgid "PNG, SVG, ICO format"
 msgstr "Formát PNG, SVG, ICO"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:315
 msgid "Browse..."
 msgstr "Procházet…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:321
 msgid "Select Custom Folder Icon Image"
 msgstr "Vybrat obrázek pro vlastní ikonu složky"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:324
 msgid "Images (.png, .svg, .ico)"
 msgstr "Obrázky (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:371
 msgid "Enter Emoji (Only 1 emoji allowed)"
 msgstr "Zadejte emoji (povoleno je jen 1 emoji)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:375
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
 msgstr "Povoleno je jen 1 emoji. Více emoji není podporováno."
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:458 src/ui/modules/SystemFoldersModule.js:89
 msgid "Custom Folder"
 msgstr "Vlastní složka"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:538
 msgid "Edit folder"
 msgstr "Upravit složku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:549
 msgid "Remove folder"
 msgstr "Odebrat složku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583 src/prefs/PanelPage.js:546
 msgid "Clock"
 msgstr "Hodiny"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583
 msgid "Date and time on the dock. Hidden on side docks"
 msgstr "Datum a čas v doku. Na bočních docích skryté"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:608 src/prefs/PanelPage.js:288
 msgid "24-Hour Time"
 msgstr "24hodinový formát"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:609
 msgid "Text Size"
 msgstr "Velikost textu"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Backup"
 msgstr "Záloha"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Your settings, pinned apps and folders in one file"
 msgstr "Nastavení, připnuté aplikace a složky v jednom souboru"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Export"
 msgstr "Exportovat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Save everything to a file"
 msgstr "Uložit vše do souboru"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:617
 msgid "Export…"
 msgstr "Exportovat…"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:622
 msgid "Import"
 msgstr "Importovat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:622
 msgid "Load a file you exported before"
 msgstr "Načíst dříve exportovaný soubor"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:623
 msgid "Import…"
 msgstr "Importovat…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:630
 msgid "Start Over"
 msgstr "Začít znovu"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:631
 msgid "Put every Tare Dock setting back to its default"
 msgstr "Vrátit všechna nastavení Tare Dock na výchozí hodnoty"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:633
 msgid "Reset All…"
 msgstr "Všechny na výchozí…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:644
 msgid "Export Tare Dock Settings"
 msgstr "Exportovat nastavení Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:687
 msgid "Tare Dock settings (JSON)"
 msgstr "Nastavení Tare Dock (JSON)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:692
 msgid "Import Tare Dock Settings"
 msgstr "Importovat nastavení Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:734
 msgid "Reset Every Setting?"
 msgstr "Obnovit všechna nastavení?"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:735
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
 msgstr "Tare Dock bude zase vypadat jako první den. Tuto akci nelze vrátit."
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr "Nic nedělat"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:35
 msgid "Play or Pause"
 msgstr "Přehrát nebo pozastavit"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:36
 msgid "Next Track"
 msgstr "Další skladba"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:37
 msgid "Previous Track"
 msgstr "Předchozí skladba"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:38
 msgid "Open Big Player"
 msgstr "Otevřít velký přehrávač"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:39
 msgid "Show or Hide Player"
 msgstr "Zobrazit nebo skrýt přehrávač"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
 msgid "Music Pill"
 msgstr "Hudba"
 
 # Machine translation, not reviewed.
-msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "Právě hrající skladba v doku: obal, ovládání a živý text. Funguje se Spotify, prohlížeči a dalšími hudebními přehrávači"
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"Právě hrající skladba v doku: obal, ovládání a živý text. Funguje se "
+"Spotify, prohlížeči a dalšími hudebními přehrávači"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:55
 msgid "Placement"
 msgstr "Umístění"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "Before Apps"
 msgstr "Před aplikacemi"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "At the start of the dock"
 msgstr "Na začátku doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "After Apps"
 msgstr "Za aplikacemi"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "At the end of the dock"
 msgstr "Na konci doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:62
 msgid "Look"
 msgstr "Vzhled"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Track Progress"
 msgstr "Průběh skladby"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Where the progress line is drawn"
 msgstr "Kde se kreslí čára průběhu"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:64
 msgid "Around the Pill"
 msgstr "Kolem pilulky"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:65
 msgid "Around the Artwork"
 msgstr "Kolem obalu"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68
 msgid "Previous Button"
 msgstr "Tlačítko Předchozí"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
 msgid "Appears when hovering the pill"
 msgstr "Objeví se při najetí na pilulku"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:69
 msgid "Next Button"
 msgstr "Tlačítko Další"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "Force Next Track"
 msgstr "Vynutit další skladbu"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
-msgstr "Pokud přehrávač nemůže přeskočit, skočí na konec skladby, aby pokračoval dál"
+msgstr ""
+"Pokud přehrávač nemůže přeskočit, skočí na konec skladby, aby pokračoval dál"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:71
 msgid "Live Lyrics"
 msgstr "Živý text"
 
 # Machine translation, not reviewed.
-msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "Zobrazovat na pilulce text hrající skladby. Texty pocházejí z lrclib.net"
+#: src/prefs/MusicPillPage.js:71
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"Zobrazovat na pilulce text hrající skladby. Texty pocházejí z lrclib.net"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr "Myš"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr "Co pilulka udělá při kliknutí nebo otočení kolečkem"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr "Kliknutí"
 
 # Machine translation, not reviewed.
-msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "Chvíli počká, aby ho odlišila od dvojitého kliknutí, pokud dvojité kliknutí něco dělá"
+#: src/prefs/MusicPillPage.js:76
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"Chvíli počká, aby ho odlišila od dvojitého kliknutí, pokud dvojité kliknutí "
+"něco dělá"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr "Dvojité kliknutí"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr "Kliknutí pravým tlačítkem"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr "Kolečko"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr "Změnit hlasitost"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr "Posunout o 5 sekund"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr "Další nebo předchozí skladba"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:44
 msgid "On First Search"
 msgstr "Při prvním hledání"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:45
 msgid "When the Menu Opens"
 msgstr "Při otevření nabídky"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:46
 msgid "At Login"
 msgstr "Při přihlášení"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:65
 msgid "System Default"
 msgstr "Výchozí v systému"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:332
 msgid "Date Format"
 msgstr "Formát data"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:333
 msgid "How the date under the clock is written"
 msgstr "Jak se píše datum pod hodinami"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:359
 msgid "Search Engine"
 msgstr "Vyhledávač"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:360
 msgid "Provider used for web searches in the Start Menu"
 msgstr "Poskytovatel hledání na webu v nabídce Start"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:365
 #, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Vlastní adresa hledání (%s je hledaný text)"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:430
 msgid "Panel"
 msgstr "Panel"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:438
 msgid "Panel Mode"
 msgstr "Režim panelu"
 
 # Machine translation, not reviewed.
-msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "Přesune horní lištu GNOME do doku: pracovní plochy, oznamovací oblast, rychlá nastavení a hodiny v jedné liště"
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"Přesune horní lištu GNOME do doku: pracovní plochy, oznamovací oblast, "
+"rychlá nastavení a hodiny v jedné liště"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:445
 msgid "Panel Layout"
 msgstr "Rozvržení panelu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:446
 msgid "Workspace Indicator"
 msgstr "Ukazatel pracovních ploch"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:447
 msgid "Show the workspace pills at the start of the panel"
 msgstr "Zobrazit pilulky pracovních ploch na začátku panelu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:449
 msgid "Where app icons and the start menu button sit"
 msgstr "Kde jsou ikony aplikací a tlačítko nabídky Start"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:455
 msgid "Dynamic Panel (Dock + Panel)"
 msgstr "Dynamický panel (dok + panel)"
 
 # Machine translation, not reviewed.
-msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "Zmenší panel podle obsahu jako plovoucí dok a ponechá všechny jeho aplety a ovládací prvky"
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"Zmenší panel podle obsahu jako plovoucí dok a ponechá všechny jeho aplety a "
+"ovládací prvky"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:459
 msgid "Dynamic Panel"
 msgstr "Dynamický panel"
 
 # Machine translation, not reviewed.
-msgid "Use dock-style compact background, rounded corners, and borders for the panel"
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
 msgstr "Použít pro panel kompaktní pozadí, zaoblené rohy a okraje jako u doku"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:466
 msgid "Panel Length"
 msgstr "Délka panelu"
 
 # Machine translation, not reviewed.
-msgid "0% automatically hugs contents; higher values set a custom minimum length"
-msgstr "0% se automaticky přizpůsobí obsahu, vyšší hodnoty určují nejmenší délku"
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0% se automaticky přizpůsobí obsahu, vyšší hodnoty určují nejmenší délku"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:485
 msgid "Auto"
 msgstr "Automaticky"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:491
 msgid "Placement of the dynamic panel along the screen edge"
 msgstr "Umístění dynamického panelu podél okraje obrazovky"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:508
 msgid "Start Menu"
 msgstr "Nabídka Start"
 
 # Machine translation, not reviewed.
-msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
-msgstr "Otevírá se tlačítkem mřížky aplikací v režimu panelu a v nezávislém režimu vždy"
+#: src/prefs/PanelPage.js:508
+msgid ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr ""
+"Otevírá se tlačítkem mřížky aplikací v režimu panelu a v nezávislém režimu "
+"vždy"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:509
 msgid "Tare Dock Start Menu"
 msgstr "Nabídka Start pro Tare Dock"
 
 # Machine translation, not reviewed.
-msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "Připnuté aplikace, nedávné aplikace a soubory, hledání, uzamčení a vypnutí. Vypněte, chcete-li místo ní otevírat mřížku aplikací GNOME"
+#: src/prefs/PanelPage.js:510
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"Připnuté aplikace, nedávné aplikace a soubory, hledání, uzamčení a vypnutí. "
+"Vypněte, chcete-li místo ní otevírat mřížku aplikací GNOME"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:514
 msgid "Recent Apps"
 msgstr "Nedávné aplikace"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:515
 msgid "Show the apps you use most under Pinned"
 msgstr "Zobrazovat nejpoužívanější aplikace pod připnutými"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:516
 msgid "Continue Where You Left Off"
 msgstr "Pokračovat, kde jste skončili"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:517
 msgid "Show the files you opened recently"
 msgstr "Zobrazovat nedávno otevřené soubory"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:518
 msgid "Recent Files"
 msgstr "Nedávné soubory"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:519
 msgid "How many files Continue where you left off shows"
 msgstr "Kolik souborů ukáže Pokračovat, kde jste skončili"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:520
 msgid "Search Providers"
 msgstr "Poskytovatelé hledání"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:521
 msgid "Results from apps like Characters, Calendar and Calculator"
 msgstr "Výsledky z aplikací jako Znaky, Kalendář a Kalkulačka"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:522
 msgid "Search Files"
 msgstr "Hledat soubory"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:523
 msgid "Find files and folders in your home folder by name"
 msgstr "Najít soubory a složky v domovské složce podle názvu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:524
 msgid "Look for Files"
 msgstr "Vyhledávat soubory"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:525
 msgid "When the list of your files is made"
 msgstr "Kdy se vytváří seznam vašich souborů"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:526
 msgid "Include Other Drives"
 msgstr "Zahrnout další disky"
 
 # Machine translation, not reviewed.
-msgid "Also look in folders of your home that are on a network share or another disk"
-msgstr "Hledat i ve složkách domovské složky, které jsou na síťovém úložišti nebo jiném disku"
+#: src/prefs/PanelPage.js:527
+msgid ""
+"Also look in folders of your home that are on a network share or another disk"
+msgstr ""
+"Hledat i ve složkách domovské složky, které jsou na síťovém úložišti nebo "
+"jiném disku"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:528
 msgid "Read File Types"
 msgstr "Číst typy souborů"
 
 # Machine translation, not reviewed.
-msgid "Open the files shown to tell what they are. When off, the name alone decides"
-msgstr "Otevřít zobrazené soubory a zjistit, co jsou zač. Po vypnutí rozhoduje jen název"
+#: src/prefs/PanelPage.js:529
+msgid ""
+"Open the files shown to tell what they are. When off, the name alone decides"
+msgstr ""
+"Otevřít zobrazené soubory a zjistit, co jsou zač. Po vypnutí rozhoduje jen "
+"název"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:531
 msgid "Web Search"
 msgstr "Hledání na webu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:532
 msgid "Offer to search the web for what you type"
 msgstr "Nabízet hledání napsaného textu na webu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:546
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
-msgstr "Jde o nastavení hodin samotného GNOME, proto se jím řídí i zamykací obrazovka"
+msgstr ""
+"Jde o nastavení hodin samotného GNOME, proto se jím řídí i zamykací obrazovka"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:547
 msgid "Date"
 msgstr "Datum"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:547
 msgid "Second line under the time"
 msgstr "Druhý řádek pod časem"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/PanelPage.js:550
 msgid "Seconds"
 msgstr "Sekundy"
 
 # Machine translation, not reviewed.
-msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "Malé ikony jiných rozšíření jsou za šipkou. Široké, jako CPU nebo rychlost sítě, zůstávají na liště"
+#: src/prefs/PanelPage.js:555
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Malé ikony jiných rozšíření jsou za šipkou. Široké, jako CPU nebo rychlost "
+"sítě, zůstávají na liště"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:556
 msgid "Show Tray Icons Inline"
 msgstr "Zobrazit ikony přímo na liště"
 
 # Machine translation, not reviewed.
-msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
-msgstr "Zobrazit ikony oznamovací oblasti přímo na liště místo jejich sbalení za šipku"
+#: src/prefs/PanelPage.js:557
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr ""
+"Zobrazit ikony oznamovací oblasti přímo na liště místo jejich sbalení za "
+"šipku"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:559
 msgid "Tidy Up Tray"
 msgstr "Uklidit oznamovací oblast"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:560
 msgid "Undo every move and reorder made from the tray"
 msgstr "Vrátit všechna přesunutí a změny pořadí provedené v oznamovací oblasti"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:575
 msgid "Pin an icon to the bar"
 msgstr "Připnout ikonu na lištu"
 
 # Machine translation, not reviewed.
-msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "Otevřete oznamovací oblast šipkou a připínejte, řaďte nebo do ní přesouvejte široké aplety"
+#: src/prefs/PanelPage.js:576
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Otevřete oznamovací oblast šipkou a připínejte, řaďte nebo do ní přesouvejte "
+"široké aplety"
 
 # Machine translation, not reviewed.
-msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
-msgstr "Vyberte styl, abyste ho tu viděli, a pak ho použijte. Potom můžete dál měnit jakékoli nastavení"
+#: src/prefs/PresetsPage.js:60
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Vyberte styl, abyste ho tu viděli, a pak ho použijte. Potom můžete dál měnit "
+"jakékoli nastavení"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/PresetsPage.js:64 src/prefs/PresetsPage.js:98
 msgid "Apply"
 msgstr "Použít"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:79
 msgid "Styles"
 msgstr "Styly"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:98
 msgid "Reset to Preset"
 msgstr "Vrátit na předvolbu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:100
 msgid "Not applied yet"
 msgstr "Zatím nepoužito"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:101
 #, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Aktuální styl: %s, s vlastními změnami"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:102
 #, javascript-format
 msgid "Current style: %s"
 msgstr "Aktuální styl: %s"
 
 # Machine translation, not reviewed.
+#: src/prefs/ResetButtons.js:45
 msgid "Reset all in this group"
 msgstr "Obnovit vše v této skupině"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:56
 msgid "Stack"
 msgstr "Sada"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:194
 msgid "Unpack Stack"
 msgstr "Rozbalit sadu"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:202
 msgid "Close All Apps"
 msgstr "Zavřít všechny aplikace"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:211
 #, javascript-format
 msgid "Delete %s"
 msgstr "Smazat %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:265
 #, javascript-format
 msgid "Add to %s"
 msgstr "Přidat do %s"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:323
 #, javascript-format
 msgid "Open %s"
 msgstr "Otevřít %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Unpin from Tare Dock"
 msgstr "Odepnout z Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Pin to Tare Dock"
 msgstr "Připnout do Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:382
 #, javascript-format
 msgid "Remove from %s"
 msgstr "Odebrat z %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close All Windows"
 msgstr "Zavřít všechna okna"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close Folder"
 msgstr "Zavřít složku"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Quit"
 msgstr "Ukončit"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:432
 msgid "Tare Dock Settings"
 msgstr "Nastavení Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:455
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+#: src/ui/startmenu/StartMenu.js:855
 msgid "Unable to launch app"
 msgstr "Aplikaci nelze spustit"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:466 src/ui/startmenu/StartMenu.js:356
 msgid "Launch Using Integrated Graphics Card"
 msgstr "Spustit pomocí integrované grafické karty"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:467 src/ui/startmenu/StartMenu.js:357
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Spustit pomocí samostatné grafické karty"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:36
 msgid "Eject"
 msgstr "Vysunout"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:37
 msgid "Unmount"
 msgstr "Odpojit"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:40
 msgid "Safely Remove Drive"
 msgstr "Bezpečně odebrat zařízení"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:41
 msgid "Disconnect Drive"
 msgstr "Odpojit disk"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:42
 msgid "Stop Multi-disk Device"
 msgstr "Deaktivovat vícediskové zařízení"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:43
 msgid "Lock Device"
 msgstr "Uzamknout zařízení"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:44
 msgid "Stop"
 msgstr "Zastavit"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:49
 #, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Nelze vysunout „%s“"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:50
 #, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Nelze odpojit „%s“"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:51
 #, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Nelze zastavit „%s“"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:119
 msgid "Format…"
 msgstr "Formátovat…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:125
 msgid "Trash Settings…"
 msgstr "Nastavení koše…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:134
 msgid "Properties"
 msgstr "Vlastnosti"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "Vyprázdnit koš?"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -2133,175 +2769,224 @@ msgstr ""
 "Tuto akci nelze vrátit."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "Vyprázdnit koš"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "Kontroluje se koš…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "Koš je prázdný"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/WindowThumbnailBuilder.js:61
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:299
 msgid "Window"
 msgstr "Okno"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "Naposledy použité"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:53
 msgid "Smileys & Emotion"
 msgstr "Smajlíky & emoce"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:54
 msgid "People & Body"
 msgstr "Lidé & tělo"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:55
 msgid "Animals & Nature"
 msgstr "Zvířata a příroda"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:56
 msgid "Food & Drink"
 msgstr "Jídlo a pití"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:57
 msgid "Travel & Places"
 msgstr "Cestování a místa"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:58
 msgid "Activities"
 msgstr "Činnosti"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:59
 msgid "Objects"
 msgstr "Objekty"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:60
 msgid "Symbols"
 msgstr "Symboly"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:61
 msgid "Flags"
 msgstr "Vlajky"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
 msgid "No emojis found"
 msgstr "Nenalezena žádná emoji"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:247
 msgid "Search emoji"
 msgstr "Hledat emoji"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:352
 msgid "Pick an emoji to use it often"
 msgstr "Vyberte emoji, které chcete často používat"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:377
 msgid "Search results"
 msgstr "Výsledky hledání"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:213
 msgid "Rename folder"
 msgstr "Přejmenovat složku"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/FolderMenuBuilder.js:215
 msgid "Background color"
 msgstr "Barva pozadí"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:217
 msgid "Letter style"
 msgstr "Styl písmene"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:219
 msgid "Custom image"
 msgstr "Vlastní obrázek"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:226
 msgid "Emoji icon"
 msgstr "Ikona emoji"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:228
 msgid "Reset style"
 msgstr "Obnovit styl"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:305
 msgid "Folder name"
 msgstr "Název složky"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/folder-menu/FolderMenuBuilder.js:315
 msgid "Save"
 msgstr "Uložit"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:534
 msgid "zenity is required for file selection dialogs."
 msgstr "Pro dialogy výběru souborů je potřeba zenity."
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:539
 msgid "Select Custom Folder Icon"
 msgstr "Vybrat vlastní ikonu složky"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/ui/magnifier/MagnifierFrameTooltip.js:107
+#: src/ui/modules/AppGridModule.js:264
 msgid "Applications"
 msgstr "Aplikace"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/modules/ClockModule.js:103
 msgid "Date & Time"
 msgstr "Datum a čas"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr "Text skladby"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr "Náhodně"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr "Opakovat"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr "Zobrazit text dříve"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr "Zobrazit text později"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "Všechny aplikace"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:66
 msgid "Switch between list and grid"
 msgstr "Přepnout mezi seznamem a mřížkou"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "Připnuté"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "Stránka %d"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "Otevřít"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "Odepnout z nabídky Start"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "Nedávné aplikace"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
@@ -2310,126 +2995,157 @@ msgstr[1] "%d okna"
 msgstr[2] "%d oken"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "Pokračovat, kde jste skončili"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "Složka"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "Nastavení"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "Uzamknout"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "Vypnout / Odhlásit se"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "Přepnout uživatele"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "Uspat do paměti"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "Uspat na disk"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "Restartovat"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "Vypnout"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "Odhlásit"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:161
 msgid "Type a command to run"
 msgstr "Napište příkaz ke spuštění"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/startmenu/SearchView.js:165
 msgid "Command"
 msgstr "Příkaz"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:168
 msgid "Run in Terminal · Enter"
 msgstr "Spustit v terminálu · Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Ctrl+Enter"
 msgstr "Spustit na pozadí · Ctrl+Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Enter"
 msgstr "Spustit na pozadí · Enter"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/SearchView.js:195
 msgid "Apps"
 msgstr "Aplikace"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:196
 msgid "App"
 msgstr "Aplikace"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:199
 msgid "Files"
 msgstr "Soubory"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:216
 #, javascript-format
 msgid "No results for “%s”"
 msgstr "Žádné výsledky pro „%s“"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Hledat na %s „%s“"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Hledat na webu „%s“"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 #, javascript-format
 msgid "Opens in %s"
 msgstr "Otevře se v %s"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 msgid "Opens in your browser"
 msgstr "Otevře se v prohlížeči"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:231
 msgid "Web"
 msgstr "Web"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/SearchView.js:259
 msgid "Calculator"
 msgstr "Kalkulačka"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/ui/startmenu/SearchView.js:266
 msgid "Open in Calculator"
 msgstr "Otevřít v Kalkulačce"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:284 src/ui/startmenu/StartMenu.js:363
 msgid "Pin to Start"
 msgstr "Připnout do nabídky Start"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:296
 msgid "Best match · App"
 msgstr "Nejlepší výsledek · Aplikace"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:330
 #, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
@@ -2438,54 +3154,67 @@ msgstr[1] "Zobrazit %d další"
 msgstr[2] "Zobrazit %d dalších"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Pin to Dock"
 msgstr "Připnout do doku"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Unpin from Dock"
 msgstr "Odepnout z doku"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Pin to Dynamic Panel"
 msgstr "Připnout na dynamický panel"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Unpin from Dynamic Panel"
 msgstr "Odepnout z dynamického panelu"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Pin to Panel"
 msgstr "Připnout na panel"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Unpin from Panel"
 msgstr "Odepnout z panelu"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:405
 msgid "Show in Files"
 msgstr "Zobrazit v Souborech"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:473
 msgid "Rename"
 msgstr "Přejmenovat"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:535
 msgid "Remove from Folder"
 msgstr "Odebrat ze složky"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:926
 msgid "Search apps, files and settings"
 msgstr "Hledat aplikace, soubory a nastavení"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:958
 msgid "Back"
 msgstr "Zpět"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:453
 msgid "Just now"
 msgstr "Právě teď"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:456
 #, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
@@ -2494,6 +3223,7 @@ msgstr[1] "před %d min"
 msgstr[2] "před %d min"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:460
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2502,10 +3232,12 @@ msgstr[1] "před %d hodinami"
 msgstr[2] "před %d hodinami"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:463
 msgid "Yesterday"
 msgstr "Včera"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"

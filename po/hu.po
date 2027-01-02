@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,1117 +16,1450 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # From GNOME's own translation (nautilus).
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/DragDrop.js:246
+#: src/ui/context-menu/AppContextMenu.js:55
+#: src/ui/modules/SystemFoldersModule.js:91
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "Új mappa"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/core/panel/TrayMenu.js:252
 msgid "Manage tray"
 msgstr "Értesítési terület kezelése"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/prefs/PanelPage.js:554
 msgid "Tray"
 msgstr "Értesítési terület"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:250
 msgid "Done"
 msgstr "Kész"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:376 src/core/panel/TrayMenu.js:550
 msgid "No icons in the tray"
 msgstr "Nincsenek ikonok az értesítési területen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:550
 msgid "In tray"
 msgstr "Az értesítési területen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:554
 msgid "Show on panel"
 msgstr "Megjelenítés a panelen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "On panel"
 msgstr "A panelen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "Nothing on the panel"
 msgstr "Nincs semmi a panelen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:559
 msgid "Move to tray"
 msgstr "Áthelyezés az értesítési területre"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:566
 msgid "Wide applets get their own row in the tray"
 msgstr "A széles kisalkalmazások saját sort kapnak az értesítési területen"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:571 src/prefs/ModulesPage.js:739
+#: src/prefs/PanelPage.js:563
 msgid "Reset"
 msgstr "Visszaállítás"
 
 # From Tare Topbar.
+#: src/prefs/AboutPage.js:28
 msgid "About"
 msgstr "Névjegy"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:60
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
-msgstr "Igényesen megtervezett, sokoldalúan testreszabható dokk a GNOME Shellhez"
+msgstr ""
+"Igényesen megtervezett, sokoldalúan testreszabható dokk a GNOME Shellhez"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:78
 msgid "Links"
 msgstr "Hivatkozások"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:101
 msgid "GitHub Repository"
 msgstr "GitHub-tároló"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:102
 msgid "Based on Dhruva"
 msgstr "Alapja: Dhruva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:107
 msgid "Credits"
 msgstr "Köszönetnyilvánítás"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:112
 msgid "Author of Dhruva, the dock this one is built on"
 msgstr "A Dhruva szerzője, amelyre ez a dokk épül"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:117
 msgid "Features"
 msgstr "Funkciók"
 
 # Machine translation, not reviewed.
-msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "Alkalmazásonkénti jelzők · Nagyítás rámutatáskor · Ablakok lekicsinyítésének hatásai (csodalámpa, kígyó, örvény &amp; mások) · Kattintási animációk (pattanás, zselé, szívverés &amp; több mint 20 stílus) · Okos elrejtés, visszatérés a szél megnyomásakor · Kaméleon téma (színek a háttérképből) · Teljes szélességű dokk · Több monitor · Saját mappák, kuka, asztal gomb &amp; alkalmazásrács · Munkaterületek szerinti elkülönítés · Aero Peek ablakelőnézetek · Ikonok zárolása a véletlen áthelyezés ellen"
+#: src/prefs/AboutPage.js:118
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"Alkalmazásonkénti jelzők · Nagyítás rámutatáskor · Ablakok lekicsinyítésének "
+"hatásai (csodalámpa, kígyó, örvény &amp; mások) · Kattintási animációk "
+"(pattanás, zselé, szívverés &amp; több mint 20 stílus) · Okos elrejtés, "
+"visszatérés a szél megnyomásakor · Kaméleon téma (színek a háttérképből) · "
+"Teljes szélességű dokk · Több monitor · Saját mappák, kuka, asztal gomb "
+"&amp; alkalmazásrács · Munkaterületek szerinti elkülönítés · Aero Peek "
+"ablakelőnézetek · Ikonok zárolása a véletlen áthelyezés ellen"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:123
 msgid "Disclaimer"
 msgstr "Jogi nyilatkozat"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:124
 msgid "Tare Dock is an independent open-source project."
 msgstr "A Tare Dock független, nyílt forráskódú projekt."
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:33
 msgid "Custom Color"
 msgstr "Egyéni szín"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:34
 msgid "Wallpaper Color"
 msgstr "A háttérkép színe"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:35
 msgid "Carbon"
 msgstr "Szén"
 
+#: src/prefs/AppearancePage.js:36
 msgid "Nord"
 msgstr "Nord"
 
+#: src/prefs/AppearancePage.js:37
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+#: src/prefs/AppearancePage.js:38
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:39
 msgid "Ash Glass"
 msgstr "Hamuüveg"
 
+#: src/prefs/AppearancePage.js:40
 msgid "Dracula"
 msgstr "Dracula"
 
+#: src/prefs/AppearancePage.js:41
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:42
 msgid "Aurora"
 msgstr "Sarki fény"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:43
 msgid "Sunset"
 msgstr "Naplemente"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:44
 msgid "Slate Ocean"
 msgstr "Palaóceán"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:235
 msgid "Appearance"
 msgstr "Megjelenés"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Your Dock"
 msgstr "Az Ön dokkja"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Changes show up here as you make them"
 msgstr "A módosítások itt azonnal látszanak"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:247 src/prefs/AppearancePage.js:279
+#: src/prefs/BlurPage.js:308
 msgid "Background"
 msgstr "Háttér"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:249
 msgid "Theme"
 msgstr "Téma"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:249
 msgid "A ready palette, or your own colours"
 msgstr "Kész paletta vagy saját színek"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:252
 msgid "Matching your wallpaper"
 msgstr "A háttérképhez illő"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:253
 msgid "Dock and indicator colours follow the current wallpaper"
 msgstr "A dokk és a jelzők színei a jelenlegi háttérképet követik"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:261 src/prefs/AppearancePage.js:310
+#: src/prefs/AppearancePage.js:325 src/prefs/AppearancePage.js:342
 msgid "Colour"
 msgstr "Szín"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Gradient"
 msgstr "Színátmenet"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Blend into a second colour"
 msgstr "Átmenet egy második színbe"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:263
 msgid "Second Colour"
 msgstr "Második szín"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:264
 msgid "Direction"
 msgstr "Irány"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:265
 msgid "Vertical"
 msgstr "Függőleges"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:266
 msgid "Horizontal"
 msgstr "Vízszintes"
 
 # From Tare Topbar.
+#: src/prefs/AppearancePage.js:268 src/prefs/AppearancePage.js:343
 msgid "Opacity"
 msgstr "Átlátszatlanság"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268
 msgid "Background opacity of dock and panel"
 msgstr "A dokk és a panel hátterének átlátszatlansága"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:269
 msgid "Menu &amp; Popup Opacity"
 msgstr "Menük &amp; felugró ablakok átlátszatlansága"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:270
 msgid "Background opacity of context menus, folders, tray and overflow popups"
-msgstr "A helyi menük, mappák, értesítési terület és túlcsorduló ablakok hátterének átlátszatlansága"
+msgstr ""
+"A helyi menük, mappák, értesítési terület és túlcsorduló ablakok hátterének "
+"átlátszatlansága"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:281
 msgid "Blur is on"
 msgstr "Az elmosás be van kapcsolva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:282
 msgid "The dock is made of glass now. Its look is set on the Blur page"
 msgstr "A dokk most üvegből van. A kinézete az Elmosás oldalon állítható be"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:286 src/prefs/LayoutPage.js:211
 msgid "Shape"
 msgstr "Alak"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:288 src/prefs/PanelPage.js:497
 msgid "Corner Radius"
 msgstr "Sarkok sugara"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Outline"
 msgstr "Körvonal"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Line around the dock, 0 hides it"
 msgstr "Vonal a dokk körül, a 0 elrejti"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:291
 msgid "Outline Colour"
 msgstr "Körvonal színe"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:292
 msgid "Outline Opacity"
 msgstr "Körvonal átlátszatlansága"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:299 src/prefs/BehaviorPage.js:230
 msgid "Running Apps"
 msgstr "Futó alkalmazások"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Indicators"
 msgstr "Jelzők"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Marks under apps that are open"
 msgstr "Jelek a nyitott alkalmazások alatt"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:303
 msgid "Style"
 msgstr "Stílus"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:304
 msgid "Dot"
 msgstr "Pont"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:305
 msgid "Dash"
 msgstr "Kötőjel"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:306
 msgid "Line"
 msgstr "Vonal"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:307
 msgid "Square"
 msgstr "Négyzet"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:308 src/prefs/BlurPage.js:296
 msgid "Dynamic"
 msgstr "Dinamikus"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:311
 msgid "From Icon"
 msgstr "Az ikonból"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/AppearancePage.js:312 src/prefs/AppearancePage.js:327
+#: src/prefs/BlurPage.js:443 src/prefs/PanelPage.js:61
 msgid "Custom"
 msgstr "Egyéni"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:314 src/prefs/AppearancePage.js:329
 msgid "Custom Colour"
 msgstr "Egyéni szín"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/AppearancePage.js:315
 msgid "Size"
 msgstr "Méret"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:497
 msgid "Glow"
 msgstr "Ragyogás"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316
 msgid "A soft light around the indicator"
 msgstr "Lágy fény a jelző körül"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Notification Badges"
 msgstr "Értesítési jelvények"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Unread counts on app icons"
 msgstr "Olvasatlanok száma az alkalmazásikonokon"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:326
 msgid "Accent"
 msgstr "Kiemelőszín"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:332
 msgid "Preview Box Opacity"
 msgstr "Az előnézeti doboz átlátszatlansága"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:333
 msgid "Background of the hover preview and app highlight"
 msgstr "Az előnézet és az alkalmazáskiemelés háttere"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:337
 msgid "Separators"
 msgstr "Elválasztók"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:339 src/prefs/LayoutPage.js:226
 msgid "Thickness"
 msgstr "Vastagság"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:340
 msgid "Length"
 msgstr "Hossz"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:340
 msgid "Share of the dock height"
 msgstr "A dokk magasságának aránya"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Between Pinned and Running"
 msgstr "A rögzítettek és a futók között"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Divides your pinned apps from other open apps"
 msgstr "Elválasztja a rögzített alkalmazásokat a többi nyitottól"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Before Modules"
 msgstr "A modulok előtt"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Divides apps from clock, launcher and folders"
 msgstr "Elválasztja az alkalmazásokat az órától, az indítótól és a mappáktól"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Before Top Bar Items"
 msgstr "A felső sáv elemei előtt"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "Dinamikus panel módban középen, az ikonok és a felső sáv állapotterülete között"
+msgstr ""
+"Dinamikus panel módban középen, az ikonok és a felső sáv állapotterülete "
+"között"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Smart"
 msgstr "Okos"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Hides when the active window touches the dock"
 msgstr "Elrejtőzik, ha az aktív ablak a dokkhoz ér"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Dodge Windows"
 msgstr "Ablakok kerülése"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Hides when any window touches the dock"
 msgstr "Elrejtőzik, ha bármelyik ablak a dokkhoz ér"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Maximized"
 msgstr "Teljes méretű"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Hides when a window is maximized"
 msgstr "Elrejtőzik, ha egy ablak teljes méretű"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Always"
 msgstr "Mindig"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Stays hidden until you reach the screen edge"
 msgstr "Rejtve marad, amíg el nem éri a képernyő szélét"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "Never"
 msgstr "Soha"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "The dock is always visible"
 msgstr "A dokk mindig látható"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Show"
 msgstr "Megjelenítés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Reveals at the screen edge like on the desktop"
 msgstr "Az asztalhoz hasonlóan a képernyő szélén jelenik meg"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Delayed"
 msgstr "Késleltetve"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Needs a longer push at the screen edge"
 msgstr "Hosszabb nyomást igényel a képernyő szélén"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
 msgid "Hidden"
 msgstr "Rejtett"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47
 msgid "Stays hidden until the app leaves fullscreen"
 msgstr "Rejtve marad, amíg az alkalmazás ki nem lép a teljes képernyőből"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:138
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:306
 msgid "None"
 msgstr "Nincs"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:52
 msgid "Bounce"
 msgstr "Pattanás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:53
 msgid "Jump"
 msgstr "Ugrás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:54
 msgid "Heartbeat"
 msgstr "Szívverés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:55
 msgid "Spin"
 msgstr "Pörgés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:56
 msgid "Flip"
 msgstr "Átfordulás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:57
 msgid "Squeeze"
 msgstr "Összenyomás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:59
 msgid "Shake"
 msgstr "Rázás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:164
 msgid "Jelly"
 msgstr "Zselé"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:61
 msgid "Tada"
 msgstr "Tadaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:62
 msgid "Swing"
 msgstr "Lengés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:63
 msgid "Dim"
 msgstr "Halványítás"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:64
 msgid "Move Up"
 msgstr "Mozgatás fel"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:65
 msgid "Move Down"
 msgstr "Mozgatás le"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:66
 msgid "Move Left"
 msgstr "Mozgatás balra"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:67
 msgid "Move Right"
 msgstr "Mozgatás jobbra"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:68
 msgid "Enlarge"
 msgstr "Nagyobbítás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:69
 msgid "Shrink"
 msgstr "Zsugorítás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:70
 msgid "Roll (Wheel)"
 msgstr "Gurulás (kerék)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:71
 msgid "Squish (Drop)"
 msgstr "Szétlapulás (csepp)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:72
 msgid "Zoom Fade (Ghost)"
 msgstr "Nagyítás és elhalványulás (szellem)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:73
 msgid "3D Spin (Coin)"
 msgstr "3D-pörgés (érme)"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:79
 msgid "Behavior"
 msgstr "Viselkedés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "Auto-Hide"
 msgstr "Automatikus elrejtés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "When the dock steps out of the way"
 msgstr "Mikor húzódjon félre a dokk"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:95
 msgid "Hide"
 msgstr "Elrejtés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:100
 msgid "Stays Visible"
 msgstr "Látható marad"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:101
 msgid "Part of the dock left on screen when it hides"
 msgstr "A dokk azon része, amely elrejtéskor a képernyőn marad"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:104
 msgid "In Fullscreen"
 msgstr "Teljes képernyőn"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:108
 msgid "Fullscreen Edge Push"
 msgstr "Nyomás a szélen teljes képernyőn"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:109
 msgid "Never shorter than the normal edge push"
 msgstr "Soha nem rövidebb a szokásos szélnyomásnál"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:114
 msgid "Games and Hidden Pointers"
 msgstr "Játékok és rejtett mutatók"
 
 # Machine translation, not reviewed.
-msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "A mutatót elrejtő alkalmazások, például a legtöbb játék és videolejátszó, nem hozzák elő a dokkot. Saját mutatóval rendelkező játékokhoz válassza a Rejtett lehetőséget a Teljes képernyőn alatt"
+#: src/prefs/BehaviorPage.js:115
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"A mutatót elrejtő alkalmazások, például a legtöbb játék és videolejátszó, "
+"nem hozzák elő a dokkot. Saját mutatóval rendelkező játékokhoz válassza a "
+"Rejtett lehetőséget a Teljes képernyőn alatt"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:120
 msgid "Auto-Hide Timing"
 msgstr "Az automatikus elrejtés időzítése"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:122
 msgid "Hide After"
 msgstr "Elrejtés ennyi után"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:123
 msgid "Show After"
 msgstr "Megjelenítés ennyi után"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "Edge Push"
 msgstr "Nyomás a szélen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "How long to rest the pointer at the edge"
 msgstr "Mennyi ideig pihenjen a mutató a szélen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:126
 msgid "Slide Duration"
 msgstr "A csúszás időtartama"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:130
 msgid "Animations"
 msgstr "Animációk"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "On Click"
 msgstr "Kattintáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "How an icon reacts when clicked"
 msgstr "Hogyan reagál egy ikon a kattintásra"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:132
 msgid "Minimize"
 msgstr "Minimalizálás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:132
 msgid "How windows fly into the dock"
 msgstr "Hogyan repülnek az ablakok a dokkba"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:133
 msgid "Magic Lamp"
 msgstr "Csodalámpa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:134
 msgid "Snake"
 msgstr "Kígyó"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:135
 msgid "Vortex (Black Hole)"
 msgstr "Örvény (fekete lyuk)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:136
 msgid "Origami (3D Fold)"
 msgstr "Origami (3D-hajtás)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:137
 msgid "Jelly (Squash & Stretch)"
 msgstr "Zselé (összenyomás & nyújtás)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:140
 msgid "Minimize Duration"
 msgstr "A lekicsinyítés időtartama"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:143
 msgid "Minimize into Thumbnails"
 msgstr "Lekicsinyítés bélyegképekbe"
 
 # Machine translation, not reviewed.
-msgid "Minimized windows get their own live preview in the dock, next to the Trash"
-msgstr "A lekicsinyített ablakok saját élő előnézetet kapnak a dokkban, a kuka mellett"
+#: src/prefs/BehaviorPage.js:144
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"A lekicsinyített ablakok saját élő előnézetet kapnak a dokkban, a kuka "
+"mellett"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:150
 msgid "Hover Animation"
 msgstr "Animáció rámutatáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:151
 msgid "Animate the icon background under the pointer"
 msgstr "Az ikon hátterének animálása a mutató alatt"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Hover Zoom"
 msgstr "Nagyítás rámutatáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Icons grow as the pointer passes over them"
 msgstr "Az ikonok megnőnek, amikor a mutató áthalad rajtuk"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:155
 msgid "Magnify on Hover"
 msgstr "Nagyítás rámutatáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "Motion"
 msgstr "Mozgás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "The shape of the wave"
 msgstr "A hullám alakja"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:160
 msgid "Fluid"
 msgstr "Folyékony"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:161
 msgid "Domino"
 msgstr "Dominó"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:162
 msgid "Cylinder"
 msgstr "Henger"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:163
 msgid "Magnetic"
 msgstr "Mágneses"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:165
 msgid "Coverflow"
 msgstr "Coverflow"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Zoom"
 msgstr "Nagyítás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Largest size an icon reaches"
 msgstr "A legnagyobb méret, amelyet egy ikon elér"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "Smoothness"
 msgstr "Simaság"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "How softly icons follow the pointer"
 msgstr "Milyen lágyan követik az ikonok a mutatót"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "Spread"
 msgstr "Kiterjedés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "How many neighbours react"
 msgstr "Hány szomszéd reagál"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "Lift"
 msgstr "Emelkedés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "How far icons rise towards the pointer"
 msgstr "Milyen magasra emelkednek az ikonok a mutató felé"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Make Room"
 msgstr "Helycsinálás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Neighbours slide apart for the zoomed icon"
 msgstr "A szomszédok széthúzódnak a nagyított ikon előtt"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:179
 msgid "Push Strength"
 msgstr "A félretolás ereje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:184
 msgid "Motion Details"
 msgstr "A mozgás részletei"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:187
 msgid "Tilt"
 msgstr "Dőlés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:188
 msgid "Curve"
 msgstr "Görbület"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "Pull"
 msgstr "Vonzás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "How strongly icons snap to the pointer"
 msgstr "Milyen erősen tapadnak az ikonok a mutatóhoz"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:191
 msgid "Stretch"
 msgstr "Nyújtás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:192
 msgid "Squash"
 msgstr "Összenyomás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:193
 msgid "Card Angle"
 msgstr "A kártyák szöge"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:199
 msgid "Window Previews"
 msgstr "Ablakelőnézetek"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Preview on Hover"
 msgstr "Előnézet rámutatáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Window thumbnails above the icon"
 msgstr "Az ablakok bélyegképei az ikon fölött"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:201
 msgid "Pick Window on Click"
 msgstr "Ablakválasztás kattintáskor"
 
 # Machine translation, not reviewed.
-msgid "Clicking an app with several windows shows their previews to choose from"
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
 msgstr "Több ablakos alkalmazásra kattintva az előnézetekből lehet választani"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:203
 msgid "Thumbnail Width"
 msgstr "A bélyegképek szélessége"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Peek"
 msgstr "Bepillantás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Fade other windows while hovering a thumbnail"
 msgstr "A többi ablak elhalványítása, amíg a mutató egy bélyegképen van"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:205
 msgid "Peek Fade"
 msgstr "Halványítás bepillantáskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:209
 msgid "Mouse &amp; Keyboard"
 msgstr "Egér &amp; billentyűzet"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:210 src/ui/context-menu/AppContextMenu.js:345
+#: src/ui/startmenu/SearchView.js:281 src/ui/startmenu/StartMenu.js:350
 msgid "New Window"
 msgstr "Új ablak"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:210
 msgid "Open another window of an app"
 msgstr "Az alkalmazás újabb ablakának megnyitása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:211
 msgid "Ctrl + Click"
 msgstr "Ctrl + kattintás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr "Középső kattintás"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:213
 msgid "Both"
 msgstr "Mindkettő"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:215
 msgid "Middle Click to Close"
 msgstr "Bezárás középső kattintással"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:216
 msgid "Close the app’s windows that the dock shows"
 msgstr "Az alkalmazás dokkban megjelenített ablakainak bezárása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:218
 msgid "Right-Click Context Menu"
 msgstr "Helyi menü jobb kattintásra"
 
 # Machine translation, not reviewed.
-msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "A helyi menü megjelenítése a dokk ikonjaira jobb gombbal kattintva. Az alkalmazásrács gombja mindig megtartja a menüjét"
+#: src/prefs/BehaviorPage.js:219
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"A helyi menü megjelenítése a dokk ikonjaira jobb gombbal kattintva. Az "
+"alkalmazásrács gombja mindig megtartja a menüjét"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Scroll on Dock"
 msgstr "Görgetés a dokkon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Switch workspaces"
 msgstr "Munkaterület váltása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Scroll on Icon"
 msgstr "Görgetés az ikonon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Cycle through that app’s windows"
 msgstr "Váltás az adott alkalmazás ablakai között"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:222
 msgid "Quick Launch"
 msgstr "Gyorsindítás"
 
 # Machine translation, not reviewed.
-msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "A Super + 1–9 megnyitja a dokk első kilenc alkalmazását. Kapcsolja ki, ha ezeket a billentyűket a GNOME gyorsbillentyűihez használná"
+#: src/prefs/BehaviorPage.js:223
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"A Super + 1–9 megnyitja a dokk első kilenc alkalmazását. Kapcsolja ki, ha "
+"ezeket a billentyűket a GNOME gyorsbillentyűihez használná"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:226
 msgid "Show Overview at Login"
 msgstr "Áttekintés megjelenítése bejelentkezéskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:227
 msgid "Turn off to start on the desktop"
 msgstr "Kapcsolja ki, hogy az asztalon induljon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:229
 msgid "Apps on the Dock"
 msgstr "Alkalmazások a dokkon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:230
 msgid "Also show open apps that are not pinned"
 msgstr "A nem rögzített, nyitott alkalmazások megjelenítése is"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "This Workspace Only"
 msgstr "Csak ez a munkaterület"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "Show only apps open on the current workspace"
 msgstr "Csak a jelenlegi munkaterületen nyitott alkalmazások megjelenítése"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Lock Order"
 msgstr "Sorrend zárolása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Stop icons from being dragged around"
 msgstr "Az ikonok áthúzásának megakadályozása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "Sötét absztrakt"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "Északi fény"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "Alkonyi ragyogás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "Kiberpunk neon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "Minimalista pala"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:52
 msgid "Crystal"
 msgstr "Kristály"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:53
 msgid "Frosted"
 msgstr "Dér"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:54
 msgid "Vivid"
 msgstr "Élénk"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:55
 msgid "Midnight"
 msgstr "Éjfél"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:246
 msgid "Blur off"
 msgstr "Elmosás kikapcsolva"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Static blur"
 msgstr "Statikus elmosás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Dynamic blur"
 msgstr "Dinamikus elmosás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:266 src/prefs/BlurPage.js:480
 msgid "Blur"
 msgstr "Elmosás"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Blur Material"
 msgstr "Az elmosás anyaga"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Frosted glass behind the dock, menus and panels"
 msgstr "Tejüveg a dokk, a menük és a panelek mögött"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BlurPage.js:291
 msgid "Mode"
 msgstr "Mód"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:297
 msgid "Follows windows and wallpaper behind the dock in real time"
 msgstr "Valós időben követi a dokk mögötti ablakokat és háttérképet"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:302
 msgid "Static"
 msgstr "Statikus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:303
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
-msgstr "Egyszer mos el egy rögzített képet. Az akkumulátort és a GPU-t ez terheli a legkevésbé"
+msgstr ""
+"Egyszer mos el egy rögzített képet. Az akkumulátort és a GPU-t ez terheli a "
+"legkevésbé"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:308
 msgid "The image that static blur is made from"
 msgstr "A kép, amelyből a statikus elmosás készül"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:310 src/prefs/PresetsPage.js:55
+#: src/prefs/PresetsPage.js:59
 msgid "Presets"
 msgstr "Sablonok"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:311 src/prefs/BlurPage.js:366
 msgid "Your Photo"
 msgstr "Az Ön fényképe"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:376 src/prefs/ModulesPage.js:62
 msgid "Choose…"
 msgstr "Kiválasztás…"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:381
 msgid "Remove photo"
 msgstr "Fénykép eltávolítása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:394
 msgid "Pick another image to replace it"
 msgstr "Válasszon másik képet a helyére"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:395
 msgid "Pick an image and choose which strip of it sits behind the dock"
 msgstr "Válasszon egy képet, és azt a csíkját, amely a dokk mögé kerül"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Glass"
 msgstr "Üveg"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Start from a look, then fine-tune"
 msgstr "Induljon ki egy kinézetből, majd finomítsa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Tint"
 msgstr "Színezés"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Colour washed over the glass"
 msgstr "Az üvegre felvitt szín"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "Tint Strength"
 msgstr "A színezés ereje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "How much of the tint shows"
 msgstr "Mennyi látszik a színezésből"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:480
 msgid "How soft the background becomes"
 msgstr "Mennyire lesz lágy a háttér"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Vibrancy"
 msgstr "Élénkség"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Colour saturation seen through the glass"
 msgstr "Az üvegen át látott színek telítettsége"
 
 # From Tare Topbar.
+#: src/prefs/BlurPage.js:484
 msgid "Brightness"
 msgstr "Fényerő"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Darker glass on the left, lighter on the right"
 msgstr "Balra sötétebb üveg, jobbra világosabb"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "Menus"
 msgstr "Menük"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "The start menu, right-click menus and popups"
 msgstr "A startmenü, a helyi menük és a felugró ablakok"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:490
 msgid "Menu Background"
 msgstr "Menük háttere"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:491
 msgid "Glass on the left, solid dark on the right"
 msgstr "Balra üveg, jobbra teljesen sötét"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "Edge Light"
 msgstr "Szélfény"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "A thin highlight along the rim of the glass"
 msgstr "Vékony csillanás az üveg pereme mentén"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:497
 msgid "Strength of the rim highlight"
 msgstr "A perem csillanásának ereje"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Light Direction"
 msgstr "A fény iránya"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Where the light falls from"
 msgstr "Honnan esik a fény"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BlurPage.js:528 src/prefs/ModulesPage.js:75
 msgid "Images"
 msgstr "Képek"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:533
 msgid "Choose a Background Photo"
 msgstr "Háttérfénykép kiválasztása"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:583
 msgid "Choose the Strip Behind the Dock"
 msgstr "A dokk mögötti csík kiválasztása"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BlurPage.js:584 src/prefs/ModulesPage.js:220
+#: src/prefs/ModulesPage.js:738 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:321
 msgid "Cancel"
 msgstr "Mégse"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:585
 msgid "Use This"
 msgstr "Ennek használata"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:71
 msgid "Primary monitor"
 msgstr "Elsődleges monitor"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
 msgid "Monitor"
 msgstr "Monitor"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:79
 msgid "Screen that shows the dock"
 msgstr "A dokkot megjelenítő képernyő"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:101
 msgid "Set Shortcut"
 msgstr "Gyorsbillentyű beállítása"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:119
 msgid ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
@@ -1135,996 +1468,1312 @@ msgstr ""
 "Az Esc megszakítja, a Backspace törli"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:154
 msgid "Toggle Shortcut"
 msgstr "Váltás gyorsbillentyűje"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:155
 msgid "Switch independent mode from the keyboard"
 msgstr "A független mód váltása a billentyűzetről"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:162
 msgid "Remove shortcut"
 msgstr "Gyorsbillentyű eltávolítása"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/LayoutPage.js:187
 msgid "Layout"
 msgstr "Elrendezés"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Screen Edge"
 msgstr "Képernyő széle"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Where the dock lives"
 msgstr "Hol legyen a dokk"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:196
 msgid "Bottom"
 msgstr "Alul"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
 msgid "Left"
 msgstr "Bal oldal"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
 msgid "Right"
 msgstr "Jobb oldal"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:199
 msgid "Top"
 msgstr "Felül"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:202
 msgid "Monitors"
 msgstr "Monitorok"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Every Monitor"
 msgstr "Minden monitor"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Show a dock on each connected screen"
 msgstr "Dokk megjelenítése minden csatlakoztatott képernyőn"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:205
 msgid "Apps per Monitor"
 msgstr "Alkalmazások monitoronként"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:206
 msgid "Each dock shows only the apps open on its own screen"
-msgstr "Minden dokk csak a saját képernyőjén nyitott alkalmazásokat jeleníti meg"
+msgstr ""
+"Minden dokk csak a saját képernyőjén nyitott alkalmazásokat jeleníti meg"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:211
 msgid "Floating dock or a bar across the whole edge"
 msgstr "Lebegő dokk vagy a teljes szélen végigfutó sáv"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Full Width"
 msgstr "Teljes szélesség"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Stretch the dock from edge to edge"
 msgstr "A dokk nyújtása széltől szélig"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
 msgid "Icon Alignment"
 msgstr "Ikonok igazítása"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:214
 msgid "Where icons sit along the full-width bar"
 msgstr "Hol legyenek az ikonok a teljes szélességű sávon"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:141
+#: src/prefs/ModulesPage.js:605 src/prefs/PanelPage.js:450
 msgid "Start"
 msgstr "Eleje"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493
 msgid "Center"
 msgstr "Középen"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:142
+#: src/prefs/ModulesPage.js:606 src/prefs/PanelPage.js:452
 msgid "End"
 msgstr "Vége"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:222
 msgid "Size &amp; Spacing"
 msgstr "Méret &amp; térköz"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:149
 msgid "Icon Size"
 msgstr "Ikonméret"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:225
 msgid "Icon Gap"
 msgstr "Ikonok távolsága"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:226
 msgid "Extra room above and below the icons"
 msgstr "További hely az ikonok fölött és alatt"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:228
 msgid "End Padding"
 msgstr "Hely a végeken"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:229
 msgid "Room at both ends of the dock"
 msgstr "Hely a dokk mindkét végén"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:230
 msgid "Edge Gap"
 msgstr "Távolság a széltől"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:231
 msgid "Distance from the screen edge"
 msgstr "Távolság a képernyő szélétől"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:235
 msgid "Independent Dock"
 msgstr "Független dokk"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:236
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
-msgstr "Saját rögzített alkalmazások és indító, a GNOME kedvenceitől elkülönítve"
+msgstr ""
+"Saját rögzített alkalmazások és indító, a GNOME kedvenceitől elkülönítve"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:240
 msgid "Show in Overview"
 msgstr "Megjelenítés az áttekintésben"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:241
 msgid "Keep the dock on the left side during the overview"
 msgstr "A dokk maradjon bal oldalon az áttekintés alatt"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:56
 msgid "Your Own Icon"
 msgstr "Saját ikon"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:57
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
 msgstr "Négyzetes kép, 256 vagy 512 px (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:65
 msgid "Back to the default icon"
 msgstr "Vissza az alapértelmezett ikonhoz"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:80
 msgid "Choose a Launcher Icon"
 msgstr "Ikon kiválasztása az indítóhoz"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:115
 msgid "Modules"
 msgstr "Modulok"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "App Launcher"
 msgstr "Alkalmazásindító"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "Opens your list of applications"
 msgstr "Megnyitja az alkalmazások listáját"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/ModulesPage.js:139 src/prefs/ModulesPage.js:604
+#: src/prefs/PanelPage.js:490
 msgid "Position"
 msgstr "Pozíció"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:140
 msgid "Far Edge"
 msgstr "Legszélén"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:151
 msgid "Classic Grid Icon"
 msgstr "Klasszikus rácsikon"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:152
 msgid "Dotted grid instead of the dock logo"
 msgstr "Pontozott rács a dokk logója helyett"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:153
 msgid "Grid Icon Colour"
 msgstr "A rácsikon színe"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "Asztal megjelenítése"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159
 msgid "One click hides every window"
 msgstr "Egyetlen kattintás elrejti az összes ablakot"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "Strip Width"
 msgstr "A csík szélessége"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "The thin strip at the end of the bar"
 msgstr "A vékony csík a sáv végén"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:167
 msgid "Strip Colour"
 msgstr "A csík színe"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:168
 msgid "Strip Opacity"
 msgstr "A csík átlátszatlansága"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/ModulesPage.js:176
 msgid "Places"
 msgstr "Helyek"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:176
 msgid "Shortcuts that open in your file manager"
 msgstr "A fájlkezelőben megnyíló hivatkozások"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:177 src/prefs/ModulesPage.js:199
+#: src/ui/modules/SystemFoldersModule.js:34
 msgid "Home"
 msgstr "Saját mappa"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:178 src/prefs/ModulesPage.js:200
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Downloads"
 msgstr "Letöltések"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:179 src/prefs/ModulesPage.js:201
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Documents"
 msgstr "Dokumentumok"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:180 src/prefs/ModulesPage.js:202
+#: src/ui/modules/SystemFoldersModule.js:57
 msgid "Pictures"
 msgstr "Képek"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:181 src/prefs/ModulesPage.js:203
+#: src/ui/modules/SystemFoldersModule.js:58
 msgid "Videos"
 msgstr "Videók"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:59
 msgid "Music"
 msgstr "Zene"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "USB &amp; Other Drives"
 msgstr "USB &amp; egyéb meghajtók"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "Appear while they are connected"
 msgstr "Addig látszanak, amíg csatlakoztatva vannak"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:184 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "Kuka"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Your Folders"
 msgstr "Az Ön mappái"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Any folder you like, with its own name and icon"
 msgstr "Bármely mappa, saját névvel és ikonnal"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:198
 msgid "System Folder (Default)"
 msgstr "Rendszermappa (alapértelmezett)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:205
 msgid "Public Share"
 msgstr "Nyilvános"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:206
 msgid "Templates"
 msgstr "Sablonok"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:207
 msgid "Desktop"
 msgstr "Asztal"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:208
 msgid "Projects / Code"
 msgstr "Projektek / kód"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:209
 msgid "Cloud / Remote"
 msgstr "Felhő / távoli"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216
 msgid "Edit Quick Folder"
 msgstr "Gyorsmappa szerkesztése"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216 src/prefs/ModulesPage.js:568
 msgid "Add Quick Folder"
 msgstr "Gyorsmappa hozzáadása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:217
 msgid "Update"
 msgstr "Frissítés"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:217
 msgid "Add"
 msgstr "Hozzáadás"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:231
 msgid "Folder Name (e.g. Workspace)"
 msgstr "Mappa neve (például Munka)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:238
 msgid "Folder Path"
 msgstr "Mappa útvonala"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:248
 msgid "Browse folder..."
 msgstr "Mappa tallózása…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:254
 msgid "Select Folder"
 msgstr "Mappa kiválasztása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:277
 msgid "Preset System Icon"
 msgstr "Beépített rendszerikon"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:278
 msgid "Custom Image File"
 msgstr "Egyéni képfájl"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:279
 msgid "Custom Emoji"
 msgstr "Egyéni emodzsi"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:283
 msgid "Icon Type"
 msgstr "Ikon típusa"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:289
 msgid "Select Preset Icon"
 msgstr "Beépített ikon kiválasztása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:294
 msgid "Select Image File"
 msgstr "Képfájl kiválasztása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:295
 msgid "PNG, SVG, ICO format"
 msgstr "PNG, SVG, ICO formátum"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:315
 msgid "Browse..."
 msgstr "Tallózás…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:321
 msgid "Select Custom Folder Icon Image"
 msgstr "Kép kiválasztása egyéni mappaikonhoz"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:324
 msgid "Images (.png, .svg, .ico)"
 msgstr "Képek (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:371
 msgid "Enter Emoji (Only 1 emoji allowed)"
 msgstr "Emodzsi megadása (csak 1 emodzsi megengedett)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:375
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
 msgstr "Csak 1 emodzsi megengedett. Több emodzsi nem támogatott."
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:458 src/ui/modules/SystemFoldersModule.js:89
 msgid "Custom Folder"
 msgstr "Egyéni mappa"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:538
 msgid "Edit folder"
 msgstr "Mappa szerkesztése"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:549
 msgid "Remove folder"
 msgstr "Mappa eltávolítása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583 src/prefs/PanelPage.js:546
 msgid "Clock"
 msgstr "Óra"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583
 msgid "Date and time on the dock. Hidden on side docks"
 msgstr "Dátum és idő a dokkon. Az oldalsó dokkokon rejtett"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:608 src/prefs/PanelPage.js:288
 msgid "24-Hour Time"
 msgstr "24 órás idő"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:609
 msgid "Text Size"
 msgstr "Szövegméret"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Backup"
 msgstr "Biztonsági mentés"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Your settings, pinned apps and folders in one file"
 msgstr "A beállítások, a rögzített alkalmazások és a mappák egyetlen fájlban"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Export"
 msgstr "Exportálás"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Save everything to a file"
 msgstr "Minden mentése egy fájlba"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:617
 msgid "Export…"
 msgstr "Exportálás…"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:622
 msgid "Import"
 msgstr "Importálás"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:622
 msgid "Load a file you exported before"
 msgstr "Korábban exportált fájl betöltése"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:623
 msgid "Import…"
 msgstr "Importálás…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:630
 msgid "Start Over"
 msgstr "Újrakezdés"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:631
 msgid "Put every Tare Dock setting back to its default"
 msgstr "A Tare Dock összes beállításának visszaállítása az alapértékekre"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:633
 msgid "Reset All…"
 msgstr "Összes visszaállítása…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:644
 msgid "Export Tare Dock Settings"
 msgstr "A Tare Dock beállításainak exportálása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:687
 msgid "Tare Dock settings (JSON)"
 msgstr "A Tare Dock beállításai (JSON)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:692
 msgid "Import Tare Dock Settings"
 msgstr "A Tare Dock beállításainak importálása"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:734
 msgid "Reset Every Setting?"
 msgstr "Visszaállítja az összes beállítást?"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:735
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
-msgstr "A Tare Dock újra úgy néz ki, mint az első napon. Ez nem vonható vissza."
+msgstr ""
+"A Tare Dock újra úgy néz ki, mint az első napon. Ez nem vonható vissza."
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr "Ne tegyen semmit"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:35
 msgid "Play or Pause"
 msgstr "Lejátszás vagy szünet"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:36
 msgid "Next Track"
 msgstr "Következő szám"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:37
 msgid "Previous Track"
 msgstr "Előző szám"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:38
 msgid "Open Big Player"
 msgstr "Nagy lejátszó megnyitása"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:39
 msgid "Show or Hide Player"
 msgstr "Lejátszó megjelenítése vagy elrejtése"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
 msgid "Music Pill"
 msgstr "Zene"
 
 # Machine translation, not reviewed.
-msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "A most szóló zene a dokkon: borító, vezérlők és élő dalszöveg. Működik a Spotify, a böngészők és más zenelejátszók esetén is"
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"A most szóló zene a dokkon: borító, vezérlők és élő dalszöveg. Működik a "
+"Spotify, a böngészők és más zenelejátszók esetén is"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:55
 msgid "Placement"
 msgstr "Elhelyezés"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "Before Apps"
 msgstr "Az alkalmazások előtt"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "At the start of the dock"
 msgstr "A dokk elején"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "After Apps"
 msgstr "Az alkalmazások után"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "At the end of the dock"
 msgstr "A dokk végén"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:62
 msgid "Look"
 msgstr "Kinézet"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Track Progress"
 msgstr "A szám előrehaladása"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Where the progress line is drawn"
 msgstr "Hova kerüljön az előrehaladást jelző vonal"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:64
 msgid "Around the Pill"
 msgstr "A kapszula köré"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:65
 msgid "Around the Artwork"
 msgstr "A borító köré"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68
 msgid "Previous Button"
 msgstr "Előző gomb"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
 msgid "Appears when hovering the pill"
 msgstr "A kapszulára mutatva jelenik meg"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:69
 msgid "Next Button"
 msgstr "Következő gomb"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "Force Next Track"
 msgstr "Következő szám kényszerítése"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
 msgstr "Ha a lejátszó nem tud léptetni, a szám végére ugrik, hogy továbblépjen"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:71
 msgid "Live Lyrics"
 msgstr "Élő dalszöveg"
 
 # Machine translation, not reviewed.
-msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "A dal szövegének megjelenítése a kapszulán lejátszás közben. A dalszövegek forrása: lrclib.net"
+#: src/prefs/MusicPillPage.js:71
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"A dal szövegének megjelenítése a kapszulán lejátszás közben. A dalszövegek "
+"forrása: lrclib.net"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr "Egér"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr "Mit tegyen a kapszula, ha rákattint vagy görget rajta"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr "Kattintás"
 
 # Machine translation, not reviewed.
-msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "Vár egy pillanatot, hogy megkülönböztesse a dupla kattintástól, kivéve, ha a dupla kattintás nem csinál semmit"
+#: src/prefs/MusicPillPage.js:76
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"Vár egy pillanatot, hogy megkülönböztesse a dupla kattintástól, kivéve, ha a "
+"dupla kattintás nem csinál semmit"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr "Dupla kattintás"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr "Jobb kattintás"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr "Görgetés"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr "Hangerő módosítása"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr "Ugrás 5 másodpercet"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr "Következő vagy előző szám"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:44
 msgid "On First Search"
 msgstr "Az első kereséskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:45
 msgid "When the Menu Opens"
 msgstr "A menü megnyitásakor"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:46
 msgid "At Login"
 msgstr "Bejelentkezéskor"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:65
 msgid "System Default"
 msgstr "Rendszer alapértelmezése"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:332
 msgid "Date Format"
 msgstr "Dátumformátum"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:333
 msgid "How the date under the clock is written"
 msgstr "Hogyan legyen írva az óra alatti dátum"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:359
 msgid "Search Engine"
 msgstr "Keresőmotor"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:360
 msgid "Provider used for web searches in the Start Menu"
 msgstr "A startmenü webes kereséseinek szolgáltatója"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:365
 #, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Egyéni keresési cím (%s a keresett szöveg)"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:430
 msgid "Panel"
 msgstr "Panel"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:438
 msgid "Panel Mode"
 msgstr "Panel mód"
 
 # Machine translation, not reviewed.
-msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "A GNOME felső sávját a dokkba helyezi: munkaterületek, értesítési terület, gyorsbeállítások és óra egyetlen sávban"
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"A GNOME felső sávját a dokkba helyezi: munkaterületek, értesítési terület, "
+"gyorsbeállítások és óra egyetlen sávban"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:445
 msgid "Panel Layout"
 msgstr "A panel elrendezése"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:446
 msgid "Workspace Indicator"
 msgstr "Munkaterület-jelző"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:447
 msgid "Show the workspace pills at the start of the panel"
 msgstr "A munkaterületek kapszuláinak megjelenítése a panel elején"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:449
 msgid "Where app icons and the start menu button sit"
 msgstr "Hol legyenek az alkalmazásikonok és a startmenü gombja"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:455
 msgid "Dynamic Panel (Dock + Panel)"
 msgstr "Dinamikus panel (dokk + panel)"
 
 # Machine translation, not reviewed.
-msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "A panel lebegő dokkhoz hasonlóan a tartalmához zsugorodik, de megtart minden kisalkalmazást és vezérlőt"
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"A panel lebegő dokkhoz hasonlóan a tartalmához zsugorodik, de megtart minden "
+"kisalkalmazást és vezérlőt"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:459
 msgid "Dynamic Panel"
 msgstr "Dinamikus panel"
 
 # Machine translation, not reviewed.
-msgid "Use dock-style compact background, rounded corners, and borders for the panel"
-msgstr "A dokkéhoz hasonló tömör háttér, lekerekített sarkok és szegélyek használata a panelen"
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr ""
+"A dokkéhoz hasonló tömör háttér, lekerekített sarkok és szegélyek használata "
+"a panelen"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:466
 msgid "Panel Length"
 msgstr "A panel hossza"
 
 # Machine translation, not reviewed.
-msgid "0% automatically hugs contents; higher values set a custom minimum length"
-msgstr "A 0% automatikusan a tartalomhoz igazodik, a nagyobb értékek egy legkisebb hosszt állítanak be"
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"A 0% automatikusan a tartalomhoz igazodik, a nagyobb értékek egy legkisebb "
+"hosszt állítanak be"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:485
 msgid "Auto"
 msgstr "Automatikus"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:491
 msgid "Placement of the dynamic panel along the screen edge"
 msgstr "A dinamikus panel helye a képernyő széle mentén"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:508
 msgid "Start Menu"
 msgstr "Startmenü"
 
 # Machine translation, not reviewed.
-msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
-msgstr "Panel módban az alkalmazásrács gombjával nyílik, független módban mindig"
+#: src/prefs/PanelPage.js:508
+msgid ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr ""
+"Panel módban az alkalmazásrács gombjával nyílik, független módban mindig"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:509
 msgid "Tare Dock Start Menu"
 msgstr "A Tare Dock startmenüje"
 
 # Machine translation, not reviewed.
-msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "Rögzített alkalmazások, legutóbbi alkalmazások és fájlok, keresés, zárolás és kikapcsolás. Kapcsolja ki, ha helyette a GNOME alkalmazásrácsát nyitná meg"
+#: src/prefs/PanelPage.js:510
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"Rögzített alkalmazások, legutóbbi alkalmazások és fájlok, keresés, zárolás "
+"és kikapcsolás. Kapcsolja ki, ha helyette a GNOME alkalmazásrácsát nyitná meg"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:514
 msgid "Recent Apps"
 msgstr "Legutóbbi alkalmazások"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:515
 msgid "Show the apps you use most under Pinned"
 msgstr "A legtöbbet használt alkalmazások megjelenítése a rögzítettek alatt"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:516
 msgid "Continue Where You Left Off"
 msgstr "Folytatás, ahol abbahagyta"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:517
 msgid "Show the files you opened recently"
 msgstr "A nemrég megnyitott fájlok megjelenítése"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:518
 msgid "Recent Files"
 msgstr "Legutóbbi fájlok"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:519
 msgid "How many files Continue where you left off shows"
 msgstr "Hány fájlt mutasson a Folytatás, ahol abbahagyta"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:520
 msgid "Search Providers"
 msgstr "Keresésszolgáltatók"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:521
 msgid "Results from apps like Characters, Calendar and Calculator"
-msgstr "Találatok olyan alkalmazásokból, mint a Karakterek, a Naptár és a Számológép"
+msgstr ""
+"Találatok olyan alkalmazásokból, mint a Karakterek, a Naptár és a Számológép"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:522
 msgid "Search Files"
 msgstr "Fájlok keresése"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:523
 msgid "Find files and folders in your home folder by name"
 msgstr "Fájlok és mappák keresése név szerint a saját mappában"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:524
 msgid "Look for Files"
 msgstr "Fájlok felkutatása"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:525
 msgid "When the list of your files is made"
 msgstr "Mikor készüljön el a fájlok listája"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:526
 msgid "Include Other Drives"
 msgstr "Egyéb meghajtók bevonása"
 
 # Machine translation, not reviewed.
-msgid "Also look in folders of your home that are on a network share or another disk"
-msgstr "Keresés a saját mappa azon mappáiban is, amelyek hálózati megosztáson vagy másik lemezen vannak"
+#: src/prefs/PanelPage.js:527
+msgid ""
+"Also look in folders of your home that are on a network share or another disk"
+msgstr ""
+"Keresés a saját mappa azon mappáiban is, amelyek hálózati megosztáson vagy "
+"másik lemezen vannak"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:528
 msgid "Read File Types"
 msgstr "Fájltípusok olvasása"
 
 # Machine translation, not reviewed.
-msgid "Open the files shown to tell what they are. When off, the name alone decides"
-msgstr "A megjelenített fájlok megnyitása a típusuk megállapításához. Kikapcsolva csak a név dönt"
+#: src/prefs/PanelPage.js:529
+msgid ""
+"Open the files shown to tell what they are. When off, the name alone decides"
+msgstr ""
+"A megjelenített fájlok megnyitása a típusuk megállapításához. Kikapcsolva "
+"csak a név dönt"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:531
 msgid "Web Search"
 msgstr "Webes keresés"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:532
 msgid "Offer to search the web for what you type"
 msgstr "A beírt szöveg webes keresésének felajánlása"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:546
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
-msgstr "Ezek a GNOME saját órabeállításai, így a zárolási képernyő is követi őket"
+msgstr ""
+"Ezek a GNOME saját órabeállításai, így a zárolási képernyő is követi őket"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:547
 msgid "Date"
 msgstr "Dátum"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:547
 msgid "Second line under the time"
 msgstr "Második sor az idő alatt"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/PanelPage.js:550
 msgid "Seconds"
 msgstr "Másodperc"
 
 # Machine translation, not reviewed.
-msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "Más kiterjesztések kis ikonjai a nyíl mögött vannak. A szélesek, például a CPU vagy a hálózati sebesség, a sávon maradnak"
+#: src/prefs/PanelPage.js:555
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Más kiterjesztések kis ikonjai a nyíl mögött vannak. A szélesek, például a "
+"CPU vagy a hálózati sebesség, a sávon maradnak"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:556
 msgid "Show Tray Icons Inline"
 msgstr "Ikonok megjelenítése a sávon"
 
 # Machine translation, not reviewed.
-msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
-msgstr "Az értesítési terület ikonjainak közvetlen megjelenítése a sávon, nem a nyíl mögött összecsukva"
+#: src/prefs/PanelPage.js:557
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr ""
+"Az értesítési terület ikonjainak közvetlen megjelenítése a sávon, nem a nyíl "
+"mögött összecsukva"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:559
 msgid "Tidy Up Tray"
 msgstr "Értesítési terület rendbetétele"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:560
 msgid "Undo every move and reorder made from the tray"
-msgstr "Az értesítési területen végzett összes áthelyezés és átrendezés visszavonása"
+msgstr ""
+"Az értesítési területen végzett összes áthelyezés és átrendezés visszavonása"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:575
 msgid "Pin an icon to the bar"
 msgstr "Ikon rögzítése a sávra"
 
 # Machine translation, not reviewed.
-msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "Nyissa meg az értesítési területet a nyíllal a rögzítéshez, átrendezéshez vagy a széles kisalkalmazások odahelyezéséhez"
+#: src/prefs/PanelPage.js:576
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Nyissa meg az értesítési területet a nyíllal a rögzítéshez, átrendezéshez "
+"vagy a széles kisalkalmazások odahelyezéséhez"
 
 # Machine translation, not reviewed.
-msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
-msgstr "Válasszon egy stílust, hogy itt megnézze, majd alkalmazza. Utána is bármelyik beállítást módosíthatja"
+#: src/prefs/PresetsPage.js:60
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Válasszon egy stílust, hogy itt megnézze, majd alkalmazza. Utána is "
+"bármelyik beállítást módosíthatja"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/PresetsPage.js:64 src/prefs/PresetsPage.js:98
 msgid "Apply"
 msgstr "Alkalmaz"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:79
 msgid "Styles"
 msgstr "Stílusok"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:98
 msgid "Reset to Preset"
 msgstr "Vissza az előbeállításhoz"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:100
 msgid "Not applied yet"
 msgstr "Még nincs alkalmazva"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:101
 #, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Jelenlegi stílus: %s, saját módosításokkal"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:102
 #, javascript-format
 msgid "Current style: %s"
 msgstr "Jelenlegi stílus: %s"
 
 # Machine translation, not reviewed.
+#: src/prefs/ResetButtons.js:45
 msgid "Reset all in this group"
 msgstr "A csoport összes beállításának visszaállítása"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:56
 msgid "Stack"
 msgstr "Köteg"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:194
 msgid "Unpack Stack"
 msgstr "Köteg kibontása"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:202
 msgid "Close All Apps"
 msgstr "Összes alkalmazás bezárása"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:211
 #, javascript-format
 msgid "Delete %s"
 msgstr "%s törlése"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:265
 #, javascript-format
 msgid "Add to %s"
 msgstr "Hozzáadás ehhez: %s"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:323
 #, javascript-format
 msgid "Open %s"
 msgstr "%s megnyitása"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Unpin from Tare Dock"
 msgstr "Levétel erről: Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Pin to Tare Dock"
 msgstr "Rögzítés ide: Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:382
 #, javascript-format
 msgid "Remove from %s"
 msgstr "Eltávolítás innen: %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close All Windows"
 msgstr "Összes ablak bezárása"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close Folder"
 msgstr "Mappa bezárása"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Quit"
 msgstr "Kilépés"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:432
 msgid "Tare Dock Settings"
 msgstr "A Tare Dock beállításai"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:455
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+#: src/ui/startmenu/StartMenu.js:855
 msgid "Unable to launch app"
 msgstr "Az alkalmazás nem indítható el"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:466 src/ui/startmenu/StartMenu.js:356
 msgid "Launch Using Integrated Graphics Card"
 msgstr "Futtatás integrált videokártya használatával"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:467 src/ui/startmenu/StartMenu.js:357
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Futtatás diszkrét videokártya használatával"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:36
 msgid "Eject"
 msgstr "Kiadás"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:37
 msgid "Unmount"
 msgstr "Leválasztás"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:40
 msgid "Safely Remove Drive"
 msgstr "Meghajtó biztonságos eltávolítása"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:41
 msgid "Disconnect Drive"
 msgstr "Meghajtó leválasztása"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:42
 msgid "Stop Multi-disk Device"
 msgstr "Többlemezes meghajtó leállítása"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:43
 msgid "Lock Device"
 msgstr "Eszköz zárolása"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:44
 msgid "Stop"
 msgstr "Leállítás"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:49
 #, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "A(z) „%s” nem adható ki"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:50
 #, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "A(z) „%s” nem választható le"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:51
 #, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "A(z) „%s” nem állítható le"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:119
 msgid "Format…"
 msgstr "Formázás…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:125
 msgid "Trash Settings…"
 msgstr "Kuka beállításai…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:134
 msgid "Properties"
 msgstr "Tulajdonságok"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "Üríti a kukát?"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -2133,175 +2782,224 @@ msgstr ""
 "Ez a művelet nem vonható vissza."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "Kuka ürítése"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "A kuka ellenőrzése…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "A Kuka üres"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/WindowThumbnailBuilder.js:61
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:299
 msgid "Window"
 msgstr "Ablak"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "Legutóbb használt"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:53
 msgid "Smileys & Emotion"
 msgstr "Hangulatjelek & érzelmek"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:54
 msgid "People & Body"
 msgstr "Emberek & test"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:55
 msgid "Animals & Nature"
 msgstr "Állatok és természet"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:56
 msgid "Food & Drink"
 msgstr "Étel és ital"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:57
 msgid "Travel & Places"
 msgstr "Utazás és helyek"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:58
 msgid "Activities"
 msgstr "Tevékenységek"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:59
 msgid "Objects"
 msgstr "Objektumok"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:60
 msgid "Symbols"
 msgstr "Szimbólumok"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:61
 msgid "Flags"
 msgstr "Zászlók"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
 msgid "No emojis found"
 msgstr "Nem található emodzsi"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:247
 msgid "Search emoji"
 msgstr "Emodzsi keresése"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:352
 msgid "Pick an emoji to use it often"
 msgstr "Válasszon egy emodzsit, hogy gyakran használja"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:377
 msgid "Search results"
 msgstr "Keresési eredmények"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:213
 msgid "Rename folder"
 msgstr "Mappa átnevezése"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/FolderMenuBuilder.js:215
 msgid "Background color"
 msgstr "Háttérszín"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:217
 msgid "Letter style"
 msgstr "Betűstílus"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:219
 msgid "Custom image"
 msgstr "Egyéni kép"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:226
 msgid "Emoji icon"
 msgstr "Emodzsi ikon"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:228
 msgid "Reset style"
 msgstr "Stílus visszaállítása"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:305
 msgid "Folder name"
 msgstr "Mappanév"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/folder-menu/FolderMenuBuilder.js:315
 msgid "Save"
 msgstr "Mentés"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:534
 msgid "zenity is required for file selection dialogs."
 msgstr "A fájlválasztó ablakokhoz zenity szükséges."
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:539
 msgid "Select Custom Folder Icon"
 msgstr "Egyéni mappaikon kiválasztása"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/ui/magnifier/MagnifierFrameTooltip.js:107
+#: src/ui/modules/AppGridModule.js:264
 msgid "Applications"
 msgstr "Alkalmazások"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/modules/ClockModule.js:103
 msgid "Date & Time"
 msgstr "Dátum és idő"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr "Dalszöveg"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr "Véletlenszerű"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr "Ismétlés"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr "Dalszöveg megjelenítése korábban"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr "Dalszöveg megjelenítése később"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "Minden alkalmazás"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:66
 msgid "Switch between list and grid"
 msgstr "Váltás lista és rács között"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "Rögzítettek"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "%d. oldal"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "Megnyitás"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "Levétel a startmenüről"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "Legutóbbi alkalmazások"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
@@ -2309,126 +3007,157 @@ msgstr[0] "%d ablak"
 msgstr[1] "%d ablak"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "Folytatás, ahol abbahagyta"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "Mappa"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "Beállítások"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "Zárolás"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "Kikapcsolás / Kijelentkezés"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "Felhasználóváltás"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "Felfüggesztés"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "Hibernálás"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "Újraindítás"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "Kikapcsolás"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "Kijelentkezés"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:161
 msgid "Type a command to run"
 msgstr "Írja be a futtatandó parancsot"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/startmenu/SearchView.js:165
 msgid "Command"
 msgstr "Parancs"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:168
 msgid "Run in Terminal · Enter"
 msgstr "Futtatás terminálban · Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Ctrl+Enter"
 msgstr "Futtatás a háttérben · Ctrl+Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Enter"
 msgstr "Futtatás a háttérben · Enter"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/SearchView.js:195
 msgid "Apps"
 msgstr "Alkalmazások"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:196
 msgid "App"
 msgstr "Alkalmazás"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:199
 msgid "Files"
 msgstr "Fájlok"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:216
 #, javascript-format
 msgid "No results for “%s”"
 msgstr "Nincs találat erre: „%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Keresés itt: %s, erre: „%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Keresés a weben: „%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 #, javascript-format
 msgid "Opens in %s"
 msgstr "Megnyitás ebben: %s"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 msgid "Opens in your browser"
 msgstr "A böngészőben nyílik meg"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:231
 msgid "Web"
 msgstr "Web"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/SearchView.js:259
 msgid "Calculator"
 msgstr "Számológép"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/ui/startmenu/SearchView.js:266
 msgid "Open in Calculator"
 msgstr "Megnyitás a számológépben"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:284 src/ui/startmenu/StartMenu.js:363
 msgid "Pin to Start"
 msgstr "Rögzítés a startmenüre"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:296
 msgid "Best match · App"
 msgstr "Legjobb találat · Alkalmazás"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:330
 #, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
@@ -2436,54 +3165,67 @@ msgstr[0] "Még %d megjelenítése"
 msgstr[1] "Még %d megjelenítése"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Pin to Dock"
 msgstr "Rögzítés a dokkra"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Unpin from Dock"
 msgstr "Levétel a dokkról"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Pin to Dynamic Panel"
 msgstr "Rögzítés a dinamikus panelre"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Unpin from Dynamic Panel"
 msgstr "Levétel a dinamikus panelről"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Pin to Panel"
 msgstr "Rögzítés a panelre"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Unpin from Panel"
 msgstr "Levétel a panelről"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:405
 msgid "Show in Files"
 msgstr "Megjelenítés a fájlokban"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:473
 msgid "Rename"
 msgstr "Átnevezés"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:535
 msgid "Remove from Folder"
 msgstr "Eltávolítás a mappából"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:926
 msgid "Search apps, files and settings"
 msgstr "Alkalmazások, fájlok és beállítások keresése"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:958
 msgid "Back"
 msgstr "Vissza"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:453
 msgid "Just now"
 msgstr "Épp most"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:456
 #, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
@@ -2491,6 +3233,7 @@ msgstr[0] "%d perce"
 msgstr[1] "%d perce"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:460
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2498,10 +3241,12 @@ msgstr[0] "%d órája"
 msgstr[1] "%d órája"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 msgid "Yesterday"
 msgstr "Tegnap"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"

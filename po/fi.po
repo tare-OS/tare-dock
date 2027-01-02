@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:07+0000\n"
+"POT-Creation-Date: 2027-01-02 12:01+0000\n"
 "PO-Revision-Date: 2026-12-25 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,1117 +16,1449 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # From GNOME's own translation (nautilus).
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/DragDrop.js:246
+#: src/ui/context-menu/AppContextMenu.js:55
+#: src/ui/modules/SystemFoldersModule.js:91
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "Uusi kansio"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/core/panel/TrayMenu.js:252
 msgid "Manage tray"
 msgstr "Hallitse ilmaisinaluetta"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:243 src/prefs/PanelPage.js:554
 msgid "Tray"
 msgstr "Ilmaisinalue"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:250
 msgid "Done"
 msgstr "Valmis"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:376 src/core/panel/TrayMenu.js:550
 msgid "No icons in the tray"
 msgstr "Ei kuvakkeita ilmaisinalueella"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:550
 msgid "In tray"
 msgstr "Ilmaisinalueella"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:554
 msgid "Show on panel"
 msgstr "Näytä paneelissa"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "On panel"
 msgstr "Paneelissa"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:558
 msgid "Nothing on the panel"
 msgstr "Paneelissa ei ole mitään"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:559
 msgid "Move to tray"
 msgstr "Siirrä ilmaisinalueelle"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:566
 msgid "Wide applets get their own row in the tray"
 msgstr "Leveät sovelmat saavat ilmaisinalueella oman rivin"
 
 # Machine translation, not reviewed.
+#: src/core/panel/TrayMenu.js:571 src/prefs/ModulesPage.js:739
+#: src/prefs/PanelPage.js:563
 msgid "Reset"
 msgstr "Palauta"
 
 # From Tare Topbar.
+#: src/prefs/AboutPage.js:28
 msgid "About"
 msgstr "Tietoja"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:60
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "Kauniisti viimeistelty ja laajasti muokattava telakka GNOME Shelliin"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:78
 msgid "Links"
 msgstr "Linkit"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:101
 msgid "GitHub Repository"
 msgstr "GitHub-tietovarasto"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:102
 msgid "Based on Dhruva"
 msgstr "Perustana Dhruva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:107
 msgid "Credits"
 msgstr "Tekijät"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:112
 msgid "Author of Dhruva, the dock this one is built on"
 msgstr "Dhruva-telakan tekijä; tämä telakka perustuu siihen"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:117
 msgid "Features"
 msgstr "Ominaisuudet"
 
 # Machine translation, not reviewed.
-msgid "Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder"
-msgstr "Sovelluskohtaiset ilmaisimet · Suurennus osoitettaessa · Tehosteet ikkunoita pienennettäessä (taikalamppu, käärme, pyörre &amp; muita) · Napsautusanimaatiot (pomppu, hyytelö, sydämenlyönti &amp; yli 20 tyyliä) · Älykäs piilotus, palautus painamalla reunaa vasten · Kameleonttiteema (värit taustakuvasta) · Täysleveä telakka · Useita näyttöjä · Omat kansiot, roskakori, työpöytäpainike &amp; sovellusruudukko · Työtilakohtainen rajaus · Aero Peek -ikkunaesikatselut · Kuvakkeiden lukitus vahinkosiirtojen varalta"
+#: src/prefs/AboutPage.js:118
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"Sovelluskohtaiset ilmaisimet · Suurennus osoitettaessa · Tehosteet ikkunoita "
+"pienennettäessä (taikalamppu, käärme, pyörre &amp; muita) · "
+"Napsautusanimaatiot (pomppu, hyytelö, sydämenlyönti &amp; yli 20 tyyliä) · "
+"Älykäs piilotus, palautus painamalla reunaa vasten · Kameleonttiteema (värit "
+"taustakuvasta) · Täysleveä telakka · Useita näyttöjä · Omat kansiot, "
+"roskakori, työpöytäpainike &amp; sovellusruudukko · Työtilakohtainen rajaus "
+"· Aero Peek -ikkunaesikatselut · Kuvakkeiden lukitus vahinkosiirtojen varalta"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:123
 msgid "Disclaimer"
 msgstr "Vastuuvapauslauseke"
 
 # Machine translation, not reviewed.
+#: src/prefs/AboutPage.js:124
 msgid "Tare Dock is an independent open-source project."
 msgstr "Tare Dock on itsenäinen avoimen lähdekoodin projekti."
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:33
 msgid "Custom Color"
 msgstr "Oma väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:34
 msgid "Wallpaper Color"
 msgstr "Taustakuvan väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:35
 msgid "Carbon"
 msgstr "Hiili"
 
+#: src/prefs/AppearancePage.js:36
 msgid "Nord"
 msgstr "Nord"
 
+#: src/prefs/AppearancePage.js:37
 msgid "Catppuccin Mocha"
 msgstr "Catppuccin Mocha"
 
+#: src/prefs/AppearancePage.js:38
 msgid "Gruvbox Dark"
 msgstr "Gruvbox Dark"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:39
 msgid "Ash Glass"
 msgstr "Tuhkalasi"
 
+#: src/prefs/AppearancePage.js:40
 msgid "Dracula"
 msgstr "Dracula"
 
+#: src/prefs/AppearancePage.js:41
 msgid "Tokyo Night"
 msgstr "Tokyo Night"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:42
 msgid "Aurora"
 msgstr "Revontuli"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:43
 msgid "Sunset"
 msgstr "Auringonlasku"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:44
 msgid "Slate Ocean"
 msgstr "Liuskemeri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:235
 msgid "Appearance"
 msgstr "Ulkoasu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Your Dock"
 msgstr "Telakkasi"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:244
 msgid "Changes show up here as you make them"
 msgstr "Muutokset näkyvät tässä heti"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:247 src/prefs/AppearancePage.js:279
+#: src/prefs/BlurPage.js:308
 msgid "Background"
 msgstr "Tausta"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:249
 msgid "Theme"
 msgstr "Teema"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:249
 msgid "A ready palette, or your own colours"
 msgstr "Valmis paletti tai omat värisi"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:252
 msgid "Matching your wallpaper"
 msgstr "Taustakuvaan sopiva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:253
 msgid "Dock and indicator colours follow the current wallpaper"
 msgstr "Telakan ja ilmaisinten värit seuraavat nykyistä taustakuvaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:261 src/prefs/AppearancePage.js:310
+#: src/prefs/AppearancePage.js:325 src/prefs/AppearancePage.js:342
 msgid "Colour"
 msgstr "Väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Gradient"
 msgstr "Liukuväri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:262
 msgid "Blend into a second colour"
 msgstr "Sulauta toiseen väriin"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:263
 msgid "Second Colour"
 msgstr "Toinen väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:264
 msgid "Direction"
 msgstr "Suunta"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:265
 msgid "Vertical"
 msgstr "Pysty"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/AppearancePage.js:266
 msgid "Horizontal"
 msgstr "Vaaka"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268 src/prefs/AppearancePage.js:343
 msgid "Opacity"
 msgstr "Peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:268
 msgid "Background opacity of dock and panel"
 msgstr "Telakan ja paneelin taustan peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:269
 msgid "Menu &amp; Popup Opacity"
 msgstr "Valikoiden &amp; ponnahdusikkunoiden peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:270
 msgid "Background opacity of context menus, folders, tray and overflow popups"
-msgstr "Pikavalikoiden, kansioiden, ilmaisinalueen ja ylivuotoikkunoiden taustan peittävyys"
+msgstr ""
+"Pikavalikoiden, kansioiden, ilmaisinalueen ja ylivuotoikkunoiden taustan "
+"peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:281
 msgid "Blur is on"
 msgstr "Sumennus on käytössä"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:282
 msgid "The dock is made of glass now. Its look is set on the Blur page"
 msgstr "Telakka on nyt lasia. Sen ulkoasu asetetaan Sumennus-sivulla"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:286 src/prefs/LayoutPage.js:211
 msgid "Shape"
 msgstr "Muoto"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:288 src/prefs/PanelPage.js:497
 msgid "Corner Radius"
 msgstr "Kulmien säde"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Outline"
 msgstr "Ääriviiva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:289
 msgid "Line around the dock, 0 hides it"
 msgstr "Viiva telakan ympärillä, 0 piilottaa sen"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:291
 msgid "Outline Colour"
 msgstr "Ääriviivan väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:292
 msgid "Outline Opacity"
 msgstr "Ääriviivan peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:299 src/prefs/BehaviorPage.js:230
 msgid "Running Apps"
 msgstr "Avoimet sovellukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Indicators"
 msgstr "Ilmaisimet"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:302
 msgid "Marks under apps that are open"
 msgstr "Merkit avoimien sovellusten alla"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:303
 msgid "Style"
 msgstr "Tyyli"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:304
 msgid "Dot"
 msgstr "Piste"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:305
 msgid "Dash"
 msgstr "Katkoviiva"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:306
 msgid "Line"
 msgstr "Viiva"
 
 # From GNOME's own translation (loupe).
+#: src/prefs/AppearancePage.js:307
 msgid "Square"
 msgstr "Neliö"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:308 src/prefs/BlurPage.js:296
 msgid "Dynamic"
 msgstr "Dynaaminen"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:311
 msgid "From Icon"
 msgstr "Kuvakkeesta"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/AppearancePage.js:312 src/prefs/AppearancePage.js:327
+#: src/prefs/BlurPage.js:443 src/prefs/PanelPage.js:61
 msgid "Custom"
 msgstr "Mukautettu"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:314 src/prefs/AppearancePage.js:329
 msgid "Custom Colour"
 msgstr "Oma väri"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/AppearancePage.js:315
 msgid "Size"
 msgstr "Koko"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:497
 msgid "Glow"
 msgstr "Hehku"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:316
 msgid "A soft light around the indicator"
 msgstr "Pehmeä valo ilmaisimen ympärillä"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Notification Badges"
 msgstr "Ilmoitusmerkit"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:324
 msgid "Unread counts on app icons"
 msgstr "Lukemattomien määrä sovelluskuvakkeissa"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:326
 msgid "Accent"
 msgstr "Korostus"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:332
 msgid "Preview Box Opacity"
 msgstr "Esikatseluruudun peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:333
 msgid "Background of the hover preview and app highlight"
 msgstr "Esikatselun ja sovelluksen korostuksen tausta"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:337
 msgid "Separators"
 msgstr "Erottimet"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:339 src/prefs/LayoutPage.js:226
 msgid "Thickness"
 msgstr "Paksuus"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/AppearancePage.js:340
 msgid "Length"
 msgstr "Pituus"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:340
 msgid "Share of the dock height"
 msgstr "Osuus telakan korkeudesta"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Between Pinned and Running"
 msgstr "Kiinnitettyjen ja avointen välissä"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:346
 msgid "Divides your pinned apps from other open apps"
 msgstr "Erottaa kiinnitetyt sovellukset muista avoimista sovelluksista"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Before Modules"
 msgstr "Ennen moduuleja"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:348
 msgid "Divides apps from clock, launcher and folders"
 msgstr "Erottaa sovellukset kellosta, käynnistimestä ja kansioista"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Before Top Bar Items"
 msgstr "Ennen yläpalkin kohteita"
 
 # Machine translation, not reviewed.
+#: src/prefs/AppearancePage.js:350
 msgid "Centred between icons and the top bar status area in dynamic panel mode"
-msgstr "Keskellä kuvakkeiden ja yläpalkin tila-alueen välissä dynaamisessa paneelitilassa"
+msgstr ""
+"Keskellä kuvakkeiden ja yläpalkin tila-alueen välissä dynaamisessa "
+"paneelitilassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Smart"
 msgstr "Älykäs"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:37
 msgid "Hides when the active window touches the dock"
 msgstr "Piiloutuu, kun aktiivinen ikkuna koskettaa telakkaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Dodge Windows"
 msgstr "Väistä ikkunoita"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:38
 msgid "Hides when any window touches the dock"
 msgstr "Piiloutuu, kun mikä tahansa ikkuna koskettaa telakkaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Maximized"
 msgstr "Suurennettu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:39
 msgid "Hides when a window is maximized"
 msgstr "Piiloutuu, kun jokin ikkuna on suurennettu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Always"
 msgstr "Aina"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:40
 msgid "Stays hidden until you reach the screen edge"
 msgstr "Pysyy piilossa, kunnes osoitin on näytön reunassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "Never"
 msgstr "Ei koskaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:41
 msgid "The dock is always visible"
 msgstr "Telakka on aina näkyvissä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Show"
 msgstr "Näytä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:45
 msgid "Reveals at the screen edge like on the desktop"
 msgstr "Tulee esiin näytön reunassa kuten työpöydällä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Delayed"
 msgstr "Viiveellä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:46
 msgid "Needs a longer push at the screen edge"
 msgstr "Vaatii pidemmän painalluksen näytön reunaa vasten"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
 msgid "Hidden"
 msgstr "Piilossa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:47
 msgid "Stays hidden until the app leaves fullscreen"
 msgstr "Pysyy piilossa, kunnes sovellus poistuu koko näytön tilasta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:138
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:306
 msgid "None"
 msgstr "Ei mitään"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:52
 msgid "Bounce"
 msgstr "Pomppu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:53
 msgid "Jump"
 msgstr "Hyppy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:54
 msgid "Heartbeat"
 msgstr "Sydämenlyönti"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:55
 msgid "Spin"
 msgstr "Pyörähdys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:56
 msgid "Flip"
 msgstr "Kääntö"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:57
 msgid "Squeeze"
 msgstr "Puristus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:59
 msgid "Shake"
 msgstr "Ravistus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:164
 msgid "Jelly"
 msgstr "Hyytelö"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:61
 msgid "Tada"
 msgstr "Tadaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:62
 msgid "Swing"
 msgstr "Keinunta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:63
 msgid "Dim"
 msgstr "Himmennä"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:64
 msgid "Move Up"
 msgstr "Siirrä ylös"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BehaviorPage.js:65
 msgid "Move Down"
 msgstr "Siirrä alas"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:66
 msgid "Move Left"
 msgstr "Siirrä vasemmalle"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:67
 msgid "Move Right"
 msgstr "Siirrä oikealle"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:68
 msgid "Enlarge"
 msgstr "Suurenna"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:69
 msgid "Shrink"
 msgstr "Kutista"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:70
 msgid "Roll (Wheel)"
 msgstr "Vierintä (pyörä)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:71
 msgid "Squish (Drop)"
 msgstr "Litistys (pisara)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:72
 msgid "Zoom Fade (Ghost)"
 msgstr "Zoomaa ja häivytä (aave)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:73
 msgid "3D Spin (Coin)"
 msgstr "3D-pyörähdys (kolikko)"
 
 # From GNOME's own translation (gnome-text-editor).
+#: src/prefs/BehaviorPage.js:79
 msgid "Behavior"
 msgstr "Toiminta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "Auto-Hide"
 msgstr "Automaattinen piilotus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:94
 msgid "When the dock steps out of the way"
 msgstr "Milloin telakka väistyy"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:95
 msgid "Hide"
 msgstr "Piilota"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:100
 msgid "Stays Visible"
 msgstr "Jää näkyviin"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:101
 msgid "Part of the dock left on screen when it hides"
 msgstr "Telakan osa, joka jää näytölle sen piiloutuessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:104
 msgid "In Fullscreen"
 msgstr "Koko näytön tilassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:108
 msgid "Fullscreen Edge Push"
 msgstr "Reunapainallus koko näytön tilassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:109
 msgid "Never shorter than the normal edge push"
 msgstr "Ei koskaan lyhyempi kuin tavallinen reunapainallus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:114
 msgid "Games and Hidden Pointers"
 msgstr "Pelit ja piilotetut osoittimet"
 
 # Machine translation, not reviewed.
-msgid "Apps that hide the pointer, like most games and video players, don’t bring up the dock. For games with their own pointer, choose Hidden under In Fullscreen"
-msgstr "Sovellukset, jotka piilottavat osoittimen, kuten useimmat pelit ja videotoistimet, eivät tuo telakkaa esiin. Jos pelillä on oma osoitin, valitse Piilossa kohdassa Koko näytön tilassa"
+#: src/prefs/BehaviorPage.js:115
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"Sovellukset, jotka piilottavat osoittimen, kuten useimmat pelit ja "
+"videotoistimet, eivät tuo telakkaa esiin. Jos pelillä on oma osoitin, "
+"valitse Piilossa kohdassa Koko näytön tilassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:120
 msgid "Auto-Hide Timing"
 msgstr "Automaattisen piilotuksen ajat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:122
 msgid "Hide After"
 msgstr "Piilota viiveellä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:123
 msgid "Show After"
 msgstr "Näytä viiveellä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "Edge Push"
 msgstr "Työntö reunaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:124
 msgid "How long to rest the pointer at the edge"
 msgstr "Kuinka kauan osoitinta pidetään reunassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:126
 msgid "Slide Duration"
 msgstr "Liu'un kesto"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:130
 msgid "Animations"
 msgstr "Animaatiot"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "On Click"
 msgstr "Napsautettaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:131
 msgid "How an icon reacts when clicked"
 msgstr "Miten kuvake reagoi napsautukseen"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:132
 msgid "Minimize"
 msgstr "Pienennä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:132
 msgid "How windows fly into the dock"
 msgstr "Miten ikkunat lentävät telakkaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:133
 msgid "Magic Lamp"
 msgstr "Taikalamppu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:134
 msgid "Snake"
 msgstr "Käärme"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:135
 msgid "Vortex (Black Hole)"
 msgstr "Pyörre (musta aukko)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:136
 msgid "Origami (3D Fold)"
 msgstr "Origami (3D-taitto)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:137
 msgid "Jelly (Squash & Stretch)"
 msgstr "Hyytelö (litistys & venytys)"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:140
 msgid "Minimize Duration"
 msgstr "Pienennyksen kesto"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:143
 msgid "Minimize into Thumbnails"
 msgstr "Pienennä pikkukuviksi"
 
 # Machine translation, not reviewed.
-msgid "Minimized windows get their own live preview in the dock, next to the Trash"
-msgstr "Pienennetyt ikkunat saavat telakassa oman reaaliaikaisen esikatselun roskakorin vieressä"
+#: src/prefs/BehaviorPage.js:144
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"Pienennetyt ikkunat saavat telakassa oman reaaliaikaisen esikatselun "
+"roskakorin vieressä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:150
 msgid "Hover Animation"
 msgstr "Animaatio osoitettaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:151
 msgid "Animate the icon background under the pointer"
 msgstr "Animoi kuvakkeen tausta osoittimen alla"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Hover Zoom"
 msgstr "Zoomaus osoitettaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:154
 msgid "Icons grow as the pointer passes over them"
 msgstr "Kuvakkeet kasvavat, kun osoitin kulkee niiden yli"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:155
 msgid "Magnify on Hover"
 msgstr "Suurenna osoitettaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "Motion"
 msgstr "Liike"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:159
 msgid "The shape of the wave"
 msgstr "Aallon muoto"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:160
 msgid "Fluid"
 msgstr "Sulava"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:161
 msgid "Domino"
 msgstr "Domino"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:162
 msgid "Cylinder"
 msgstr "Sylinteri"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:163
 msgid "Magnetic"
 msgstr "Magneettinen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:165
 msgid "Coverflow"
 msgstr "Coverflow"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Zoom"
 msgstr "Zoomaus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:167
 msgid "Largest size an icon reaches"
 msgstr "Suurin koko, jonka kuvake saavuttaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "Smoothness"
 msgstr "Pehmeys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:169
 msgid "How softly icons follow the pointer"
 msgstr "Miten pehmeästi kuvakkeet seuraavat osoitinta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "Spread"
 msgstr "Leviäminen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:171
 msgid "How many neighbours react"
 msgstr "Kuinka moni naapuri reagoi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "Lift"
 msgstr "Nosto"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:173
 msgid "How far icons rise towards the pointer"
 msgstr "Miten korkealle kuvakkeet nousevat osoitinta kohti"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Make Room"
 msgstr "Tee tilaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:175
 msgid "Neighbours slide apart for the zoomed icon"
 msgstr "Naapurit siirtyvät suurennetun kuvakkeen tieltä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:179
 msgid "Push Strength"
 msgstr "Työnnön voimakkuus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:184
 msgid "Motion Details"
 msgstr "Liikkeen yksityiskohdat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:187
 msgid "Tilt"
 msgstr "Kallistus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:188
 msgid "Curve"
 msgstr "Kaarevuus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "Pull"
 msgstr "Veto"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:189
 msgid "How strongly icons snap to the pointer"
 msgstr "Miten voimakkaasti kuvakkeet tarttuvat osoittimeen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:191
 msgid "Stretch"
 msgstr "Venytys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:192
 msgid "Squash"
 msgstr "Litistys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:193
 msgid "Card Angle"
 msgstr "Korttien kulma"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:199
 msgid "Window Previews"
 msgstr "Ikkunoiden esikatselu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Preview on Hover"
 msgstr "Esikatselu osoitettaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:200
 msgid "Window thumbnails above the icon"
 msgstr "Ikkunoiden pikkukuvat kuvakkeen yläpuolella"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:201
 msgid "Pick Window on Click"
 msgstr "Valitse ikkuna napsauttamalla"
 
 # Machine translation, not reviewed.
-msgid "Clicking an app with several windows shows their previews to choose from"
-msgstr "Useamman ikkunan sovelluksen napsautus näyttää niiden esikatselut valittavaksi"
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr ""
+"Useamman ikkunan sovelluksen napsautus näyttää niiden esikatselut "
+"valittavaksi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:203
 msgid "Thumbnail Width"
 msgstr "Pikkukuvien leveys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Peek"
 msgstr "Kurkistus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:204
 msgid "Fade other windows while hovering a thumbnail"
 msgstr "Häivytä muut ikkunat, kun osoitin on pikkukuvan päällä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:205
 msgid "Peek Fade"
 msgstr "Kurkistuksen häivytys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:209
 msgid "Mouse &amp; Keyboard"
 msgstr "Hiiri &amp; näppäimistö"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BehaviorPage.js:210 src/ui/context-menu/AppContextMenu.js:345
+#: src/ui/startmenu/SearchView.js:281 src/ui/startmenu/StartMenu.js:350
 msgid "New Window"
 msgstr "Uusi ikkuna"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:210
 msgid "Open another window of an app"
 msgstr "Avaa sovelluksesta toinen ikkuna"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:211
 msgid "Ctrl + Click"
 msgstr "Ctrl + napsautus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:212 src/prefs/MusicPillPage.js:78
 msgid "Middle Click"
 msgstr "Keskinapsautus"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/BehaviorPage.js:213
 msgid "Both"
 msgstr "Molemmat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:215
 msgid "Middle Click to Close"
 msgstr "Sulje keskipainikkeella"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:216
 msgid "Close the app’s windows that the dock shows"
 msgstr "Sulje telakan näyttämät sovelluksen ikkunat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:218
 msgid "Right-Click Context Menu"
 msgstr "Pikavalikko hiiren oikealla"
 
 # Machine translation, not reviewed.
-msgid "Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu"
-msgstr "Näytä pikavalikko, kun telakan kuvakkeita napsautetaan hiiren oikealla. Sovellusruudukon painikkeella on aina valikkonsa"
+#: src/prefs/BehaviorPage.js:219
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"Näytä pikavalikko, kun telakan kuvakkeita napsautetaan hiiren oikealla. "
+"Sovellusruudukon painikkeella on aina valikkonsa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Scroll on Dock"
 msgstr "Vieritys telakan päällä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:220
 msgid "Switch workspaces"
 msgstr "Vaihda työtilaa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Scroll on Icon"
 msgstr "Vieritys kuvakkeen päällä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:221
 msgid "Cycle through that app’s windows"
 msgstr "Selaa kyseisen sovelluksen ikkunoita"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:222
 msgid "Quick Launch"
 msgstr "Pikakäynnistys"
 
 # Machine translation, not reviewed.
-msgid "Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts"
-msgstr "Super + 1–9 avaa telakan yhdeksän ensimmäistä sovellusta. Poista käytöstä, jos haluat näppäimet GNOMEn pikanäppäimiksi"
+#: src/prefs/BehaviorPage.js:223
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 avaa telakan yhdeksän ensimmäistä sovellusta. Poista käytöstä, "
+"jos haluat näppäimet GNOMEn pikanäppäimiksi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:226
 msgid "Show Overview at Login"
 msgstr "Näytä yleisnäkymä kirjautuessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:227
 msgid "Turn off to start on the desktop"
 msgstr "Poista käytöstä aloittaaksesi työpöydältä"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:229
 msgid "Apps on the Dock"
 msgstr "Telakan sovellukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:230
 msgid "Also show open apps that are not pinned"
 msgstr "Näytä myös avoimet sovellukset, joita ei ole kiinnitetty"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "This Workspace Only"
 msgstr "Vain tämä työtila"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:231
 msgid "Show only apps open on the current workspace"
 msgstr "Näytä vain nykyisessä työtilassa avoinna olevat sovellukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Lock Order"
 msgstr "Lukitse järjestys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BehaviorPage.js:232
 msgid "Stop icons from being dragged around"
 msgstr "Estä kuvakkeiden raahaaminen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "Abstrakti tumma"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "Revontulet"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "Auringonlaskun hehku"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "Kyberpunk-neon"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "Pelkistetty liuske"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:52
 msgid "Crystal"
 msgstr "Kristalli"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:53
 msgid "Frosted"
 msgstr "Huurteinen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:54
 msgid "Vivid"
 msgstr "Eloisa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:55
 msgid "Midnight"
 msgstr "Keskiyö"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:246
 msgid "Blur off"
 msgstr "Sumennus pois"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Static blur"
 msgstr "Staattinen sumennus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:247
 msgid "Dynamic blur"
 msgstr "Dynaaminen sumennus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:266 src/prefs/BlurPage.js:480
 msgid "Blur"
 msgstr "Sumennus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Blur Material"
 msgstr "Sumennuksen materiaali"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:283
 msgid "Frosted glass behind the dock, menus and panels"
 msgstr "Huurrelasi telakan, valikoiden ja paneelien takana"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:291
 msgid "Mode"
 msgstr "Tila"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:297
 msgid "Follows windows and wallpaper behind the dock in real time"
 msgstr "Seuraa telakan takana olevia ikkunoita ja taustakuvaa reaaliajassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:302
 msgid "Static"
 msgstr "Staattinen"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:303
 msgid "Blurs a fixed image once. Lightest on battery and GPU"
 msgstr "Sumentaa kiinteän kuvan kerran. Kevyin akulle ja GPU:lle"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:308
 msgid "The image that static blur is made from"
 msgstr "Kuva, josta staattinen sumennus tehdään"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:310 src/prefs/PresetsPage.js:55
+#: src/prefs/PresetsPage.js:59
 msgid "Presets"
 msgstr "Esiasetukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:311 src/prefs/BlurPage.js:366
 msgid "Your Photo"
 msgstr "Valokuvasi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:376 src/prefs/ModulesPage.js:62
 msgid "Choose…"
 msgstr "Valitse…"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:381
 msgid "Remove photo"
 msgstr "Poista valokuva"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:394
 msgid "Pick another image to replace it"
 msgstr "Valitse tilalle toinen kuva"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:395
 msgid "Pick an image and choose which strip of it sits behind the dock"
 msgstr "Valitse kuva ja se kaistale, joka tulee telakan taakse"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Glass"
 msgstr "Lasi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:409
 msgid "Start from a look, then fine-tune"
 msgstr "Aloita ulkoasusta ja hienosäädä sitten"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Tint"
 msgstr "Sävy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:477
 msgid "Colour washed over the glass"
 msgstr "Lasin päälle levitetty väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "Tint Strength"
 msgstr "Sävyn voimakkuus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:478
 msgid "How much of the tint shows"
 msgstr "Kuinka paljon sävystä näkyy"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:480
 msgid "How soft the background becomes"
 msgstr "Miten pehmeäksi tausta muuttuu"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Vibrancy"
 msgstr "Eloisuus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:482
 msgid "Colour saturation seen through the glass"
 msgstr "Lasin läpi näkyvien värien kylläisyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Brightness"
 msgstr "Kirkkaus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:484
 msgid "Darker glass on the left, lighter on the right"
 msgstr "Vasemmalla tummempi lasi, oikealla vaaleampi"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "Menus"
 msgstr "Valikot"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:488
 msgid "The start menu, right-click menus and popups"
 msgstr "Käynnistysvalikko, pikavalikot ja ponnahdusikkunat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:490
 msgid "Menu Background"
 msgstr "Valikoiden tausta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:491
 msgid "Glass on the left, solid dark on the right"
 msgstr "Vasemmalla lasi, oikealla täysin tumma"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "Edge Light"
 msgstr "Reunavalo"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:495
 msgid "A thin highlight along the rim of the glass"
 msgstr "Ohut kiilto lasin reunassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:497
 msgid "Strength of the rim highlight"
 msgstr "Reunan kiillon voimakkuus"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Light Direction"
 msgstr "Valon suunta"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:499
 msgid "Where the light falls from"
 msgstr "Mistä valo tulee"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/BlurPage.js:528 src/prefs/ModulesPage.js:75
 msgid "Images"
 msgstr "Kuvat"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:533
 msgid "Choose a Background Photo"
 msgstr "Valitse taustavalokuva"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:583
 msgid "Choose the Strip Behind the Dock"
 msgstr "Valitse kaistale telakan taakse"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/BlurPage.js:584 src/prefs/ModulesPage.js:220
+#: src/prefs/ModulesPage.js:738 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:321
 msgid "Cancel"
 msgstr "Peru"
 
 # Machine translation, not reviewed.
+#: src/prefs/BlurPage.js:585
 msgid "Use This"
 msgstr "Käytä tätä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:71
 msgid "Primary monitor"
 msgstr "Ensisijainen näyttö"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
 msgid "Monitor"
 msgstr "Näyttö"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:79
 msgid "Screen that shows the dock"
 msgstr "Näyttö, jolla telakka näkyy"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:101
 msgid "Set Shortcut"
 msgstr "Aseta pikanäppäin"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:119
 msgid ""
 "Press a key combination, e.g. Super+Alt+I\n"
 "Esc cancels, Backspace clears"
@@ -1135,996 +1467,1315 @@ msgstr ""
 "Esc peruuttaa, askelpalautin tyhjentää"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:154
 msgid "Toggle Shortcut"
 msgstr "Vaihtamisen pikanäppäin"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:155
 msgid "Switch independent mode from the keyboard"
 msgstr "Vaihda itsenäistä tilaa näppäimistöllä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:162
 msgid "Remove shortcut"
 msgstr "Poista pikanäppäin"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/LayoutPage.js:187
 msgid "Layout"
 msgstr "Asettelu"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Screen Edge"
 msgstr "Näytön reuna"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:194
 msgid "Where the dock lives"
 msgstr "Missä telakka on"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/LayoutPage.js:196
 msgid "Bottom"
 msgstr "Alin"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
 msgid "Left"
 msgstr "Vasen"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
 msgid "Right"
 msgstr "Oikea"
 
 # From GNOME's own translation (gtk30).
+#: src/prefs/LayoutPage.js:199
 msgid "Top"
 msgstr "Ylin"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:202
 msgid "Monitors"
 msgstr "Näytöt"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Every Monitor"
 msgstr "Kaikki näytöt"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:203
 msgid "Show a dock on each connected screen"
 msgstr "Näytä telakka jokaisella kytketyllä näytöllä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:205
 msgid "Apps per Monitor"
 msgstr "Sovellukset näytöittäin"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:206
 msgid "Each dock shows only the apps open on its own screen"
-msgstr "Kukin telakka näyttää vain omalla näytöllään avoinna olevat sovellukset"
+msgstr ""
+"Kukin telakka näyttää vain omalla näytöllään avoinna olevat sovellukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:211
 msgid "Floating dock or a bar across the whole edge"
 msgstr "Kelluva telakka tai koko reunan pituinen palkki"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Full Width"
 msgstr "Täysi leveys"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:212
 msgid "Stretch the dock from edge to edge"
 msgstr "Venytä telakka reunasta reunaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
 msgid "Icon Alignment"
 msgstr "Kuvakkeiden tasaus"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:214
 msgid "Where icons sit along the full-width bar"
 msgstr "Missä kuvakkeet ovat täysleveässä palkissa"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:141
+#: src/prefs/ModulesPage.js:605 src/prefs/PanelPage.js:450
 msgid "Start"
 msgstr "Alku"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493
 msgid "Center"
 msgstr "Keskellä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:142
+#: src/prefs/ModulesPage.js:606 src/prefs/PanelPage.js:452
 msgid "End"
 msgstr "Loppu"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:222
 msgid "Size &amp; Spacing"
 msgstr "Koko &amp; välit"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:149
 msgid "Icon Size"
 msgstr "Kuvakekoko"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:225
 msgid "Icon Gap"
 msgstr "Kuvakkeiden väli"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:226
 msgid "Extra room above and below the icons"
 msgstr "Lisätilaa kuvakkeiden ylä- ja alapuolella"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:228
 msgid "End Padding"
 msgstr "Tila päissä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:229
 msgid "Room at both ends of the dock"
 msgstr "Tila telakan molemmissa päissä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:230
 msgid "Edge Gap"
 msgstr "Reunaväli"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:231
 msgid "Distance from the screen edge"
 msgstr "Etäisyys näytön reunasta"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:235
 msgid "Independent Dock"
 msgstr "Itsenäinen telakka"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:236
 msgid "Its own pinned apps and launcher, separate from GNOME favourites"
-msgstr "Omat kiinnitetyt sovellukset ja käynnistin, erillään GNOMEn suosikeista"
+msgstr ""
+"Omat kiinnitetyt sovellukset ja käynnistin, erillään GNOMEn suosikeista"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:240
 msgid "Show in Overview"
 msgstr "Näytä yleisnäkymässä"
 
 # Machine translation, not reviewed.
+#: src/prefs/LayoutPage.js:241
 msgid "Keep the dock on the left side during the overview"
 msgstr "Pidä telakka vasemmalla yleisnäkymän aikana"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:56
 msgid "Your Own Icon"
 msgstr "Oma kuvakkeesi"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:57
 msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
 msgstr "Neliön muotoinen kuva, 256 tai 512 px (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:65
 msgid "Back to the default icon"
 msgstr "Takaisin oletuskuvakkeeseen"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:80
 msgid "Choose a Launcher Icon"
 msgstr "Valitse käynnistimen kuvake"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:115
 msgid "Modules"
 msgstr "Moduulit"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "App Launcher"
 msgstr "Sovelluskäynnistin"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:132
 msgid "Opens your list of applications"
 msgstr "Avaa sovellustesi luettelon"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/ModulesPage.js:139 src/prefs/ModulesPage.js:604
+#: src/prefs/PanelPage.js:490
 msgid "Position"
 msgstr "Sijainti"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:140
 msgid "Far Edge"
 msgstr "Uloin reuna"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:151
 msgid "Classic Grid Icon"
 msgstr "Perinteinen ruudukkokuvake"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:152
 msgid "Dotted grid instead of the dock logo"
 msgstr "Pisteruudukko telakan logon sijaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:153
 msgid "Grid Icon Colour"
 msgstr "Ruudukkokuvakkeen väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159 src/ui/modules/DockModules.js:410
 msgid "Show Desktop"
 msgstr "Näytä työpöytä"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:159
 msgid "One click hides every window"
 msgstr "Yksi napsautus piilottaa kaikki ikkunat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "Strip Width"
 msgstr "Kaistaleen leveys"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:165
 msgid "The thin strip at the end of the bar"
 msgstr "Ohut kaistale palkin päässä"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:167
 msgid "Strip Colour"
 msgstr "Kaistaleen väri"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:168
 msgid "Strip Opacity"
 msgstr "Kaistaleen peittävyys"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:176
 msgid "Places"
 msgstr "Paikat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:176
 msgid "Shortcuts that open in your file manager"
 msgstr "Pikakuvakkeet, jotka avautuvat tiedostonhallintaan"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:177 src/prefs/ModulesPage.js:199
+#: src/ui/modules/SystemFoldersModule.js:34
 msgid "Home"
 msgstr "Koti"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:178 src/prefs/ModulesPage.js:200
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Downloads"
 msgstr "Lataukset"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:179 src/prefs/ModulesPage.js:201
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Documents"
 msgstr "Asiakirjat"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:180 src/prefs/ModulesPage.js:202
+#: src/ui/modules/SystemFoldersModule.js:57
 msgid "Pictures"
 msgstr "Kuvat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:181 src/prefs/ModulesPage.js:203
+#: src/ui/modules/SystemFoldersModule.js:58
 msgid "Videos"
 msgstr "Videot"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:59
 msgid "Music"
 msgstr "Musiikki"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "USB &amp; Other Drives"
 msgstr "USB &amp; muut asemat"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:183
 msgid "Appear while they are connected"
 msgstr "Näkyvät, kun ne on kytketty"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:184 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "Roskakori"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Your Folders"
 msgstr "Omat kansiosi"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:186
 msgid "Any folder you like, with its own name and icon"
 msgstr "Mikä tahansa kansio omalla nimellään ja kuvakkeellaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:198
 msgid "System Folder (Default)"
 msgstr "Järjestelmän kansio (oletus)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:205
 msgid "Public Share"
 msgstr "Julkinen"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/prefs/ModulesPage.js:206
 msgid "Templates"
 msgstr "Mallit"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:207
 msgid "Desktop"
 msgstr "Työpöytä"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:208
 msgid "Projects / Code"
 msgstr "Projektit / koodi"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:209
 msgid "Cloud / Remote"
 msgstr "Pilvi / etä"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216
 msgid "Edit Quick Folder"
 msgstr "Muokkaa pikakansiota"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:216 src/prefs/ModulesPage.js:568
 msgid "Add Quick Folder"
 msgstr "Lisää pikakansio"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:217
 msgid "Update"
 msgstr "Päivitä"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/ModulesPage.js:217
 msgid "Add"
 msgstr "Lisää"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:231
 msgid "Folder Name (e.g. Workspace)"
 msgstr "Kansion nimi (esim. Työ)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:238
 msgid "Folder Path"
 msgstr "Kansion polku"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:248
 msgid "Browse folder..."
 msgstr "Selaa kansioita…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:254
 msgid "Select Folder"
 msgstr "Valitse kansio"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:277
 msgid "Preset System Icon"
 msgstr "Järjestelmän valmis kuvake"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:278
 msgid "Custom Image File"
 msgstr "Oma kuvatiedosto"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:279
 msgid "Custom Emoji"
 msgstr "Oma emoji"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:283
 msgid "Icon Type"
 msgstr "Kuvakkeen tyyppi"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:289
 msgid "Select Preset Icon"
 msgstr "Valitse valmis kuvake"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:294
 msgid "Select Image File"
 msgstr "Valitse kuvatiedosto"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:295
 msgid "PNG, SVG, ICO format"
 msgstr "Muodot PNG, SVG, ICO"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:315
 msgid "Browse..."
 msgstr "Selaa…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:321
 msgid "Select Custom Folder Icon Image"
 msgstr "Valitse oman kansiokuvakkeen kuva"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:324
 msgid "Images (.png, .svg, .ico)"
 msgstr "Kuvat (.png, .svg, .ico)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:371
 msgid "Enter Emoji (Only 1 emoji allowed)"
 msgstr "Kirjoita emoji (vain 1 emoji sallitaan)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:375
 msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
 msgstr "Vain 1 emoji sallitaan. Useita emojeja ei tueta."
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:458 src/ui/modules/SystemFoldersModule.js:89
 msgid "Custom Folder"
 msgstr "Oma kansio"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:538
 msgid "Edit folder"
 msgstr "Muokkaa kansiota"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:549
 msgid "Remove folder"
 msgstr "Poista kansio"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583 src/prefs/PanelPage.js:546
 msgid "Clock"
 msgstr "Kello"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:583
 msgid "Date and time on the dock. Hidden on side docks"
 msgstr "Päiväys ja aika telakassa. Piilotettu sivulla olevissa telakoissa"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:608 src/prefs/PanelPage.js:288
 msgid "24-Hour Time"
 msgstr "24 tunnin aika"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:609
 msgid "Text Size"
 msgstr "Tekstin koko"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Backup"
 msgstr "Varmuuskopio"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:615
 msgid "Your settings, pinned apps and folders in one file"
 msgstr "Asetuksesi, kiinnitetyt sovellukset ja kansiot yhdessä tiedostossa"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Export"
 msgstr "Vie"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:616
 msgid "Save everything to a file"
 msgstr "Tallenna kaikki tiedostoon"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:617
 msgid "Export…"
 msgstr "Vie…"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:622
 msgid "Import"
 msgstr "Tuo"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:622
 msgid "Load a file you exported before"
 msgstr "Lataa aiemmin viemäsi tiedosto"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:623
 msgid "Import…"
 msgstr "Tuo…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:630
 msgid "Start Over"
 msgstr "Aloita alusta"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:631
 msgid "Put every Tare Dock setting back to its default"
 msgstr "Palauta kaikki Tare Dock -asetukset oletuksiin"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/ModulesPage.js:633
 msgid "Reset All…"
 msgstr "Palauta kaikki oletusasetukset…"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:644
 msgid "Export Tare Dock Settings"
 msgstr "Vie Tare Dock -asetukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:687
 msgid "Tare Dock settings (JSON)"
 msgstr "Tare Dock -asetukset (JSON)"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:692
 msgid "Import Tare Dock Settings"
 msgstr "Tuo Tare Dock -asetukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:734
 msgid "Reset Every Setting?"
 msgstr "Palautetaanko kaikki asetukset?"
 
 # Machine translation, not reviewed.
+#: src/prefs/ModulesPage.js:735
 msgid "Tare Dock goes back to how it looked on day one. This cannot be undone."
-msgstr "Tare Dock näyttää taas samalta kuin ensimmäisenä päivänä. Tätä ei voi kumota."
+msgstr ""
+"Tare Dock näyttää taas samalta kuin ensimmäisenä päivänä. Tätä ei voi kumota."
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:84
 msgid "Nothing"
 msgstr "Ei mitään"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:35
 msgid "Play or Pause"
 msgstr "Toista tai keskeytä"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:36
 msgid "Next Track"
 msgstr "Seuraava kappale"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:37
 msgid "Previous Track"
 msgstr "Edellinen kappale"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:38
 msgid "Open Big Player"
 msgstr "Avaa iso soitin"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:39
 msgid "Show or Hide Player"
 msgstr "Näytä tai piilota soitin"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
 msgid "Music Pill"
 msgstr "Musiikki"
 
 # Machine translation, not reviewed.
-msgid "Now playing on the dock: artwork, controls and live lyrics. Works with Spotify, browsers and other music players"
-msgstr "Nyt soiva kappale telakassa: kansikuva, ohjaimet ja sanoitukset reaaliajassa. Toimii Spotifyn, selainten ja muiden musiikkisoittimien kanssa"
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"Nyt soiva kappale telakassa: kansikuva, ohjaimet ja sanoitukset "
+"reaaliajassa. Toimii Spotifyn, selainten ja muiden musiikkisoittimien kanssa"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:55
 msgid "Placement"
 msgstr "Sijoitus"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "Before Apps"
 msgstr "Ennen sovelluksia"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:57
 msgid "At the start of the dock"
 msgstr "Telakan alussa"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "After Apps"
 msgstr "Sovellusten jälkeen"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:58
 msgid "At the end of the dock"
 msgstr "Telakan lopussa"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:62
 msgid "Look"
 msgstr "Ulkoasu"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Track Progress"
 msgstr "Kappaleen eteneminen"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:63
 msgid "Where the progress line is drawn"
 msgstr "Mihin etenemisviiva piirretään"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:64
 msgid "Around the Pill"
 msgstr "Pillerin ympärille"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:65
 msgid "Around the Artwork"
 msgstr "Kansikuvan ympärille"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68
 msgid "Previous Button"
 msgstr "Edellinen-painike"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
 msgid "Appears when hovering the pill"
 msgstr "Näkyy, kun osoitin on pillerin päällä"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:69
 msgid "Next Button"
 msgstr "Seuraava-painike"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "Force Next Track"
 msgstr "Pakota seuraava kappale"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:70
 msgid "If the player cannot skip, jump to the end of the track so it moves on"
-msgstr "Jos soitin ei voi ohittaa, siirrytään kappaleen loppuun, jotta se jatkaa eteenpäin"
+msgstr ""
+"Jos soitin ei voi ohittaa, siirrytään kappaleen loppuun, jotta se jatkaa "
+"eteenpäin"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:71
 msgid "Live Lyrics"
 msgstr "Reaaliaikaiset sanoitukset"
 
 # Machine translation, not reviewed.
-msgid "Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
-msgstr "Näytä kappaleen sanat pillerissä sen soidessa. Sanoitukset tulevat palvelusta lrclib.net"
+#: src/prefs/MusicPillPage.js:71
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"Näytä kappaleen sanat pillerissä sen soidessa. Sanoitukset tulevat "
+"palvelusta lrclib.net"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/MusicPillPage.js:73
 msgid "Mouse"
 msgstr "Hiiri"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:73
 msgid "What the pill does when you click or scroll on it"
 msgstr "Mitä pilleri tekee, kun sitä napsautetaan tai sen päällä vieritetään"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:75
 msgid "Click"
 msgstr "Napsautus"
 
 # Machine translation, not reviewed.
-msgid "Waits a moment to tell it apart from a double click, unless Double Click does nothing"
-msgstr "Odottaa hetken erottaakseen sen kaksoisnapsautuksesta, ellei kaksoisnapsautus tee mitään"
+#: src/prefs/MusicPillPage.js:76
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"Odottaa hetken erottaakseen sen kaksoisnapsautuksesta, ellei "
+"kaksoisnapsautus tee mitään"
 
 # From GNOME's own translation (gnome-shell).
+#: src/prefs/MusicPillPage.js:77
 msgid "Double Click"
 msgstr "Kaksoisnapsautus"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:79
 msgid "Right Click"
 msgstr "Hiiren oikea napsautus"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:80
 msgid "Scroll"
 msgstr "Vieritys"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:81
 msgid "Change Volume"
 msgstr "Muuta äänenvoimakkuutta"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:82
 msgid "Seek 5 Seconds"
 msgstr "Siirry 5 sekuntia"
 
 # Machine translation, not reviewed.
+#: src/prefs/MusicPillPage.js:83
 msgid "Next or Previous Track"
 msgstr "Seuraava tai edellinen kappale"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:44
 msgid "On First Search"
 msgstr "Ensimmäisessä haussa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:45
 msgid "When the Menu Opens"
 msgstr "Kun valikko avataan"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:46
 msgid "At Login"
 msgstr "Kirjauduttaessa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:65
 msgid "System Default"
 msgstr "Järjestelmän oletus"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:332
 msgid "Date Format"
 msgstr "Päiväyksen muoto"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:333
 msgid "How the date under the clock is written"
 msgstr "Miten kellon alla oleva päiväys kirjoitetaan"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:359
 msgid "Search Engine"
 msgstr "Hakukone"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:360
 msgid "Provider used for web searches in the Start Menu"
 msgstr "Käynnistysvalikon verkkohakujen palveluntarjoaja"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:365
 #, javascript-format
 msgid "Custom Search Address (%s is the search text)"
 msgstr "Oma hakuosoite (%s on hakuteksti)"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:430
 msgid "Panel"
 msgstr "Paneeli"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:438
 msgid "Panel Mode"
 msgstr "Paneelitila"
 
 # Machine translation, not reviewed.
-msgid "Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and the clock in one bar"
-msgstr "Siirtää GNOMEn yläpalkin telakkaan: työtilat, ilmaisinalue, pika-asetukset ja kello yhdessä palkissa"
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"Siirtää GNOMEn yläpalkin telakkaan: työtilat, ilmaisinalue, pika-asetukset "
+"ja kello yhdessä palkissa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:445
 msgid "Panel Layout"
 msgstr "Paneelin asettelu"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:446
 msgid "Workspace Indicator"
 msgstr "Työtilojen ilmaisin"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:447
 msgid "Show the workspace pills at the start of the panel"
 msgstr "Näytä työtilojen pillerit paneelin alussa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:449
 msgid "Where app icons and the start menu button sit"
 msgstr "Missä sovelluskuvakkeet ja käynnistysvalikon painike ovat"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:455
 msgid "Dynamic Panel (Dock + Panel)"
 msgstr "Dynaaminen paneeli (telakka + paneeli)"
 
 # Machine translation, not reviewed.
-msgid "Shrink the panel to fit its contents like a floating dock while keeping all panel applets and controls"
-msgstr "Kutista paneeli sisältönsä kokoiseksi kelluvan telakan tapaan, mutta säilytä kaikki sovelmat ja säätimet"
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"Kutista paneeli sisältönsä kokoiseksi kelluvan telakan tapaan, mutta säilytä "
+"kaikki sovelmat ja säätimet"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:459
 msgid "Dynamic Panel"
 msgstr "Dynaaminen paneeli"
 
 # Machine translation, not reviewed.
-msgid "Use dock-style compact background, rounded corners, and borders for the panel"
-msgstr "Käytä paneelissa telakan kaltaista tiivistä taustaa, pyöristettyjä kulmia ja reunuksia"
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr ""
+"Käytä paneelissa telakan kaltaista tiivistä taustaa, pyöristettyjä kulmia ja "
+"reunuksia"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:466
 msgid "Panel Length"
 msgstr "Paneelin pituus"
 
 # Machine translation, not reviewed.
-msgid "0% automatically hugs contents; higher values set a custom minimum length"
-msgstr "0% mukautuu sisältöön automaattisesti, suuremmat arvot asettavat vähimmäispituuden"
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0% mukautuu sisältöön automaattisesti, suuremmat arvot asettavat "
+"vähimmäispituuden"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:485
 msgid "Auto"
 msgstr "Auto"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:491
 msgid "Placement of the dynamic panel along the screen edge"
 msgstr "Dynaamisen paneelin paikka näytön reunalla"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:508
 msgid "Start Menu"
 msgstr "Käynnistysvalikko"
 
 # Machine translation, not reviewed.
-msgid "Opens from the App Grid button in Panel mode and always in Independent mode"
-msgstr "Avautuu sovellusruudukon painikkeesta paneelitilassa ja aina itsenäisessä tilassa"
+#: src/prefs/PanelPage.js:508
+msgid ""
+"Opens from the App Grid button in Panel mode and always in Independent mode"
+msgstr ""
+"Avautuu sovellusruudukon painikkeesta paneelitilassa ja aina itsenäisessä "
+"tilassa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:509
 msgid "Tare Dock Start Menu"
 msgstr "Tare Dock -käynnistysvalikko"
 
 # Machine translation, not reviewed.
-msgid "Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead"
-msgstr "Kiinnitetyt sovellukset, viimeisimmät sovellukset ja tiedostot, haku, lukitus ja sammutus. Poista käytöstä, jos haluat avata GNOMEn sovellusruudukon"
+#: src/prefs/PanelPage.js:510
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"Kiinnitetyt sovellukset, viimeisimmät sovellukset ja tiedostot, haku, "
+"lukitus ja sammutus. Poista käytöstä, jos haluat avata GNOMEn "
+"sovellusruudukon"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:514
 msgid "Recent Apps"
 msgstr "Viimeisimmät sovellukset"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:515
 msgid "Show the apps you use most under Pinned"
 msgstr "Näytä eniten käyttämäsi sovellukset Kiinnitetyt-kohdan alla"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:516
 msgid "Continue Where You Left Off"
 msgstr "Jatka siitä, mihin jäit"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:517
 msgid "Show the files you opened recently"
 msgstr "Näytä äskettäin avaamasi tiedostot"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:518
 msgid "Recent Files"
 msgstr "Viimeisimmät tiedostot"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:519
 msgid "How many files Continue where you left off shows"
 msgstr "Montako tiedostoa Jatka siitä, mihin jäit näyttää"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:520
 msgid "Search Providers"
 msgstr "Hakupalvelut"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:521
 msgid "Results from apps like Characters, Calendar and Calculator"
 msgstr "Tulokset sovelluksista, kuten Merkit, Kalenteri ja Laskin"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:522
 msgid "Search Files"
 msgstr "Etsi tiedostoja"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:523
 msgid "Find files and folders in your home folder by name"
 msgstr "Löydä kotikansion tiedostoja ja kansioita nimen perusteella"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:524
 msgid "Look for Files"
 msgstr "Tiedostojen etsiminen"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:525
 msgid "When the list of your files is made"
 msgstr "Milloin luettelo tiedostoistasi tehdään"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:526
 msgid "Include Other Drives"
 msgstr "Sisällytä muut asemat"
 
 # Machine translation, not reviewed.
-msgid "Also look in folders of your home that are on a network share or another disk"
-msgstr "Etsi myös kotikansiosi kansioista, jotka ovat verkkojaossa tai toisella levyllä"
+#: src/prefs/PanelPage.js:527
+msgid ""
+"Also look in folders of your home that are on a network share or another disk"
+msgstr ""
+"Etsi myös kotikansiosi kansioista, jotka ovat verkkojaossa tai toisella "
+"levyllä"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:528
 msgid "Read File Types"
 msgstr "Lue tiedostotyypit"
 
 # Machine translation, not reviewed.
-msgid "Open the files shown to tell what they are. When off, the name alone decides"
-msgstr "Avaa näytetyt tiedostot niiden tyypin selvittämiseksi. Kun tämä on pois päältä, vain nimi ratkaisee"
+#: src/prefs/PanelPage.js:529
+msgid ""
+"Open the files shown to tell what they are. When off, the name alone decides"
+msgstr ""
+"Avaa näytetyt tiedostot niiden tyypin selvittämiseksi. Kun tämä on pois "
+"päältä, vain nimi ratkaisee"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:531
 msgid "Web Search"
 msgstr "Verkkohaku"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:532
 msgid "Offer to search the web for what you type"
 msgstr "Ehdota kirjoittamasi tekstin hakemista verkosta"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:546
 msgid "These are GNOME’s own clock settings, so the lock screen follows too"
-msgstr "Nämä ovat GNOMEn omat kelloasetukset, joten myös lukitusnäyttö noudattaa niitä"
+msgstr ""
+"Nämä ovat GNOMEn omat kelloasetukset, joten myös lukitusnäyttö noudattaa "
+"niitä"
 
 # From GNOME's own translation (nautilus).
+#: src/prefs/PanelPage.js:547
 msgid "Date"
 msgstr "Päivämäärä"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:547
 msgid "Second line under the time"
 msgstr "Toinen rivi kellonajan alla"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/prefs/PanelPage.js:550
 msgid "Seconds"
 msgstr "Sekunnit"
 
 # Machine translation, not reviewed.
-msgid "Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar"
-msgstr "Muiden laajennusten pienet kuvakkeet ovat nuolen takana. Leveät, kuten CPU tai verkon nopeus, pysyvät palkissa"
+#: src/prefs/PanelPage.js:555
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Muiden laajennusten pienet kuvakkeet ovat nuolen takana. Leveät, kuten CPU "
+"tai verkon nopeus, pysyvät palkissa"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:556
 msgid "Show Tray Icons Inline"
 msgstr "Näytä kuvakkeet palkissa"
 
 # Machine translation, not reviewed.
-msgid "Display tray icons directly on the bar instead of collapsed behind the arrow"
-msgstr "Näytä ilmaisinalueen kuvakkeet suoraan palkissa sen sijaan, että ne ovat nuolen takana"
+#: src/prefs/PanelPage.js:557
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr ""
+"Näytä ilmaisinalueen kuvakkeet suoraan palkissa sen sijaan, että ne ovat "
+"nuolen takana"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:559
 msgid "Tidy Up Tray"
 msgstr "Siisti ilmaisinalue"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:560
 msgid "Undo every move and reorder made from the tray"
 msgstr "Kumoa kaikki ilmaisinalueella tehdyt siirrot ja järjestelyt"
 
 # Machine translation, not reviewed.
+#: src/prefs/PanelPage.js:575
 msgid "Pin an icon to the bar"
 msgstr "Kiinnitä kuvake palkkiin"
 
 # Machine translation, not reviewed.
-msgid "Open the tray from the arrow to pin, reorder, or move wide applets into it"
-msgstr "Avaa ilmaisinalue nuolesta, niin voit kiinnittää ja järjestää kuvakkeita tai siirtää sinne leveitä sovelmia"
+#: src/prefs/PanelPage.js:576
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Avaa ilmaisinalue nuolesta, niin voit kiinnittää ja järjestää kuvakkeita tai "
+"siirtää sinne leveitä sovelmia"
 
 # Machine translation, not reviewed.
-msgid "Choose a style to see it here, then apply it. You can still change any setting afterwards"
-msgstr "Valitse tyyli nähdäksesi sen tässä ja ota se sitten käyttöön. Voit edelleen muuttaa kaikkia asetuksia jälkeenpäin"
+#: src/prefs/PresetsPage.js:60
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Valitse tyyli nähdäksesi sen tässä ja ota se sitten käyttöön. Voit edelleen "
+"muuttaa kaikkia asetuksia jälkeenpäin"
 
 # From GNOME's own translation (gtk40).
+#: src/prefs/PresetsPage.js:64 src/prefs/PresetsPage.js:98
 msgid "Apply"
 msgstr "Toteuta"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:79
 msgid "Styles"
 msgstr "Tyylit"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:98
 msgid "Reset to Preset"
 msgstr "Palauta esiasetukseen"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:100
 msgid "Not applied yet"
 msgstr "Ei vielä käytössä"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:101
 #, javascript-format
 msgid "Current style: %s, with your own changes"
 msgstr "Nykyinen tyyli: %s, omin muutoksin"
 
 # Machine translation, not reviewed.
+#: src/prefs/PresetsPage.js:102
 #, javascript-format
 msgid "Current style: %s"
 msgstr "Nykyinen tyyli: %s"
 
 # Machine translation, not reviewed.
+#: src/prefs/ResetButtons.js:45
 msgid "Reset all in this group"
 msgstr "Palauta kaikki tässä ryhmässä"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:56
 msgid "Stack"
 msgstr "Pino"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:194
 msgid "Unpack Stack"
 msgstr "Pura pino"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:202
 msgid "Close All Apps"
 msgstr "Sulje kaikki sovellukset"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:211
 #, javascript-format
 msgid "Delete %s"
 msgstr "Poista %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:265
 #, javascript-format
 msgid "Add to %s"
 msgstr "Lisää kohteeseen %s"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:323
 #, javascript-format
 msgid "Open %s"
 msgstr "Avaa %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Unpin from Tare Dock"
 msgstr "Irrota telakasta Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:368
 msgid "Pin to Tare Dock"
 msgstr "Kiinnitä telakkaan Tare Dock"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:382
 #, javascript-format
 msgid "Remove from %s"
 msgstr "Poista kohteesta %s"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close All Windows"
 msgstr "Sulje kaikki ikkunat"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Close Folder"
 msgstr "Sulje kansio"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:418
 msgid "Quit"
 msgstr "Lopeta"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:432
 msgid "Tare Dock Settings"
 msgstr "Tare Dock -asetukset"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/AppContextMenu.js:455
+#: src/ui/context-menu/PlaceActionsHandler.js:73
+#: src/ui/context-menu/PlaceActionsHandler.js:87
+#: src/ui/startmenu/StartMenu.js:855
 msgid "Unable to launch app"
 msgstr "Sovellusta ei voitu käynnistää"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:466 src/ui/startmenu/StartMenu.js:356
 msgid "Launch Using Integrated Graphics Card"
 msgstr "Käynnistä integroitua näytönohjainta käyttäen"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/AppContextMenu.js:467 src/ui/startmenu/StartMenu.js:357
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Käynnistä erillistä näytönohjainta käyttäen"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:36
 msgid "Eject"
 msgstr "Irrota"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:37
 msgid "Unmount"
 msgstr "Irrota"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:40
 msgid "Safely Remove Drive"
 msgstr "Sammuta asema turvallisesti"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:41
 msgid "Disconnect Drive"
 msgstr "Katkaise yhteys asemaan"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:42
 msgid "Stop Multi-disk Device"
 msgstr "Pysäytä usean levyn laite"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:43
 msgid "Lock Device"
 msgstr "Lukitse laite"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:44
 msgid "Stop"
 msgstr "Pysäytä"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:49
 #, javascript-format
 msgid "Unable to eject “%s”"
 msgstr "Aseman %s poistaminen epäonnistui"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:50
 #, javascript-format
 msgid "Unable to unmount “%s”"
 msgstr "Osiota “%s” ei voitu irrottaa"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:51
 #, javascript-format
 msgid "Unable to stop “%s”"
 msgstr "Ei voitu pysäyttää “%s”"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:119
 msgid "Format…"
 msgstr "Alusta…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:125
 msgid "Trash Settings…"
 msgstr "Roskakorin asetukset…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/PlaceActionsHandler.js:134
 msgid "Properties"
 msgstr "Ominaisuudet"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "Tyhjennetäänkö roskakori?"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -2133,175 +2784,224 @@ msgstr ""
 "Tätä toimintoa ei voi kumota."
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "Tyhjennä roskakori"
 
 # Machine translation, not reviewed.
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "Tarkistetaan roskakoria…"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "Roskakori on tyhjä"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/context-menu/WindowThumbnailBuilder.js:61
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:299
 msgid "Window"
 msgstr "Ikkuna"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:359
 msgid "Recently used"
 msgstr "Viimeksi käytetyt"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:53
 msgid "Smileys & Emotion"
 msgstr "Hymiöt & tunteet"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:54
 msgid "People & Body"
 msgstr "Ihmiset & keho"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:55
 msgid "Animals & Nature"
 msgstr "Eläimet ja luonto"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:56
 msgid "Food & Drink"
 msgstr "Ruoka ja juoma"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:57
 msgid "Travel & Places"
 msgstr "Matkustus ja sijainnit"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:58
 msgid "Activities"
 msgstr "Aktiviteetit"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:59
 msgid "Objects"
 msgstr "Objektit"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:60
 msgid "Symbols"
 msgstr "Symbolit"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/EmojiPicker.js:61
 msgid "Flags"
 msgstr "Liput"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
 msgid "No emojis found"
 msgstr "Emojeja ei löytynyt"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:247
 msgid "Search emoji"
 msgstr "Etsi emojia"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:352
 msgid "Pick an emoji to use it often"
 msgstr "Valitse emoji, niin voit käyttää sitä usein"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/EmojiPicker.js:377
 msgid "Search results"
 msgstr "Hakutulokset"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:213
 msgid "Rename folder"
 msgstr "Nimeä kansio uudelleen"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/folder-menu/FolderMenuBuilder.js:215
 msgid "Background color"
 msgstr "Taustaväri"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:217
 msgid "Letter style"
 msgstr "Kirjaimen tyyli"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:219
 msgid "Custom image"
 msgstr "Oma kuva"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:226
 msgid "Emoji icon"
 msgstr "Emojikuvake"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:228
 msgid "Reset style"
 msgstr "Palauta tyyli"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:305
 msgid "Folder name"
 msgstr "Kansion nimi"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/folder-menu/FolderMenuBuilder.js:315
 msgid "Save"
 msgstr "Tallenna"
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:534
 msgid "zenity is required for file selection dialogs."
 msgstr "Tiedostonvalintaikkunoihin tarvitaan zenity."
 
 # Machine translation, not reviewed.
+#: src/ui/folder-menu/FolderMenuBuilder.js:539
 msgid "Select Custom Folder Icon"
 msgstr "Valitse oma kansiokuvake"
 
 # From GNOME's own translation (xdg-user-dirs).
+#: src/ui/magnifier/MagnifierFrameTooltip.js:107
+#: src/ui/modules/AppGridModule.js:264
 msgid "Applications"
 msgstr "Sovellukset"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/modules/ClockModule.js:103
 msgid "Date & Time"
 msgstr "Päivä ja aika"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:232
 msgid "Lyrics"
 msgstr "Sanoitus"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:235
 msgid "Shuffle"
 msgstr "Satunnainen"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:236
 msgid "Repeat"
 msgstr "Toista uudelleen"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:478
 msgid "Show lyrics earlier"
 msgstr "Näytä sanoitus aiemmin"
 
 # Machine translation, not reviewed.
+#: src/ui/modules/music/MusicPillPopup.js:480
 msgid "Show lyrics later"
 msgstr "Näytä sanoitus myöhemmin"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:65 src/ui/startmenu/HomeView.js:126
 msgid "All apps"
 msgstr "Kaikki sovellukset"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/AllAppsView.js:66
 msgid "Switch between list and grid"
 msgstr "Vaihda luettelon ja ruudukon välillä"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:126
 msgid "Pinned"
 msgstr "Kiinnitetyt"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:176
 #, javascript-format
 msgid "Page %d"
 msgstr "Sivu %d"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:313 src/ui/startmenu/SearchView.js:279
+#: src/ui/startmenu/StartMenu.js:349 src/ui/startmenu/StartMenu.js:404
 msgid "Open"
 msgstr "Avaa"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:314 src/ui/startmenu/SearchView.js:284
+#: src/ui/startmenu/StartMenu.js:363
 msgid "Unpin from Start"
 msgstr "Irrota käynnistysvalikosta"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:342
 msgid "Recent apps"
 msgstr "Viimeisimmät sovellukset"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:359
 #, javascript-format
 msgid "%d window"
 msgid_plural "%d windows"
@@ -2309,126 +3009,157 @@ msgstr[0] "%d ikkuna"
 msgstr[1] "%d ikkunaa"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:399
 msgid "Continue where you left off"
 msgstr "Jatka siitä, mihin jäit"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/HomeView.js:406
 msgid "Folder"
 msgstr "Kansio"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:446 src/ui/startmenu/SearchView.js:204
+#: src/ui/startmenu/SearchView.js:205
 msgid "Settings"
 msgstr "Asetukset"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:447
 msgid "Lock"
 msgstr "Lukitse"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:448
 msgid "Power Off / Log Out"
 msgstr "Sammuta / Kirjaudu ulos"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:458
 msgid "Switch User"
 msgstr "Vaihda käyttäjää"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:459
 msgid "Suspend"
 msgstr "Valmiustila"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/HomeView.js:460
 msgid "Hibernate"
 msgstr "Lepotila"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:461
 msgid "Restart"
 msgstr "Käynnistä uudelleen"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:462
 msgid "Power Off"
 msgstr "Sammuta"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/HomeView.js:463
 msgid "Log Out"
 msgstr "Kirjaudu ulos"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:161
 msgid "Type a command to run"
 msgstr "Kirjoita suoritettava komento"
 
 # From GNOME's own translation (gnome-control-center-2.0).
+#: src/ui/startmenu/SearchView.js:165
 msgid "Command"
 msgstr "Komento"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:168
 msgid "Run in Terminal · Enter"
 msgstr "Suorita päätteessä · Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Ctrl+Enter"
 msgstr "Suorita taustalla · Ctrl+Enter"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:175
 msgid "Run in Background · Enter"
 msgstr "Suorita taustalla · Enter"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/SearchView.js:195
 msgid "Apps"
 msgstr "Sovellukset"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:196
 msgid "App"
 msgstr "Sovellus"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/SearchView.js:199
 msgid "Files"
 msgstr "Tiedostot"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:216
 #, javascript-format
 msgid "No results for “%s”"
 msgstr "Ei tuloksia haulle ”%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search %s for “%s”"
 msgstr "Hae palvelusta %s ”%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:227
 #, javascript-format
 msgid "Search the web for “%s”"
 msgstr "Hae verkosta ”%s”"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 #, javascript-format
 msgid "Opens in %s"
 msgstr "Avautuu sovelluksessa %s"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:228
 msgid "Opens in your browser"
 msgstr "Avautuu selaimessasi"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:231
 msgid "Web"
 msgstr "Verkko"
 
 # From GNOME's own translation (gtk40).
+#: src/ui/startmenu/SearchView.js:259
 msgid "Calculator"
 msgstr "Laskin"
 
 # From GNOME's own translation (gnome-calculator).
+#: src/ui/startmenu/SearchView.js:266
 msgid "Open in Calculator"
 msgstr "Avaa laskimessa"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:284 src/ui/startmenu/StartMenu.js:363
 msgid "Pin to Start"
 msgstr "Kiinnitä käynnistysvalikkoon"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:296
 msgid "Best match · App"
 msgstr "Paras osuma · Sovellus"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/SearchView.js:330
 #, javascript-format
 msgid "Show %d more"
 msgid_plural "Show %d more"
@@ -2436,54 +3167,67 @@ msgstr[0] "Näytä %d lisää"
 msgstr[1] "Näytä %d lisää"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Pin to Dock"
 msgstr "Kiinnitä telakkaan"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:397
 msgid "Unpin from Dock"
 msgstr "Irrota telakasta"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Pin to Dynamic Panel"
 msgstr "Kiinnitä dynaamiseen paneeliin"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:398
 msgid "Unpin from Dynamic Panel"
 msgstr "Irrota dynaamisesta paneelista"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Pin to Panel"
 msgstr "Kiinnitä paneeliin"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:399
 msgid "Unpin from Panel"
 msgstr "Irrota paneelista"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:405
 msgid "Show in Files"
 msgstr "Näytä tiedostonhallinnassa"
 
 # From GNOME's own translation (nautilus).
+#: src/ui/startmenu/StartMenu.js:473
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:535
 msgid "Remove from Folder"
 msgstr "Poista kansiosta"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenu.js:926
 msgid "Search apps, files and settings"
 msgstr "Etsi sovelluksia, tiedostoja ja asetuksia"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenu.js:958
 msgid "Back"
 msgstr "Takaisin"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:453
 msgid "Just now"
 msgstr "Juuri nyt"
 
 # Machine translation, not reviewed.
+#: src/ui/startmenu/StartMenuWidgets.js:456
 #, javascript-format
 msgid "%d min ago"
 msgid_plural "%d min ago"
@@ -2491,6 +3235,7 @@ msgstr[0] "%d min sitten"
 msgstr[1] "%d min sitten"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:460
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -2498,10 +3243,12 @@ msgstr[0] "%d tunti sitten"
 msgstr[1] "%d tuntia sitten"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 msgid "Yesterday"
 msgstr "Eilen"
 
 # From GNOME's own translation (gnome-shell).
+#: src/ui/startmenu/StartMenuWidgets.js:463
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"

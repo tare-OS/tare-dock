@@ -7,7 +7,7 @@
 <p>A dock for GNOME Shell, made to fit tare-OS.<br>
 A fork of <a href="https://github.com/narkagni/dhruva"><b>Dhruva</b></a> by <a href="https://github.com/narkagni">NarkAgni</a>, with its performance and look adapted.</p>
 
-<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-45_to_51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 45 to 51"></a>
+<a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/badge/GNOME_Shell-51-4A86CF?style=flat-square&logo=gnome&logoColor=white" alt="GNOME Shell 51"></a>
 <a href="https://github.com/tare-OS/tare-dock/releases"><img src="https://img.shields.io/github/v/release/tare-OS/tare-dock?style=flat-square" alt="Latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square" alt="GPL-3.0 license"></a>
 

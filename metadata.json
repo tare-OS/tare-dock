@@ -6,12 +6,6 @@
   "gettext-domain": "tare-dock@tare-os",
   "settings-schema": "org.gnome.shell.extensions.tare-dock",
   "shell-version": [
-    "45",
-    "46",
-    "47",
-    "48",
-    "49",
-    "50",
     "51"
   ],
   "version-name": "dev"

@@ -85,10 +85,12 @@ export class AllAppsView {
         body.add_child(this._buildRail());
         this.actor.add_child(body);
 
+        // Tied to this view's actor: a shell that shuts down destroys the actors without closing
+        // the menu, and the connection has to go before the scroll view disposes its adjustment.
         this._adjustment().connectObject(
             'notify::value', () => this._syncActiveKey(),
             'notify::page-size', () => this._syncActiveKey(),
-            this
+            this.actor
         );
         this._syncActiveKey();
     }
@@ -217,7 +219,7 @@ export class AllAppsView {
 
     destroy() {
         this._scrollbar.destroy();
-        this._adjustment().disconnectObject(this);
+        this._adjustment().disconnectObject(this.actor);
         this._scroll.disconnectObject(this);
         this._headers.clear();
         this._railKeys.clear();

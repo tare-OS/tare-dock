@@ -63,11 +63,11 @@ export function animateShow(dockUI, onComplete) {
     });
 }
 
-export function animateHide(dockUI, onComplete, peek = 0) {
+export function animateHide(dockUI, onComplete, peek = 0, staysInPlace = false) {
     if (!dockUI || !isActorAlive(dockUI.actor)) return;
 
     const serial = nextSerial(dockUI);
-    const { hideX, hideY } = getHideOffsets(dockUI, peek);
+    const { hideX, hideY } = staysInPlace ? { hideX: 0, hideY: 0 } : getHideOffsets(dockUI, peek);
 
     easeDock(dockUI, { translation_x: hideX, translation_y: hideY, opacity: peek > 0 ? 255 : 0 }, Clutter.AnimationMode.EASE_IN_QUAD, () => {
         if (dockUI._autohideSerial === serial) onComplete();

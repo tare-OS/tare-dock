@@ -24,6 +24,7 @@ import { runAll } from './lib/assert.js';
 import './SettingsManager.test.js';
 import './LayoutMode.test.js';
 import './AutoHideGeometry.test.js';
+import './DockHold.test.js';
 import './DockGeometryCalculator.test.js';
 import './Color.test.js';
 import './MagnifierMath.test.js';

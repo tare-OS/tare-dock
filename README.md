@@ -134,6 +134,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 - Leave a small strip of the dock on screen when it hides.
 - Choose what happens over fullscreen apps and games: stay hidden, need a longer push, or show as usual.
 - Apps that hide the pointer, like most games and video players, never bring the dock up by accident.
+- [Tare Task Switcher](https://github.com/tare-OS/tare-task-switcher) can show or hide the dock while you switch windows.
 
 </details>
 

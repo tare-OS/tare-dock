@@ -26,6 +26,7 @@ import FolderManager from './FolderManager.js';
 import DockUI from '../ui/dock/DockUI.js';
 import { Settings } from './SettingsManager.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
+import { holdForMonitor } from './autohide/DockHold.js';
 
 
 export default class MultiMonitorController {
@@ -144,6 +145,17 @@ export default class MultiMonitorController {
         }
 
         return this.docks[0];
+    }
+
+    holdDocks(hold, monitorIndex) {
+        for (const dock of this.docks) {
+            const dockMonitorIndex = dock.monitorManager.getCurrentMonitor().index;
+            dock.autoHideManager?.setHold(holdForMonitor(hold, monitorIndex, dockMonitorIndex));
+        }
+    }
+
+    releaseDocks() {
+        for (const dock of this.docks) dock.autoHideManager?.setHold(null);
     }
 
     destroyDocks() {

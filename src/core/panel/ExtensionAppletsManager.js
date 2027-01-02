@@ -362,8 +362,8 @@ export default class ExtensionAppletsManager {
         if (!isActorAlive(this.box)) return;
         if (this._resyncId) this.timers.remove(this._resyncId);
         this._resyncId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, RESYNC_SETTLE_MS, () => {
-            // Taking icons away now would let go of the one that is dragged.
-            if (this._reorder.isDragging) return GLib.SOURCE_CONTINUE;
+            // Taking icons away now would let go of the one that is dragged, or close its menu.
+            if (this._reorder.isDragging || this._trayMenu?.isInUse) return GLib.SOURCE_CONTINUE;
             this._resyncId = 0;
             this._watchIndicators();
             if (!this._isSnapshotCurrent()) this.panelIntegrator.refreshApplets();

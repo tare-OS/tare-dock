@@ -1793,6 +1793,7 @@ scenario_tray_changes() {
 	shot 3-menu
 	drive key:Escape sleep:1200
 	expect "the menu closed: the new icon is in the tray" "true" "$(state .applets.six.isShown)"
+	read -r x y <<<"$(applet four)"
 	drive home "move:${x},${y}" sleep:400 click:left sleep:1000
 	probe_request "applet remove six"
 	sleep 1.5

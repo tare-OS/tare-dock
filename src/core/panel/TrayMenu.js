@@ -90,6 +90,7 @@ export default class TrayMenu {
         this._trayBlur = null;
         this._movedState = new NativeActorState();
         this._hookedMenus = new Set();
+        this._isDragging = false;
     }
 
     show(dockPosition) {
@@ -158,6 +159,11 @@ export default class TrayMenu {
         if (!this._shown || this._isHiding) return;
         this._buildContent();
         this._updatePosition();
+    }
+
+    /** Whether an icon in the tray shows its menu or is dragged, which filling the tray again would end. */
+    get isInUse() {
+        return this._isDragging || [...this._hookedMenus].some(menu => menu.isOpen);
     }
 
     /**
@@ -478,6 +484,7 @@ export default class TrayMenu {
             const draggable = DND.makeDraggable(pill, { restoreOnSuccess: true });
             draggable.connectObject(
                 'drag-begin', () => {
+                    this._isDragging = true;
                     pill._wasDragged = true;
                     pill._isDraggingActive = true;
                     pill.opacity = 0;
@@ -510,6 +517,7 @@ export default class TrayMenu {
                     }
                 },
                 'drag-end', () => {
+                    this._isDragging = false;
                     // A drop has already filled the tray with new icons.
                     if (isActorAlive(pill)) pill.opacity = 255;
                     if (this.dockUI && this.dockUI.autoHideManager) {

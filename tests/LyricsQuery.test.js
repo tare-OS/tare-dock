@@ -17,7 +17,7 @@
 */
 
 import { test, assertEqual, assertTrue, assertFalse, assertDeepEqual } from './lib/assert.js';
-import { lyricsQueries, titlesMatch, cacheKey } from '../src/ui/modules/music/LyricsQuery.js';
+import { lyricsQueries, titlesMatch, pickSong, cacheKey } from '../src/ui/modules/music/LyricsQuery.js';
 
 
 test('lyricsQueries: a plain track keeps its title and artist', () => {
@@ -59,4 +59,36 @@ test('cacheKey: two videos of one channel do not share a key', () => {
     const artist = 'ヨルシカ / n-buna Official';
     assertFalse(cacheKey('ヨルシカ - LIVE「レプリカント」', artist) === cacheKey('ヨルシカ - ただ君に晴れ', artist));
     assertEqual(cacheKey(' Heroes ', 'David Bowie, Queen'), 'heroes::david bowie');
+});
+
+
+const song = (trackName, artistName, duration, lyrics = { syncedLyrics: 'x' }) => ({ trackName, artistName, duration, ...lyrics });
+
+test('pickSong: a film or a series without an artist gets no lyrics', () => {
+    const found = [song('Kaam 25 (From the Netflix Series)', 'DIVINE', 214), song('Netflix', 'Someone', 180)];
+    assertEqual(pickSong(found, { title: 'Netflix', artist: '' }, 5400), null, 'another length');
+    assertEqual(pickSong(found, { title: 'Netflix', artist: '' }, 0), null, 'no length to go by');
+});
+
+test('pickSong: the same title by someone else is another song', () => {
+    const other = song('Hello', 'Lionel Richie', 250);
+    const right = song('Hello', 'Adele', 295);
+    assertEqual(pickSong([other], { title: 'Hello', artist: 'Adele' }, 295), null, 'only the other one');
+    assertEqual(pickSong([other, right], { title: 'Hello', artist: 'Adele' }, 295), right, 'both');
+});
+
+test('pickSong: the length tells when the artist is written another way', () => {
+    const found = song('Thought Crime', 'ヨルシカ', 240);
+    assertEqual(pickSong([found], { title: 'Thought Crime', artist: 'Yorushika' }, 241), found);
+});
+
+test('pickSong: timed lyrics come first, then the same length', () => {
+    const plain = song('Heroes', 'David Bowie', 371, { plainLyrics: 'x' });
+    const live = song('Heroes', 'David Bowie', 400);
+    const album = song('Heroes', 'David Bowie', 370);
+    const wanted = { title: 'Heroes', artist: 'David Bowie' };
+    assertEqual(pickSong([plain, live, album], wanted, 371), album, 'same length');
+    assertEqual(pickSong([plain, live], wanted, 371), live, 'another length, but timed');
+    assertEqual(pickSong([plain], wanted, 371), plain, 'plain ones are better than none');
+    assertEqual(pickSong([song('Heroes', 'David Bowie', 371, {})], wanted, 371), null, 'no lyrics at all');
 });

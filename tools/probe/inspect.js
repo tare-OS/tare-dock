@@ -82,6 +82,13 @@ function readIcons(dockUI) {
     return icons;
 }
 
+/** The icons that have left the dock and still fade out over it. */
+function readLeavingIcons() {
+    return Main.uiGroup.get_children()
+        .filter(child => child._delegate?.button === child && isSeen(child))
+        .map(button => ({ id: iconName(button), opacity: button.opacity }));
+}
+
 function readWindows() {
     const windows = [];
     for (const actor of global.get_window_actors()) {
@@ -212,6 +219,7 @@ export function readState(dockUI, dockState) {
         background: shownRect(dockUI.bgActor),
         workArea: { x: workArea.x, y: workArea.y, width: workArea.width, height: workArea.height },
         icons: readIcons(dockUI),
+        leavingIcons: readLeavingIcons(),
         favorites: appManager.favManager.getFavorites().map(app => app.get_id()),
         // GNOME's own list, which also has the apps that are not installed now.
         savedFavorites: global.settings.get_strv('favorite-apps'),

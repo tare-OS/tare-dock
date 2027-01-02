@@ -85,7 +85,7 @@ Dock folders, in `src/ui/folder-menu/` where no other place is named:
 - [x] The running dots in an open folder do not follow apps that start or quit (reproduced: `folder-use`).
 - [x] A change to a folder redraws the dock without its animation (reproduced: `folder-drag`).
 - [x] A slider moved right before the folder closes is not saved (reproduced: `folder-style`, with GNOME's animations off).
-- [ ] An icon dropped into a folder may show for a moment before it goes (not checked, `DragDrop.js:418`).
+- [x] An icon dropped into a folder shows on the dock for a moment before it goes (reproduced: `folder-use`).
 
 Panel and tray:
 

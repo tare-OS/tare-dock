@@ -1010,12 +1010,14 @@ scenario_folder_use() {
 
 	read -r x y <<<"$(icon 5)"
 	read -r x2 y2 <<<"$(in_folder 1)"
-	film into 560,440 800x640 40
+	probe_request "slow 4" >/dev/null
+	film into 560,440 800x640 20
 	drag_icon "${x}" "${y}" "${x2}" "${y2}"
 	film_stop
+	probe_request "slow 1" >/dev/null
 	expect "dragged from the dock into the open folder" "gone 2 1 3 5" "$(short '.folders[0].apps')"
 	expect "its icon does not come back to the dock for a moment" "false" \
-		"$(filmed into '[.frames[].state | select(any(.folders[0].apps[]; . == "tare-app-5.desktop")) | .icons[] | select(.id == "tare-app-5.desktop") | .opacity > 60] | any')"
+		"$(filmed into 'any(.frames[].state | select(any(.folders[0].apps[]; . == "tare-app-5.desktop")) | (.icons + .leavingIcons)[]; .id == "tare-app-5.desktop" and .opacity > 0)')"
 
 	[ "$(state '.open.folder != null')" = "true" ] || open_folder
 	read -r x y <<<"$(in_folder 2)"

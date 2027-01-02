@@ -122,7 +122,9 @@ function countDragCopies() {
 
 /** The window the large preview shows, and how clearly. */
 function readPeek(peekManager) {
-    const title = peekManager?._shownTarget?.get_title?.();
+    // While it fades in it is see-through, but it is there.
+    if (!peekManager?.bigPreviewContainer?.mapped) return null;
+    const title = peekManager._shownTarget?.get_title?.();
     return title ? { title, opacity: peekManager.bigPreviewContainer.opacity } : null;
 }
 

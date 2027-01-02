@@ -116,6 +116,7 @@ SCENARIOS=(
 	"effect-overlap:A window restored while it is being minimized, the other way round, and the dock switched off meanwhile: what is left of the window effects"
 	"fade-overlap:Show desktop pressed again while the windows still fade out or in: what is left of the fade"
 	"preview-gone:A window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards: the cards and the large preview"
+	"preview-drop:Two apps of the app grid dragged onto each other after the large preview was left, hopped between and clicked: whether they make a folder"
 	"zoom-leave:The pointer leaves the dock in 15 ways, through menus, folders and with a button held down: icons that stay zoomed"
 	"panel-space:Texts of other extensions that get longer and shorter, an icon added on the left, and more workspaces: whether all of it has its place on the panel"
 	"panel-keyboard:Two keyboard layouts, then one, then panel mode off: the layout shown on the panel"
@@ -1917,6 +1918,67 @@ scenario_preview_gone() {
 	expect "menu: only the window that is left has one" "1 0" "$(cards "Report one") $(cards "Report two")"
 	shot 5-menu-one-gone
 	drive key:Escape sleep:600
+	close_windows
+}
+
+settings_preview_drop() {
+	settings_preview_gone
+	# The dock has to stay in reach while a maximized window is open.
+	ext_set hide-mode none
+}
+
+grid_folders() {
+	gsettings get org.gnome.desktop.app-folders folder-children | grep -o "'[^']*'" | wc -l
+}
+
+# makes_folder <label>: drags an app of the app grid onto its neighbour and checks that GNOME makes
+# a folder of the two. Anything of the dock that is left over the grid, seen or not, takes the drop.
+makes_folder() {
+	local before x y x2 y2
+	before=$(grid_folders)
+	probe_request show-apps
+	sleep 1.5
+	read -r x y x2 y2 <<<"$(probe_value grid-pair '"\(.from.x) \(.from.y) \(.to.x) \(.to.y)"')"
+	drive home "move:${x},${y}" sleep:400 press:left sleep:300 \
+		"sweep:$((x2 - x)),$((y2 - y)),30,15" sleep:900 release:left sleep:1000
+	expect "$1: two apps of the grid make a folder" "$((before + 1))" "$(grid_folders)"
+	shot "$1"
+	drive key:Escape sleep:600 key:Escape sleep:1000
+}
+
+# The large preview is as big as its window, here a maximized one, so it covers the app grid.
+scenario_preview_drop() {
+	local x y x1 y1 x2 y2
+	makes_folder before-any-preview
+	gjs -m "${HERE}/window.js" "Report one" maximized --app=tare-app-1 >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+	sleep 1.5
+	gjs -m "${HERE}/window.js" "Report two" --app=tare-app-1 >/dev/null 2>&1 &
+	WINDOW_PIDS+=("$!")
+	sleep 1.5
+
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:1500
+	read -r x1 y1 <<<"$(card "Report one")"
+	read -r x2 y2 <<<"$(card "Report two")"
+	drive "move:$((x1 - x)),$((y1 - y))" sleep:1300
+	expect "the large preview shows" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	drive home sleep:1500
+	makes_folder preview-left
+
+	# Quickly from card to card, so that one preview starts while the other still fades.
+	drive home "move:${x},${y}" sleep:1500 "move:$((x1 - x)),$((y1 - y))" sleep:700 \
+		"move:$((x2 - x1)),$((y2 - y1))" sleep:120 "move:$((x1 - x2)),$((y1 - y2))" sleep:1500
+	expect "it shows again after it was away" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	shot large-again
+	# Off the card and back onto it while the preview fades out.
+	drive home sleep:250 "move:${x},${y}" sleep:1200 "move:$((x1 - x)),$((y1 - y))" sleep:1300
+	expect "it shows again after it was left for a moment" "Report one 255" "$(state '.peek | "\(.title) \(.opacity)"')"
+	drive home sleep:1500
+	makes_folder previews-in-a-row
+
+	drive home "move:${x},${y}" sleep:1500 "move:$((x1 - x)),$((y1 - y))" sleep:1300 click:left sleep:1200
+	makes_folder preview-clicked
 	close_windows
 }
 

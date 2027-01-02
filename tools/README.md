@@ -110,6 +110,7 @@ cost of the counters themselves and vary from run to run.
 | `effect-overlap` | a window restored while it is being minimized, the other way round, and the dock switched off meanwhile | all checks `ok`: the window turns round where it is and ends up whole. `PERF_SETTINGS="minimize-effect=snake"` runs it with another effect |
 | `fade-overlap` | Show Desktop pressed again while the windows still fade out or in | all checks `ok`: the fade turns round without a blink and no window is left half visible |
 | `preview-gone` | a window that closes by itself while the preview or the app menu shows it, and the pointer hopping between two cards | all checks `ok`: its card goes, and the large preview shows the window under the pointer |
+| `preview-drop` | an app of the app grid dragged onto its neighbour, before any large preview and after one was left, hopped between and clicked | all checks `ok`: GNOME makes a folder each time, so nothing of the preview is left over the grid to take the drop |
 | `zoom-leave` | the pointer leaving the dock in many ways: fast, over a corner, through menus and folders, with a button held down | all checks `ok`: no icon is still zoomed a second later |
 | `late-dock` | the dock switched on right after GNOME's start-up is over | all checks `ok`: the overview the session started in is closed, and still opens and closes with Super |
 | `panel-space` | on the panel: texts of other extensions that get longer and shorter, an icon added on the left, more workspaces, smaller icons | all checks `ok`: every text is whole, also in each picture of a film while it grows, and nothing stands over anything else. Run it with `PERF_SETTINGS="dock-position=LEFT"`, `"full-width=true"` and `PERF_MONITORS=2` as well |
@@ -186,7 +187,7 @@ In both cases run the two again, one right after the other. `--values=N` and
 things slightly.
 
 The scripted frames need a second extension, `tools/probe`, which `measure.sh`
-loads next to the dock for this scenario and for `app-drop`, where it finds an
+loads next to the dock for this scenario, for `preview-drop` and for `app-drop`, where it finds an
 app-grid icon to drag and watches the dock's background frame by frame. It
 calls the dock's own frame function and reads the dock's actors; it is not part
 of the extension and is never packed.

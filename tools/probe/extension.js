@@ -42,6 +42,10 @@
  *       Answers with the middle of the first icon in the app grid whose app is not on the
  *       dock, as { x, y, app }: something to drag there.
  *
+ *   <id> grid-pair
+ *       Answers with two neighbours in the app grid, as { from: { x, y, app }, to: { x, y, app } }:
+ *       an app to drag and one to drop it on, which makes a folder of the two.
+ *
  *   <id> watch-dock
  *       Starts writing down where the dock's background is in every frame that is painted.
  *
@@ -90,7 +94,7 @@ const DOCK_UUID = 'tare-dock@tare-os';
 const DIR_NAME = 'tare-dock-probe';
 const FRAMES_REQUEST = /^(\S+) frames (\/\S+\.json) (-?\d+),(-?\d+) (-?\d+),(-?\d+) (\d+) (\d+) (\d+)\s*$/;
 const SCENE_REQUEST = /^(\S+) scene (\/\S+\.json)\s*$/;
-const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|watch-dock|state|film-stop)\s*$/;
+const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|grid-pair|watch-dock|state|film-stop)\s*$/;
 const DROP_RESULT_REQUEST = /^(\S+) drop-result ([a-z]+)\s*$/;
 const FIND_REQUEST = /^\S+ find (.+?)\s*$/;
 const FILM_REQUEST = /^\S+ film (\/\S+) (\d+),(\d+) (\d+)x(\d+) (\d+)\s*$/;
@@ -231,6 +235,7 @@ export default class TareDockProbe extends Extension {
         const plain = PLAIN_REQUEST.exec(text);
         if (plain && plain[2] === 'show-apps') return this._showApps();
         if (plain && plain[2] === 'grid-app') return this._gridApp();
+        if (plain && plain[2] === 'grid-pair') return this._gridPair();
         if (plain && plain[2] === 'watch-dock') return this._watchDock();
         if (plain && plain[2] === 'state') return this._state();
         if (plain && plain[2] === 'film-stop') return this._stopFilm();
@@ -369,20 +374,34 @@ export default class TareDockProbe extends Extension {
         return { shown: true };
     }
 
-    async _gridApp() {
-        const dockUI = await this._firstDock();
+    /** The apps of the app grid that are on the screen now, each with its middle. */
+    _gridApps() {
         const monitor = Main.layoutManager.primaryMonitor;
+        const apps = [];
         for (const icon of Main.overview._overview.controls.appDisplay.getAllItems()) {
             // A folder has no app, and an icon of another page is beside the screen.
-            if (!icon.app || !icon.mapped || dockUI.appManager.hasApp(icon.app)) continue;
+            if (!icon.app || !icon.mapped) continue;
             const [left, top, width, height] = rectOf(icon);
             const x = Math.round(left + width / 2);
             const y = Math.round(top + height / 2);
             const isOnScreen = x >= monitor.x && x < monitor.x + monitor.width &&
                 y >= monitor.y && y < monitor.y + monitor.height;
-            if (isOnScreen) return { x, y, app: icon.app.get_id() };
+            if (isOnScreen) apps.push({ x, y, app: icon.app });
         }
-        throw new Error('the app grid shows no app that is not on the dock');
+        return apps;
+    }
+
+    async _gridApp() {
+        const dockUI = await this._firstDock();
+        const found = this._gridApps().find(({ app }) => !dockUI.appManager.hasApp(app));
+        if (!found) throw new Error('the app grid shows no app that is not on the dock');
+        return { ...found, app: found.app.get_id() };
+    }
+
+    _gridPair() {
+        const [to, from] = this._gridApps().map(found => ({ ...found, app: found.app.get_id() }));
+        if (!from) throw new Error('the app grid shows fewer than two apps');
+        return { from, to };
     }
 
     async _watchDock() {

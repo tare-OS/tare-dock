@@ -131,6 +131,7 @@ SCENARIOS=(
 	"panel-keyboard:Two keyboard layouts, then one, then panel mode off: the layout shown on the panel"
 	"tray-stays:Icons moved between tray and panel, and other extensions coming and going, while the tray or a menu is open: whether it stays open"
 	"tray-changes:The icon size changed, the tray tidied up from the settings, and icons that come and go while a menu in the tray is open"
+	"banners:A notification in panel mode, before and after another extension moves GNOME's banners: where it shows"
 	"applet-drag:An icon of another extension dragged along the panel while a new one arrives, then panel mode switched off after two of them went away"
 	"tray-clicks:A tray icon after a drag that was called off, and clicked with each mouse button and slowly: what reaches it"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
@@ -1909,6 +1910,25 @@ scenario_tray_changes() {
 	drive key:Escape sleep:600
 	expect "Escape closes it over a window too" "true" "$(state '.open.tray == null')"
 	expect "then the window has the keys again" "true" "$(state '.windows[0].isFocused')"
+}
+
+settings_banners() {
+	settings_tray_changes
+}
+
+# The panel is at the bottom, with the clock at its right end.
+scenario_banners() {
+	local place
+	gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+		--method org.freedesktop.Notifications.Notify tare 0 "" "First" "Above the clock" "[]" "{'urgency': <byte 2>}" 5000 >/dev/null
+	sleep 2
+	place='.banner | if . == null then "gone" elif .y > 540 then "above the panel" elif .x > 1200 then "top right" else "elsewhere" end'
+	expect "a banner comes up above the panel" "above the panel" "$(state "${place}")"
+	shot 1-panel
+	probe_request banners-right
+	sleep 1.5
+	expect "another extension moves the banners to the right" "top right" "$(state "${place}")"
+	shot 2-right
 }
 
 settings_applet_drag() {

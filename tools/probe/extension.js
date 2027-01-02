@@ -38,6 +38,9 @@
  *   <id> show-apps
  *       Opens the app grid.
  *
+ *   <id> banners-right
+ *       Moves GNOME's notification banners to the right, as another extension may.
+ *
  *   <id> grid-app
  *       Answers with the middle of the first icon in the app grid whose app is not on the
  *       dock, as { x, y, app }: something to drag there.
@@ -77,6 +80,7 @@
  *       away. Its state is in the answer to "state", as applets.<name>. See "applets.js".
  */
 
+import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
@@ -94,7 +98,7 @@ const DOCK_UUID = 'tare-dock@tare-os';
 const DIR_NAME = 'tare-dock-probe';
 const FRAMES_REQUEST = /^(\S+) frames (\/\S+\.json) (-?\d+),(-?\d+) (-?\d+),(-?\d+) (\d+) (\d+) (\d+)\s*$/;
 const SCENE_REQUEST = /^(\S+) scene (\/\S+\.json)\s*$/;
-const PLAIN_REQUEST = /^(\S+) (show-apps|grid-app|grid-pair|watch-dock|state|film-stop)\s*$/;
+const PLAIN_REQUEST = /^(\S+) (show-apps|banners-right|grid-app|grid-pair|watch-dock|state|film-stop)\s*$/;
 const DROP_RESULT_REQUEST = /^(\S+) drop-result ([a-z]+)\s*$/;
 const FIND_REQUEST = /^\S+ find (.+?)\s*$/;
 const FILM_REQUEST = /^\S+ film (\/\S+) (\d+),(\d+) (\d+)x(\d+) (\d+)\s*$/;
@@ -234,6 +238,10 @@ export default class TareDockProbe extends Extension {
         if (scene) return this._saveScene(scene[2]);
         const plain = PLAIN_REQUEST.exec(text);
         if (plain && plain[2] === 'show-apps') return this._showApps();
+        if (plain && plain[2] === 'banners-right') {
+            Main.messageTray.bannerAlignment = Clutter.ActorAlign.END;
+            return {};
+        }
         if (plain && plain[2] === 'grid-app') return this._gridApp();
         if (plain && plain[2] === 'grid-pair') return this._gridPair();
         if (plain && plain[2] === 'watch-dock') return this._watchDock();

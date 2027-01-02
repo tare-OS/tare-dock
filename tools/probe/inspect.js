@@ -245,6 +245,7 @@ export function readState(dockUI, dockState) {
         workspaceDots: dockUI.panelIntegrator?._workspaceIndicator?.get_n_children() ?? 0,
         topBar: readTopBar(),
         trayArrow: shownRect(dockUI.panelIntegrator?.extensionApplets?._arrowButton),
+        banner: shownRect(Main.messageTray._bannerBin),
         windows: readWindows(),
         isOverviewOpen: Main.overview.visible,
     };

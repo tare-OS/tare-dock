@@ -31,6 +31,11 @@ function isPlaced(actor) {
     return isActorAlive(actor) && actor.is_mapped() && actor.has_allocation();
 }
 
+// Another extension has given the banners a place of its own; GNOME keeps them at the top in the middle.
+function isMovedElsewhere(bin) {
+    return bin.x_align !== Clutter.ActorAlign.CENTER || bin.y_align !== Clutter.ActorAlign.START;
+}
+
 function stageRect(actor) {
     const [x, y] = actor.get_transformed_position();
     const box = actor.get_allocation_box();
@@ -46,14 +51,14 @@ export default class NotificationBannerManager {
 
     enable(anchor) {
         if (this._state) return;
-        const tray = Main.messageTray;
         const bin = getNotificationBannerBin();
 
         this._anchor = anchor;
         this._state = new NativeActorState();
-        this._state.set(tray, { bannerAlignment: Clutter.ActorAlign.START });
         this._state.set(bin, { translation_x: 0, translation_y: 0 });
         this._state.connect(bin,
+            'notify::x-align', () => this._sync(),
+            'notify::y-align', () => this._sync(),
             'notify::y', () => this._sync(),
             'notify::allocation', () => this._sync());
         this._state.connect(anchor, 'notify::allocation', () => this._sync());
@@ -63,6 +68,11 @@ export default class NotificationBannerManager {
 
     _sync() {
         const bin = getNotificationBannerBin();
+        if (isMovedElsewhere(bin)) {
+            bin.set({ translation_x: 0, translation_y: 0 });
+            return;
+        }
+
         const dock = this.dockUI.bgActor;
         if (!isPlaced(this._anchor) || !isPlaced(dock) || !isPlaced(bin)) return;
 

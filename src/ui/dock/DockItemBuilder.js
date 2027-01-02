@@ -122,6 +122,8 @@ function setupCommonEvents(btn, dockUI) {
                 return Clutter.EVENT_STOP;
             }
             if (button === 1) dockState(dockUI.actor).lastIconClickTime = Date.now();
+            // A folder opens and closes its own menu.
+            if (!btn._isFolder) dockUI.activeFolderMenu?.hide();
             btn._activateCallback(button, state);
             return Clutter.EVENT_STOP;
         }

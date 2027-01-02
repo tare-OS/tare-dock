@@ -345,7 +345,17 @@ export default class DockUI {
         return Boolean(target) && menu.buttonActor.contains(target);
     }
 
+    // A press on an app can be the start of a drag into the open folder. If it was a click, the icon closes the
+    // folder when the button is let go.
+    _isPressForFolder(event) {
+        if (!this.activeFolderMenu || this.activeContextMenu) return false;
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY) return false;
+        const target = global.stage.get_event_actor(event);
+        return Boolean(target) && this.boxActor.get_children().some(button => button._delegate?.app && button.contains(target));
+    }
+
     _onEmptySpaceClick(event) {
+        if (this._isPressForFolder(event)) return Clutter.EVENT_PROPAGATE;
         if (this._isEventOnMenuButton(event, this.activeContextMenu) || this._isEventOnMenuButton(event, this.activeFolderMenu)) {
             return Clutter.EVENT_PROPAGATE;
         }

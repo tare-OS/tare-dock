@@ -1,6 +1,9 @@
 # Build output (make install, make pack)
 build/
 
+# ESLint (npm ci)
+node_modules/
+
 # Compressed Builds & Extension Packages
 *.zip
 *.shell-extension.zip

@@ -118,7 +118,7 @@ function _dockForWindow(win) {
                 try {
                     return d.monitorManager &&
                         d.monitorManager.getCurrentMonitor().index === monitorIndex;
-                } catch (e) {
+                } catch (_e) {
                     return false;
                 }
             });

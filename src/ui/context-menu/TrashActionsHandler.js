@@ -141,7 +141,7 @@ export function attachTrashActions(contextMenu) {
                 return;
             }
             enumerator.next_files_async(1, GLib.PRIORITY_DEFAULT, cancellable, (e, filesRes) => {
-                let hasItems = false;
+                let hasItems;
                 try {
                     hasItems = e.next_files_finish(filesRes).length > 0;
                 } catch (_err) {

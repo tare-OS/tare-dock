@@ -257,7 +257,7 @@ export function buildModulesPage(prefs, window, settings) {
                 let folder;
                 try {
                     folder = dlg.select_folder_finish(res);
-                } catch (e) {
+                } catch (_e) {
                     return;
                 }
                 if (folder) {
@@ -335,7 +335,7 @@ export function buildModulesPage(prefs, window, settings) {
                 let file;
                 try {
                     file = dlg.open_finish(res);
-                } catch (e) {
+                } catch (_e) {
                     return;
                 }
                 if (!cancellable || cancellable.is_cancelled()) return;

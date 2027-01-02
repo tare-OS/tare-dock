@@ -357,8 +357,8 @@ export function computeScene(frame, buffers) {
 
                     const effectivePull = (positionDrive * 0.6 + velocityDrive * 0.4) * bell;
 
-                    let dynamicStretch = 0;
-                    let dynamicSquash = 0;
+                    let dynamicStretch;
+                    let dynamicSquash;
 
                     if (effectivePull >= 0) {
                         dynamicStretch = effectivePull * zoom.jellyStretch;

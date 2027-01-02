@@ -406,7 +406,7 @@ export class StartMenuData {
     }
 
     webSearchEngine() {
-        let host = '';
+        let host;
         try {
             host = GLib.Uri.parse(this._settings.get_string(WEB_SEARCH_URL_KEY).replace('%s', ''), GLib.UriFlags.NONE).get_host() || '';
         } catch (_e) {

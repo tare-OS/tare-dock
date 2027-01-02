@@ -59,10 +59,10 @@ export function calculatePivot(pos, isFullWidth, isVertical, alignment) {
 }
 
 export function calculateBackgroundBounds(isFullWidth, isVertical, pos, scale, sWidth, boxW, boxH, monitor, pivotX, pivotY, actorW, actorH) {
-    let bgX = 0;
-    let bgY = 0;
-    let bgW = 0;
-    let bgH = 0;
+    let bgX;
+    let bgY;
+    let bgW;
+    let bgH;
 
     if (isFullWidth) {
         bgW = isVertical ? boxW + (sWidth * 2) : monitor.width / scale;

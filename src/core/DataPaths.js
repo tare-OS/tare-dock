@@ -111,7 +111,7 @@ function rewriteConfigFiles(configDir, replacements, cancellable = null) {
                     let infos;
                     try {
                         infos = enumObj.next_files_finish(nextRes);
-                    } catch (e) {
+                    } catch (_e) {
                         enumObj.close_async(GLib.PRIORITY_DEFAULT, null, null);
                         return;
                     }

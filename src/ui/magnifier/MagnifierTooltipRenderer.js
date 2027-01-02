@@ -126,7 +126,7 @@ export function createTooltipActor(dockActor, settings) {
     return { tooltip, tooltipBg, tooltipBox };
 }
 
-function applyTooltipCairoDrawing(tooltipBg, settings) {
+function applyTooltipCairoDrawing(tooltipBg) {
     if (tooltipBg._repaintConnected) return;
     tooltipBg._repaintConnected = true;
 
@@ -231,7 +231,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     state.tooltipBg._bgRgba = bgRgba;
     state.tooltipBg._strokeRgba = strokeRgba;
     state.tooltipBg._sWidth = sWidth;
-    applyTooltipCairoDrawing(state.tooltipBg, settings);
+    applyTooltipCairoDrawing(state.tooltipBg);
 
     let padBottom = 12;
     let padTop = 12;
@@ -429,7 +429,6 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 else if (dir === Clutter.ScrollDirection.RIGHT) dx = 1;
                 if (Math.abs(dy) > Math.abs(dx) && dy !== 0) {
                     dx = dy;
-                    dy = 0;
                 }
                 if (dx !== 0) {
                     const adj = scroll.get_hadjustment ? scroll.get_hadjustment() : scroll.get_hscroll_bar().get_adjustment();

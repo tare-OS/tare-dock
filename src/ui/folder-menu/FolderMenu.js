@@ -149,7 +149,7 @@ export default class FolderMenu {
                 }
 
                 this._saveFolderState();
-                if (this.builder) this.builder.refreshGrid(false, draggedId);
+                if (this.builder) this.builder.refreshGrid(draggedId);
 
                 this._lastStateStr = null;
                 this.dockUI.queueRender('incremental');
@@ -214,8 +214,8 @@ export default class FolderMenu {
         }
     }
 
-    forceRefresh(skipEntryAnimation = false, animatedAppId = null) {
-        if (this.builder) this.builder.refreshGrid(skipEntryAnimation, animatedAppId);
+    forceRefresh(animatedAppId = null) {
+        if (this.builder) this.builder.refreshGrid(animatedAppId);
         this._lastStateStr = null;
     }
 

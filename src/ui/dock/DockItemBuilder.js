@@ -589,8 +589,7 @@ export function buildFolderButton(dockUI, folder) {
             const textureCache = St.TextureCache.get_default();
             const crispTextureSize = Math.max(48, Math.round(size * scaleFactor * 2.0));
 
-            let tex = null;
-            tex = textureCache.load_gicon(null, app.get_icon(), crispTextureSize, scaleFactor, 1.0);
+            let tex = textureCache.load_gicon(null, app.get_icon(), crispTextureSize, scaleFactor, 1.0);
 
             if (!tex) {
                 tex = app.create_icon_texture(crispTextureSize);

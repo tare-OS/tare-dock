@@ -80,7 +80,7 @@ export function isInsideTooltip(dockActor, px, py, pad = DEFAULT_TOOLTIP_PADDING
     return px >= tx - pad && px <= tx + tw + pad && py >= ty - pad && py <= ty + th + pad;
 }
 
-export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
+export function isPointerInDockTooltipBridge(dockActor, px, py, _settings) {
     const state = dockState(dockActor);
     if (!dockActor || !state.tooltip || !state.tooltip.visible) return false;
 
@@ -95,10 +95,10 @@ export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
     const [tw, th] = state.tooltip.get_transformed_size();
     if (daw <= 0 || dah <= 0 || tw <= 0 || th <= 0) return false;
 
-    let left = 0;
-    let right = 0;
-    let top = 0;
-    let bottom = 0;
+    let left;
+    let right;
+    let top;
+    let bottom;
 
     if (dockPos === 'BOTTOM') {
         left = tx - lateralPad;

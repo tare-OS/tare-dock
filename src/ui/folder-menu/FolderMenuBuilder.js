@@ -157,7 +157,7 @@ export class FolderMenuBuilder {
             child: this.folderMenu.gridMasterBox,
         });
         this.panel.add_child(this.folderMenu.gridScroll);
-        this.refreshGrid(true);
+        this.refreshGrid();
     }
 
     /** Keeps the folder within that height: what does not fit is scrolled. */
@@ -635,7 +635,7 @@ export class FolderMenuBuilder {
             this.folderData.apps = moveVisibleKey(this.folderData.apps, this._shownAppIds, srcAppId, toIndex);
             this.folderMenu._saveFolderState();
         }
-        this.folderMenu.forceRefresh(true);
+        this.folderMenu.forceRefresh();
         return true;
     }
 
@@ -646,7 +646,7 @@ export class FolderMenuBuilder {
         }
     }
 
-    refreshGrid(skipEntryAnimation = false, animatedAppId = null) {
+    refreshGrid(animatedAppId = null) {
         this._stopFolderDragMonitor();
         // The icon of a drag that ended with a drop goes before the drag can say that it is over.
         this.folderMenu._isInternalDragging = false;
@@ -910,7 +910,7 @@ export class FolderMenuBuilder {
                         if (remainingCount <= 1) {
                             this.folderMenu.hide();
                         } else {
-                            this.folderMenu.forceRefresh(false);
+                            this.folderMenu.forceRefresh();
                         }
                         return;
                     }

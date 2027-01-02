@@ -305,6 +305,8 @@ Everything is done with `make` from the project folder:
 
 Each command prints a `✓` or `✗` for every step it runs. The tests name only the ones that fail. To also see the commands behind the steps and the name of every test, add `V=1`, as in `make V=1 test`.
 
+ESLint checks the JavaScript code and runs apart from `make`, because it needs Node.js: run `npm ci` once, then `npx eslint extension.js prefs.js src tests tools`.
+
 `data` has what Tare Store shows about the dock and a launcher that opens its settings, and `icons/logo.svg` is its icon. They ship in the zip, and Tare's package installs them.
 
 Releases are not made from here: merging a `dev/vX.Y.Z` pull request into `main` builds the zip and publishes the release on GitHub.

@@ -216,7 +216,6 @@ export function createThumbnailScroll(menu, app, windows, customSize) {
 
         if (Math.abs(dy) > Math.abs(dx) && dy !== 0) {
             dx = dy;
-            dy = 0;
         }
         
         if (dx !== 0) {

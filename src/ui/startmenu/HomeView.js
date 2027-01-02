@@ -19,7 +19,6 @@
 
 import St from 'gi://St';
 import GLib from 'gi://GLib';
-import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import AccountsService from 'gi://AccountsService';
 import * as UserWidget from 'resource:///org/gnome/shell/ui/userWidget.js';

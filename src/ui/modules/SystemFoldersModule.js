@@ -77,7 +77,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
         });
     }
 
-    let customFolders = [];
+    let customFolders;
     if (Settings.independentDock && dockUI && dockUI.folderManager && dockUI.folderManager.getCustomFolders) {
         customFolders = dockUI.folderManager.getCustomFolders() || [];
     } else {

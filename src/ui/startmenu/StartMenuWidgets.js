@@ -364,7 +364,7 @@ function readPreview(entry, done) {
             return;
         }
         stream.read_bytes_async(PREVIEW_BYTES, GLib.PRIORITY_DEFAULT, null, (_stream, bytesRes) => {
-            let bytes = null;
+            let bytes;
             try {
                 bytes = stream.read_bytes_finish(bytesRes);
             } catch (_e) {

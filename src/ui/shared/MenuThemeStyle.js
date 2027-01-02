@@ -62,7 +62,7 @@ export function applyMenuThemeStyle(menu, panel) {
     const sColor = Settings.strokeColor || '#ffffff';
     const sOpacity = Settings.strokeOpacity / 100.0;
 
-    let bgRgba = 'rgba(24, 24, 28, 0.90)';
+    let bgRgba;
 
     if (isBlurEnabled) {
         bgRgba = menuGlassFill();

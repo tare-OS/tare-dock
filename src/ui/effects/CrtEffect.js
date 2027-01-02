@@ -44,8 +44,8 @@ class CRTBase extends BaseDeformEffect {
         const vx = (v.tx * wW) - cx;
         const vy = (v.ty * wH) - cy;
 
-        let scaleX = 1.0;
-        let scaleY = 1.0;
+        let scaleX;
+        let scaleY;
         let moveP = 0.0;
 
         if (p < 0.4) {

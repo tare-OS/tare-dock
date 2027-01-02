@@ -83,7 +83,7 @@ Dock folders, in `src/ui/folder-menu/` where no other place is named:
 - [ ] With several monitors a folder can spill onto the next one (by reading, `FolderMenu.js:276`). About 6 lines.
 - [x] "Reset style" resets the colour and the sliders but goes on showing the old ones (reproduced: `folder-style`).
 - [x] The running dots in an open folder do not follow apps that start or quit (reproduced: `folder-use`).
-- [ ] A change to a folder redraws the dock without its animation (by reading, `FolderManager.js:140`). 3 lines.
+- [x] A change to a folder redraws the dock without its animation (reproduced: `folder-drag`).
 - [x] A slider moved right before the folder closes is not saved (reproduced: `folder-style`, with GNOME's animations off).
 - [ ] An icon dropped into a folder may show for a moment before it goes (not checked, `DragDrop.js:418`).
 

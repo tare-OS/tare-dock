@@ -1102,8 +1102,15 @@ scenario_folder_drag() {
 
 	[ "$(state '.open.folder != null')" = "true" ] || open_folder
 	read -r x y <<<"$(in_folder 2)"
+	probe_request "slow 4" >/dev/null
+	film taken-out 560,840 800x240 30
 	drag_icon "${x}" "${y}" "$((x - 100))" "$((y - 500))"
+	film_stop
+	probe_request "slow 1" >/dev/null
 	check_folder taken-out "gone 3 1" "4 5 folder:stand-ins 2" "4 5 2 gone 3 1"
+	# Each icon on its way from the place it had to its new one.
+	expect "taken-out: the icons slide to make room" "true" \
+		"$(filmed taken-out '[.frames[].state.icons[] | select(.id == "tare-app-4.desktop") | .x] | unique | length > 4')"
 	drive key:Escape sleep:600
 
 	# Off the dock and let go there, the folder goes and its apps take its place.

@@ -137,7 +137,7 @@ export default class FolderManager {
             this.appManager.saveDockOrder(nextOrder);
         }
 
-        this.appManager.queueRender('full', true);
+        this.appManager.queueRender('incremental', true);
         return true;
     }
 
@@ -149,7 +149,7 @@ export default class FolderManager {
         if (newIcon !== undefined) folder.icon = newIcon === 'folder-symbolic' ? 'folder' : newIcon;
 
         this._save(this.getFolders());
-        this.appManager.queueRender('full', true);
+        this.appManager.queueRender('incremental', true);
         return true;
     }
 

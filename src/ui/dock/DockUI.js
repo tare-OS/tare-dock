@@ -97,7 +97,7 @@ const WATCHED_SETTINGS = [
     'show-module-separator', 'separator-height', 'dock-height', 'tooltip-opacity',
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
     'running-separator-color', 'running-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
-    'custom-grid-icon-scale', 'use-old-grid-icon', 'app-folders', 'show-unpinned-apps',
+    'custom-grid-icon-scale', 'use-old-grid-icon', 'show-unpinned-apps',
     'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color',
     'indicator-color-mode'
 ];

@@ -60,6 +60,8 @@ const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Tab, St.DirectionType.TAB_FORWARD],
     [Clutter.KEY_ISO_Left_Tab, St.DirectionType.TAB_BACKWARD],
 ]);
+const SHORTCUT_MODIFIERS = Clutter.ModifierType.CONTROL_MASK | Clutter.ModifierType.MOD1_MASK | Clutter.ModifierType.SUPER_MASK;
+const SPACE_CODE = 32;
 const OPEN_MS = 200;
 const OPEN_SLIDE = 12;
 const OPEN_OFFSETS = { BOTTOM: [0, OPEN_SLIDE], TOP: [0, -OPEN_SLIDE], LEFT: [-OPEN_SLIDE, 0], RIGHT: [OPEN_SLIDE, 0] };
@@ -104,6 +106,14 @@ function findTerminal() {
 
 function containsActor(parent, actor) {
     return Boolean(actor) && parent.contains(actor);
+}
+
+
+// A space is left out: on a button it is a click.
+function isTypingEvent(event) {
+    if ((event.get_state() & SHORTCUT_MODIFIERS) !== 0) return false;
+    const symbol = event.get_key_symbol();
+    return symbol === Clutter.KEY_BackSpace || Clutter.keysym_to_unicode(symbol) > SPACE_CODE;
 }
 
 
@@ -229,11 +239,22 @@ export class StartMenu {
     }
 
     _onOverlayKeyPress(event) {
-        if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
+        if (event.get_key_symbol() !== Clutter.KEY_Escape) {
+            if (this._overlayBox() || !isTypingEvent(event)) return Clutter.EVENT_PROPAGATE;
+            this.focusSearch();
+            this._typeKey(event.get_key_symbol());
+            return Clutter.EVENT_STOP;
+        }
         if (this._contextLayer.visible) this.hideContextMenu();
         else if (this._folderLayer.visible) this.hideFolder();
         else this.close();
         return Clutter.EVENT_STOP;
+    }
+
+    _typeKey(symbol) {
+        const text = this._entry.clutter_text;
+        if (symbol === Clutter.KEY_BackSpace) text.delete_chars(1);
+        else text.insert_unichar(String.fromCodePoint(Clutter.keysym_to_unicode(symbol)));
     }
 
     _reposition() {

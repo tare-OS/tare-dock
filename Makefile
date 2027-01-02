@@ -1,5 +1,6 @@
 # Tests, installs and packs Tare Dock. Run "make" to list the targets.
-# Needs: appstreamcli, desktop-file-validate (lint), gjs (lint, test), msgfmt (build, install, pack), glib-compile-schemas (install), zip (pack)
+# Needs: glib-compile-schemas and msgfmt (check, build, install, pack), shellcheck, shfmt, appstreamcli and desktop-file-validate (check),
+#        gjs (check, test), zip (pack)
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
@@ -14,8 +15,10 @@ ZIP := build/$(UUID).zip
 # Everything that ships, besides the schemas and the compiled translations.
 SHIPPED := metadata.json extension.js prefs.js stylesheet.css src icons data LICENSE
 
+SCRIPTS := tools/measure.sh .github/scripts/install-build-tools.sh .github/scripts/stamp-version.sh
+
 .DEFAULT_GOAL := help
-.PHONY: help lint test install uninstall pack clean build
+.PHONY: help check test install uninstall pack clean build
 
 # Quiet by default: a target prints what it is doing and a ✓ or ✗ for each step.
 # "make V=1 <target>" also shows every command, and "make V=1 test" names every test.
@@ -56,11 +59,14 @@ need-%:
 help: ## List the targets
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-lint: need-gjs need-appstreamcli need-desktop-file-validate ## Check the libraries the tests load, which file imports which, the dock state's fields and what the store reads
-	@$(SAY) "$(CYAN)🔎 Checking the imports...$(RESET)"
+check: need-gjs need-glib-compile-schemas need-msgfmt need-shellcheck need-shfmt need-appstreamcli need-desktop-file-validate ## Check the imports, the dock state's fields, the schemas, the translations, the scripts and what the store reads
+	@$(SAY) "$(CYAN)🔎 Checking...$(RESET)"
 	$(call step,Library check,gjs -m tests/lint-libraries.js)
 	$(call step,Import boundaries,gjs -m tests/lint-imports.js)
 	$(call step,Dock state fields,gjs -m tests/lint-state.js)
+	$(call step,Schemas,glib-compile-schemas --strict --dry-run schemas)
+	$(call step,Translations,for po in po/*.po; do msgfmt --check-format -o /dev/null "$$po"; done)
+	$(call step,Scripts,shellcheck $(SCRIPTS) && shfmt -d $(SCRIPTS))
 	$(call step,Store description,appstreamcli validate --no-net data/*.metainfo.xml)
 	$(call step,Launcher,desktop-file-validate data/*.desktop)
 
@@ -80,7 +86,7 @@ uninstall: ## Remove the local install
 	$(call step,Remove $(INSTALL_DIR),$(RM) -r "$(INSTALL_DIR)")
 
 # The schemas are not compiled here: "gnome-extensions install" does that.
-pack: need-zip need-gjs need-msgfmt lint test build ## Run lint and the tests, then build the extension zip in build/
+pack: need-zip need-gjs need-msgfmt check test build ## Run the checks and the tests, then build the extension zip in build/
 	@$(SAY) "$(CYAN)📦 Packing $(ZIP)...$(RESET)"
 	$(call step,Remove the previous zip,$(RM) $(ZIP))
 	$(call step,Zip the build,cd $(STAGE) && zip -qr ../$(UUID).zip .)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Installs what "make pack" needs on an Ubuntu runner. CI and the release build both use this list.
-# "make lint" checks that it has a gir1.2 package for every library the tests load.
+# Installs what "make check", "make test" and "make pack" need on an Ubuntu runner. CI and the release build both use this list.
+# "make check" checks that it has a gir1.2 package for every library the tests load.
 set -euo pipefail
 
 packages=(
@@ -11,6 +11,8 @@ packages=(
 	gir1.2-soup-3.0
 	gjs
 	libglib2.0-bin
+	shellcheck
+	shfmt
 	zip
 )
 

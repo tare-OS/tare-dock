@@ -33,7 +33,7 @@ jobs:
         env:
           RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: .github/scripts/stamp-version.sh "${RELEASE_BRANCH#dev/}"
-      - name: Run the tests and pack the extension
+      - name: Run the checks and the tests and pack the extension
         run: make pack
       - name: Check the packed version
         env:

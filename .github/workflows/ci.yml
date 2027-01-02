@@ -23,13 +23,11 @@ jobs:
           persist-credentials: false
       - name: Install build tools
         run: .github/scripts/install-build-tools.sh
-      - name: Check the settings schema
-        run: glib-compile-schemas --strict --dry-run schemas
       # A release PR is built the way the release workflow builds it, so a broken stamp shows before the merge.
       - name: Stamp the version of a release branch
         if: startsWith(github.head_ref, 'dev/v')
         env:
           RELEASE_BRANCH: ${{ github.head_ref }}
         run: .github/scripts/stamp-version.sh "${RELEASE_BRANCH#dev/}"
-      - name: Run the tests and pack the extension
+      - name: Run the checks and the tests and pack the extension
         run: make pack

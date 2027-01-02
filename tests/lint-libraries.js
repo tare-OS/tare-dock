@@ -18,7 +18,7 @@
 
 
 // Checks that the build runner has every library the tests load. A desktop has them all, so a
-// missing one would otherwise only show up on GitHub. Run it with "make lint".
+// missing one would otherwise only show up on GitHub. Run it with "make check".
 
 import Gio from 'gi://Gio';
 import System from 'system';

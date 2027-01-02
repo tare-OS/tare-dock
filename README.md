@@ -157,6 +157,7 @@ The <a href="https://github.com/tare-OS/tare-dock/releases">releases page</a> li
 - <kbd>Super</kbd> + <kbd>1</kbd>–<kbd>9</kbd> opens the first nine apps on the dock.
 - Scroll on the dock to switch workspaces, or on an icon to cycle through its windows.
 - Open a new window with <kbd>Ctrl</kbd> + click or middle click.
+- Close the windows of an app with a middle click, if you switch that on.
 - Drag apps from the app grid straight onto the dock.
 - Logging in takes you to the desktop. To start in GNOME's overview, turn on Show Overview at Login on the Behavior page.
 

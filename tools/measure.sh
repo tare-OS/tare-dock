@@ -98,6 +98,7 @@ SCENARIOS=(
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
+	"middle-click:Running apps clicked on the dock with the middle button, with \"Middle Click to Close\" off and on: which windows are left"
 	"drop-modules:An app dropped on the folders and the Trash on the dock, and one of the dock's own icons dragged over them: where it lands"
 	"second-dock:An app started from the dock on each of two monitors: the way its window opens"
 	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
@@ -743,6 +744,33 @@ scenario_app_drop() {
 	ext_set hover-zoom false
 	sleep 1
 	drop_app plain
+}
+
+settings_middle_click() {
+	WITH_PROBE=1
+	stand_in_apps 3
+}
+
+scenario_middle_click() {
+	local x y
+	ext_set new-window-action ctrl-click
+	gtk-launch tare-app-1.desktop >/dev/null 2>&1 &
+	gtk-launch tare-app-2.desktop >/dev/null 2>&1 &
+	sleep 3.5
+	expect "two apps run" "2" "$(state '.windows | length')"
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1200
+	expect "switched off: a middle click closes nothing" "2" "$(state '.windows | length')"
+	ext_set middle-click-close true
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1500
+	expect "switched on: it closes that app" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:1500
+	expect "an app that does not run stays closed" "Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
+	drive move:0,-400 sleep:600
+	read -r x y <<<"$(icon 2)"
+	ext_set new-window-action middle-click
+	drive home "move:${x},${y}" sleep:400 click:middle sleep:2000
+	expect "set to open windows, it still does that" "Stand-in 2 Stand-in 2" "$(state '.windows | map(.title) | join(" ")')"
 }
 
 settings_drop_modules() {

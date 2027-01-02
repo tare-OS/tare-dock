@@ -54,6 +54,18 @@ export class GridReorder {
         };
     }
 
+    /** For what lies around the grid: takes what is dropped there out of it. */
+    outsideDelegate(takeOut) {
+        return {
+            handleDragOver: source => (this._owns(source) ? DND.DragMotionResult.MOVE_DROP : DND.DragMotionResult.NO_DROP),
+            acceptDrop: source => {
+                if (!this._owns(source)) return false;
+                takeOut(source.reorderKey);
+                return true;
+            },
+        };
+    }
+
     makeDraggable(cell, key, dragActor, dragSource) {
         cell._delegate = {
             reorder: this,

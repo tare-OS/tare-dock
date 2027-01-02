@@ -61,7 +61,7 @@ The start menu files are in `src/ui/startmenu/`.
 - [x] **Calculator gives wrong results** (reproduced with its code run on its own). A single comma before three digits is read the way the language writes numbers; `%` is a percentage unless a number follows.
 - [x] **Search results keep the old scroll position** (reproduced: `start-menu-use`).
 - [x] **Letters typed after the arrow keys are lost** (reproduced: `start-menu-use`).
-- [ ] **Apps cannot be dragged out of a start menu folder** (by reading, `StartMenu.js:466`): only the folder itself takes a drop. "Remove from Folder" in the menu works. About 12 lines.
+- [x] **Apps cannot be dragged out of a start menu folder** (reproduced: `start-menu-use`): only the folder itself took a drop.
 - [ ] **A large start menu folder does not scroll** and pushes the menu off the screen (by reading, `StartMenu.js:467`). About 15 lines.
 - [ ] **Wrong cover after a quick song change** (reproduced: `cover-switch`, which does not fail on every run). By reading, `MusicPill.js:1066` goes back to the first song without calling off the cover still on its way.
 

@@ -478,6 +478,8 @@ export class StartMenu {
                 commit: (newOrder, movedId) => this.data.setFolderApps(item.folder.id, newOrder, movedId),
             });
         }
+        this._folderBox._delegate = this._folderReorder?.areaDelegate;
+        this._folderLayer._delegate = this._folderReorder?.outsideDelegate(appId => this.data.removeFromFolder(item.folder.id, appId));
 
         const grid = vbox('spacing: 4px;');
         this._folderGrid = grid;
@@ -491,7 +493,6 @@ export class StartMenu {
             cells.set(app.get_id(), cell);
             row.add_child(cell);
         });
-        if (this._folderReorder) grid._delegate = this._folderReorder.areaDelegate;
         this._folderBox.add_child(grid);
         this._folderLayer.show();
 

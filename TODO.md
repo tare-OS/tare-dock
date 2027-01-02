@@ -76,7 +76,7 @@ Start menu:
 
 Dock folders, in `src/ui/folder-menu/` where no other place is named:
 
-- [ ] The hover highlight stays off after an app was moved in the folder (by reading, `_isInternalDragging`). 1 line in `refreshGrid`.
+- [x] The hover highlight stays off after an app was moved in the folder (reproduced: `folder-use`).
 - [ ] A folder closes as soon as another app on the dock is pressed, so that app cannot be dragged into it (by reading, `DockUI.js:352`). About 15 lines; a plain click still has to close the folder.
 - [ ] An app dragged out of a folder lands next to the folder and not where it was dropped (by reading, `ExternalDrop.js:407`). About 25 lines.
 - [ ] A large folder can cover the top bar (by reading, `FolderMenu.js:277`). About 35 lines, as it has to scroll.

@@ -613,6 +613,8 @@ export class FolderMenuBuilder {
 
     refreshGrid(skipEntryAnimation = false, animatedAppId = null) {
         this._stopFolderDragMonitor();
+        // The icon of a drag that ended with a drop goes before the drag can say that it is over.
+        this.folderMenu._isInternalDragging = false;
         this.folderData = this.folderMenu.folderData;
         const oldPositions = new Map();
 

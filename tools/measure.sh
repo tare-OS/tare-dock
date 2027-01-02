@@ -98,6 +98,8 @@ SCENARIOS=(
 	"zoom-replay:The same zoom frames and resting poses played in every zoom style, on the left edge and in panel mode: every value the dock shows and pictures of it, to compare two versions exactly"
 	"lyrics:A media player plays a track with 10 timed lyric lines for 20 seconds: lines shown and timers fired"
 	"app-drop:An app dragged from the app grid onto the dock, with hover zoom on and then off: how far the dock's background shrinks or jumps when the icon appears"
+	"drop-modules:An app dropped on the folders and the Trash on the dock, and one of the dock's own icons dragged over them: where it lands"
+	"second-dock:An app started from the dock on each of two monitors: the way its window opens"
 	"tools-check:Every test tool used once: typing, a drag with Ctrl, the state, a film, stand-in icons, another extension switched off"
 	"drag-cancel:An icon dragged off the dock and along it, each time called off with Escape: pinned apps and their order"
 	"drag-fast:An icon dragged along the dock faster than the icons make room, with hover zoom on and off: where it lands"
@@ -742,6 +744,57 @@ scenario_app_drop() {
 	drop_app plain
 }
 
+settings_drop_modules() {
+	WITH_PROBE=1
+	stand_in_apps 3
+	ext_set show-home true
+	ext_set show-downloads true
+	ext_set show-trash true
+}
+
+# room_before <number>: how far icon <number> on the dock is from the one before it, in a film's last frames.
+room_before() {
+	filmed "$1" '[.frames[].state | select(.dock.isDragging)] | last | .icons | .['"$2"'].cx - .['"$(($2 - 1))"'].cx'
+}
+
+# The dock has 3 apps, then the folders and the Trash.
+scenario_drop_modules() {
+	local from x y x2 y2 label zoom order
+	order=$(state '[.icons[].id][3:6] | join(" ")')
+	for zoom in false true; do
+		label="zoom-${zoom}"
+		ext_set hover-zoom "${zoom}"
+		gsettings set org.gnome.shell favorite-apps "['tare-app-1.desktop', 'tare-app-2.desktop', 'tare-app-3.desktop']"
+		probe_request show-apps
+		sleep 2
+		from=$(probe_value grid-app '"\(.x) \(.y)"')
+		read -r x y <<<"${from}"
+		read -r x2 y2 <<<"$(place '.icons[5]')"
+		film "${label}" 560,840 800x240 50
+		drive home "move:${x},${y}" sleep:500 press:left sleep:300 \
+			"sweep:$((x2 - x)),$((y2 - y)),40,12" sleep:900 release:left sleep:1500
+		film_stop
+		expect "${label}: room is made behind the apps" "true" "$([ "$(room_before "${label}" 3)" -gt 75 ] && echo true)"
+		expect "${label}: none is made among the folders" "true" "$([ "$(room_before "${label}" 5)" -lt 75 ] && echo true)"
+		expect "${label}: dropped behind the apps" "1 2 3" "$(short '[.icons[].id][0:3]')"
+		expect "${label}: the folders are behind it" "${order}" "$(state '[.icons[].id][4:7] | join(" ")')"
+		shot "${label}"
+		drive key:Escape sleep:600 key:Escape sleep:900
+	done
+
+	drive move:0,-500 sleep:600
+	read -r x y <<<"$(icon 1)"
+	read -r x2 y2 <<<"$(place '.icons[6]')"
+	film inside 560,840 800x240 50
+	drive home "move:${x},${y}" sleep:600 press:left sleep:300 sweep:0,-12,3,20 sleep:200 \
+		"sweep:$((x2 - x)),$((y2 - y + 12)),30,15" sleep:900 release:left sleep:1500 home sleep:600
+	film_stop
+	expect "an icon dragged over the folders stays among the apps" "${order}" \
+		"$(filmed inside '[.frames[].state | select(.dock.isDragging)] | last | [.icons[].id][4:7] | join(" ")')"
+	expect "let go there: the last app" "tare-app-1.desktop" "$(state '.icons[3].id')"
+	shot inside
+}
+
 settings_tools_check() {
 	WITH_PROBE=1
 	stand_in_apps 4
@@ -806,6 +859,35 @@ scenario_tools_check() {
 	sleep 2
 	# GNOME switched the probe off and on as well, and the film ended with it.
 	expect "the dock is back after another extension went" "true" "$(state '.dock.opacity == 255')"
+}
+
+settings_second_dock() {
+	WITH_PROBE=1
+	MONITOR_COUNT=2
+	stand_in_apps 3
+	ext_set show-on-all-monitors true
+	# Slow, so that the film has more than a few pictures of it.
+	ext_set window-effect-speed 1500
+}
+
+# Both monitors are as large, so the docks have their icons in the same places.
+scenario_second_dock() {
+	local x y monitor left
+	for monitor in first second; do
+		left=0
+		[ "${monitor}" = first ] || left=1920
+		read -r x y <<<"$(icon 1)"
+		film "${monitor}" "$((left + 700)),900" 500x180 30
+		drive home "move:$((x + left)),${y}" sleep:600 click:left sleep:100 move:0,-400 sleep:3000
+		film_stop
+		expect "${monitor} dock: the window opens on its monitor" "true" "$(state '.windows[0].x >= '"${left}"' and .windows[0].x < '"$((left + 1920))")"
+		expect "${monitor} dock: it comes out of the icon" "true" "$(filmed "${monitor}" '[.frames[].state.windows[]?.progress[]] | length > 2')"
+		expect "${monitor} dock: GNOME's own animation is not played as well" "true" \
+			"$(filmed "${monitor}" '[.frames[].state.windows[]? | select(.isShown) | .scale] | all(. == 1)')"
+		shot "${monitor}"
+		drive key:Alt_L+F4 sleep:1500
+		expect "${monitor} dock: closed again" "0" "$(state '.windows | length')"
+	done
 }
 
 settings_drag_cancel() {
@@ -1282,7 +1364,7 @@ favorites() {
 }
 
 scenario_favorites_outside() {
-	local x y x2 y2
+	local x y x2 y2 warnings
 	expect "at the start" "1 2 3 folder:stand-ins" "$(on_dock)"
 	read -r x y <<<"$(place '.icons[] | select(.id | startswith("folder:"))')"
 	read -r x2 y2 <<<"$(icon 2)"
@@ -1306,6 +1388,18 @@ scenario_favorites_outside() {
 	drag_icon "${x}" "${y}" "${x2}" "${y2}"
 	expect "then moved on the dock: icons" "folder:stand-ins 3 2 1" "$(on_dock)"
 	expect "then moved on the dock: GNOME's favourites" "3 2 1 4 5" "$(short .savedFavorites)"
+
+	# Slow, so that the icon still fades out when the dock goes.
+	warnings=$(log_count "${GJS_CRITICAL}")
+	probe_request "slow 5"
+	gsettings set org.gnome.shell favorite-apps "['tare-app-3.desktop', 'tare-app-4.desktop', 'tare-app-5.desktop']"
+	sleep 0.4
+	expect "unpinned: the icons fade out" "2" "$(state '.leavingIcons | length')"
+	switch_dock off
+	sleep 1
+	expect "switched off meanwhile: no warnings in the log" "${warnings}" "$(log_count "${GJS_CRITICAL}")"
+	switch_dock on
+	sleep 3
 }
 
 settings_start_order() {

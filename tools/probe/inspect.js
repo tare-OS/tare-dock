@@ -103,6 +103,8 @@ function readWindows() {
             isFocused: window.has_focus(),
             isShown: actor.visible,
             opacity: actor.opacity,
+            // GNOME's own animations change this one, the dock's do not.
+            scale: actor.scale_x,
             effects: actor.get_effects().length,
             // How far the dock's effects have taken it towards the dock, from 0 to 1.
             progress: actor.get_effects().map(effect => effect.progress).filter(value => typeof value === 'number'),

@@ -74,6 +74,7 @@ const KEYSYMS = {
     h: 0x68,
     z: 0x7a,
     1: 0x31,
+    F4: 0xffc1,
     F8: 0xffc5,
     Up: 0xff52,
     Down: 0xff54,

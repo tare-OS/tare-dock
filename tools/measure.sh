@@ -752,9 +752,12 @@ settings_drop_modules() {
 	ext_set show-trash true
 }
 
-# room_before <number>: how far icon <number> on the dock is from the one before it, in a film's last frames.
-room_before() {
-	filmed "$1" '[.frames[].state | select(.dock.isDragging)] | last | .icons | .['"$2"'].cx - .['"$(($2 - 1))"'].cx'
+# room_made <film> <from> <to>: the most room between two neighbours, of the icons with these numbers, right
+# before the drop. Icons are 52 px apart, up to 82 while they are zoomed.
+# shellcheck disable=SC2016
+room_made() {
+	filmed "$1" '[.frames[].state | select(.dock.isDragging)] | last | .icons[('"$2"' - 1):'"$3"'] | map(.cx)
+		| [range(1; length) as $i | .[$i] - .[$i - 1]] | max'
 }
 
 # The dock has 3 apps, then the folders and the Trash.
@@ -774,8 +777,8 @@ scenario_drop_modules() {
 		drive home "move:${x},${y}" sleep:500 press:left sleep:300 \
 			"sweep:$((x2 - x)),$((y2 - y)),40,12" sleep:900 release:left sleep:1500
 		film_stop
-		expect "${label}: room is made behind the apps" "true" "$([ "$(room_before "${label}" 3)" -gt 75 ] && echo true)"
-		expect "${label}: none is made among the folders" "true" "$([ "$(room_before "${label}" 5)" -lt 75 ] && echo true)"
+		expect "${label}: room is made behind the apps" "true" "$([ "$(room_made "${label}" 3 4)" -gt 100 ] && echo true)"
+		expect "${label}: none is made among the folders" "true" "$([ "$(room_made "${label}" 4 7)" -lt 100 ] && echo true)"
 		expect "${label}: dropped behind the apps" "1 2 3" "$(short '[.icons[].id][0:3]')"
 		expect "${label}: the folders are behind it" "${order}" "$(state '[.icons[].id][4:7] | join(" ")')"
 		shot "${label}"

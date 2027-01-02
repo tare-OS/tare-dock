@@ -49,6 +49,10 @@ COUNTING_APP="org.gnome.Calculator.desktop"
 NOTIFYING_APP="org.gnome.TextEditor.desktop"
 # Misuse of an object the shell reports without a JavaScript error, such as touching a destroyed one.
 GJS_CRITICAL='Gjs-CRITICAL|-CRITICAL \*\*|already (disposed|finalized)'
+# GNOME Shell's own, once for each app window still open when it exits: Mutter destroys those
+# windows after the shell's global object is gone, and the shell's compositor plugin asks for it.
+# A GObject critical follows each, and that one GJS_CRITICAL counts.
+GNOME_WINDOW_AT_EXIT="shell_global_get: assertion 'the_object' failed"
 IDLE_SECONDS="${PERF_IDLE_SECONDS:-60}"
 
 # A second extension that reads what the dock shows (tools/probe). A scenario's
@@ -3243,7 +3247,7 @@ cmd_inside() {
 	# is counted too. A shell that shuts down does not disable its extensions first: it
 	# destroys every actor, the dock's included, and the dock's own cleanup runs inside that.
 	stop_shell
-	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end))
+	criticals_shutdown=$(($(log_count "${GJS_CRITICAL}") - criticals_end - $(log_count "${GNOME_WINDOW_AT_EXIT}")))
 
 	# PERF_KEEP_LOG=<file> keeps the shell's log, which is otherwise deleted with the session.
 	if [ -n "${PERF_KEEP_LOG:-}" ]; then

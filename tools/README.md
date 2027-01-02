@@ -57,6 +57,13 @@ every actor, the dock's included, so the dock's cleanup runs in an order it
 never sees otherwise; `gjs_criticals_at_shutdown` is the only number that
 covers it.
 
+GNOME Shell logs a pair of its own there for each app window still open when
+it exits: `shell_global_get: assertion 'the_object' failed` and a GObject
+critical after it. Mutter destroys those windows after the shell's global
+object is gone, and the shell's compositor plugin asks for it. The pair is left
+out of `gjs_criticals_at_shutdown`; a scenario leaves such a window when it
+starts an app by a click on the dock.
+
 Prefer the counts when judging a change. Times in microseconds include the
 cost of the counters themselves and vary from run to run.
 

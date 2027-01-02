@@ -393,9 +393,7 @@ export function cancelDockTransitions(dockUI) {
         dockUI.registry.remove(dockUI._transitionHoldId);
         dockUI._transitionHoldId = null;
     }
-    for (const ghost of [...ghostSet(dockUI)]) {
-        ghost.remove_all_transitions();
-        ghost.destroy();
-    }
+    // Each one is destroyed as its fade ends.
+    for (const ghost of [...ghostSet(dockUI)]) ghost.remove_all_transitions();
     if (dockUI._exitGhosts) dockUI._exitGhosts.clear();
 }

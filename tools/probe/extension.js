@@ -62,7 +62,8 @@
  *       Answers with what the dock and the shell show now, see "inspect.js".
  *
  *   <id> find <words>
- *       Answers with the places on the screen that show these words, as { found: [...] }.
+ *       Answers with the places on the screen that show these words, or the icon with exactly
+ *       this name, as { found: [...] }.
  *
  *   <id> film <folder> <x>,<y> <width>x<height> <every-ms>
  *   <id> film-stop

@@ -133,6 +133,7 @@ cost of the counters themselves and vary from run to run.
 | `tray-clicks` | a tray icon clicked after a drag that was called off, with each mouse button, and slowly | all checks `ok`: each click reaches the icon once |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
 | `trash-empty` | two files put in the Trash, then "Empty Trash" chosen from the menu of the Trash on the dock 3 times: called off with Escape, with Cancel, and confirmed | all checks `ok`: it asks first, nothing is deleted when it is called off, and the Trash is empty after the button |
+| `preview-buttons` | a window maximized, restored, minimized, brought back and closed with the buttons on its card, in the preview and again in the app menu | all checks `ok`: each button does that to the window |
 
 `trash-empty` needs `bwrap`. GNOME's Trash is not one folder: it also has what
 is in the trash folder of every drive of this computer. The scenario runs in a
@@ -229,7 +230,7 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 |---|---|
 | `expect <what> <wanted> <found>` | one check |
 | `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
-| `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text |
+| `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text, or an icon by its full name, such as `window-close-symbolic` |
 | `on_screen <words>` | whether something on the screen shows that text |
 | `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
 | `filmed <name> <jq filter>` | reads what a film saw |

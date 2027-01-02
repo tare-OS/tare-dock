@@ -270,13 +270,18 @@ function* walk(actor) {
 
 /**
  * The parts of the screen whose text, or name for screen readers, has the words in it, topmost
- * last. This finds a menu entry or a button without knowing how the menu is built.
+ * last. This finds a menu entry or a button without knowing how the menu is built. The full name
+ * of an icon, such as "window-close-symbolic", finds the places that show it.
  */
 export function findText(words) {
     const wanted = words.toLowerCase();
     const found = [];
     for (const actor of walk(global.stage)) {
         if (!isSeen(actor)) continue;
+        if (actor instanceof St.Icon && actor.icon_name === words) {
+            found.push({ text: words, type: 'Icon', ...withMiddle(roundedRect(actor)) });
+            continue;
+        }
         const isLabel = actor instanceof St.Label || actor instanceof St.Entry;
         // A button that was given its text as a label has no St.Label in it.
         const name = actor.accessible_name || (actor instanceof St.Button ? actor.label : '');

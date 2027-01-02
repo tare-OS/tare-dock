@@ -139,6 +139,7 @@ SCENARIOS=(
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
 	"trash-empty:The Trash emptied from its menu on the dock: the question before it, and what Cancel, Escape and the button do"
+	"preview-buttons:A window maximized, restored, minimized and closed with the buttons on its card, in the preview and in the app menu"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -2719,6 +2720,52 @@ scenario_trash_empty() {
 	expect "the menu says so" "true" "$(on_screen 'Trash is Empty')"
 	shot 3-empty
 	drive key:Escape sleep:600
+}
+
+settings_preview_buttons() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	# A maximized window must not send the dock away.
+	ext_set hide-mode none
+	ext_set show-apps-preview true
+}
+
+# card_button <preview|menu> <icon>: opens the card of the window and clicks the button with that
+# icon. The buttons show only while the pointer is on the card.
+card_button() {
+	local x y x1 y1 x2 y2 button=()
+	[ "$1" = preview ] || button=(click:right sleep:900)
+	read -r x y <<<"$(icon 1)"
+	drive home "move:${x},${y}" sleep:1300 "${button[@]}"
+	read -r x1 y1 <<<"$(card 'Report one')"
+	drive "move:$((x1 - x)),$((y1 - y))" sleep:700
+	read -r x2 y2 <<<"$(probe_value "find $2" '.found | last // empty | "\(.cx) \(.cy)"')"
+	if [ -z "${x2}" ]; then
+		expect "$1: the card has $2" "true" "false"
+		return
+	fi
+	shot "$1-$2"
+	drive "move:$((x2 - x1)),$((y2 - y1))" sleep:400 click:left sleep:600 home sleep:1200
+}
+
+scenario_preview_buttons() {
+	local where
+	for where in preview menu; do
+		gjs -m "${HERE}/window.js" "Report one" --app=tare-app-1 >/dev/null 2>&1 &
+		WINDOW_PIDS+=("$!")
+		sleep 2
+		card_button "${where}" window-maximize-symbolic
+		expect "${where}: maximized" "true" "$(state '.windows[0].isMaximized')"
+		card_button "${where}" window-restore-symbolic
+		expect "${where}: as large as before" "false" "$(state '.windows[0].isMaximized')"
+		card_button "${where}" window-minimize-symbolic
+		expect "${where}: minimized" "true" "$(state '.windows[0].isMinimized')"
+		card_button "${where}" view-fullscreen-symbolic
+		expect "${where}: back on the screen" "false true" "$(state '.windows[0] | "\(.isMinimized) \(.isShown)"')"
+		card_button "${where}" window-close-symbolic
+		expect "${where}: closed" "0" "$(state '.windows | length')"
+		close_windows
+	done
 }
 
 scenario_settings() {

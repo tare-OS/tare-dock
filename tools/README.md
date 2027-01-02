@@ -132,6 +132,19 @@ cost of the counters themselves and vary from run to run.
 | `applet-drag` | an icon of another extension dragged along the panel while a new one arrives; then two go away and panel mode is switched off | all checks `ok`: the icon stays at the pointer and lands where it is let go, and nothing is written to the log |
 | `tray-clicks` | a tray icon clicked after a drag that was called off, with each mouse button, and slowly | all checks `ok`: each click reaches the icon once |
 | `cover-switch` | two songs, the second with a cover that takes three seconds to load, and back to the first before it is there | all checks `ok`: the first song keeps its own cover |
+| `trash-empty` | two files put in the Trash, then "Empty Trash" chosen from the menu of the Trash on the dock 3 times: called off with Escape, with Cancel, and confirmed | all checks `ok`: it asks first, nothing is deleted when it is called off, and the Trash is empty after the button |
+
+`trash-empty` needs `bwrap`. GNOME's Trash is not one folder: it also has what
+is in the trash folder of every drive of this computer. The scenario runs in a
+sandbox that has empty folders in place of those and of the places where drives
+are mounted, so that its Trash holds nothing but its own two files, and it
+stops before it empties anything else.
+
+Run `trash-empty` on its own, not next to another scenario. GNOME's Trash
+service starts late in a session and needs a file watch of its own, and Linux
+gives one user only so many (`fs.inotify.max_user_instances`, often 128). A
+session takes about 23, on top of what the desktop you work in has taken. When
+none is left the Trash never lists the two files, and the scenario stops there.
 
 `PERF_IDLE_SECONDS` changes the length of `idle`. `PERF_RESULTS_DIR` changes
 where results are saved. `PERF_KEEP_LOG=<file>` keeps a copy of the shell's
@@ -217,6 +230,7 @@ in `measure.sh` need `WITH_PROBE=1` in the scenario's `settings_<name>`:
 | `expect <what> <wanted> <found>` | one check |
 | `state <jq filter>` | reads what the dock and the shell show now: icons and their places, what else is on the panel, favourites, folders, open menus, hidden or not, windows (`probe/inspect.js`) |
 | `probe_value 'find <words>' <jq filter>` | finds the places on the screen that show a text |
+| `on_screen <words>` | whether something on the screen shows that text |
 | `film <name> <x>,<y> <w>x<h> <ms>`, `film_stop` | films a part of the screen while the scenario goes on; the pictures and the state at each go to `<label>.replay/<name>` |
 | `filmed <name> <jq filter>` | reads what a film saw |
 | `probe_request 'slow <factor>'` | slows the shell's animations, for a film with more of each |

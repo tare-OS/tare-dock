@@ -138,6 +138,7 @@ SCENARIOS=(
 	"tray-clicks:A tray icon after a drag that was called off, and clicked with each mouse button and slowly: what reaches it"
 	"cover-switch:Back to the first song while the second one's cover is still loading: the cover that is shown"
 	"late-dock:The dock switched on right after GNOME's start-up: an overview left open"
+	"trash-empty:The Trash emptied from its menu on the dock: the question before it, and what Cancel, Escape and the button do"
 	"settings:16 settings that no icon is built from, changed one after the other: dock rebuilds against settings changes"
 )
 
@@ -2647,6 +2648,79 @@ scenario_late_dock() {
 
 # None of these changes an icon: they are read when they are used, or they change only the
 # layout, the badges or the previews.
+# The Trash of this session has its files in the session's own folder, but GNOME's Trash also covers
+# the drives of this computer. cmd_run hides those from this scenario, see hide_drives.
+settings_trash_empty() {
+	WITH_PROBE=1
+	stand_in_apps 2
+	ext_set show-trash true
+}
+
+# in_trash: the names of what is in the Trash.
+in_trash() {
+	gio list trash:/// | LC_ALL=C sort | paste -sd' '
+}
+
+# only_own_trash: stops the run if the Trash has anything but the two files of the scenario. The
+# Trash may take a moment to list a file that was just put there.
+only_own_trash() {
+	local _
+	for _ in {1..20}; do
+		[ "$(in_trash)" != "tare-old.txt tare-older.txt" ] || return 0
+		sleep 0.5
+	done
+	die "the Trash lists $(gio list trash:/// | wc -l) things, not the 2 that were put there, so nothing was emptied. If it lists none, run this scenario on its own: see tools/README.md"
+}
+
+# on_screen <words>: whether something on the screen shows them.
+on_screen() {
+	probe_value "find $1" '.found | length > 0'
+}
+
+trash_menu() {
+	local x y
+	read -r x y <<<"$(place '.icons[] | select(.id == "dhruva-sys-trash")')"
+	drive home "move:${x},${y}" sleep:500 click:right sleep:1500
+}
+
+scenario_trash_empty() {
+	local name
+	trash_menu
+	expect "an empty Trash says so" "true" "$(on_screen 'Trash is Empty')"
+	drive key:Escape sleep:800
+	for name in tare-old.txt tare-older.txt; do
+		echo 'plain words in a file' >"${HOME}/${name}"
+		gio trash "${HOME}/${name}"
+	done
+	only_own_trash
+
+	trash_menu
+	shot 1-menu
+	click_text 'Empty Trash'
+	expect "it asks first" "true" "$(on_screen 'Empty Trash?')"
+	shot 2-question
+	drive key:Escape sleep:1200
+	expect "Escape: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "Escape: nothing is deleted" "tare-old.txt tare-older.txt" "$(in_trash)"
+
+	trash_menu
+	click_text 'Empty Trash'
+	click_text 'Cancel'
+	expect "Cancel: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "Cancel: nothing is deleted" "tare-old.txt tare-older.txt" "$(in_trash)"
+
+	trash_menu
+	click_text 'Empty Trash'
+	only_own_trash
+	click_text 'Empty Trash'
+	expect "the button: the question is gone" "false" "$(on_screen 'Empty Trash?')"
+	expect "the button: the Trash is empty" "" "$(in_trash)"
+	trash_menu
+	expect "the menu says so" "true" "$(on_screen 'Trash is Empty')"
+	shot 3-empty
+	drive key:Escape sleep:600
+}
+
 scenario_settings() {
 	local pair renders
 	for pair in click-effect=magic-lamp context-menu-size=200 minimize-effect=snake window-effect-speed=400 \
@@ -3048,6 +3122,25 @@ clean_up() {
 	echo "    could not delete $1" >&2
 }
 
+# hide_drives: prints the arguments for bwrap that put an empty folder over every trash folder outside
+# the session, and over the places where drives are mounted. Without them, emptying the Trash in a
+# session would also empty the trash folders on the drives of this computer.
+hide_drives() {
+	local mount folder
+	for folder in /run/media /media /mnt; do
+		[ ! -d "${folder}" ] || printf '%s\n' --tmpfs "$(readlink -f "${folder}")"
+	done
+	while read -r mount; do
+		mount=$(printf '%b' "${mount}")
+		case "${mount}" in
+		/run/media/* | /media/* | /mnt/*) continue ;;
+		esac
+		for folder in "${mount%/}/.Trash" "${mount%/}/.Trash-$(id -u)"; do
+			[ ! -d "${folder}" ] || printf '%s\n' --tmpfs "${folder}"
+		done
+	done < <(findmnt -rn -o TARGET)
+}
+
 cmd_run() {
 	local scenario="${1:-}" label="${2:-}"
 	[ -n "${scenario}" ] || die "which scenario? Try: $0 list"
@@ -3055,7 +3148,12 @@ cmd_run() {
 	require_tools
 	[ -n "${label}" ] || label=$(default_label)
 
-	local work out
+	local work out box=()
+	if [ "${scenario}" = trash-empty ]; then
+		command -v bwrap >/dev/null 2>&1 || die "bwrap is required for this scenario: it keeps the drives of this computer out of it."
+		mapfile -t box < <(hide_drives)
+		box=(bwrap --dev-bind / / "${box[@]}")
+	fi
 	work=$(mktemp -d "${TMPDIR:-/tmp}/tare-dock-perf.XXXXXX")
 	# shellcheck disable=SC2064
 	trap "clean_up '${work}'" EXIT
@@ -3076,7 +3174,7 @@ cmd_run() {
 		XDG_RUNTIME_DIR="${work}/run" \
 		TARE_DOCK_PERF=1 \
 		PERF_WORK="${work}" \
-		dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
+		"${box[@]}" dbus-run-session -- "$0" __inside "${scenario}" "${label}" "${out}" 2>"${work}/session.log"; then
 		echo "--- last lines of the shell log ---" >&2
 		tail -n 20 "${work}/shell.log" >&2 || true
 		# What the scenario itself gave as the reason.

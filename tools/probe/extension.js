@@ -196,6 +196,9 @@ export default class TareDockProbe extends Extension {
             if (this._sharingIcon.visible) this._sharingIcon.visible = false;
         };
         this._sharingIcon?.connectObject('notify::visible', hideSharingIcon, this);
+        // A shell that shuts down does not disable its extensions: it destroys the actors and goes on
+        // running timers for a moment. A film still running then would read actors that are gone.
+        Main.layoutManager.uiGroup.connectObject('destroy', () => this._film?.cancel(), this);
         const dirPath = GLib.build_filenamev([GLib.get_user_runtime_dir(), DIR_NAME]);
         GLib.mkdir_with_parents(dirPath, 0o700);
         const request = Gio.File.new_for_path(GLib.build_filenamev([dirPath, 'request']));
@@ -216,6 +219,7 @@ export default class TareDockProbe extends Extension {
         this._stopWatching();
         this._film?.cancel();
         this._film = null;
+        Main.layoutManager.uiGroup.disconnectObject(this);
         this._sharingIcon?.disconnectObject(this);
         this._sharingIcon = null;
         this._applets?.destroy();

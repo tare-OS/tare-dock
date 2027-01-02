@@ -43,3 +43,10 @@ export function placeFolder(icon, size, area, side) {
         y: Math.round(clamp(y, area.y + EDGE_MARGIN, area.y + area.height - size.height - (side === 'BOTTOM' ? 0 : ICON_GAP))),
     };
 }
+
+/** How high an open folder can be there. */
+export function roomForFolder(icon, area, side) {
+    if (side === 'TOP') return area.y + area.height - ICON_GAP - (icon.y + icon.height + ICON_GAP);
+    if (side === 'LEFT' || side === 'RIGHT') return area.height - EDGE_MARGIN - ICON_GAP;
+    return icon.y - ICON_GAP - (area.y + EDGE_MARGIN);
+}

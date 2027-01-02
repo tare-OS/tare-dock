@@ -18,7 +18,7 @@
 
 
 import { test, assertEqual, assertDeepEqual } from './lib/assert.js';
-import { placeFolder } from '../src/ui/folder-menu/FolderPlacement.js';
+import { placeFolder, roomForFolder } from '../src/ui/folder-menu/FolderPlacement.js';
 
 
 // The right one of two monitors, with a top bar on it.
@@ -38,4 +38,15 @@ test('placeFolder: stays on the monitor of its icon', () => {
     assertEqual(placeFolder({ ...dockIcon, x: 3785 }, size, area, 'BOTTOM').x, 3530, 'right edge');
     assertEqual(placeFolder({ ...dockIcon, x: 1925, y: 1020 }, size, area, 'LEFT').y, 860, 'lower edge');
     assertEqual(placeFolder({ ...dockIcon, x: 1925, y: 40 }, size, area, 'LEFT').y, 42, 'below the top bar');
+});
+
+test('roomForFolder: as high as a folder can be and still fit', () => {
+    for (const [side, icon] of [
+        ['BOTTOM', dockIcon], ['TOP', { ...dockIcon, y: 40 }], ['LEFT', { ...dockIcon, x: 1925, y: 500 }], ['RIGHT', { ...dockIcon, x: 3780, y: 500 }],
+    ]) {
+        const height = roomForFolder(icon, area, side);
+        const { y } = placeFolder(icon, { ...size, height }, area, side);
+        assertEqual(y >= area.y + 10 && y + height <= area.y + area.height - 10, true, `${side} fits`);
+        assertEqual(height > 900, true, `${side} uses the room`);
+    }
 });

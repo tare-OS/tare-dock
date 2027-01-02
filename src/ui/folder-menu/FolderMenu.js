@@ -23,7 +23,7 @@ import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import { placeFolder } from './FolderPlacement.js';
+import { placeFolder, roomForFolder } from './FolderPlacement.js';
 import { FolderMenuBuilder } from './FolderMenuBuilder.js';
 import { StageFrameWatcher } from '../../core/StageFrameWatcher.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -254,6 +254,11 @@ export default class FolderMenu {
 
         if (Number.isNaN(btnX) || Number.isNaN(btnY) || btnW <= 0 || btnH <= 0) return;
 
+        const dockPosition = this._dockPos || this.dockUI.dockPosition;
+        const icon = { x: btnX, y: btnY, width: btnW, height: btnH };
+        const area = this._area(dockPosition);
+        this.builder.limitGrid(roomForFolder(icon, area, dockPosition));
+
         const [, panelW] = this.menuContainer.get_preferred_width(-1);
         const [, panelH] = this.menuContainer.get_preferred_height(-1);
 
@@ -261,9 +266,7 @@ export default class FolderMenu {
         if (this._lastStateStr === stateStr) return;
         this._lastStateStr = stateStr;
 
-        const dockPosition = this._dockPos || this.dockUI.dockPosition;
-        const icon = { x: btnX, y: btnY, width: btnW, height: btnH };
-        const { x: posX, y: posY } = placeFolder(icon, { width: panelW, height: panelH }, this._area(dockPosition), dockPosition);
+        const { x: posX, y: posY } = placeFolder(icon, { width: panelW, height: panelH }, area, dockPosition);
         this.menuContainer.set_pivot_point(...PIVOTS[dockPosition]);
 
         if (dockPosition === 'BOTTOM' || dockPosition === 'TOP') {

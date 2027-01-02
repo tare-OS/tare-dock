@@ -148,8 +148,30 @@ export class FolderMenuBuilder {
             x_align: Clutter.ActorAlign.CENTER
         });
         setBoxVertical(this.folderMenu.gridMasterBox, true);
-        this.panel.add_child(this.folderMenu.gridMasterBox);
+
+        this.folderMenu.gridScroll = new St.ScrollView({
+            x_expand: true,
+            overlay_scrollbars: true,
+            hscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.AUTOMATIC,
+            child: this.folderMenu.gridMasterBox,
+        });
+        this.panel.add_child(this.folderMenu.gridScroll);
         this.refreshGrid(true);
+    }
+
+    /** Keeps the folder within that height: what does not fit is scrolled. */
+    limitGrid(room) {
+        const { gridScroll, menuContainer } = this.folderMenu;
+        if (!gridScroll.visible) return;
+
+        const [, folderHeight] = menuContainer.get_preferred_height(-1);
+        const [, gridHeight] = gridScroll.get_preferred_height(-1);
+        const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const limit = Math.floor((room - (folderHeight - gridHeight)) / scale);
+        if (limit === this._gridLimit) return;
+        this._gridLimit = limit;
+        gridScroll.set_style(`max-height: ${limit}px; -st-vfade-offset: 24px;`);
     }
 
     /** The colours and sliders, from what the folder looks like now. */
@@ -365,7 +387,7 @@ export class FolderMenuBuilder {
             section.ease({ opacity: 255, duration: SECTION_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
         }
 
-        this.folderMenu.gridMasterBox.visible = !willOpen;
+        this.folderMenu.gridScroll.visible = !willOpen;
         this._updateHeaderState();
     }
 
@@ -499,7 +521,7 @@ export class FolderMenuBuilder {
         delete this.folderData.plateOpacity;
 
         this._buildSections();
-        this.folderMenu.gridMasterBox.visible = true;
+        this.folderMenu.gridScroll.visible = true;
         this._setFolderIcon('folder');
     }
 

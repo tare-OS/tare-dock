@@ -59,11 +59,6 @@ function badgeText(count) {
     return count > 99 ? '99+' : count.toString();
 }
 
-function createAccentSettings() {
-    const schema = Gio.SettingsSchemaSource.get_default().lookup(INTERFACE_SCHEMA, true);
-    return schema && schema.has_key(ACCENT_COLOR_KEY) ? new Gio.Settings({ schema_id: INTERFACE_SCHEMA }) : null;
-}
-
 export default class NotificationManager {
     constructor(dockUI) {
         this.dockUI = dockUI;
@@ -72,11 +67,8 @@ export default class NotificationManager {
         this._launcherEntries = new Map();
         this._trackedSources = new Set();
         this._trackedNotifications = new Set();
-        this._accentSettings = createAccentSettings();
-
-        if (this._accentSettings) {
-            this._accentSettings.connectObject(`changed::${ACCENT_COLOR_KEY}`, () => this._requestRefresh(), this);
-        }
+        this._accentSettings = new Gio.Settings({ schema_id: INTERFACE_SCHEMA });
+        this._accentSettings.connectObject(`changed::${ACCENT_COLOR_KEY}`, () => this._requestRefresh(), this);
 
         this._launcherSignalId = Gio.DBus.session.signal_subscribe(
             null,
@@ -194,8 +186,7 @@ export default class NotificationManager {
     }
 
     _getAccentChannels() {
-        const accent = this._accentSettings ? this._accentSettings.get_string(ACCENT_COLOR_KEY) : '';
-        return ACCENT_COLORS[accent] || DEFAULT_BADGE_COLOR;
+        return ACCENT_COLORS[this._accentSettings.get_string(ACCENT_COLOR_KEY)] || DEFAULT_BADGE_COLOR;
     }
 
     _getBadgeColor() {
@@ -299,7 +290,7 @@ export default class NotificationManager {
         Gio.DBus.session.signal_unsubscribe(this._nameOwnerSignalId);
 
         Main.messageTray.disconnectObject(this);
-        if (this._accentSettings) this._accentSettings.disconnectObject(this);
+        this._accentSettings.disconnectObject(this);
         this._trackedSources.forEach(source => source.disconnectObject(this));
         this._trackedNotifications.forEach(notification => notification.disconnectObject(this));
         this._trackedSources.clear();

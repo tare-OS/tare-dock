@@ -18,53 +18,16 @@
 
 
 import Meta from 'gi://Meta';
-import GObject from 'gi://GObject';
-import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 
-export const CHILD_ADDED_SIGNAL = GObject.signal_lookup('child-added', Clutter.Actor.$gtype) ? 'child-added' : 'actor-added';
-export const CHILD_REMOVED_SIGNAL = GObject.signal_lookup('child-removed', Clutter.Actor.$gtype) ? 'child-removed' : 'actor-removed';
-
-export function getCursorTracker() {
-    return global.backend.get_cursor_tracker
-        ? global.backend.get_cursor_tracker()
-        : Meta.CursorTracker.get_for_display(global.display);
-}
-
-export function setUnredirectEnabled(enabled) {
-    const compositor = global.compositor;
-    if (compositor && compositor.disable_unredirect) {
-        if (enabled) compositor.enable_unredirect();
-        else compositor.disable_unredirect();
-    } else if (enabled) {
-        Meta.enable_unredirect_for_display(global.display);
-    } else {
-        Meta.disable_unredirect_for_display(global.display);
-    }
-}
-
 export function hasPointerBarriers() {
-    return Boolean(
-        global.backend &&
-        Meta.BackendCapabilities &&
-        (global.backend.capabilities & Meta.BackendCapabilities.BARRIERS) !== 0
-    );
-}
-
-export function isWindowMaximized(win) {
-    return win.is_maximized ? win.is_maximized() : win.get_maximized() === Meta.MaximizeFlags.BOTH;
+    return (global.backend.capabilities & Meta.BackendCapabilities.BARRIERS) !== 0;
 }
 
 export function toggleWindowMaximized(win) {
-    // GNOME 48 and older have to be told which directions.
-    const flags = win.is_maximized ? [] : [Meta.MaximizeFlags.BOTH];
-    if (isWindowMaximized(win)) win.unmaximize(...flags);
-    else win.maximize(...flags);
-}
-
-export function isWindowHidden(win) {
-    return Boolean(win.is_hidden && win.is_hidden());
+    if (win.is_maximized()) win.unmaximize();
+    else win.maximize();
 }
 
 export function getOverviewControls() {

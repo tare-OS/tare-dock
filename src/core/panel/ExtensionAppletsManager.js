@@ -31,7 +31,7 @@ import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { savedOrder } from './TrayIndicatorId.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox } from '../Compat.js';
+import { getPanelBoxes, getPanelLeftBox } from '../Compat.js';
 import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
 
 
@@ -130,8 +130,8 @@ export default class ExtensionAppletsManager {
 
         for (const panelBox of getPanelBoxes()) {
             panelBox.connectObject(
-                CHILD_ADDED_SIGNAL, () => this._queueResync(),
-                CHILD_REMOVED_SIGNAL, () => this._queueResync(),
+                'child-added', () => this._queueResync(),
+                'child-removed', () => this._queueResync(),
                 this);
         }
 

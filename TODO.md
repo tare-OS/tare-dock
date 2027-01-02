@@ -22,7 +22,7 @@ Only GNOME 51 is supported. Line counts are estimates from reading.
 - [ ] Try the v1.6.0 folder fixes in a live session: a folder on a second monitor, a large one scrolled, apps dragged in from the dock and out to a place on it. Touch was not tried.
 - [ ] Try the v1.6.0 panel fixes in a live session: a real tray app that sends a picture, the icon size changed in Panel Mode, a tray menu left open while another app starts.
 - [ ] Look at the question before the Trash is emptied: its last line must not end in "…". Only changed by reading, as the headless session shares the real Trash.
-- [x] `metadata.json` lists GNOME 51 only; 45 to 50 are no longer supported. The code that is only there for them is still in.
+- [x] `metadata.json` lists GNOME 51 only; 45 to 50 are no longer supported, and the code that was only there for them is gone.
 - [ ] Release v1.6.0 through gh-release-flow (`open-pr`, then merge).
 
 ## Bugs

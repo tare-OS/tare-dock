@@ -139,23 +139,13 @@ export function debounce(func, wait) {
 }
 
 export function setBoxVertical(box, isVertical) {
-    if (!box) return;
-    if (box.set_orientation) {
-        box.set_orientation(isVertical ? Clutter.Orientation.VERTICAL : Clutter.Orientation.HORIZONTAL);
-    } else if (box.set_vertical) {
-        box.set_vertical(isVertical);
-    }
+    if (!box || !box.set_orientation) return;
+    box.set_orientation(isVertical ? Clutter.Orientation.VERTICAL : Clutter.Orientation.HORIZONTAL);
 }
 
 export function getBoxVertical(box) {
-    if (!box) return false;
-    if (box.get_orientation) {
-        return box.get_orientation() === Clutter.Orientation.VERTICAL;
-    }
-    if (box.get_vertical) {
-        return box.get_vertical();
-    }
-    return false;
+    if (!box || !box.get_orientation) return false;
+    return box.get_orientation() === Clutter.Orientation.VERTICAL;
 }
 
 export function clearIconColorCache() {

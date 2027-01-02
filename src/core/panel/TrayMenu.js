@@ -46,8 +46,7 @@ const GRID_COLUMNS = 4;
 const SCREEN_MARGIN = 10;
 const WIDE_ITEM_MAX_WIDTH = 240;
 const MANAGE_CONTENT_INSET = 6;
-// Left, middle and right as a number: GNOME 51 has other names for them in St.ButtonMask.
-const ANY_BUTTON = 0b111;
+const ANY_BUTTON = St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE | St.ButtonMask.SECONDARY;
 
 const ARROW_SIDES = { BOTTOM: St.Side.BOTTOM, TOP: St.Side.TOP, LEFT: St.Side.LEFT, RIGHT: St.Side.RIGHT };
 

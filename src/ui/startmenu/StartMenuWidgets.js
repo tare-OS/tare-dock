@@ -156,7 +156,7 @@ export function revealOnFocus(view) {
 }
 
 function isVerticalBar(child) {
-    return child.vertical === true || child.orientation === Clutter.Orientation.VERTICAL;
+    return child.orientation === Clutter.Orientation.VERTICAL;
 }
 
 function verticalScrollbar(view) {

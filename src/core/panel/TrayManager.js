@@ -25,7 +25,7 @@ import { getTrayPreferenceKey, savedOrder } from './TrayIndicatorId.js';
 
 
 const SYSTEM_INDICATORS = [
-    'activities', 'aggregateMenu', 'quickSettings', 'dateMenu', 'appMenu',
+    'activities', 'quickSettings', 'dateMenu',
     'a11y', 'screenShield', 'dwellClick', 'system', 'power',
     'volume', 'network', 'bluetooth', 'input-method', 'ibus',
     'tiling-assistant@leleat-on-github',

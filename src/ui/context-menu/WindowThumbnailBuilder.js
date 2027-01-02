@@ -23,7 +23,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { Settings } from '../../core/SettingsManager.js';
-import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
+import { toggleWindowMaximized } from '../../core/Compat.js';
 import { createWindowControl } from './ContextMenuItems.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { animateMinimize, animateRestore, restoreInstantly } from '../effects/WindowEffects.js';
@@ -87,7 +87,7 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
         }, menu));
     }
 
-    const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isWindowMaximized(win) ? 'window-restore-symbolic' : 'window-maximize-symbolic');
+    const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (win.is_maximized() ? 'window-restore-symbolic' : 'window-maximize-symbolic');
     
     controlsBox.add_child(createWindowControl(maxIcon, '40, 201, 64', () => {
         menu._previousFocus = null;

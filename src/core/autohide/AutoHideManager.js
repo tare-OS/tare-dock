@@ -24,7 +24,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../Utils.js';
-import { getCursorTracker, queueLayoutRegionsUpdate, setUnredirectEnabled } from '../Compat.js';
+import { queueLayoutRegionsUpdate } from '../Compat.js';
 import { Settings } from '../SettingsManager.js';
 import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
@@ -76,7 +76,7 @@ export default class AutoHideManager {
         this._isUnredirectBlocked = false;
         this._isHiddenForMenu = false;
         this._hold = null;
-        this._cursorTracker = getCursorTracker();
+        this._cursorTracker = global.backend.get_cursor_tracker();
 
         this._hideTimeoutId = 0;
         this._hideDueAt = 0;
@@ -459,7 +459,8 @@ export default class AutoHideManager {
         this._isUnredirectBlocked = blocked;
         unredirectBlockers += blocked ? 1 : -1;
         if (Perf.enabled) Perf.gauge('unredirect.blocks', blocked ? 1 : -1);
-        setUnredirectEnabled(!blocked);
+        if (blocked) global.compositor.disable_unredirect();
+        else global.compositor.enable_unredirect();
     }
 
     _getFullscreenMode() {

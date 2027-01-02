@@ -209,12 +209,7 @@ cd tare-dock
 make install
 ```
 
-After either way, restart GNOME Shell so it picks up the extension:
-
-- **Wayland:** log out and log back in.
-- **X11** (older GNOME versions only): press <kbd>Alt</kbd> + <kbd>F2</kbd>, type `r` and press <kbd>Enter</kbd>.
-
-And enable it:
+After either way, log out and log back in so GNOME Shell picks up the extension, and enable it:
 
 ```bash
 gnome-extensions enable tare-dock@tare-os

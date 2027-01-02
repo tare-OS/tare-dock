@@ -27,7 +27,6 @@ import { isStartMenuEnabled } from '../LayoutMode.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL } from '../Compat.js';
 import { NativeActorState, stylePanelItem } from './NativeActorState.js';
 
 
@@ -170,7 +169,7 @@ export default class QuickSettingsManager {
                         this._onSubtreeChanged(actor);
                     });
             }
-        } else if ('orientation' in actor || 'vertical' in actor) {
+        } else if ('orientation' in actor) {
             this._state.setVertical(actor, isVertical);
             this._state.setStyle(actor, `spacing: ${CFG.QS_SPACING}px !important;`);
         } else if ('get_surface_size' in actor || (isSpecialWidget(actor) && actor.get_n_children() === 0)) {
@@ -185,11 +184,11 @@ export default class QuickSettingsManager {
                     if ('icon_size' in actor && actor.visible) this._styleIcon(actor);
                     this._onSubtreeChanged(actor);
                 },
-                CHILD_ADDED_SIGNAL, (_container, child) => {
+                'child-added', (_container, child) => {
                     this._normalize(child, this._isVertical);
                     this._onSubtreeChanged(child);
                 },
-                CHILD_REMOVED_SIGNAL, () => this._onSubtreeChanged(actor));
+                'child-removed', () => this._onSubtreeChanged(actor));
         }
 
         for (const child of actor.get_children()) this._normalize(child, isVertical);

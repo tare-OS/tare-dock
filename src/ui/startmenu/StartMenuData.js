@@ -45,7 +45,6 @@ const OTHER_DRIVES_KEY = 'start-menu-file-other-drives';
 const CONTENT_TYPES_KEY = 'start-menu-file-content-types';
 const TRACKER_LIMIT = 40;
 const TRACKER_BUS = 'org.freedesktop.Tracker3.Miner.Files';
-const TRACKER_LIBRARIES = ['gi://Tsparql', 'gi://Tracker?version=3.0'];
 const TRACKER_QUERY = 'SELECT DISTINCT ?url ?rank WHERE { GRAPH tracker:FileSystem { ' +
     '?file a nfo:FileDataObject ; nie:url ?url . ?file fts:match ~match . BIND(fts:rank(?file) AS ?rank) } } ' +
     `ORDER BY DESC(?rank) LIMIT ${TRACKER_LIMIT}`;
@@ -140,18 +139,15 @@ function relevance(entry, rank) {
 }
 
 async function loadTrackerLibrary() {
-    for (const name of TRACKER_LIBRARIES) {
-        try {
-            const library = (await import(name)).default;
-            Gio._promisify(library.SparqlConnection, 'bus_new_async', 'bus_new_finish');
-            Gio._promisify(library.SparqlStatement.prototype, 'execute_async', 'execute_finish');
-            Gio._promisify(library.SparqlCursor.prototype, 'next_async', 'next_finish');
-            return library;
-        } catch (_e) {
-            continue;
-        }
+    try {
+        const library = (await import('gi://Tsparql')).default;
+        Gio._promisify(library.SparqlConnection, 'bus_new_async', 'bus_new_finish');
+        Gio._promisify(library.SparqlStatement.prototype, 'execute_async', 'execute_finish');
+        Gio._promisify(library.SparqlCursor.prototype, 'next_async', 'next_finish');
+        return library;
+    } catch (_e) {
+        return null;
     }
-    return null;
 }
 
 

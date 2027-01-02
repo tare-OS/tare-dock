@@ -48,7 +48,6 @@ const BACKGROUND_KEYS = ['background-color', 'use-gradient', 'background-gradien
 const SHAPE_KEYS = ['border-radius', 'stroke-width', 'stroke-color', 'stroke-opacity'];
 const INDICATOR_KEYS = ['indicator-style', 'indicator-color-mode', 'indicator-color', 'indicator-size', 'indicator-glow'];
 const BADGE_KEYS = ['notification-badge-color-mode', 'notification-badge-color'];
-const DEFAULT_BADGE_COLOR = '#e62d42';
 
 const RUNNING_ICONS = [0, 2, 3];
 const BADGE_ICON = 2;
@@ -213,10 +212,7 @@ class DockPreview {
         if (s.get_string('notification-badge-color-mode') === 'custom')
             return parseColor(s.get_string('notification-badge-color'));
 
-        const styleManager = Adw.StyleManager.get_default();
-        return 'get_accent_color_rgba' in styleManager
-            ? styleManager.get_accent_color_rgba()
-            : parseColor(DEFAULT_BADGE_COLOR);
+        return Adw.StyleManager.get_default().get_accent_color_rgba();
     }
 
     _paintBadge(cr, centerX, centerY) {
